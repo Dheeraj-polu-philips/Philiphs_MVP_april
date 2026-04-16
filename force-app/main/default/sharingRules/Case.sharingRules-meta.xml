@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>B2C_Case_Sharing_Home_Monitoring</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>B2C Case Sharing Home Monitoring</label>
+        <sharedTo>
+            <roleAndSubordinates>Philips_Framingham_Manager</roleAndSubordinates>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Managed Services</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Dynamic_contact_form_rule</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Dynamic contact form rule</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>Philips_Global</roleAndSubordinatesInternal>
+        </sharedTo>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>equals</operation>
+            <value>005cm000006NvtNAAS</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Origin</field>
+            <operation>equals</operation>
+            <value>Phone</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>General_Group_Case_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>General Group Case Sharing</label>
+        <sharedTo>
+            <group>PTP_General_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Argentina</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Argentina Public Group</description>
+        <label>PTP Argentina</label>
+        <sharedTo>
+            <group>Argentina_Public_Group_AR</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>AR</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Austria</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Austria Public Group</description>
+        <label>PTP Austria</label>
+        <sharedTo>
+            <group>Austria_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>AT</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Belgium</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Belgium Public Group</description>
+        <label>PTP Belgium</label>
+        <sharedTo>
+            <group>Belgium_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>BE</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Brazil</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Brazil Public Group</description>
+        <label>PTP Brazil</label>
+        <sharedTo>
+            <group>Brazil_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>BR</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Cases_Super_User_Access</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>PTP Cases Super User Access</label>
+        <sharedTo>
+            <group>PTP_Super_User</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Czech</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Czech Republic Public Group</description>
+        <label>PTP Czech</label>
+        <sharedTo>
+            <group>Czech_Republic_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>CZ</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_France</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to France Public Group</description>
+        <label>PTP France</label>
+        <sharedTo>
+            <group>France_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>FR</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Germany</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Germany Public Group</description>
+        <label>PTP Germany</label>
+        <sharedTo>
+            <group>Germany_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>DE</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Hungary</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Hungary Public Group</description>
+        <label>PTP Hungary</label>
+        <sharedTo>
+            <group>Hungary_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>HU</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Italy</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Italy Public Group</description>
+        <label>PTP Italy</label>
+        <sharedTo>
+            <group>Italy_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>IT</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Japan</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Japan Public Group</description>
+        <label>PTP Japan</label>
+        <sharedTo>
+            <group>Japan_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>JP</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Mexico</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Mexico Public Group</description>
+        <label>PTP Mexico</label>
+        <sharedTo>
+            <group>Mexico_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>MX</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Middle_East</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Middle East Public Group</description>
+        <label>PTP Middle East</label>
+        <sharedTo>
+            <group>Middle_East_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>SA</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Netherlands</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Netherlands Public Group</description>
+        <label>PTP Netherlands</label>
+        <sharedTo>
+            <group>Netherlands_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>NL</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Poland</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Poland Public Group</description>
+        <label>PTP Poland</label>
+        <sharedTo>
+            <group>Poland_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>PL</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Romania</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Romania Public Group</description>
+        <label>PTP Romania</label>
+        <sharedTo>
+            <group>Romania_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>RO</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Singapore</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Singapore Public Group</description>
+        <label>PTP Singapore</label>
+        <sharedTo>
+            <group>Singapore_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>SG</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Spain</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Spain Public Group</description>
+        <label>PTP Spain</label>
+        <sharedTo>
+            <group>Spain_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>ES</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Sweden</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Sweden Public Group</description>
+        <label>PTP Sweden</label>
+        <sharedTo>
+            <group>Sweden_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>SE</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Switzerland</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Switzerland Public Group</description>
+        <label>PTP Switzerland</label>
+        <sharedTo>
+            <group>Switzerland_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>CH</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_Turkey</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to Turkey Public Group</description>
+        <label>PTP Turkey</label>
+        <sharedTo>
+            <group>Turkey_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>TR</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_United_Kingdom</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to United Kingdom Public Group</description>
+        <label>PTP United Kingdom</label>
+        <sharedTo>
+            <group>United_Kingdom_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>GB</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>PTP_United_States</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Provide Read/Write case access to United States Public Group</description>
+        <label>PTP United States</label>
+        <sharedTo>
+            <group>United_States_Public_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>PTP_Country__c</field>
+            <operation>equals</operation>
+            <value>US</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Sharing_rule_Payment_Agent</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Sharing rule Payment Agent</label>
+        <sharedTo>
+            <group>Payment_Agent</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Refund_Amount_Check__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Support_Agent_Sharing</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Support Agent Sharing</label>
+        <sharedTo>
+            <group>Chatbot_public_group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>OwnerId</field>
+            <operation>equals</operation>
+            <value>005w0000002wIIMAA2</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Origin</field>
+            <operation>equals</operation>
+            <value>Chat</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingOwnerRules>
+        <fullName>B2C_Case_Sharing_CL_Read_Write</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_R1_S5_US80924: Provide Read/Write case access within sector Consumer Lifestyle (CL)</description>
+        <label>B2C Case Sharing CL Read/Write</label>
+        <sharedTo>
+            <roleAndSubordinates>SITEL_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>BP_Complaint_Case_Management</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>BP_Complaint_Case_Management</label>
+        <sharedTo>
+            <group>BP_Case_Management</group>
+        </sharedTo>
+        <sharedFrom>
+            <group>BP_Case_Management</group>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>CX_Company_Global</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_R4_US160051: Provide Read/Write case access within sector Consumer Lifestyle (CL)</description>
+        <label>CX Company-Global</label>
+        <sharedTo>
+            <roleAndSubordinates>CX_Company_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>CX_Company_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Contactopia_Global</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_R4_US155748: Provide Read/Write case access within sector Consumer Lifestyle (CL)</description>
+        <label>Contactopia-Global</label>
+        <sharedTo>
+            <roleAndSubordinates>Contactopia_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Contactopia_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Czech_Republic</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Czech Republic</label>
+        <sharedTo>
+            <roleAndSubordinates>Sitel_Sofia_Czech_Republic_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Teleperformance_Czech_Republic_Manager</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>DACH</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>DACH</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Athens_DACH_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Wittenberg</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Greece</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>US241848</description>
+        <label>Greece</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Athens_Greece_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Greece_Manager</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>HCL_Services_Global</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_R4_US155748: Provide Read/Write case access within sector Consumer Lifestyle (CL)</description>
+        <label>HCL Services-Global</label>
+        <sharedTo>
+            <roleAndSubordinates>HCL_Services_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>HCL_Services_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>HCL_to_RMN</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>HCL user cases can be edited by RMN role users.</description>
+        <label>HCL to RMN</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>RMN_India_Global</roleAndSubordinatesInternal>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>HCL_Services_Global</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Iberia</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Iberia</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Lisbon_Iberia_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Iberia_Manager</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Italy</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>US241848</description>
+        <label>Italy</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Athens_Italy_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Italy_Manager</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Middle_East_Contactopia</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>US241848</description>
+        <label>Middle East- Contactopia</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Athens_Middle_East_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>Contactopia_Global</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>NCR_Argentina_Global</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_R4_US155748: Provide Read/Write case access within sector Consumer Lifestyle (CL)</description>
+        <label>NCR Argentina_Global</label>
+        <sharedTo>
+            <roleAndSubordinates>NCR_Argentina_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>NCR_Argentina_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Nordics_Denmark</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>US241848</description>
+        <label>Nordics - Denmark</label>
+        <sharedTo>
+            <roleAndSubordinatesInternal>Teleperformance_Athens_Denmark_Manager</roleAndSubordinatesInternal>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Nordics</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Nordics_Finland</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>US241848</description>
+        <label>Nordics-Finland</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Athens_Finland_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Nordics</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Nordics_Norway</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Nordics-Norway</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Athens_Norway_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Nordics</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Nordics_Sweden</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>US241848</description>
+        <label>Nordics-Sweden</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Athens_Sweden_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_Nordics</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>PCCW_Services_Global</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_R4_US155748: Provide Read/Write case access within sector Consumer Lifestyle (CL)</description>
+        <label>PCCW Services-Global</label>
+        <sharedTo>
+            <roleAndSubordinates>PCCW_Services_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>PCCW_Services_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Philips_Global_Sharing_Rule</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Sharing rule for sharing cases with Philips Global role.</description>
+        <label>Philips Global Sharing Rule</label>
+        <sharedTo>
+            <role>Philips_Global</role>
+        </sharedTo>
+        <sharedFrom>
+            <role>Philips_Global</role>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Slovakia</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Slovakia</label>
+        <sharedTo>
+            <roleAndSubordinates>Sitel_Sofia_Slovenia_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Teleperformance_Slovakia_Manager</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Social_Manager_Global</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_R4_US155748: Provide Read/Write case access within sector Consumer Lifestyle (CL)</description>
+        <label>Social Manager-Global</label>
+        <sharedTo>
+            <roleAndSubordinates>Social_Manager_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Social_Manager_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Telecom_Express_Global</fullName>
+        <accessLevel>Edit</accessLevel>
+        <label>Telecom Express Global</label>
+        <sharedTo>
+            <roleAndSubordinates>Telecom_Express_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Telecom_Express_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Teleperformance_Global</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_R4_US155748: Provide Read/Write case access within sector Consumer Lifestyle (CL)</description>
+        <label>Teleperformance_Global</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Global</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Teleperformance_Global</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>Teleperformance_NorthAmerica</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>B2C_US207114: Provide Read/Write case access to SITEL - North America</description>
+        <label>Teleperformance_NorthAmerica</label>
+        <sharedTo>
+            <roleAndSubordinates>SITEL_North_America</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>Teleperformance_North_America</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>UK_I</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>US241848</description>
+        <label>UK &amp; I</label>
+        <sharedTo>
+            <roleAndSubordinates>Teleperformance_Athens_UK_I_Manager</roleAndSubordinates>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinates>SITEL_UK_Manager</roleAndSubordinates>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

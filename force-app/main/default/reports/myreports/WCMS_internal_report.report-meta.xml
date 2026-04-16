@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Status__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Interim_Status__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Product_Model__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Derived_Purchase_Date__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Purchase_Date__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Production_number__c</field>
+    </columns>
+    <columns>
+        <field>CUST_CREATED_DATE</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_FOC_Order_Number__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_RIW_Order_Number__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.SO_Request_sent_to_SAP__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>WC_Claim__c.wc_With_Return__c</field>
+    </columns>
+    <currency>USD</currency>
+    <description>This is to track any claims that do not have essential data populated, such as derived date, product information, and other key fields.</description>
+    <filter>
+        <criteriaItems>
+            <column>WC_Claim__c.WC_Interim_Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>,Pre-Screening Completed,Business Rules Completed,Valorization Completed,Shipment Completed,Sales Order Completed,Case Created,File Import,MSP Completed,Janrain Completed</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>WC_Claim__c.WC_Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>,Draft,Wait,Submitted,To be Reviewed,Accepted,Approved,Valorised,Escalated,Closed,Rejected,Refused</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>WCMS internal report</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$WC_Claim__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>WC_Claim__c.WC_Availability_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

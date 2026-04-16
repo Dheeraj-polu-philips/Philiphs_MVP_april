@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ServiceContract$Name</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$CreatedDate</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Account</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$State_1__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Case_Reason__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Case_Type__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Case_Action_Resolution__c</field>
+    </columns>
+    <currency>USD</currency>
+    <description>A list of all orders that are stuck in Assigned to Field Tech Case action status and have not created a work order.</description>
+    <filter>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Case_Action_Resolution__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Assigned to field technician</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Status</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Closed</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Work Order Creation Issue Tracker</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Service_Contacts_with_Cases_Home_Monitoring__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ServiceContract.Cases__r$CreatedDate</dateColumn>
+        <endDate>2018-12-31</endDate>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2018-11-15</startDate>
+    </timeFrameFilter>
+</Report>

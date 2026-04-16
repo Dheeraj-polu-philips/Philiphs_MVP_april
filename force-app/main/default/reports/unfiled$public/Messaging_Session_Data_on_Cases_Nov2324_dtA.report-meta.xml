@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>MessagingSession$Name</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$Case_Number__c</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$Case_Status__c</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$AgentType</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>MessagingSession$Duration__c</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$IsBotRequired__c</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$MessagingChannel</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$Has_Session_Expired_or_Active__c</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$Origin</field>
+    </columns>
+    <columns>
+        <field>MessagingSession$MessagingEndUser</field>
+    </columns>
+    <currency>USD</currency>
+    <description>This is a summary where the record is telling us how many times a chat/WA got initiated.</description>
+    <format>Tabular</format>
+    <name>Messaging Session Data on Cases Nov23-24</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Messaging_Sessions__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>MessagingSession$AcceptTime</dateColumn>
+        <endDate>2024-11-30</endDate>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2023-11-01</startDate>
+    </timeFrameFilter>
+</Report>

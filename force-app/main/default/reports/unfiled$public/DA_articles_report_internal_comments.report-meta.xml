@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Knowledge_Article__ka$ArticleNumber</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Title</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Internal_Comments__c</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Internal_Comments_Rich__c</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Language</field>
+    </columns>
+    <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$Grant_Group__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Domestic Appliances</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$PublishStatus</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>2</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>DA articles report - internal comments</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Knowledge_Article_with_Knowledge_Article_Version__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Knowledge_Article__ka$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

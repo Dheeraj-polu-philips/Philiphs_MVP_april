@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SamlSsoConfig xmlns="http://soap.sforce.com/2006/04/metadata">
+    <decryptionCertificate>0P1cm00000005an</decryptionCertificate>
+    <identityLocation>SubjectNameId</identityLocation>
+    <identityMapping>FederationId</identityMapping>
+    <issuer>https://sts.windows.net/1a407a2d-7675-4d17-8692-b3ac285306e4/</issuer>
+    <loginUrl>https://login.microsoftonline.com/1a407a2d-7675-4d17-8692-b3ac285306e4/saml2</loginUrl>
+    <name>Azure AD Production SSO</name>
+    <oauthTokenEndpoint>https://philipsb2c.my.salesforce.com/services/oauth2/token?so=00Dw0000000Cp29</oauthTokenEndpoint>
+    <redirectBinding>false</redirectBinding>
+    <requestSignatureMethod>1</requestSignatureMethod>
+    <requestSigningCertId>0P1cm00000005an</requestSigningCertId>
+    <salesforceLoginUrl>https://philipsb2c.my.salesforce.com?so=00Dw0000000Cp29&amp;sc=0LE5I000000g5oY</salesforceLoginUrl>
+    <samlEntityId>https://philipsb2c.my.salesforce.com</samlEntityId>
+    <samlVersion>SAML2_0</samlVersion>
+    <useConfigRequestMethod>true</useConfigRequestMethod>
+    <useSameDigestAlgoForSigning>false</useSameDigestAlgoForSigning>
+    <userProvisioning>false</userProvisioning>
+    <validationCert>MIIC8DCCAdigAwIBAgIQMqZjzpwU6IpCqB8xAFTR1jANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yMzEwMTAxMDIyMzNaFw0yNjEwMTAxMDIyMzJaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA77Cm7/ycUnJpTnFMSsnyHqQPK2VLqbFVn8W15S4uCCATBXo6E+UZm8BUlKssMT9X2CM1ugczOTja6nCw1Rb9xBeOFDfZ1tjMhol+196Mnw1TBqkO4VAEQrjRFztnhL8GfqUxggP7ojgqCl7qUZIN8Hni3zbpYieoj6IG7U+wRihkHPlevODAYawb9TMNYcOEp+pgo06AMcogGzX5q0y7H9F19dVU6QuIWDn6mW5deiwytE+aAU6uz+s+KDVOtLxk1VqLMeZn/9zvQzcFuR4b2akhomIilowp2RvAFkIv2WYQAguDODwiVmaggmPiXq4QrEgvW1VW7ylv3jA11QzIJQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQCQRwAzg+n9V26sPytCirJSpKClbvNQMki5yqzi48Vmz8bttkKyLOo1dideTE86TOPr5p+QH2Uz8cE2bihY3a450CjFQzL/Vo+XNbLCTYArvBBhjGh11LUVBkuSXQ4b19mtYFce9NwdaAc1WJ9nG0aQJZAfE8+JSpJVL6D964uADkHEyrqOBw60wbulETbhspNoeCRYT53h8l4PMAykZFUt1QKFGgeibIUEkshty/PomO10AuKv3zWQcJfvL4tUDm8qZhiWzctiqFPYZb65GeYC+drW6SLywmYgZz0h3pIOORriqdxx8ku/MfVrhJnUafLZmS3IxjSfG2+bc3spvhta</validationCert>
+</SamlSsoConfig>

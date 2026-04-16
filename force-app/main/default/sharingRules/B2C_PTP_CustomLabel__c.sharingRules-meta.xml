@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>B2C_PTP_CustomLabel</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>PTP CustomLabel</description>
+        <label>B2C PTP CustomLabel</label>
+        <sharedTo>
+            <group>PTP_Super_User</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Categories__c</field>
+            <operation>equals</operation>
+            <value>PTP Non-Technical</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

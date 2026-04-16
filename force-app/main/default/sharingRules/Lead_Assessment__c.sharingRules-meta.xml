@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>SRC_NeedsAssessment_SalesAgent</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>This Sharing Rule gives access to SRC Agents to view all the Needs Assessment Records even if not owned by themselves.</description>
+        <label>SRC_NeedsAssessment_SalesAgent</label>
+        <sharedTo>
+            <role>SRC_Agent</role>
+        </sharedTo>
+        <sharedFrom>
+            <roleAndSubordinatesInternal>SRC_Global</roleAndSubordinatesInternal>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

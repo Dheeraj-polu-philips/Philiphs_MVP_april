@@ -1,0 +1,493 @@
+﻿/***************************************
+Author: Raju Sharma
+File Name:styleCSSFile.css
+Description: Common Cascading Style sheet for entire website
+****************************************/
+
+@charset "UTF-8";
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {margin: 0;padding: 0;border: 0;vertical-align: baseline; }
+ol, ul {list-style: none; }
+q, blockquote {quotes: none; }
+q:before, q:after, blockquote:before, blockquote:after {content: "";content: none; }
+a img {border: none; }
+a:active, a:focus {text-decoration:none;}
+a:hover {text-decoration:none;;}
+a:visited {text-decoration:none !important;}
+h1, h2 {font-weight: normal;}
+
+body{font-family:CentraleSans-Book,sans-serif,helvetica,georgia,serifrif;}
+h1,h2,h3,h4{font-family:CentraleSans-XBold,sans-serif,helvetica,georgia,serifrif;}
+p,li,a,pre,label,i,b,span{font-family:CentraleSans-Book,sans-serif,helvetica,georgia,serifrif;}
+
+/***Layout*/
+a {color: #000; }
+a:focus {outline: none; }
+strong {font-weight: 700; }
+
+/***font-family**/
+@font-face{font-family: 'centrale_sans_book';src: url(fonts/centrale_sans_book.woff) format('woff');}
+@font-face{font-family: 'centrale_sans_xbold';src: url(fonts/centrale_sans_xbold.woff) format('woff');}
+@font-face {font-family: 'philips-global-icon-font';src:  url('fonts/philips-global-icon-font.eot?tpenq');src:  url('fonts/philips-global-icon-font.eot?tpenq#iefix') format('embedded-opentype'),url('fonts/philips-global-icon-font.ttf?tpenq') format('truetype'),url('fonts/philips-global-icon-font.woff?tpenq') format('woff'),url('fonts/philips-global-icon-font.svg?tpenq#philips-global-icon-font') format('svg');font-weight: normal;font-style: normal;}
+@font-face {font-family: "CentraleSans-Book";src: url("fonts/CentraleSans-Book.eot?1453890147");src: url("fonts/CentraleSans-Book.eot?&1453890147#iefix") format("embedded-opentype"), url("fonts/CentraleSans-Book.woff?1453890147") format("woff"), url("fonts/CentraleSans-Book.ttf?1453890147") format("truetype"), url("fonts/CentraleSans-Book.svg?1453890147") format("svg"); }
+@font-face {font-family: "CentraleSans-Medium";src: url("fonts/CentraleSans-Medium.eot?1453890147");src: url("fonts/CentraleSans-Medium.eot?&1453890147#iefix") format("embedded-opentype"), url("fonts/CentraleSans-Medium.woff?1453890147") format("woff"), url("fonts/CentraleSans-Medium.ttf?1453890147") format("truetype"), url("fonts/CentraleSans-Medium.svg?1453890147") format("svg"); }
+@font-face {font-family: "CentraleSans-Bold";src: url("fonts/CentraleSans-Bold.eot?1453890147");src: url("fonts/CentraleSans-Bold.eot?&1453890147#iefix") format("embedded-opentype"), url("fonts/CentraleSans-Bold.woff?1453890147") format("woff"), url("fonts/CentraleSans-Bold.ttf?1453890147") format("truetype"), url("fonts/CentraleSans-Bold.svg?1453890147") format("svg"); }
+@font-face {font-family: "CentraleSans-XBold";src: url("fonts/CentraleSans-XBold.eot?1456918636");src: url("fonts/CentraleSans-XBold.eot?&1456918636#iefix") format("embedded-opentype"), url("fonts/CentraleSans-XBold.woff?1456918636") format("woff"), url("fonts/CentraleSans-XBold.ttf?1456918636") format("truetype"), url("fonts/CentraleSans-XBold.svg?1453890147") format("svg"); }
+:lang(ja) { font-family:tahoma,"Meiryo","メイリオ","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3",Ms Gothic,"ＭＳ Ｐゴシック" !important;}
+:lang(ko){font-family:tahoma,"Malgun Gothic","NanumGothic","AppleGothic","Dotum" !important;}
+:lang(zh_CN){font-family:tahoma,"Microsoft YaHei","Heiti SC","SimHei" !important;}
+:lang(zh_TW){font-family:tahoma,"Microsoft JhengHei","Heiti TC","PMingLiU" !important;}
+
+
+/*global*/
+.justDesktop {display: block;}
+.justIpad {display: none;}
+.justMob {display: none;}
+.hidden { display: none!important; }
+.floatRight {float: right;}
+.floatLeft {float: left; }
+.floatDeskRight {float: right;}
+.floatDeskLeft {float: left; }
+.clear {clear:both!important;font-size:0px !important;line-height:0px !important;}
+.txtAlCenter,.textAlignCenter{text-align: center;}
+
+/*login/forgot password page*/
+.LoginFormDetailsNew .loginFormBoxBody,
+.LoginFormDetailsNew .loginFormBoxBody{background:transparent;}
+.LoginFormDetailsNew .loginFormBox,
+.LoginFormDetailsNew .loginFormBox{padding:20px;background-color:#fff;border:1px solid #ccc;}
+.LoginFormDetailsNew .loginBanerLogo,
+.LoginFormDetailsNew .loginBanerLogo{margin:0;}
+.LoginFormDetailsNew .LoginFormBoxDetails,
+.LoginFormDetailsNew .LoginFormBoxDetails{width: 100%;}
+.LoginFormDetailsNew #sfdc_username_container,
+.LoginFormDetailsNew #sfdc_password_container,
+.LoginFormDetailsNew #sfdc_username_container,
+.LoginFormDetailsNew #sfdc_password_container{padding:0;}
+.LoginFormDetailsNew #sfdc_username_container input[type='text'],
+.LoginFormDetailsNew #sfdc_password_container input[type='password'],
+.LoginFormDetailsNew #login_username_container input[type='text']{font-size: 14px;line-height: 16px;height: auto;width: 100%;padding: 12px;box-sizing: border-box;margin: 0;}
+.LoginFormDetailsNew #sfdc_password_container .login-icon.sfdc,
+.LoginFormDetailsNew #sfdc_password_container .login-icon.sfdc{display:none;}
+.LoginFormDetailsNew .loginBanerLogo img,
+.LoginFormDetailsNew .loginBanerLogo img{width: 70px;}
+.LoginFormDetailsNew .loginFormValue,
+.LoginFormDetailsNew .loginFormValue{min-height: auto;}
+.LoginFormDetailsNew .loginBtn button.sfdc_button,
+.LoginFormDetailsNew .sfdc button.login_button{color: #fff;font-weight: normal;text-shadow: none;box-shadow: none;border: none;}
+.LoginFormDetailsNew .loginBtn button.sfdc_button:hover,
+.LoginFormDetailsNew .loginBtn button.sfdc_button:hover{}
+.LoginFormDetailsNew #sfdc_forgot a,
+.LoginFormDetailsNew #sfdc_forgot a{color: #015BA7;text-decoration: none;}
+.LoginFormDetailsNew #sfdc_forgot a:hover,
+.LoginFormDetailsNew #sfdc_forgot a:hover{opacity:0.8;text-decoration: underline;}
+.LoginFormDetailsNew #header {color: #000;font-size: 24px;padding: 24px 0;line-height: 30px;font-family: centrale_sans_xbold,tahoma,arial,helvetica,sans-serif!important;}
+#LoginNew,.salesforceIdentityLoginBody2,.changePasswordCls.changePasswordCls{background-image: url(./images/B2B2C_loingBgImg.jpg);background-size:cover;background-attachment: scroll;}
+
+/*Breadcrumb*/
+.myBreadcrumb li.myBreadcrumbLi:before{display:none;}
+.myBreadcrumb {list-style: none; overflow: hidden; font: 18px Helvetica, Arial, Sans-Serif;margin: 40px;padding: 0 45px 0 0;}
+.myBreadcrumb li.myBreadcrumbLi { float: left; }
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr {color: rgb(84, 95, 113);text-decoration: none;padding:12px 0 12px 49px;position: relative;display: block;float: left;font-size: 14px;line-height: 16px;font-weight: bold;}
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:after { content: " "; display: block; width: 0; height: 0;border-top: 50px solid transparent;border-bottom: 50px solid transparent;border-left: 40px solid transparent;position: absolute;top: 50%;margin-top: -50px; left: 100%;z-index: 2; }	
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:before { content: " "; display: block; width: 0; height: 0;border-top: 50px solid transparent;border-bottom: 50px solid transparent;border-left: 40px solid white;position: absolute;top: 50%;margin-top: -50px; margin-left: 5px;left: 100%;z-index: 1; }	
+.myBreadcrumb li.myBreadcrumbLi:first-child a.myBreadcrumbLiAnchr{padding-left: 17px;}
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr{ background:rgb(205, 213, 226); }
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:after{ border-left-color:rgb(205, 213, 226); }
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:hover,
+.myBreadcrumb li.active-crumb a.myBreadcrumbLiAnchr { background-color: #2574a9;color: #fff; }
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:hover:after,
+.myBreadcrumb li.active-crumb a.myBreadcrumbLiAnchr:after{ border-left-color: #2574a9;!important;color: #fff;}
+.myBreadcrumbsSection{margin: 0 auto;width: 100%;border-bottom: 1px solid #efefed;padding: 12px 8%;margin-bottom: 12px;}
+.myBreadcrumbsSection p.enrollParaStyle{font-size: 17px;line-height: 19px;padding-bottom: 3px;padding-top: 6px;color: rgb(84, 95, 113);}
+.myBreadcrumbsSection input[type="text"]{color: #000;padding: 3px 12px;width: 250px;}
+.myBreadcrumbsBtnSection {padding-bottom: 28px;}
+.myBreadcrumbsBtnSection button[type="button"]{background-color: #2574a9;color: #fff;font-size: 18px;padding: 10px 30px;border: 0;border-radius: 0;font-weight: bold;line-height: 20px;    -webkit-transition: background .8s ease;transition: background .8s ease;}
+.myBreadcrumbsBtnSection button[type="button"]:hover{ background-color: #1c577f;}
+
+/*datepicker*/
+.uiDatePicker .slds-datepicker .dateBar .slds-select.picklist__label{padding-top: 0;padding-bottom: 0;}
+
+/*Change password page*/
+.changePasswordCls .loginBanerLogo{margin-left:-10px;margin-top:-10px}
+.changePasswordCls .loginFormBox{box-sizing: border-box;float:right;width:464px;background-color:rgba(255,255,255,0.95);text-align:center;margin:34px}
+.changePasswordCls .clear{clear:both;margin:0;padding:0;font-size:0;line-height:0}
+.changePasswordCls .LoginFormBoxDetails{display:inline-block;width:412px;text-align:left;margin-bottom:34px}
+.changePasswordCls .loginFormValue {margin: 0;border: 1px solid rgb(204,206,219);border-radius: 2px;padding: 15px;min-height: 302px;font-size: 14px!important;line-height: 22px!important;}
+.changePasswordCls.changePasswordCls{position: absolute;min-width: 100%;min-height: 100%;}
+.changePasswordCls .posRltForChPsw{position:relative;}
+.changePasswordCls .loginFormValue label{display: block;font-size: 14px;line-height: 22px;margin:15px 0 7px 0;}
+.changePasswordCls .loginFormValue input[type="password"]{font-size: 14px;line-height: 16px;height: auto;width: 100%;padding: 12px;box-sizing: border-box;margin: 0;border: 1px solid #ccc;}
+.changePasswordCls .loginFormValue input[type="submit"]{color: #fff;font-weight: bold;text-shadow: none;box-shadow: none;border: none;width: 100%;margin-top: 15px;margin-bottom: 5px;color: #fff;background-color: #0070d2;border-color: #357ebd;display: inline-block;text-align: center;background-image: none;border: 1px solid transparent;padding:12px;font-size: 16px;font-family: 'Open Sans',sans-serif;border-radius: 2px;margin-left:0;}
+.changePasswordCls .loginFormValue input[type="submit"]:hover{background-color: #3276b1;border-color: #285e8e;}
+.changePasswordCls  .loginFormValue table{width:100%;}
+.changePassInfoDiv ul{list-style-type: disc;}
+.changePassInfoDiv ul li{margin-top: 10px;}
+
+/*Enrollment Page*/
+.enrollmentMain{width: 100%;padding:0;box-sizing: border-box;}
+.enrollmentMain .enrollmentCont .uiLabel span{color: #000;font-size: 15px;line-height: 17px;font-weight: bold;}
+.enrollmentMain .enrollmentCont .uiInputDate a.datePicker-openIcon,
+.enrollmentMain .enrollmentCont .dateTime-inputDate a.datePicker-openIcon,
+.enrollmentMain .enrollmentCont .dateTime-inputTime a.timePicker-openIcon{position: absolute;top: 2px;right: 2px;}
+.enrollmentMain .enrollmentCont .uiInputDate a.datePicker-openIcon:before,
+.enrollmentMain .enrollmentCont .dateTime-inputDate a.datePicker-openIcon:before,
+.enrollmentMain .enrollmentCont .dateTime-inputTime a.timePicker-openIcon:before{font-size: 28px;line-height: 30px;}
+.enrollmentMain .enrollmentCont .uiInputCheckbox{position: relative;margin: 9px 0;}
+.enrollmentMain .enrollmentCont .uiInputCheckbox label.uiLabel-left{padding-left: 24px;}
+.enrollmentMain .enrollmentCont .uiInputCheckbox input[type="checkbox"]{position: absolute;top: 1px;left: 0;}
+.enrollmentMain .enrollmentCont .my-slds-grid{display:block;width:100%;}
+.enrollmentMain .enrollmentCont .my-slds-col{width:50%;padding: 0 19px;}
+.enrollmentMain .enrollmentCont .my-slds-grid-one-sec{padding: 0 19px;}
+.enrollmentMain .enrollmentHeader{border-color: #ccc;padding: 4px;margin: 0 0 14px 0;}
+.enrollmentMain{max-width: 950px;margin: 0 auto;}
+.enrollmentMain .enrollmentCont label.uiLabel span.required {color:red;}
+.enrollmentMain .enrollmentBrdCrm{margin-bottom: 22px;}
+.enrollmentMain .saveBtnDivCls{padding: 12px 0;}
+.enrollmentMain .saveBtnDivCls button.slds-button{color: #fff;font-size: 18px;padding: 7px 21px;border: 0;border-radius: 2px;font-weight: bold;line-height: 20px;-webkit-transition: background .8s ease;transition: background .8s ease;text-decoration: none;}
+.enrollmentMain .enrollmentBrdCrm ul.slds-tabs_path__nav .slds-is-incomplete,
+.enrollmentMain .enrollmentBrdCrm ul.slds-tabs_path__nav .slds-is-incomplete a.slds-tabs_path__link{pointer-events: none;}
+.enrollmentMain .enrollmentBrdCrm .slds-tabs_path__stage .slds-icon_container .slds-icon-text-default {fill: #fff;}
+.enrollmentMain .twoContDivCls{width: 100%;}
+.enrollmentMain .uiInputDefaultError li,.infoMessagefSize{font-size: 15px;line-height:17px;margin: 7px 0;}
+.enrollmentMain .twoContDivCls .uiInput{width:100%;}
+.enrollmentMain .twoContDivCls .controlDiv1{width: 27%;margin-right: 1%;}
+.enrollmentMain .twoContDivCls .controlDiv2{width: 72%;}
+.enrollmentMain .twoContDivCls .controlDiv3{width: 60%;margin-right: 1%;}
+.enrollmentMain .twoContDivCls .controlDiv4{width: 39%;}
+.enrollmentMain .enrollmentHeader .slds-media__figure{display: none;}
+.contentFullwdth{padding-bottom: 12px;}
+.enrollmentMain{position:relative;}
+.enrollmentHeader{color: #0066a1;}
+.enrollmentMain .saveBtnDivCls button.slds-button{font-weight:normal;}
+.slds-button svg.slds-icon{fill: #000;}
+.enrollmentMain .enrollmentCont .uiInput{position:relative;}
+@keyframes fade-effect {
+	0% {box-shadow: 0 0 0 0 transparent;}
+	66% {box-shadow: 0 0 0 3px #0066a1, 0 0 0 5px #FFFFFF;}
+	100% {box-shadow: 0 0 0 7px  transparent, 0 0 0 22px  transparent;}
+}
+.enrollmentMain .marginTp{margin-top: 2rem;}
+
+/*service contact table*/
+.tableContDiv{width:100%;overflow:scroll;}
+.tableContDiv table tr:nth-of-type(even) {background-color: #f9f9f9;}
+.tableContDiv table tr:nth-of-type(odd) {background-color: #fff;}
+.tableContDiv table thead tr.headingTr th{background-color: #0089c4 !important;color: #fff;}
+.tableContDiv table thead tr th div{font-weight:bold;}
+.tableContDiv table tbody tr td a{text-decoration: underline !important;color: #2574a9;}
+.tableContDiv table tbody tr td{border-top: 1px solid #fff;}
+.tableContDiv table.slds-table{border:0;}
+.tableContDiv table tbody tr td,.tableContDiv table thead tr th{padding: .4rem;}
+.paddingTpBtm{padding:5px 0;}
+.infoTxtStyle{color: blue;font-style: italic;}
+.skipTrilliumBtnDiv{position: absolute;top: 59px;right: 19px;}
+.enrollmentMain .enrollmentTabSecTitl p.slds-text-title{background-color: rgb(0, 112, 210);color: #fff;text-align: center;padding: 3px;border-radius: 25px;font-size: 16px;line-height: 18px;}
+.enrollmentMain.editEnrollmentMain .enrollmentTabSecTitl p.slds-text-title{background-color: rgb(4, 132, 75);}
+.serviceRoleAccountMainDiv .subscriberMain .enrollmentTabSecTitl{display:none;}
+.commBtnDiv .myBtnOne .saveBtnDivCls{text-align:right;}
+.commBtnDiv .myBtnTwo .saveBtnDivCls{text-align:left;}
+.commBtnDiv .saveBtnDivCls{padding:0;}
+.commBtnDiv.oneBtnDiv .myBtnTwo .saveBtnDivCls{padding: 0;width: 100%;text-align: center;}
+.commBtnDiv.oneBtnDiv .myBtnTwo{width:100%;}
+/*slds overwrite*/
+.slds-select[size], .slds-select[multiple]{min-height: calc(1.875rem + (6px));}
+.enrollmentMain .enrollmentCont .my-btn-slds-grid .my-slds-col-1{text-align:right;}
+.enrollmentMain .enrollmentCont .my-btn-slds-grid .my-slds-col-2{text-align:left;}
+.enrollmentMain .enrollmentCont .my-btn-slds-grid .my-save-btn-asset-assgmnt{width: 100%;text-align: center;}
+.enrollmentMain .enrollmentCont .my-btn-slds-grid.asset_buttons .my-slds-col-1.my-save-btn-asset-assgmnt{width: 50%;text-align: right;}
+.enrollmentMain .enrollmentCont h3 .btnLvl2{background-color: rgba(141,199,220,1.0);color:#fff;}
+.onlyEnrollmentDispl,.editEnrollmentMain.enrollmentMain .onlyEnrollmentDispl{display:none;}
+.enrollmentMain .onlyEnrollmentDispl{display:block;}
+.enrollmentMain .enrollmentBrdCrm .slds-tabs_path__title{font-size: 16px;}
+/*service contact*/
+.selectRecContDiv .selectRecContDiv1,
+.selectRecContDiv .selectRecContDiv2{margin-bottom: 5px;}
+.selectRecContDiv .selectRecContDivComm{position:relative;}
+.selectRecContDiv .selectRecContDivComm label.uiLabel{padding-left:20px}
+.selectRecContDiv .selectRecContDivComm input[type="radio"]{margin:0;position:absolute;top:4px;left:0;}
+.selectRecLblDiv .changeRecordTypeLeftColumn{text-align:right;}
+
+/*clsoe pop up*/
+.myCloseBtnCont{text-align:right;}
+.myCloseBtn{position: relative;top: auto;right: auto;border: 0;padding: 0;}
+.myCloseBtn	span svg.slds-icon{fill:#0066a1;}
+.myCloseBtn:hover{background: #0066a1;}
+.myCloseBtn:hover span svg.slds-icon{fill:#fff;}
+
+/*Base layout: forgotpassword*/
+.contentPanelNew.contentPanel:before,  .contentPanel:after {content: " ";display: table;}
+.contentPanelNew.contentPanel:after {clear: both;}
+.contentPanelNew .left{float: left;width: 100%;}
+.contentPanelNew.salesforceIdentityLoginBody #content{margin-top:0px !important;}
+
+/*login*/
+.LoginFormDetailsNew .loginBanerLogo{margin-left:-10px;margin-top:-10px;}
+.LoginFormDetailsNew .loginFormBox{float:right;width:464px;background-color: rgba(255,255,255,0.95);text-align:center;margin:34px;}
+.LoginFormDetailsNew .loginFormValue{margin:0;border: 1px solid rgb(204,206,219);border-radius: 2px;padding:15px;min-height:302px;font-size: 14px !important;line-height: 22px !important;}
+.LoginFormDetailsNew .LoginFormBoxDetails{display:inline-block;max-width:412px;text-align:left;margin-bottom:34px;width:100%;}
+.LoginFormDetailsNew .loginBtn{padding-bottom:16px;}
+.LoginFormDetailsNew .form-block{margin-top:12px;}
+.LoginFormDetailsNew .form-block.firstBlock{margin-top:0px;}
+.LoginFormDetailsNew #header{color:#000;font-size:24px;padding:24px 0;line-height:30px;display: inline-block;}
+.LoginFormDetailsNew #login_username_container{margin-bottom:10px;background-color:white;border: 1px solid #CCC;-webkit-border-radius: 2px;-moz-border-radius: 2px;border-radius: 2px;}
+.LoginFormDetailsNew #sfdc_username_container{margin-bottom:10px;background-color:white;border: 1px solid #CCC;-webkit-border-radius: 2px;-moz-border-radius: 2px;border-radius: 2px;}
+.LoginFormDetailsNew #sfdc_user{float:left;width:23px;height:25px;padding-top:1px;padding-left:2px;margin:0px;}
+.LoginFormDetailsNew #sfdc_lock{float:left;width:23px;height:25px;padding-top:1px;padding-left:2px;margin:0px;}
+.LoginFormDetailsNew  #error {text-align: center;color:#FF0000;}
+.LoginFormDetailsNew .login-icon {color:#ccc;font-size:22px;}
+.LoginFormDetailsNew #sfdc_password_container{background-color:white;border: 1px solid #CCC;-webkit-border-radius: 2px;-moz-border-radius: 2px;border-radius: 2px;}
+.LoginFormDetailsNew  button.sfdc_button {width: 100%;margin-top: 15px;margin-bottom: 5px;color: #fff;background-color: #2574a9;border-color: #2574a9;display: inline-block;text-align: center;vertical-align: middle;background-image: none;border: 1px solid transparent;white-space: nowrap;padding: 10px 12px;font-size: 16px;font-family: 'Open Sans', sans-serif;font-weight: 300;line-height: 1.42857143;border-radius: 2px;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;    -webkit-transition: background .8s ease;transition: background .8s ease;}
+.LoginFormDetailsNew  button:hover {background-color:#1c577f;border-color:#1c577f;cursor:pointer;}
+.LoginFormDetailsNew button .label {color: #fff;}
+.LoginFormDetailsNew  input {margin-left:10px;margin-top: 3px;border: 0px solid transparent;width: 70%;-webkit-appearance: none;font-size: 14px;}
+.LoginFormDetailsNew  a {color:white;text-decoration: none;}
+.LoginFormDetailsNew  a:hover {color:white;text-decoration: none;}
+.LoginFormDetailsNew label.uiLabel-hidden {display:none;}
+
+/*NewAnnouncement*/
+.navigationBarNew{text-align:center;}
+.navigationBarNew #home_div{padding-top:0;padding-left:0;padding-right:0;border-radius: 0;color: #696969;background-color: #F2F6FA;}
+.navigationBarNew #home_div h2,
+.navigationBarNew #home_div h4,
+.navigationBarNew #home_div span,
+.navigationBarNew #home_div a,
+.navigationBarNew #home_div b,
+.navigationBarNew #home_div i,
+.navigationBarNew #home_div{color:#696969;text-align: center;font-size: 16px;line-height: 22px;}
+.navigationBarNew #home_div a{text-decoration:underline;display: inline-block;}
+.navigationBarNew #home_div .cCenterLine .whiteBgColorH2{text-align: center;border-bottom: 4px solid #f4f4f4;margin-bottom: 0;background-color: #fff;padding: 10px 0 11px;font-size: 24px;line-height: 34px;}
+.navigationBarNew #home_div .p-result-item{width: 95%;margin: 0 auto;}
+.navigationBarNew #home_div .cCenterLine{width:100%;padding:0;}
+.navigationBarNew hr{border-color:#ccc}
+.navigationBarNew #home_div .p-result-item-o-scroll{height: 502px;overflow-y: scroll;width: 100%;padding: 15px;}
+.navigationBarNew .p-result-item-o-scroll iframe.videos{width:500px;height:300px;margin:0 auto;}
+.navigationBarNew .p-container a{word-break: break-all;}
+.navigationBarNew .p-container img{margin: 0 auto;}
+
+/*Forgot Password*/
+.ForgotPasswordMainDiv .loginBanerLogo{margin-left:-10px;margin-top:-10px;}
+.ForgotPasswordMainDiv .loginFormBox{float:right;width:464px;background-color: rgba(255,255,255,0.95);text-align:center;margin:34px;}
+.ForgotPasswordMainDiv .clear{clear:both;margin:0;padding:0;font-size:0;line-height:0;}
+.ForgotPasswordMainDiv .loginFormValue{margin:0px 0 0 0;border: 1px solid rgb(204,206,219);border-radius: 2px;padding:15px;min-height:288px;/*min-height: 396px;*/font-size: 14px !important;line-height: 22px !important;}
+.ForgotPasswordMainDiv .LoginFormBoxDetails{display:inline-block;max-width:412px;text-align:left;margin-bottom:34px;}
+.ForgotPasswordMainDiv .passPara{margin-bottom:16px;color:#000;}
+.ForgotPasswordMainDiv .message ul{padding-left:20px;list-style-type:disc;}
+.ForgotPasswordMainDiv .message ul li{margin-bottom:20px;color:#000;}
+.ForgotPasswordMainDiv  #error {margin-bottom:0px !important;color:#FF0000;}
+.ForgotPasswordMainDiv .form-element-label {display:block;color:#54698d;font-size:14px;line-height:22px;margin:0 0 8px 0;}
+.ForgotPasswordMainDiv .loginBtn{padding-bottom:16px;}
+.ForgotPasswordMainDiv .form-block{margin-top:12px;}
+.ForgotPasswordMainDiv .form-block.firstBlock{margin-top:0px;}
+.ForgotPasswordMainDiv #login_username_container{margin-bottom:10px;background-color:white;border: 1px solid #CCC;-webkit-border-radius: 2px;-moz-border-radius: 2px;border-radius: 2px;}
+.ForgotPasswordMainDiv #login_username_container:focus{border:none;}
+.ForgotPasswordMainDiv  #error {margin-bottom:0px !important;color:#FF0000;}
+.ForgotPasswordMainDiv #login_password_container{background-color:white;border: 1px solid #CCC;-webkit-border-radius: 2px;-moz-border-radius: 2px;border-radius: 2px;}
+.ForgotPasswordMainDiv button:focus {outline:none;}
+.ForgotPasswordMainDiv  button.login_button {width: 100%;margin-top: 15px;margin-bottom: 5px;color: #fff;background-color:#2574a9;display: inline-block;text-align: center;vertical-align: middle;background-image: none;border: 1px solid transparent;white-space: nowrap;padding: 10px 12px;font-size: 16px;line-height:22px;border-radius: 2px;-webkit-user-select: none;-moz-user-select: none;-ms-user-select: none;    -webkit-transition: background .8s ease;transition: background .8s ease;}
+.ForgotPasswordMainDiv  button:hover {background-color:#1c577f;cursor:pointer;}
+.ForgotPasswordMainDiv button .label {color: #fff;}
+.ForgotPasswordMainDiv  input {border: 0px solid transparent;width: 100%;height:35px;-webkit-appearance: none;font-size: 14px;padding:0px 12px;color:#000;line-height:22px;}
+.ForgotPasswordMainDiv  a {color:#0089c4;text-decoration: none;}
+.ForgotPasswordMainDiv  a:hover {color:#0089c4;text-decoration: none;}
+.ForgotPasswordMainDiv label.uiLabel-hidden {display:none;}
+.ForgotPasswordMainDiv .uiButton--default{text-shadow:none;font-weight:normal;box-shadow:none;margin:0;}
+
+/*trillium address search*/
+.left-right-pad{padding: 0 19px;width: 100%;box-sizing: border-box;}
+.trillium-main{padding-top: 7px;position:relative;}
+
+
+.successMessageCls{color: green;}
+.errorTxtStyle{font-size: 15px;line-height:17px;color:rgb(194, 57, 52);margin: 7px 0;}
+.successTxtStyle{font-size: 15px;line-height:17px;color:green;margin: 7px 0;}
+
+/*for exp and colps buttons*/
+.slds-section__title .my-slds-button{background-color: rgb(224, 229, 238);}
+.slds-section__title .my-slds-button .my-slds-icon{transform: rotate(0);}
+.slds-section__title .my-slds-button.accHdnOpenCls .my-slds-icon{transform: rotate(-90deg);}
+.slds-section__title .my-slds-button{font-weight:normal;}
+.slds-section__title .my-slds-button svg.slds-icon{fill: #000;}
+.slds-section__title .my-slds-button.accHdnOpenCls{color: #000;background-color: rgb(224, 229, 238);}
+.slds-section__title .my-slds-button{box-shadow: none;background-color: #0089c4;color: #fff;-webkit-transition: background .4s ease;transition: background .8s ease;}
+.slds-section__title .my-slds-button.accHdnOpenCls:hover{background-color: rgb(205, 208, 214);}
+.slds-section__title .my-slds-button.accHdnOpenCls svg.slds-icon{fill: #000;}
+.slds-section__title .my-slds-button svg.slds-icon{fill: #fff;}
+body .slds-section__title .slds-truncate{font-size: 17px;font-weight: normal;line-height: 19px;padding: 6px 0 5px 10px;}
+
+/*footer Section*/
+.footerMainCls{width: 100%;padding: 0;box-sizing: border-box;}
+.footerMainCls .footerContCls{width: 100%;max-width: 1024px;margin: 0 auto;padding: 55px 22px;box-sizing: border-box;position:relative;}
+.footerMainCls .footerContCls .footerLogo{}
+.footerMainCls .footerContCls .footerConnectDiv{position: absolute;top: 50%;left: auto;transform: translateY(-50%);}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl{margin: 10px 0;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi{background: url(./images/footer-social-icons.png);background-repeat: repeat-y;background-attachment: scroll;display:inline-block;width: 20px;height: 20px;margin-right: 10px;overflow: hidden;-webkit-transition: background 0.25s ease-out;-moz-transition: background 0.25s ease-out;-o-transition: background 0.25s ease-out;transition: background 0.25s ease-out;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi a{text-indent: -10600000px;display: block;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi1{background-position-x:0;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi2{background-position-x:-20px;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi3{background-position-x: -40px;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi4{background-position-x: -60px;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi5{background-position-x: -80px;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi6{background-position-x: -100px;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi7{background-position-x: -120px;}
+.footerMainCls .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi:hover{background-position-y:-20px;}
+.footerPStyle1{color: #000;font-size: 15px;line-height: 17px;}
+.footerPStyle2{font-size: 14px;line-height: 16px;color: #000;}
+.footerPStyle2 a{color: #0b5ed7;margin: 18px 0 13px;display: inline-block;}
+.footerPStyle2 a:hover{color:#000;}
+.blueBg{display:none;}
+
+.footerMainCls.inverted{color: #fff;background-color: #0096ee;background-repeat: repeat-x;background: linear-gradient(to bottom right,#003655 0,#0066a1 50%,#0096ee 100%);}
+.footerMainCls.inverted .blueBg{display:inline-block;}
+.footerMainCls.inverted .whiteBg{display:none;}
+.footerMainCls.inverted .footerPStyle1,.footerMainCls.inverted .footerPStyle2{color:#b3c8e6}
+.footerMainCls.inverted .footerPStyle2 a,
+.footerMainCls.inverted .footerPStyle2 a:hover{color:#fff;}
+.footerMainCls.inverted .footerContCls .footerConnectDiv .footerConnectUl .footerConnectLi{background-image: url(./images/footer-social-icons-buleBg.png);}
+.footerMainCls .footerLogo{background: url(./images/footer-logo.png);background-repeat: repeat-y;background-attachment: scroll;    height: 140px;width: 110px;margin: 0 auto;}
+.footerMainCls.inverted .footerLogo{background: url(./images/footer-logo-white.png);}
+
+/**spinner on buttons*/
+.spinner-cont{position: relative;}
+.spinner-cont .my-spinner{display:none;position: absolute;bottom: 7px;right: 8px;background-color: #fff;width: 22px;height: 22px;}
+.spinner-cont.spinner-btn{display: inline-block;}
+.spinner-cont.spinner-btn .my-spinner{background-color: transparent;top: 50%;transform: translate(-50%,-50%);left: 50%;}
+.spinner-cont.spinner-show .my-spinner{display:block;}
+.spinner-cont.spinner-btn.spinner-show Button{opacity:0.4;}
+
+/*Edit Enrollment*/
+.editEnrollmentBrdCrm ul.slds-tabs_path__nav li.slds-is-complete a span.slds-tabs_path__title{-webkit-transform: rotateX(0deg);-ms-transform: rotateX(0deg);transform: rotateX(0deg);color:#fff;}
+.editEnrollmentBrdCrm ul.slds-tabs_path__nav li.slds-is-complete.currentLiTab,
+.editEnrollmentBrdCrm .currentLiTab+.slds-is-complete:before,
+.editEnrollmentBrdCrm .currentLiTab+.slds-is-complete:before{background-color: rgb(4, 132, 75);}
+
+/*artical detail*/
+.contrainerWidthCls{position: relative;}
+.headingCls{color: #0066a1;font-size: 25px;line-height: 27px;}
+.my-image-cls img{width:100%;max-width:700px;height:auto;max-height:350px;}
+
+/*for disabled fields*/
+.input[type="text"][disabled],
+.input[type="date"][disabled],
+.input[type="checkbox"][disabled],
+.select[disabled]{user-select: none;background-color: rgb(224, 229, 238);border-color: #a8b7c7;cursor: not-allowed;}
+
+
+.headerBgImage{background-image:url('./images/meeting.jpg')!important;}
+
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+	/*global*/
+	.justDesktop {display: none;}
+	.justIpad{display: none;}
+	.justMob{display: block;}
+	.floatDeskRight{float: none;}
+	.floatDeskLeft{float: none; }
+	
+	.LoginFormDetailsNew .loginFormBox,
+	.LoginFormDetailsNew .loginFormBox{float:none;width: 100%;margin:0 auto;max-width:500px;}
+	
+	/*header user name*/
+	.profileMenu .profileName{display: block;position: absolute;right: 0;width: auto;max-width: none;top: -31px;}
+	
+	/*Enrollment Page*/
+	.enrollmentMain .enrollmentCont .slds-grid.my-slds-grid{display: block;}
+	.enrollmentMain .enrollmentCont .my-slds-col{width:100%;padding: 0;}
+	.enrollmentMain .enrollmentCont .uiInputCheckbox label.uiLabel-left{padding-left: 32px;}
+	.enrollmentMain .enrollmentCont .uiInputCheckbox input[type="checkbox"]{top:0;}
+	.enrollmentMain .enrollmentCont .my-slds-grid-one-sec{padding: 0;}
+	.enrollmentMain .twoContDivCls .controlDiv1{width: 100%;margin-right: 0;}
+	.enrollmentMain .twoContDivCls .controlDiv2{width: 100%;}
+	.enrollmentMain .twoContDivCls .controlDiv3{width: 100%;margin-right: 0;}
+	.enrollmentMain .twoContDivCls .controlDiv4{width: 100%;}
+	.enrollmentMain .enrollmentCont .my-btn-slds-grid .my-slds-col-1,
+	.enrollmentMain .enrollmentCont .my-btn-slds-grid .my-slds-col-2{text-align:center;padding:10px 0;}
+	.skipTrilliumBtnDiv{position: static;text-align: center;}
+    .selectRecLblDiv .changeRecordTypeLeftColumn{text-align:left;}
+    .enrollmentMain .enrollmentCont .selectRecContDiv .uiInput {margin-bottom: 0;}
+    .enrollmentMain .enrollmentCont .selectRecLblDiv{padding-bottom: 10px;}
+	.enrollmentBrdCrm .slds-tabs_path__nav .slds-tabs_path__item, 
+	.enrollmentBrdCrm .slds-tabs_path__nav .slds-tabs--path__item{min-width: auto;}
+	.enrollmentBrdCrm .slds-tabs_path__nav .slds-tabs_path__item a, 
+	.enrollmentBrdCrm .slds-tabs_path__nav .slds-tabs--path__item a{font-size: 14px;padding-left: 18px;}
+	.enrollmentMain {padding: 9px;}
+	.enrollmentMain .marginTp{margin-top: 0.5rem;}
+	.enrollmentMain .enrollmentBrdCrm {margin-bottom: 11px;}
+	.commBtnDiv .myBtnOne .saveBtnDivCls,
+    .commBtnDiv .myBtnTwo .saveBtnDivCls{text-align:center;}
+	
+	.enrollmentMain .saveBtnDivCls button.slds-button{padding:8px 21px 5px;}
+	.enrollmentMain .slds-section__title .my-slds-button .slds-truncate{padding: 8px 0 5px 10px;}
+	.enrollmentMain .slds-section__title .my-slds-button .my-slds-icon{padding-top: 5px;}
+	.enrollmentMain .slds-modal__container{width:100%;}
+	.enrollmentMain .enrollmentBrdCrm .slds-tabs_path__title {font-size: 14px;}
+	
+	/*NewsAnnouncement*/
+	.navigationBarNew .p-result-item-o-scroll iframe.videos{width:280px;height:200px;}
+	.navigationBarNew #home_div .p-result-item-o-scroll {height: auto;}
+	
+	/*footer Section*/
+	.footerMainCls .footerContCls .footerConnectDiv {position: static;top: auto;left: auto;transform: none;text-align: center;padding-top: 20px;}
+}
+
+/*Mobile media block for landscape onlye*/
+@media only screen and (min-width : 320px) and (max-width : 767px) and (orientation : landscape){
+	/*NewAnnouncement*/
+	.navigationBarNew .p-result-item-o-scroll iframe.videos{width:450px;}
+}
+
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+	/*global*/
+	.justDesktop {display: none;}
+	.justIpad {display:block;}
+	
+	/*Enrollment Page*/
+	.enrollmentMain .twoContDivCls .controlDiv1{width: 36%;margin-right: 1%;}
+    .enrollmentMain .twoContDivCls .controlDiv2{width: 63%;}
+	.enrollmentMain .enrollmentCont select.select {padding-top: 7px;padding-bottom: 7px;}
+	.enrollmentMain .enrollmentCont .uiInputCheckbox label.uiLabel-left {padding-left: 32px;}
+	.enrollmentMain .saveBtnDivCls button.slds-button{padding:8px 21px 5px;}
+	.enrollmentMain .slds-section__title .my-slds-button .slds-truncate{padding: 8px 0 5px 10px;}
+	.enrollmentMain .slds-section__title .my-slds-button .my-slds-icon{padding-top: 5px;}
+	.enrollmentMain .slds-modal__container{width:100%;}
+
+	/*home page: news and ann*/
+	.navigationBarNew .p-result-item-o-scroll iframe.videos {width: 340px;height: auto;}
+	.navigationBarNew #home_div .p-result-item-o-scroll {height: 601px;}
+	.topicList .forceTopicFeaturedTopicItem.topicItem {height: 200px;}
+	
+}
+
+/*Tab/iPad media block for landscape only*/ 
+@media only screen and (min-width : 768px) and (max-width : 1024px) and (orientation : landscape){
+	.navigationBarNew #home_div .p-result-item-o-scroll {height: 403px;}
+}
+
+/*for 1280 desktop only*/
+@media only screen and (min-width : 1025px) and (max-width : 1280px){}
+
+/*for 1366 desktop only*/
+@media only screen and (min-width : 1281px) and (max-width : 1366px){}
+
+/*for 1920 desktop only*/
+@media only screen and (min-width : 1367px) and (max-width : 1920px){}
+
+/* Safari 10.1+ ONLY macBook */
+@media not all and (min-resolution:.001dpcm) { @media {
+	.enrollmentMain .slds-section__title .my-slds-button .slds-truncate{padding: 8px 0 5px 10px;}
+	.enrollmentMain .slds-section__title .my-slds-button .my-slds-icon{padding-top: 5px;}
+	.enrollmentMain .saveBtnDivCls button.slds-button{padding: 8px 21px 5px;}
+}}

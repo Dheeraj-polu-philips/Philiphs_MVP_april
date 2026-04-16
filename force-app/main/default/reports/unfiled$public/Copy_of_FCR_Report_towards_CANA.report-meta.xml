@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>WC_Claim__c.WC_Claim_Origin_Country_Code__c</field>
+    </columns>
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Product_Model__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Production_number__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Date_Received_From_Consumer__c</field>
+    </columns>
+    <columns>
+        <field>WC_Claim__c.WC_Repair_Completed_date__c</field>
+    </columns>
+    <columns>
+        <field>CDF1</field>
+    </columns>
+    <currency>EUR</currency>
+    <customDetailFormulas>
+        <calculatedFormula>IF(ISBLANK(WC_Claim__c.WC_Date_Received_From_Consumer__c),TEXT(YEAR(WC_Claim__c.WC_Repair_Completed_date__c)) &amp; &quot;-&quot; &amp; LPAD(TEXT(MONTH(WC_Claim__c.WC_Repair_Completed_date__c)),2,&quot;0&quot;) &amp; &quot;-01&quot;,TEXT(YEAR(WC_Claim__c.WC_Date_Received_From_Consumer__c)) &amp; &quot;-&quot; &amp; LPAD(TEXT(MONTH(WC_Claim__c.WC_Date_Received_From_Consumer__c)),2,&quot;0&quot;) &amp; &quot;-01&quot;)</calculatedFormula>
+        <dataType>Text</dataType>
+        <developerName>CDF1</developerName>
+        <label>Financial Month evaluated</label>
+        <scale>2</scale>
+    </customDetailFormulas>
+    <description>reports the FRC claim last Financial month to be loaded in CANA</description>
+    <filter>
+        <criteriaItems>
+            <column>WC_Claim__c.WC_Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Valorization on-hold,Valorised,Escalated,Closed</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>WC_Claim__c.WC_FCR_Relevant__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>1</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>FCR Report to CANA Date Consumer</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$WC_Claim__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>WC_Claim__c.WC_Financial_month__c</dateColumn>
+        <interval>INTERVAL_LASTMONTH</interval>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Case$Service_Contract__c.Service_Status__c</field>
+    </columns>
+    <columns>
+        <field>Case$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>Case$CaseID18__c</field>
+    </columns>
+    <columns>
+        <field>Case$Case_Action_Resolution__c</field>
+    </columns>
+    <columns>
+        <field>Case$Case_Type__c</field>
+    </columns>
+    <columns>
+        <field>Case$Case_Reason__c</field>
+    </columns>
+    <columns>
+        <field>Case$Requested_Product_1__c</field>
+    </columns>
+    <columns>
+        <field>Case$Requested_Product_2__c</field>
+    </columns>
+    <columns>
+        <field>Case$CreatedDate</field>
+    </columns>
+    <columns>
+        <field>Case$Date_Shipped__c</field>
+    </columns>
+    <currency>USD</currency>
+    <description>UHC Lost cases</description>
+    <filter>
+        <booleanFilter>(1 or 6 )AND 2 AND 3 AND 4 AND 5</booleanFilter>
+        <criteriaItems>
+            <column>Case$Program_Code__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>IA915,MO912,NE908,KS946,TN917,TN920,IN920,ME904,NH904,AZ911,VT910,WV910,SC903,ND901,SD903,ME906,OR917,AZ908,AZ914,AL911,AL912,AL913,AL914,AL915,AL916,AL917,AL918,AL919,AL926,AL927,AL928,CF909,CF910,CF904,CA987,CA988,CA989,CA994,CA995,CA996,CA997,CF905,CA998,CF911,CA999,CF900,CF901,CF912,CF913,CF914,CF915,CF916,NV910,NV900,NV911,CO957,FR900,FR901,FR902,FR904,FR905,FR906,FR908,FR909,GA897,NE914,TX956,TX957,TX958,IA925,SD900,TE900,TE916,TE917,IA935,IA936,NV915,CF906,FR910,FR912,FR913,LA908,NC912,IN923,IN924,IN925,IN926,NM913,ID907,ID908,TX907,NM910,GA884,DC924,NM911,IN927,IN928,IN929,KS941,IN942,MI913,MI929,NC943,NC944,CO958,IA922,IN930,IN931,IN932,IN933,IN934,NE911,IL955,MO913,MO914,KS942,KS943,KS924,KS936,KS937,AL920,AL921,AL922,IL948,PF904,RI910,DE906,PF910,GA883,NY840,AR905,AR906,AR907,AR908,AR909,AR910,AR919,OK903,OK904,OK905,OK906,WI933,LA906,LA907,TE901,TX959,TE918,TE919,TE920,TX964,TX965,TE902,TE903,TX966,TE904,TX967,TE905,TX968,TX969,TX970,TE906,TE907,TE908,TE909,TX971,TX972,TE91</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$High_Level_BOM_No__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Case_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Cancel Request,New installation</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Case_Reason__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Return Label</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Case_Reason__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Lost/missing,Lost/missing - AHB,Lost / Missing - HC,Lost/missing - MHB,Lost / Missing - PD,Lost/missing - PHB,Lost/missing - Tempo</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Program_Code__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>TX972,TE910,TE911,TX973,TX974,TX975,TE912,TX976,TX977,TX978,TE921,UT908,ID909,UT900,WA943,NM912,LA905,MS903,AZ910,WI932,NC913,NC914,NC915,NC910,IA916,IA921,IL949,TN923,OH910,NC916,TN921,TN922,NC925,NC926,IA926,IA928,IA929,IA930,IL956,IL957,IA933,VA928,VA929,TN924,TX979,TX908,OH911,KS923,GA882,OK902,KY905,KY910,KY911,MN939,MN940,MN947,MN948,MN941,MN943,MN944,MN946,MN949,VA912,VA930,OH937,OK910,WV911,WV912</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>UHC Lost cases</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Cases_Home_Monitoring__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Case$CreatedDate</dateColumn>
+        <interval>INTERVAL_LAST60</interval>
+    </timeFrameFilter>
+</Report>

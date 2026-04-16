@@ -1,0 +1,107 @@
+﻿/*new CSS for Arabic language layout : Raju Sharma*/ 
+/*Home page, header, footer*/
+html{direction: rtl !important;}
+.image-header__image{transform: scaleX(-1);}
+.main-menu {margin-right: 173px;margin-left: 0;}
+.image-header__button {margin-left: 10px;margin-right: 0;}
+.main-menu__menu {float: right;}
+.main-menu__item {float: right;}
+.sub-menu:before {right: 11%;left: auto;}
+.main-menu__menu--right {left: 0;right: auto;}
+.sub-menu {left: auto;right: 0;}
+.main-menu__menu--right .main-menu__item {float: left;}
+.page--home .article__description {margin-left: 200px;margin-right: 0;position: relative;z-index: 1;}
+.page--home .article__description div:first-child{direction: rtl!important;}
+.page--home .article__image {left: 8%;right: auto;z-index: 0;}
+.footer__social-links {float: right;text-align: right;}
+.footer__selectors {float: left;}
+.footer__social-button {float: right;margin-right: 0; margin-left: 8px;}
+.footer__links-holder{display:inline-block}
+.footer__links-holder::after,.footer__links-holder::before{content: " ";clear:both;}
+.footer__links-holder .footer__link{float:right;}
+.footer__links-holder .footer__divider{float:right;padding:0 4px;}
+div[dir="ltr"]{direction: rtl!important;}
+.enlist-block__button {margin-left: 10px;}
+.cB2C_PTP_EnlistComponent select.slds-select,
+.cB2C_PTP_UserProfile select.slds-select{padding-right: 23px!important;}
+.cB2C_PTP_ContactSupport select.slds-select{padding-right: 30px!important;}
+.cB2C_PTP_UserRegistration input[type="text"], 
+.cB2C_PTP_UserRegistration input[type="email"],
+.cB2C_PTP_UserRegistration input[type="password"]{padding-right: 30px;}
+#capture_traditionalRegistrationBlank_form_item_registration_salutation_male_0,
+#capture_traditionalRegistrationBlank_form_item_registration_salutation_female_1{float:right;}
+
+/*philips logo*/
+.p-n02v3__shape{right: 5%!important;left: auto!important;}
+.image-header__title.s-heading-01,.image-header__title.s-heading-01 div{direction: rtl!important;}
+.janrain-capture-ui .capture_checkbox .capture_input_checkbox, #emails-check{margin-right: 0 !important;margin-left: 4px;}
+.janrain-capture-ui .capture_left {float: right;}
+.page--login .janrain-capture-ui .slds-button{border-radius: 2px;font-size: 16px;line-height: 16px;padding: 11px 18px 10px 24px;margin-top: 15px;}
+.uiInput--input .input, .uiInput--input.input{padding-right: 33px;}
+.cB2C_PTP_EnlistComponent select.slds-select, .cB2C_PTP_UserProfile select.slds-select {padding-right: 30px!important;}
+.cB2C_PTP_EnlistComponent .janrain-capture-ui .uiInputRadio label, .cB2C_PTP_EnlistComponent .uiInputCheckbox label {padding-left: 0;padding-right: 33px;}
+.cB2C_PTP_EnlistComponent .uiInput--checkbox input, .cB2C_PTP_EnlistComponent .uiInput--radio input {left: auto;right: 0;}
+.cB2C_PTP_UserProfile .uiInputCheckbox label {padding-right: 70px;display: block;}
+.cB2C_PTP_UserProfile .uiInput--checkbox input, .cB2C_PTP_UserProfile .uiInput--radio input {left: auto;right: 0;}
+.cB2C_PTP_UserProfile .uiInputRadio label {padding-left: 0;padding-right: 33px;}
+.cB2C_PTP_BreadCrumbComponent .slds-breadcrumb .slds-list__item:before,
+.cB2C_PTP_BreadCrumbComponent .slds-breadcrumb__item:before{display: none;}
+.cB2C_PTP_BreadCrumbComponent .slds-breadcrumb .slds-list__item:after,
+.cB2C_PTP_BreadCrumbComponent .slds-breadcrumb__item:after{display:inline-block;font-family:'FontAwesome';font-weight:normal;font-style:normal;content:'\f105';line-height:10px;padding: 5px 5px;position: absolute;top: 0px;right: 0px;}
+.cB2C_PTP_BreadCrumbComponent .slds-breadcrumb .slds-list__item:first-child:after,
+.cB2C_PTP_BreadCrumbComponent .slds-breadcrumb__item:first-child:after{content:''}
+.slds-breadcrumb .slds-list__item>a, .slds-breadcrumb__item>a {padding: 0 1rem;}
+.slds-tabs--scoped__item:first-child .slds-tabs--scoped__link:hover,
+.slds-tabs--scoped__item:first-child .slds-tabs--scoped__link:focus{border-right-color: transparent;border-left: 0 solid #0089c4;}
+.slds-tabs--scoped__item.slds-active:first-child .slds-tabs--scoped__link{border-right-color: transparent;border-left: 1px solid #0089c4;}
+.cB2C_PTP_ProductReviewStage form .uiInput--select.select:not([multiple]),
+.cB2C_PTP_ProductReviewStage form .uiInput--select .select:not([multiple]),
+.cB2C_PTP_ProductReviewStage form .uiInput--select .uiPopupTrigger a {padding: 0 29px 0 14px;}
+.cB2C_PTP_ProductReviewStage .uiInputCheckbox label {left: -33px;}
+.cB2C_PTP_ProductReviewStage .uiInput--checkbox input {left: auto;right: 0;}
+.sub-menu .sub-menu__item .sub-menu__link {text-align: right;}
+.cB2C_PTP_EnlistComponent input[type="text"]{text-align:right;direction: rtl;}
+.cB2C_PTP_ProductTestArchivedRecords .serchInput {padding-right: 28px;}
+.cB2C_PTP_ProductReviewStage .uiInput--select.select:not([multiple]),
+.cB2C_PTP_ProductReviewStage.uiInput--select .select:not([multiple]),
+.cB2C_PTP_ProductReviewStage.uiInput--select .uiPopupTrigger a{padding-right: 29px;}
+.cB2C_PTP_ProductReviewStage .page.page--review .slds-tabs--scoped__content.slds-show .clearfix .column.column--half{float: right;}
+.cB2C_PTP_ProductReviewStage .slds-tabs--scoped__item.slds-active:first-child .slds-tabs--scoped__link{border-right: 0;border-left-width: 1px;border-style: solid;}
+.cB2C_PTP_EnlistComponent .uiInput--input .input, .cB2C_PTP_EnlistComponent .uiInput--input.input{padding-right: 10px;padding-left:10px;}
+select, .select, textarea, .textarea, .input, .input[type="text"], .input[type="email"], .input[type="date"], .input[type="password"], input, input[type="text"], input[type="email"], input[type="date"], input[type="password"]{text-align: right;direction: rtl;}
+.test-overview__container .column.column--third,
+.cB2C_PTP_ContainerComponent #steps-container .column.column--third.enlist-block{float:right;}
+.parentCarouseSec .column.column--half{float:right;}
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+	/*Home page, header, footer*/
+	.main-menu {margin-right: 0;margin-left: 173px;}
+	.page--home .article__description {margin-left:0px;margin-right: 0;}
+	.footer__social-links {float: none;}
+	.footer__selectors {float: none;}
+	/*philips logo*/
+	.p-n02v3__shape{right: auto !important;left: 5% !important;}
+	.test-overview__container .column.column--third,
+	.cB2C_PTP_ContainerComponent #steps-container .column.column--third.enlist-block{float:none;}
+	.parentCarouseSec .column.column--half{float:none;}
+}
+
+/*Mobile media block for landscape onlye*/
+@media only screen and (min-width : 320px) and (max-width : 767px) and (orientation : landscape){}
+
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+	/*Home page, header, footer*/
+	.page--home .article__description {margin-left: 0px;margin-right: 0;}
+	.main-menu {margin-left: 0!important;margin-right: 134px;}
+	.cB2C_PTP_ContainerComponent .lagSelectorLi{left: 0;right: auto;}
+	.profile-box--login{left: 0;right: unset;}
+	.profile-box--login:before {right: unset;left: 28px;}
+	.enlist-block__button {margin-right: 0;}
+	.cB2C_PTP_ContainerComponent .profile-box--login{left: 0;right: unset;}
+	.cB2C_PTP_ProductTestRecords .enlist-block__buttons-holder .seeMoreBtn,
+	.B2C_PTP_MyTestsMiddle_Component .enlist-block__buttons-holder .seeMoreBtn,
+	.B2C_PTP_ProductTestArchivedRecords .enlist-block__buttons-holder .seeMoreBtn{margin-right: 0;}
+	.cB2C_PTP_EnlistComponent .txtBxWidth .slds-size--1-of-3{width:40%;}
+	.cB2C_PTP_EnlistComponent .txtBxWidth .slds-size--2-of-3{width:60%;}
+}

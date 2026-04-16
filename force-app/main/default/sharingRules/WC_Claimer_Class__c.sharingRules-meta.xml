@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>WC_Claimer_Class_Global_UserRule</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>WC Claimer Class Global UserRule</label>
+        <sharedTo>
+            <group>WC_Global_Users</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>WC_Country__c</field>
+            <operation>equals</operation>
+            <value>United States</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>WC_Country__c</field>
+            <operation>equals</operation>
+            <value>Canada</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>WC_Claimer_Class_NAM_User_Rule</fullName>
+        <accessLevel>Read</accessLevel>
+        <label>WC Claimer Class NAM User Rule</label>
+        <sharedTo>
+            <group>WC_NAM_Users</group>
+        </sharedTo>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>WC_Country__c</field>
+            <operation>equals</operation>
+            <value>United States</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>WC_Country__c</field>
+            <operation>equals</operation>
+            <value>Canada</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

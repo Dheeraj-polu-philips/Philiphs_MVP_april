@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>NAME</field>
+    </columns>
+    <columns>
+        <field>ACTIVE</field>
+    </columns>
+    <columns>
+        <field>Product2.Article_Group__c</field>
+    </columns>
+    <columns>
+        <field>Product2.Article_Group_Code__c</field>
+    </columns>
+    <columns>
+        <field>Product2.Main_Article_Group__c</field>
+    </columns>
+    <columns>
+        <field>Product2.Main_Article_Group_Code__c</field>
+    </columns>
+    <columns>
+        <field>Product2.Business_Unit__c</field>
+    </columns>
+    <columns>
+        <field>Product2.Business_Unit_Code__c</field>
+    </columns>
+    <columns>
+        <field>Product2.Business_Group__c</field>
+    </columns>
+    <columns>
+        <field>Product2.Business_Group_Code__c</field>
+    </columns>
+    <columns>
+        <field>Product2.SubCategory__c</field>
+    </columns>
+    <columns>
+        <field>Product2.SubCategory_Code__c</field>
+    </columns>
+    <currency>USD</currency>
+    <filter>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <column>Product2.Business_Group__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Beauty,PH Unallocated,Male Grooming,Philips General,Oral Health Care,Grooming and Beauty,Mother and Child Care</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Product2.Business_Unit__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Mother Child Care,Mother &amp; Child Care,Healthy Sleep Solutions,Mother and Child Care,Beauty,Male Grooming,One Grooming,Shaving,Philips Oral HealthCare,Power Toothbrushes,Inter dental,Whitening,Oral Health Care Und,Brush Heads</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>NON-PH Products</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>ProductList</reportType>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>LAST_UPDATE</dateColumn>
+        <interval>INTERVAL_LAST30</interval>
+    </timeFrameFilter>
+</Report>

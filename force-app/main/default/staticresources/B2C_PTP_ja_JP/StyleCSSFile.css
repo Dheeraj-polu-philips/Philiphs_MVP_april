@@ -1,0 +1,14 @@
+/*menu icons are overlapping*/  
+.main-menu__menu.clearfix{width: 70%;}
+.main-menu__menu--right.clearfix{width: 30%;}
+.main-menu__menu.clearfix .main-menu__item {width: 20%;text-align: center;}
+.main-menu__menu--right.clearfix .main-menu__item{width: 50%;text-align: center;}
+.main-menu__menu.clearfix .main-menu__link, .main-menu__menu--right.clearfix .main-menu__link{text-overflow: ellipsis;overflow: hidden;white-space: nowrap;}
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+	.main-menu__menu.clearfix{width: 100%;}
+	.main-menu__menu--right.clearfix{width: 100%;}
+	.main-menu__menu.clearfix .main-menu__item {width: 100%;text-align: left;}
+	.main-menu__menu--right.clearfix .main-menu__item{width: auto;text-align: left;}
+}

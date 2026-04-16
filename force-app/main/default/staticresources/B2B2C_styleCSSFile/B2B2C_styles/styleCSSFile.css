@@ -1,0 +1,143 @@
+@charset "UTF-8";
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {margin: 0;padding: 0;border: 0;vertical-align: baseline; }
+ol, ul {list-style: none; }
+q, blockquote {quotes: none; }
+q:before, q:after, blockquote:before, blockquote:after {content: "";content: none; }
+a img {border: none; }
+a:active, a:focus {color:#fff;text-decoration:none;}
+a:hover {color:#fff;text-decoration:none;;}
+a:visited {text-decoration:none !important;}
+h1, h2 {font-weight: normal;/*padding-bottom: 10px;*/ }
+h2{font-family:centrale_sans_xbold,tahoma,arial,helvetica,sans-serif !important;}
+/***Layout*/
+a {color: #000; }
+a:focus {outline: none; }
+strong {font-weight: 700; }
+/***Application palette*/
+/***font-family**/
+@font-face{font-family: 'centrale_sans_book';src: url(fonts/centrale_sans_book.woff) format('woff');}
+@font-face{font-family: 'centrale_sans_xbold';src: url(fonts/centrale_sans_xbold.woff) format('woff');}
+@font-face {font-family: 'philips-global-icon-font';src:  url('fonts/philips-global-icon-font.eot?tpenq');src:  url('fonts/philips-global-icon-font.eot?tpenq#iefix') format('embedded-opentype'),url('fonts/philips-global-icon-font.ttf?tpenq') format('truetype'),url('fonts/philips-global-icon-font.woff?tpenq') format('woff'),url('fonts/philips-global-icon-font.svg?tpenq#philips-global-icon-font') format('svg');font-weight: normal;font-style: normal;}
+:lang(ja) { font-family:tahoma,"Meiryo","メイリオ","Hiragino Kaku Gothic Pro","ヒラギノ角ゴ Pro W3",Ms Gothic,"ＭＳ Ｐゴシック" !important;}
+:lang(ko){font-family:tahoma,"Malgun Gothic","NanumGothic","AppleGothic","Dotum" !important;}
+:lang(zh_CN){font-family:tahoma,"Microsoft YaHei","Heiti SC","SimHei" !important;}
+:lang(zh_TW){font-family:tahoma,"Microsoft JhengHei","Heiti TC","PMingLiU" !important;}
+
+/*global*/
+.justDesktop {display: block;}
+.justIpad {display: none;}
+.justMob {display: none;}
+.hidden { display: none!important; }
+.floatRight {float: right;}
+.floatLeft {float: left; }
+.floatDeskRight {float: right;}
+.floatDeskLeft {float: left; }
+.clear {clear:both!important;font-size:0px !important;line-height:0px !important;}
+
+
+/*login/forgot password page*/
+.cB2B2C_Login.LoginFormDetailsNew .loginFormBoxBody,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew .loginFormBoxBody{background:transparent;}/*../../resource/1497439273000/B2B2C_loingBgImg ----image:url("images/B2B2C_loingBgImg.jpg");background-size:cover;background-repeat:no-repeat;background-attachment:scroll;background-color:*/
+.cB2B2C_Login.LoginFormDetailsNew .loginFormBox,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew .loginFormBox{padding:20px;background-color:#fff;border:1px solid #ccc;}
+.cB2B2C_Login.LoginFormDetailsNew .loginBanerLogo,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew .loginBanerLogo{margin:0;}
+.cB2B2C_Login.LoginFormDetailsNew .LoginFormBoxDetails,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew .LoginFormBoxDetails{width: 100%;}
+.cB2B2C_Login.LoginFormDetailsNew #sfdc_username_container,
+.cB2B2C_Login.LoginFormDetailsNew #sfdc_password_container,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew #sfdc_username_container,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew #sfdc_password_container{padding:0;}
+.cB2B2C_Login.LoginFormDetailsNew #sfdc_username_container input[type='text'],
+.cB2B2C_Login.LoginFormDetailsNew #sfdc_password_container input[type='password'],
+.cB2B2C_ForgotPassword.LoginFormDetailsNew #login_username_container input[type='text']{font-size: 14px;line-height: 16px;height: auto;width: 100%;padding: 12px;box-sizing: border-box;margin: 0;}
+.cB2B2C_Login.LoginFormDetailsNew #sfdc_password_container .login-icon.sfdc,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew #sfdc_password_container .login-icon.sfdc{display:none;}
+.cB2B2C_Login.LoginFormDetailsNew .loginBanerLogo img,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew .loginBanerLogo img{width: 70px;}
+.cB2B2C_Login.LoginFormDetailsNew .loginFormValue,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew .loginFormValue{min-height: auto;}
+.cB2B2C_Login.LoginFormDetailsNew .loginBtn button.sfdc_button,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew .sfdc button.login_button{color: #fff;font-weight: bold;text-shadow: none;box-shadow: none;border: none;}
+.cB2B2C_ForgotPassword.LoginFormDetailsNew .loginBtn button.sfdc_button:hover,
+.cB2B2C_Login.LoginFormDetailsNew .loginBtn button.sfdc_button:hover{}
+.cB2B2C_Login.LoginFormDetailsNew #sfdc_forgot a,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew #sfdc_forgot a{color: #015BA7;text-decoration: none;}
+.cB2B2C_Login.LoginFormDetailsNew #sfdc_forgot a:hover,
+.cB2B2C_ForgotPassword.LoginFormDetailsNew #sfdc_forgot a:hover{opacity:0.8;text-decoration: underline;}
+/*.salesforceIdentityLoginBody2{position:static;}*/
+.cB2B2C_ForgotPassword.LoginFormDetailsNew #header {color: #000;font-size: 24px;padding: 24px 0;line-height: 30px;font-family: centrale_sans_xbold,tahoma,arial,helvetica,sans-serif!important;}
+#LoginNew,.salesforceIdentityLoginBody2{background-image: url(./images/generic_blur.jpeg)!important;}
+
+
+/*Breadcrumb*/
+.myBreadcrumb li.myBreadcrumbLi:before{display:none;}
+.myBreadcrumb {list-style: none; overflow: hidden; font: 18px Helvetica, Arial, Sans-Serif;margin: 40px;padding: 0 45px 0 0;}
+.myBreadcrumb li.myBreadcrumbLi { float: left; }
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr {color: rgb(84, 95, 113);text-decoration: none;padding:12px 0 12px 49px;position: relative;display: block;float: left;font-size: 14px;line-height: 16px;font-weight: bold;}
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:after { content: " "; display: block; width: 0; height: 0;border-top: 50px solid transparent;border-bottom: 50px solid transparent;border-left: 40px solid transparent;position: absolute;top: 50%;margin-top: -50px; left: 100%;z-index: 2; }	
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:before { content: " "; display: block; width: 0; height: 0;border-top: 50px solid transparent;border-bottom: 50px solid transparent;border-left: 40px solid white;position: absolute;top: 50%;margin-top: -50px; margin-left: 5px;left: 100%;z-index: 1; }	
+.myBreadcrumb li.myBreadcrumbLi:first-child a.myBreadcrumbLiAnchr{padding-left: 17px;}
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr{ background:rgb(205, 213, 226); }
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:after{ border-left-color:rgb(205, 213, 226); }
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:hover,
+.myBreadcrumb li.active-crumb a.myBreadcrumbLiAnchr { background-color: #2574a9;color: #fff; }
+.myBreadcrumb li.myBreadcrumbLi a.myBreadcrumbLiAnchr:hover:after,
+.myBreadcrumb li.active-crumb a.myBreadcrumbLiAnchr:after{ border-left-color: #2574a9;!important;color: #fff;}
+.myBreadcrumbsSection{margin: 0 auto;width: 100%;border-bottom: 1px solid #efefed;padding: 12px 8%;margin-bottom: 12px;}
+.myBreadcrumbsSection p.enrollParaStyle{font-size: 17px;line-height: 19px;padding-bottom: 3px;padding-top: 6px;color: rgb(84, 95, 113);}
+.myBreadcrumbsSection input[type="text"]{color: #000;padding: 3px 12px;width: 250px;}
+.myBreadcrumbsBtnSection {padding-bottom: 28px;}
+.myBreadcrumbsBtnSection button[type="button"]{background-color: #2574a9;color: #fff;font-size: 18px;padding: 10px 30px;border: 0;border-radius: 0;font-weight: bold;line-height: 20px;    -webkit-transition: background .8s ease;transition: background .8s ease;}
+.myBreadcrumbsBtnSection button[type="button"]:hover{ background-color: #1c577f;}
+/*datepicker*/
+.uiDatePicker .slds-datepicker .dateBar .slds-select.picklist__label{padding-top: 0;padding-bottom: 0;}
+
+
+/*mobile*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+	
+	/*global*/
+	.justDesktop {display: none;}
+	.justIpad{display: none;}
+	.justMob{display: block;}
+	.floatDeskRight{float: none;}
+	.floatDeskLeft{float: none; }
+	
+	.cB2B2C_Login.LoginFormDetailsNew .loginFormBox,
+	.cB2B2C_ForgotPassword.LoginFormDetailsNew .loginFormBox{float:none;width: 100%;margin:0 auto;max-width:500px;}
+	
+	/*header user name*/
+	.profileMenu .profileName{display: block;position: absolute;right: 0;width: auto;max-width: none;top: -31px;}
+}
+@media only screen and (min-width : 320px) and (max-width : 767px) and (orientation : landscape){}
+
+/*tab*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+	/*global*/
+	.justDesktop {display: none;}
+	.justIpad {display:block;}
+}
+@media only screen and (min-width : 768px) and (max-width : 1024px) and (orientation : landscape){}
+
+/*for 1280 desktop only*/
+@media only screen and (min-width : 1025px) and (max-width : 1280px){}
+
+/*for 1366 desktop only*/
+@media only screen and (min-width : 1281px) and (max-width : 1366px){}
+
+/*for 1920 desktop only*/
+@media only screen and (min-width : 1367px) and (max-width : 1920px){} 
+
