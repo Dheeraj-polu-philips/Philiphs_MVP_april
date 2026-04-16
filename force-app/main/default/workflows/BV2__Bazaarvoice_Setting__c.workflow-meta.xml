@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>BV2__Hostname_Production</fullName>
+        <field>BV2__Hostname__c</field>
+        <formula>&quot;https://api.bazaarvoice.com&quot;</formula>
+        <name>Hostname Production</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BV2__hostname_change</fullName>
+        <field>BV2__Hostname__c</field>
+        <formula>&quot;https://stg.api.bazaarvoice.com&quot;</formula>
+        <name>hostname change</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>BV2__Hostname selection Production</fullName>
+        <actions>
+            <name>BV2__Hostname_Production</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>BV2__Bazaarvoice_Setting__c.BV2__Hostname_new__c</field>
+            <operation>equals</operation>
+            <value>Production</value>
+        </criteriaItems>
+        <description>Bazaarvoice workflow for getting Production endpoint</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>BV2__Hostname selection staging</fullName>
+        <actions>
+            <name>BV2__hostname_change</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>BV2__Bazaarvoice_Setting__c.BV2__Hostname_new__c</field>
+            <operation>equals</operation>
+            <value>Staging</value>
+        </criteriaItems>
+        <description>Bazaarvoice workflow for getting Staging endpoint</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>B2C_Clear_Credit_Card_CVV_Number</fullName>
+        <description>B2C:R2:US107201:This will crear Credit Card CVV Number information from the system</description>
+        <field>Credit_Card_CVV_Number__c</field>
+        <name>B2C Clear Credit Card CVV Number</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Clear_Credit_Card_Expiration_Date</fullName>
+        <field>Credit_Card_Expiration_Date__c</field>
+        <name>B2C Clear Credit Card Expiration Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Clear_Name_Of_Cardholder</fullName>
+        <description>B2C:R2:US107201:This will crear Name Of Cardholder information from the system</description>
+        <field>Name_of_Cardholder__c</field>
+        <name>B2C Clear Name Of Cardholder</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Set_Account_Type</fullName>
+        <description>B2C:R4:US144689</description>
+        <field>Account_Type__c</field>
+        <formula>Text(Person_Account__r.Type)</formula>
+        <name>B2C Set Account Type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Set_Outbound_Message_Flag_to_True</fullName>
+        <field>Outbound_Message_Flag__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C Set Outbound Message Flag to True</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Set_The_OutboundMessage_Flag_to_True</fullName>
+        <description>B2C:R2:US107201: This will set the check box to True.</description>
+        <field>Outbound_Message_Flag__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C Set Outbound Message Flag to True</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Uncheck_Verified_Responder</fullName>
+        <description>B2C: R5: US162281: It will uncheck the Responder Verified field after a year from Last Verified Date.</description>
+        <field>Responder_Verified__c</field>
+        <literalValue>0</literalValue>
+        <name>B2C_Uncheck Verified Responder</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Permission_Granted_on_Account</fullName>
+        <description>B2C R2 US97667: This field update updates the Permission Granted field from Neve Contact to Opt-out in Account.</description>
+        <field>Permission_Granted__c</field>
+        <literalValue>Opt Out</literalValue>
+        <name>B2C Update Permission Granted on Account</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Person_Account__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Phone_Type_1_Additional_Phone</fullName>
+        <description>B2C: This will update Phone Type to &apos;Additional Phone&apos;</description>
+        <field>Phone_1__c</field>
+        <literalValue>Additional Phone</literalValue>
+        <name>B2C Update Phone Type 1 Additional Phone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Phone_Type_1_Cellular</fullName>
+        <description>B2C : This will update Phone 1 to &apos;Cellular&apos;</description>
+        <field>Phone_1__c</field>
+        <literalValue>Cellular</literalValue>
+        <name>B2C Update Phone Type 1 Cellular</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Phone_Type_1_Home</fullName>
+        <description>B2C : This will update Phone type 1 to &apos;Home&apos;</description>
+        <field>Phone_1__c</field>
+        <literalValue>Home</literalValue>
+        <name>B2C Update Phone Type 1 Home</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Phone_Type_2_Additional_Phone</fullName>
+        <description>B2C: This will update Phone 2 to &apos;Aditional Phone&apos;</description>
+        <field>Phone_2__c</field>
+        <literalValue>Additional Phone</literalValue>
+        <name>B2C Update Phone Type 2 Additional Phone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Phone_Type_2_Cellular</fullName>
+        <description>B2C : This will update Phone 2 to &apos;Cellular&apos;</description>
+        <field>Phone_2__c</field>
+        <literalValue>Cellular</literalValue>
+        <name>B2C Update Phone Type 2 Cellular</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Phone_Type_3_Additional_Phone</fullName>
+        <description>B2C: This will update Phone 3 to &apos;Additional Phone&apos;</description>
+        <field>Phone_3__c</field>
+        <literalValue>Additional Phone</literalValue>
+        <name>B2C Update Phone Type 3 Additional Phone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>CPA_fax_Email_field_Update</fullName>
+        <field>CPA_Fax_Email__c</field>
+        <formula>&quot;/name=&quot;+SUBSTITUTE(SUBSTITUTE( Person_Account__r.FirstName , &quot; &quot;, &quot;%20&quot;), &quot;&apos;&quot;, &quot;%27&quot;) 
++&quot;%20&quot;+SUBSTITUTE(SUBSTITUTE(Person_Account__r.LastName, &quot; &quot;, &quot;%20&quot;), &quot;&apos;&quot;, &quot;%27&quot;)+&quot;/fax=&quot;+ 
+RIGHT( 
+SUBSTITUTE( 
+SUBSTITUTE( 
+SUBSTITUTE( 
+SUBSTITUTE( 
+SUBSTITUTE( Person_Account__r.Fax , &quot;(&quot;, &quot;&quot;), &quot;)&quot;, &quot;&quot;), &quot; &quot;, &quot;&quot;), &quot;-&quot;, &quot;&quot;), &quot;+&quot;, &quot;&quot;), 10) 
++&quot;@&quot;+$Label.B2C_CPA_Fax_Email_Domain</formula>
+        <name>CPA fax Email field Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Service_Agreement__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_Credit_Card_Information</fullName>
+        <field>Credit_Card_Number__c</field>
+        <name>Clear Credit Card Information</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Phone1_to_Primary</fullName>
+        <description>B2C:R2:To set Phone1 on Service role to &apos;Primary&apos;</description>
+        <field>Phone_1__c</field>
+        <literalValue>Primary</literalValue>
+        <name>Update Phone1 to Primary</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Phone2_to_Secondary</fullName>
+        <description>B2C:R2:To set the Phone 2 to secondary on service role</description>
+        <field>Phone_2__c</field>
+        <literalValue>Secondary</literalValue>
+        <name>Update Phone2 to Secondary</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <outboundMessages>
+        <fullName>B2C_PeopleSoft_PayerServiceRole</fullName>
+        <apiVersion>32.0</apiVersion>
+        <endpointUrl>https://b2b-gw.lifeline.com/ws/simple/getCreate_customers</endpointUrl>
+        <fields>Account_Name__c</fields>
+        <fields>Account_Number__c</fields>
+        <fields>Account_Program_Channel__c</fields>
+        <fields>Additional_Service__c</fields>
+        <fields>Bill_Day__c</fields>
+        <fields>City__c</fields>
+        <fields>Contact_Note__c</fields>
+        <fields>Country__c</fields>
+        <fields>CreatedById</fields>
+        <fields>CreatedDate</fields>
+        <fields>Credit_Card_CVV_Number__c</fields>
+        <fields>Credit_Card_Expiration_Date__c</fields>
+        <fields>Credit_Card_Number_Encrypted__c</fields>
+        <fields>Credit_Card_Number__c</fields>
+        <fields>Credit_Card_Type__c</fields>
+        <fields>CustomerEMail__c</fields>
+        <fields>CustomerId__c</fields>
+        <fields>CustomerName__c</fields>
+        <fields>Direct_Debit_Preference__c</fields>
+        <fields>Enable_Caregiver_Reminder__c</fields>
+        <fields>Have_Key__c</fields>
+        <fields>Id</fields>
+        <fields>IsDeleted</fields>
+        <fields>LastActivityDate</fields>
+        <fields>LastModifiedById</fields>
+        <fields>LastModifiedDate</fields>
+        <fields>LastReferencedDate</fields>
+        <fields>LastViewedDate</fields>
+        <fields>Legacy_Account_ID__c</fields>
+        <fields>Legacy_Id__c</fields>
+        <fields>Name</fields>
+        <fields>Name_of_Cardholder__c</fields>
+        <fields>Name_on_account__c</fields>
+        <fields>Order_of_Contact__c</fields>
+        <fields>Payment_Method_Effective_Date__c</fields>
+        <fields>Payment_Method__c</fields>
+        <fields>Person_Account__c</fields>
+        <fields>Phone_1_Number__c</fields>
+        <fields>Phone_1__c</fields>
+        <fields>Phone_2_Number__c</fields>
+        <fields>Phone_2__c</fields>
+        <fields>Phone_3_Number__c</fields>
+        <fields>Phone_3__c</fields>
+        <fields>PostalCode__c</fields>
+        <fields>Proactive_CG_enable__c</fields>
+        <fields>Promotion_Code__c</fields>
+        <fields>RecordTypeId</fields>
+        <fields>Related_to_Service_Address__c</fields>
+        <fields>Relationship__c</fields>
+        <fields>Routing_number__c</fields>
+        <fields>Service_Agreement__c</fields>
+        <fields>State__c</fields>
+        <fields>Status__c</fields>
+        <fields>Street__c</fields>
+        <fields>Subscriber__c</fields>
+        <fields>SystemModstamp</fields>
+        <fields>You_cannot_assign_same_Order_of_Contact__c</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>integration.agent@philips.com</integrationUser>
+        <name>B2C_PeopleSoft_PayerServiceRole</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>true</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>B2C_SalesforceMSODB_ServiceRole</fullName>
+        <apiVersion>32.0</apiVersion>
+        <endpointUrl>https://b2b-gw.lifeline.com/ws/simple/executeSFDC_MSODB_ServiceRole</endpointUrl>
+        <fields>Account_Number__c</fields>
+        <fields>Additional_Service__c</fields>
+        <fields>Contact_Note__c</fields>
+        <fields>CreatedById</fields>
+        <fields>CreatedDate</fields>
+        <fields>Enable_Caregiver_Reminder__c</fields>
+        <fields>Have_Key__c</fields>
+        <fields>Id</fields>
+        <fields>IsDeleted</fields>
+        <fields>LastModifiedById</fields>
+        <fields>LastModifiedDate</fields>
+        <fields>Legacy_Id__c</fields>
+        <fields>ObjectName__c</fields>
+        <fields>Order_of_Contact__c</fields>
+        <fields>Person_Account__c</fields>
+        <fields>Phone_1_Number__c</fields>
+        <fields>Phone_1__c</fields>
+        <fields>Phone_2_Number__c</fields>
+        <fields>Phone_2__c</fields>
+        <fields>Phone_3_Number__c</fields>
+        <fields>Phone_3__c</fields>
+        <fields>Proactive_CG_enable__c</fields>
+        <fields>Promotion_Code__c</fields>
+        <fields>RecordTypeId</fields>
+        <fields>RecordType_Name__c</fields>
+        <fields>Related_to_Service_Address__c</fields>
+        <fields>Relationship__c</fields>
+        <fields>Service_Agreement__c</fields>
+        <fields>Status__c</fields>
+        <fields>You_cannot_assign_same_Order_of_Contact__c</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>integration.agent@philips.com</integrationUser>
+        <name>B2C SalesforceMSODB_ServiceRole</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>true</useDeadLetterQueue>
+    </outboundMessages>
+    <rules>
+        <fullName>B2C Clear Credit Card Information on Service Role</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Service_Role__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Payer</value>
+        </criteriaItems>
+        <description>B2C:R2:US107201 : This WF will clear the credit card information once the outbound message is sent.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_Clear_Credit_Card_CVV_Number</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>B2C_Clear_Credit_Card_Expiration_Date</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>B2C_Clear_Name_Of_Cardholder</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>Clear_Credit_Card_Information</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <offsetFromField>Service_Role__c.DateTime_for_Workflow__c</offsetFromField>
+            <timeLength>1</timeLength>
+            <workflowTimeTriggerUnit>Hours</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C Peoplesoft Flow</fullName>
+        <actions>
+            <name>B2C_Set_Outbound_Message_Flag_to_True</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PeopleSoft_PayerServiceRole</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <description>B2C R2</description>
+        <formula>OR(AND(NOT( Person_Account__r.IsPersonAccount ),OR(AND( RecordType.DeveloperName  = &apos;Payer&apos;, ISCHANGED( Status__c ),NOT(ISNEW())), AND(RecordType.DeveloperName  = &apos;Payer&apos;, ISNEW()))),AND(Person_Account__r.IsPersonAccount ,RecordType.DeveloperName  = &apos;Payer&apos; ),  $Profile.Name == &apos;System Administrator&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Account Type</fullName>
+        <actions>
+            <name>B2C_Set_Account_Type</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Service_Role__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Responder</value>
+        </criteriaItems>
+        <description>B2C:R4:US144689 : This WF will copy the value of Account Type on Service Role</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Permission Granted in Account</fullName>
+        <actions>
+            <name>B2C_Update_Permission_Granted_on_Account</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.Permission_Granted__c</field>
+            <operation>equals</operation>
+            <value>Never Contact</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Service_Role__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Active</value>
+        </criteriaItems>
+        <description>B2C R2 US97667: This workflow rule updates the Permission Contact field from Never Contact to Opt-out if any Service Role of that Account is created or update with Active Status.</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Phone 1 Additional Phone</fullName>
+        <actions>
+            <name>B2C_Update_Phone_Type_1_Additional_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C:R2: When service role are added via Onyx Phone numbers which are mandatory in SF are not populated. This WF will update Phone number values.</description>
+        <formula>((Person_Account__r.PersonContact.HomePhone = &apos;&apos; || Person_Account__r.PersonContact.HomePhone = null) &amp;&amp; (Person_Account__r.PersonContact.MobilePhone = &apos;&apos; || Person_Account__r.PersonContact.MobilePhone = null) &amp;&amp; Person_Account__r.PersonContact.OtherPhone != null &amp;&amp; Person_Account__r.PersonContact.OtherPhone != &apos;&apos;)&amp;&amp;(CreatedBy.Profile.Name = &apos;Integration Agent&apos; || CreatedBy.Profile.Name = &apos;Integration Agent 2&apos; || CreatedBy.Profile.Name = &apos;HMSP Integration Agent&apos;)&amp;&amp;( RecordType.DeveloperName = &apos;Payer&apos; || RecordType.DeveloperName = &apos;Ship_To&apos; || RecordType.DeveloperName = &apos;Responder&apos; || RecordType.DeveloperName = &apos;Multi_Sub&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Phone 1 Cellular</fullName>
+        <actions>
+            <name>B2C_Update_Phone_Type_1_Cellular</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C:R2: When service role are added via Onyx Phone numbers which are mandatory in SF are not populated. This WF will update Phone number values.</description>
+        <formula>( (Person_Account__r.PersonContact.HomePhone = &apos;&apos; || Person_Account__r.PersonContact.HomePhone = null) &amp;&amp; Person_Account__r.PersonContact.MobilePhone != &apos;&apos; &amp;&amp; Person_Account__r.PersonContact.MobilePhone != null)&amp;&amp;(CreatedBy.Profile.Name = &apos;Integration Agent&apos; || CreatedBy.Profile.Name = &apos;Integration Agent 2&apos; || CreatedBy.Profile.Name = &apos;HMSP Integration Agent&apos;)&amp;&amp;( RecordType.DeveloperName = &apos;Payer&apos; || RecordType.DeveloperName = &apos;Ship_To&apos; || RecordType.DeveloperName = &apos;Responder&apos; || RecordType.DeveloperName = &apos;Multi_Sub&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Phone 1 Home</fullName>
+        <actions>
+            <name>B2C_Update_Phone_Type_1_Home</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C:R2: When service role are added via Onyx Phone numbers which are mandatory in SF are not populated. This WF will update Phone number values.</description>
+        <formula>(Person_Account__r.PersonContact.HomePhone != &apos;&apos; &amp;&amp; Person_Account__r.PersonContact.HomePhone != null) &amp;&amp;(CreatedBy.Profile.Name = &apos;Integration Agent&apos; || CreatedBy.Profile.Name = &apos;Integration Agent 2&apos; || CreatedBy.Profile.Name = &apos;HMSP Integration Agent&apos;)&amp;&amp;( RecordType.DeveloperName = &apos;Payer&apos; || RecordType.DeveloperName = &apos;Ship_To&apos; || RecordType.DeveloperName = &apos;Responder&apos; || RecordType.DeveloperName = &apos;Multi_Sub&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Phone 2 Additional Phone</fullName>
+        <actions>
+            <name>B2C_Update_Phone_Type_2_Additional_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C:R2: When service role are added via Onyx Phone numbers which are mandatory in SF are not populated. This WF will update Phone number values.</description>
+        <formula>((Person_Account__r.PersonContact.HomePhone = &apos;&apos; || Person_Account__r.PersonContact.HomePhone = null) &amp;&amp; Person_Account__r.PersonContact.MobilePhone != &apos;&apos; &amp;&amp; Person_Account__r.PersonContact.MobilePhone != null &amp;&amp; Person_Account__r.PersonContact.OtherPhone != null &amp;&amp; Person_Account__r.PersonContact.OtherPhone != &apos;&apos;) || (Person_Account__r.PersonContact.HomePhone != &apos;&apos; &amp;&amp; Person_Account__r.PersonContact.HomePhone != null &amp;&amp; (Person_Account__r.PersonContact.MobilePhone = &apos;&apos; || Person_Account__r.PersonContact.MobilePhone = null) &amp;&amp; Person_Account__r.PersonContact.OtherPhone != null &amp;&amp; Person_Account__r.PersonContact.OtherPhone != &apos;&apos;)&amp;&amp;(CreatedBy.Profile.Name = &apos;Integration Agent&apos; || CreatedBy.Profile.Name = &apos;Integration Agent 2&apos; || CreatedBy.Profile.Name = &apos;HMSP Integration Agent&apos;)&amp;&amp;( RecordType.DeveloperName = &apos;Payer&apos; || RecordType.DeveloperName = &apos;Ship_To&apos; || RecordType.DeveloperName = &apos;Responder&apos; || RecordType.DeveloperName = &apos;Multi_Sub&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Phone 2 Cellular</fullName>
+        <actions>
+            <name>B2C_Update_Phone_Type_2_Cellular</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C:R2: When service role are added via Onyx Phone numbers which are mandatory in SF are not populated. This WF will update Phone number values.</description>
+        <formula>(Person_Account__r.PersonContact.HomePhone != &apos;&apos; &amp;&amp; Person_Account__r.PersonContact.HomePhone != null &amp;&amp; Person_Account__r.PersonContact.MobilePhone != &apos;&apos; &amp;&amp; Person_Account__r.PersonContact.MobilePhone != null )&amp;&amp;(CreatedBy.Profile.Name = &apos;Integration Agent&apos; || CreatedBy.Profile.Name = &apos;Integration Agent 2&apos; || CreatedBy.Profile.Name = &apos;HMSP Integration Agent&apos;)&amp;&amp;(RecordType.DeveloperName = &apos;Payer&apos; || RecordType.DeveloperName = &apos;Ship_To&apos; || RecordType.DeveloperName = &apos;Responder&apos; || RecordType.DeveloperName = &apos;Multi_Sub&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Phone 3 Additional Phone</fullName>
+        <actions>
+            <name>B2C_Update_Phone_Type_3_Additional_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C:R2: When service role are added via Onyx Phone numbers which are mandatory in SF are not populated. This WF will update Phone number values.</description>
+        <formula>(Person_Account__r.PersonContact.HomePhone != &apos;&apos; &amp;&amp; Person_Account__r.PersonContact.HomePhone != null &amp;&amp; Person_Account__r.PersonContact.MobilePhone != &apos;&apos; &amp;&amp; Person_Account__r.PersonContact.MobilePhone != null &amp;&amp; Person_Account__r.PersonContact.OtherPhone != null &amp;&amp; Person_Account__r.PersonContact.OtherPhone != &apos;&apos;)&amp;&amp;(CreatedBy.Profile.Name = &apos;Integration Agent&apos; || CreatedBy.Profile.Name = &apos;Integration Agent 2&apos; || CreatedBy.Profile.Name = &apos;HMSP Integration Agent&apos;)&amp;&amp;( RecordType.DeveloperName = &apos;Payer&apos; || RecordType.DeveloperName = &apos;Multi_Sub&apos; || RecordType.DeveloperName = &apos;Responder&apos; || RecordType.DeveloperName = &apos;Ship_To&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Phone for Business Account</fullName>
+        <actions>
+            <name>Update_Phone1_to_Primary</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Phone2_to_Secondary</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C :R2: This workflow will set Phone 1 as Primary and Phone 2 as Secondary when a business account is added as Responder.</description>
+        <formula>(RecordType.DeveloperName = &apos;Responder&apos; &amp;&amp; Person_Account__r.RecordType.DeveloperName = &apos;Business_Account&apos;)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Verified Responder</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Service_Role__c.Responder_Verified__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Service_Role__c.Last_Verified_Date__c</field>
+            <operation>notEqual</operation>
+            <value>TODAY</value>
+        </criteriaItems>
+        <description>B2C: R5: US162281: This rule is created to verified responder on an annual basis.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_Uncheck_Verified_Responder</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <offsetFromField>Service_Role__c.Last_Verified_Date__c</offsetFromField>
+            <timeLength>365</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C_MSODB_ServiceRoleRule</fullName>
+        <actions>
+            <name>B2C_SalesforceMSODB_ServiceRole</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <description>Updated as per US1272571 - Service Role data will be sent to downstream systems only if the record is created OR updated by ACG profile users.</description>
+        <formula>AND( OR($Profile.Name == &apos;System Administrator&apos;,$Profile.Name == &apos;HC Support Agent&apos;,$Profile.Name == &apos;HC Consumer Experience Manager&apos;,$Profile.Name == &apos;HC Reporting Manager&apos;,$Profile.Name == &apos;ACG Content Specialist&apos;,$Profile.Name == &apos;PHM Read only&apos;,$Profile.Name == &apos;HMSP Integration Agent&apos;,$Profile.Name == &apos;Integration Agent 2&apos;,$Profile.Name == &apos;Integration Agent&apos;,$Profile.Name == &apos;HC B2B Manager&apos;,$Profile.Name == &apos;HC B2B Support&apos;,$Profile.Name == &apos;SRC Consumer Administrator&apos;,$Profile.Name == &apos;SRC Consumer Experience Manager&apos;,$Profile.Name == &apos;HC Partner Admin&apos;,$Profile.Name == &apos;HC Partner Admin Login Based&apos;,$Profile.Name == &apos;HC Partner Agent&apos;,$Profile.Name == &apos;HC Partner Agent Login Based&apos;), OR(ISNEW(), NOT(ISNEW())))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_Update_CPA_Fax_Email_Field</fullName>
+        <actions>
+            <name>CPA_fax_Email_field_Update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Service_Role__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Active</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Service_Role__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Case Manager</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Account.Fax</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>US231594</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

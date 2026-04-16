@@ -1,0 +1,715 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>B2C_Send_Eail_Alert_English</fullName>
+        <description>B2C_Send Email Alert English</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Service_Account_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/B2C_Email_Alert_for_Subscription_Info_Updates_English</template>
+    </alerts>
+    <alerts>
+        <fullName>B2C_Send_Email_Alert_Spanish</fullName>
+        <description>B2C_Send Email Alert Spanish</description>
+        <protected>false</protected>
+        <recipients>
+            <field>ContactId</field>
+            <type>contactLookup</type>
+        </recipients>
+        <recipients>
+            <field>Service_Account_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/B2C_Email_Alert_for_Subscription_Info_Updates_Spanish</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>ACG_PayerCheckboxFieldUpdate</fullName>
+        <field>Payer_and_Payer_Type_Checked__c</field>
+        <literalValue>0</literalValue>
+        <name>ACG_PayerCheckboxFieldUpdate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Service_Status_From_New2DeActive</fullName>
+        <description>US101579 : Pre-activation cancellation report , This is to update the Service Agrrement&apos;s field Never Active on change of Service Status on Service Agreement.</description>
+        <field>Never_Active__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C Service Status From New2DeActive</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Set_Contract_Name</fullName>
+        <description>B2C:R2: to update the contract Name on Service contract</description>
+        <field>Name</field>
+        <formula>TEXT( Service_Contract_Type__c )</formula>
+        <name>B2C Set Contract Name</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Set_Email_Notification_Flag</fullName>
+        <description>B2C:R2:US55801 : This will update email notification flag to ensure that WF invokes only once.</description>
+        <field>Email_Notification_Flag__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C Set Email Notification Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Consumer_Time_Zone_1</fullName>
+        <description>B2C_R5_US135135: It will update Consumer Time Zone 1 field on service contract.</description>
+        <field>Consumer_Time_Zone_1_Obsolete__c</field>
+        <formula>Timezone__c</formula>
+        <name>B2C Update Consumer Time Zone 1</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Consumer_Time_Zone_2</fullName>
+        <description>B2C_R5_US135135: It will update Consumer Time Zone 2 field on service contract.</description>
+        <field>Consumer_Time_Zone_2__c</field>
+        <formula>Timezone__c</formula>
+        <name>B2C Update Consumer Time Zone 2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Email_Alert_Task_Due_Date</fullName>
+        <field>Email_Alert_Task_Due_Date__c</field>
+        <formula>DATE (
+YEAR ( Installation_Date__c) + FLOOR ( (MONTH ( Installation_Date__c ) + 6 - 1)/12),
+
+CASE ( MOD ( MONTH ( Installation_Date__c )+6, 12 ),0,12,MOD ( MONTH ( Installation_Date__c )+6, 12 )),
+
+MIN ( DAY ( Installation_Date__c),
+CASE ( MOD ( MONTH ( Installation_Date__c )+6,12 ) ,9,30,4,30,6,30,11,30,2,
+
+/* return max days for February dependent on if end date is leap year */ IF ( MOD ( YEAR ( Installation_Date__c ) + FLOOR ( (MONTH ( Installation_Date__c ) + 6)/12) , 400 ) = 0 || ( MOD ( YEAR ( Installation_Date__c ) + FLOOR ( (MONTH ( Installation_Date__c ) + 6)/12) , 4 ) = 0 &amp;&amp; MOD ( YEAR ( Installation_Date__c ) + FLOOR ( (MONTH ( Installation_Date__c ) + 6)/12) , 100 ) &lt;&gt; 0
+)
+, 29,28)
+
+,31 ) )
+)</formula>
+        <name>B2C Update Email Alert Task Due Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Email_Notification_Date</fullName>
+        <description>B2C: R2 : US55801 : This will update date when notification is sent to customer.</description>
+        <field>Email_Notification_Date__c</field>
+        <formula>DATE ( 
+YEAR ( Email_Notification_Date__c) + FLOOR ( (MONTH ( Email_Notification_Date__c ) + 6 - 1)/12), 
+
+CASE ( MOD ( MONTH ( Email_Notification_Date__c )+6, 12 ),0,12,MOD ( MONTH ( Email_Notification_Date__c )+6, 12 )), 
+
+MIN ( DAY ( Email_Notification_Date__c), 
+CASE ( MOD ( MONTH ( Email_Notification_Date__c )+6,12 ) ,9,30,4,30,6,30,11,30,2, 
+
+/* return max days for February dependent on if end date is leap year */ IF ( MOD ( YEAR ( Email_Notification_Date__c ) + FLOOR ( (MONTH ( Email_Notification_Date__c ) + 6)/12) , 400 ) = 0 || ( MOD ( YEAR ( Email_Notification_Date__c ) + FLOOR ( (MONTH ( Email_Notification_Date__c ) + 6)/12) , 4 ) = 0 &amp;&amp; MOD ( YEAR ( Email_Notification_Date__c ) + FLOOR ( (MONTH ( Email_Notification_Date__c ) + 6)/12) , 100 ) &lt;&gt; 0 
+) 
+, 29,28) 
+
+,31 ) ) 
+)</formula>
+        <name>B2C_Update Email Notification Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Email_Notification_Date_Once</fullName>
+        <description>B2C : R2: US55801: This will set the email notification date when the service contract is created.</description>
+        <field>Email_Notification_Date__c</field>
+        <formula>DATE ( 
+YEAR ( Installation_Date__c) + FLOOR ( (MONTH ( Installation_Date__c ) + 6 - 1)/12), 
+
+CASE ( MOD ( MONTH ( Installation_Date__c )+6, 12 ),0,12,MOD ( MONTH ( Installation_Date__c )+6, 12 )), 
+
+MIN ( DAY ( Installation_Date__c), 
+CASE ( MOD ( MONTH ( Installation_Date__c )+6,12 ) ,9,30,4,30,6,30,11,30,2, 
+
+/* return max days for February dependent on if end date is leap year */ IF ( MOD ( YEAR ( Installation_Date__c ) + FLOOR ( (MONTH ( Installation_Date__c ) + 6)/12) , 400 ) = 0 || ( MOD ( YEAR ( Installation_Date__c ) + FLOOR ( (MONTH ( Installation_Date__c ) + 6)/12) , 4 ) = 0 &amp;&amp; MOD ( YEAR ( Installation_Date__c ) + FLOOR ( (MONTH ( Installation_Date__c ) + 6)/12) , 100 ) &lt;&gt; 0 
+) 
+, 29,28) 
+
+,31 ) ) 
+)</formula>
+        <name>B2C_Update Email Notification Date Once</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Email_Sent_Flag_False</fullName>
+        <description>B2C:R2:US55801: This will update the flag to False so as to invoke the WF recursively.</description>
+        <field>Email_Sent_Flag__c</field>
+        <literalValue>0</literalValue>
+        <name>B2C Update Email Sent Flag False</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Email_Sent_Flag_True</fullName>
+        <description>B2C:R2:US55801</description>
+        <field>Email_Sent_Flag__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C_Update Email Sent Flag True</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_End_Date</fullName>
+        <field>EndDate</field>
+        <formula>Today()</formula>
+        <name>B2C_Update_End_Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Primary_Subscriber</fullName>
+        <description>B2C:R2:To update primary subscriber</description>
+        <field>Primary_Service_Contract__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C Update Primary Subscriber</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Service_Account_Email</fullName>
+        <description>B2C:R2:US55801</description>
+        <field>Service_Account_Email__c</field>
+        <formula>Account.PersonContact.Email</formula>
+        <name>B2C Update Service Account Email</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Update_Task_Due_Date_Recurring</fullName>
+        <description>B2C:R2:US102170</description>
+        <field>Email_Alert_Task_Due_Date__c</field>
+        <formula>DATE (
+YEAR ( Email_Alert_Task_Due_Date__c) + FLOOR ( (MONTH ( Email_Alert_Task_Due_Date__c ) + 6 - 1)/12),
+
+CASE ( MOD ( MONTH ( Email_Alert_Task_Due_Date__c )+6, 12 ),0,12,MOD ( MONTH ( Email_Alert_Task_Due_Date__c )+6, 12 )),
+
+MIN ( DAY ( Email_Alert_Task_Due_Date__c),
+CASE ( MOD ( MONTH ( Email_Alert_Task_Due_Date__c )+6,12 ) ,9,30,4,30,6,30,11,30,2,
+
+/* return max days for February dependent on if end date is leap year */ IF ( MOD ( YEAR ( Email_Alert_Task_Due_Date__c ) + FLOOR ( (MONTH ( Email_Alert_Task_Due_Date__c ) + 6)/12) , 400 ) = 0 || ( MOD ( YEAR ( Email_Alert_Task_Due_Date__c ) + FLOOR ( (MONTH ( Email_Alert_Task_Due_Date__c ) + 6)/12) , 4 ) = 0 &amp;&amp; MOD ( YEAR ( Email_Alert_Task_Due_Date__c ) + FLOOR ( (MONTH ( Email_Alert_Task_Due_Date__c ) + 6)/12) , 100 ) &lt;&gt; 0
+)
+, 29,28)
+
+,31 ) )
+)</formula>
+        <name>B2C Update Task Due Date Recurring</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>CPA_Archiving_Email_field_Update</fullName>
+        <field>CPA_Archiving_Email__c</field>
+        <formula>&quot;/customerid=&quot;+Account.Customer_ID__c+&quot;@&quot;+$Label.B2C_CPA_Archiving_Email_Domain</formula>
+        <name>CPA Archiving Email field Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <outboundMessages>
+        <fullName>B2C_PSAP_Address_1</fullName>
+        <apiVersion>31.0</apiVersion>
+        <endpointUrl>https://b2b-gw.lifeline.com/ws/simple/getPSAP</endpointUrl>
+        <fields>Address_Indicator_1__c</fields>
+        <fields>Address_status_1__c</fields>
+        <fields>Ambulance_1__c</fields>
+        <fields>Central_Disptach_1__c</fields>
+        <fields>City_1__c</fields>
+        <fields>Complex_Facility_Name_1__c</fields>
+        <fields>Country_1__c</fields>
+        <fields>County_1__c</fields>
+        <fields>Fire_1__c</fields>
+        <fields>Id</fields>
+        <fields>Police_1__c</fields>
+        <fields>Private_Ambulance_1__c</fields>
+        <fields>State_1__c</fields>
+        <fields>Street_1__c</fields>
+        <fields>Township_Borough_Municipality_1__c</fields>
+        <fields>Zip_1__c</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>integration.agent@philips.com</integrationUser>
+        <name>B2C PSAP Address 1</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>true</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>B2C_PSAP_Address_2</fullName>
+        <apiVersion>31.0</apiVersion>
+        <endpointUrl>https://b2b-gw.lifeline.com/ws/simple/getPSAP</endpointUrl>
+        <fields>Address_status_2__c</fields>
+        <fields>Ambulance_2__c</fields>
+        <fields>Central_Disptach_2__c</fields>
+        <fields>City_2__c</fields>
+        <fields>Complex_Facility_Name_2__c</fields>
+        <fields>Country_2__c</fields>
+        <fields>County_2__c</fields>
+        <fields>Fire_2__c</fields>
+        <fields>Id</fields>
+        <fields>Police_2__c</fields>
+        <fields>Private_Ambulance_2__c</fields>
+        <fields>State_2__c</fields>
+        <fields>Street_2__c</fields>
+        <fields>Township_Borough_Municipality_2__c</fields>
+        <fields>Zip_2__c</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>integration.agent@philips.com</integrationUser>
+        <name>B2C PSAP Address 2</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>true</useDeadLetterQueue>
+    </outboundMessages>
+    <outboundMessages>
+        <fullName>B2C_SalesforceMSODB_ServiceContract</fullName>
+        <apiVersion>32.0</apiVersion>
+        <endpointUrl>https://b2b-gw.lifeline.com/ws/simple/executeSFDC_MSODB_ServiceContract</endpointUrl>
+        <fields>AccountId</fields>
+        <fields>ActivationDate</fields>
+        <fields>Additional_Phone_1__c</fields>
+        <fields>Additional_Phone_2__c</fields>
+        <fields>Additional_Phone_Extension_1__c</fields>
+        <fields>Additional_Phone_Extension_2__c</fields>
+        <fields>Additional_Service_Offerings__c</fields>
+        <fields>Additional_phone_status_1__c</fields>
+        <fields>Additional_phone_status_2__c</fields>
+        <fields>Address_Indicator_1__c</fields>
+        <fields>Address_Indicator_2__c</fields>
+        <fields>Address_status_1__c</fields>
+        <fields>Address_status_2__c</fields>
+        <fields>Ambulance_1__c</fields>
+        <fields>Ambulance_2__c</fields>
+        <fields>ApprovalStatus</fields>
+        <fields>Auxillary_Status__c</fields>
+        <fields>BillingCity</fields>
+        <fields>BillingCountry</fields>
+        <fields>BillingCountryCode</fields>
+        <fields>BillingLatitude</fields>
+        <fields>BillingLongitude</fields>
+        <fields>BillingPostalCode</fields>
+        <fields>BillingState</fields>
+        <fields>BillingStateCode</fields>
+        <fields>BillingStreet</fields>
+        <fields>Cellular_Phone_1__c</fields>
+        <fields>Cellular_Phone_2__c</fields>
+        <fields>Cellular_Phone_status_1__c</fields>
+        <fields>Cellular_Phone_status_2__c</fields>
+        <fields>Central_Disptach_1__c</fields>
+        <fields>Central_Disptach_2__c</fields>
+        <fields>City_1__c</fields>
+        <fields>City_2__c</fields>
+        <fields>Complex_Facility_Name_1__c</fields>
+        <fields>Complex_Facility_Name_2__c</fields>
+        <fields>Consumer_Time_1__c</fields>
+        <fields>Consumer_Time_2__c</fields>
+        <fields>Consumer_Time_Zone_1__c</fields>
+        <fields>Consumer_Time_Zone_2__c</fields>
+        <fields>ContactId</fields>
+        <fields>ContractNumber</fields>
+        <fields>Country_1__c</fields>
+        <fields>Country_2__c</fields>
+        <fields>County_1__c</fields>
+        <fields>County_2__c</fields>
+        <fields>CreatedById</fields>
+        <fields>CreatedDate</fields>
+        <fields>Description</fields>
+        <fields>Directions_to_Home_1__c</fields>
+        <fields>Directions_to_Home_2__c</fields>
+        <fields>Disenrollment_Reason__c</fields>
+        <fields>EndDate</fields>
+        <fields>External_System_ID__c</fields>
+        <fields>Fire_1__c</fields>
+        <fields>Fire_2__c</fields>
+        <fields>Hidden_Key_Location_1_Encrypted__c</fields>
+        <fields>Hidden_Key_Location_2_Encrypted__c</fields>
+        <fields>Home_Phone_1__c</fields>
+        <fields>Home_Phone_2__c</fields>
+        <fields>Home_Phone_Extension_1__c</fields>
+        <fields>Home_Phone_Extension_2__c</fields>
+        <fields>Home_Phone_status_1__c</fields>
+        <fields>Home_Phone_status_2__c</fields>
+        <fields>Household_Warnings_1_Encrypted__c</fields>
+        <fields>Household_Warnings_2_Encrypted__c</fields>
+        <fields>Id</fields>
+        <fields>Installation_Date__c</fields>
+        <fields>IsDeleted</fields>
+        <fields>LastModifiedById</fields>
+        <fields>LastModifiedDate</fields>
+        <fields>Legacy_Id__c</fields>
+        <fields>Name</fields>
+        <fields>ObjectName__c</fields>
+        <fields>Observe_Day_Light_Savings_1__c</fields>
+        <fields>Observe_Day_Light_Savings_2__c</fields>
+        <fields>Onyx_External_ID__c</fields>
+        <fields>Phone_Type_1__c</fields>
+        <fields>Phone_Type_2__c</fields>
+        <fields>Police_1__c</fields>
+        <fields>Police_2__c</fields>
+        <fields>Primary_Service_Contract__c</fields>
+        <fields>Private_Ambulance_1__c</fields>
+        <fields>Private_Ambulance_2__c</fields>
+        <fields>Program_Code__c</fields>
+        <fields>Program__c</fields>
+        <fields>RecordTypeId</fields>
+        <fields>Service_Plan__c</fields>
+        <fields>Service_Status__c</fields>
+        <fields>ShippingCity</fields>
+        <fields>ShippingCountry</fields>
+        <fields>ShippingCountryCode</fields>
+        <fields>ShippingHandling</fields>
+        <fields>ShippingLatitude</fields>
+        <fields>ShippingLongitude</fields>
+        <fields>ShippingPostalCode</fields>
+        <fields>ShippingState</fields>
+        <fields>ShippingStateCode</fields>
+        <fields>ShippingStreet</fields>
+        <fields>Special_Instructions_1__c</fields>
+        <fields>Special_Instructions_2__c</fields>
+        <fields>StartDate</fields>
+        <fields>State_1__c</fields>
+        <fields>State_2__c</fields>
+        <fields>Status</fields>
+        <fields>Street_1__c</fields>
+        <fields>Street_2__c</fields>
+        <fields>Township_Borough_Municipality_1__c</fields>
+        <fields>Township_Borough_Municipality_2__c</fields>
+        <fields>Zip_1__c</fields>
+        <fields>Zip_2__c</fields>
+        <includeSessionId>false</includeSessionId>
+        <integrationUser>integration.agent@philips.com</integrationUser>
+        <name>B2C SalesforceMSODB_ServiceContract</name>
+        <protected>false</protected>
+        <useDeadLetterQueue>true</useDeadLetterQueue>
+    </outboundMessages>
+    <rules>
+        <fullName>ACG_UncheckServiceContractPayerField</fullName>
+        <actions>
+            <name>ACG_PayerCheckboxFieldUpdate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>ServiceContract.Payer_and_Payer_Type_Checked__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C CPA Archiving Email</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>ServiceContract.CPA_Archiving_Email__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>US231594 : To send CPA form as email attachment for Archiving</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <offsetFromField>ServiceContract.Installation_Date__c</offsetFromField>
+            <timeLength>10</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C CPA Fax Email</fullName>
+        <active>false</active>
+        <description>US231594 : To send CPA form as email attachment for fax</description>
+        <formula>AND( ISCHANGED( CPA_Fax_Email_Counter__c ) ,  NOT( ISBLANK( CPA_Fax_Email__c )))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C PSAP Service Address 1</fullName>
+        <actions>
+            <name>B2C_PSAP_Address_1</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <formula>(    if(isnew()&amp;&amp; CreatedBy.Profile.Name !=&apos;Integration Agent&apos; &amp;&amp; CreatedBy.Profile.Name !=&apos;Integration Agent 2&apos;,(!ISBLANK(City_1__c) &amp;&amp; !ISBLANK(Zip_1__c) &amp;&amp; !ISPICKVAL(Country_1__c, &apos;&apos;)), false) ) || (    if(ischanged(City_1__c),!ISBLANK(City_1__c),false)    ||    if(ischanged(Zip_1__c),!ISBLANK(Zip_1__c),false)    ||    if(ischanged(Country_1__c),!ISPICKVAL(Country_1__c, &apos;&apos;),false) )&amp;&amp; ISPICKVAL( Service_Contract_Type__c , &apos;Medical Alert Service&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C PSAP Service Address 2</fullName>
+        <actions>
+            <name>B2C_PSAP_Address_2</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <formula>( if(isnew()&amp;&amp; CreatedBy.Profile.Name !=&apos;Integration Agent&apos; &amp;&amp; CreatedBy.Profile.Name !=&apos;Integration Agent 2&apos;,(!ISBLANK( City_2__c ) &amp;&amp; !ISBLANK( Zip_2__c ) &amp;&amp; !ISPICKVAL( Country_2__c , &apos;&apos;)), false) ) || ( if(ischanged(City_2__c ),!ISBLANK(City_2__c ),false) || if(ischanged(Zip_2__c ),!ISBLANK(Zip_2__c ),false) || if(ischanged(Country_2__c ),!ISPICKVAL(Country_2__c , &apos;&apos;),false) )&amp;&amp; ISPICKVAL( Service_Contract_Type__c , &apos;Medical Alert Service&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Populate consumer timezone 1</fullName>
+        <actions>
+            <name>B2C_Update_Consumer_Time_Zone_1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C_R5_US135135: This rule will populate timezone to consumer time zone 1 based on active status.</description>
+        <formula>AND(ISPICKVAL(Address_status_1__c, &apos;Active&apos;), NOT(ISPICKVAL(Country_1__c, &apos;None&apos;)),  (Timezone__c  &lt;&gt;  Consumer_Time_Zone_1_Obsolete__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Populate consumer timezone 2</fullName>
+        <actions>
+            <name>B2C_Update_Consumer_Time_Zone_2</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C_R5_US135135: This rule will populate timezone to consumer time zone 2 based on active status.</description>
+        <formula>AND(ISPICKVAL(Address_status_2__c, &apos;Active&apos;),  NOT(ISPICKVAL(Country_2__c, &apos;None&apos;)), (Timezone__c &lt;&gt; Consumer_Time_Zone_2__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Send Email Notification For Subscription Info Updates English</fullName>
+        <active>false</active>
+        <description>B2C: R2 : US55801 : This workflow will send an email notification to customer to update scbscription information after every six months from installation date.</description>
+        <formula>AND (ISPICKVAL( Service_Status__c , &apos;Active&apos;), ISPICKVAL( Account.Language__c , &apos;English&apos;) , Email_Sent_Flag__c = false,  RecordType.DeveloperName = &apos;Medical_Alert_Service&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_Send_Eail_Alert_English</name>
+                <type>Alert</type>
+            </actions>
+            <actions>
+                <name>B2C_Update_Email_Notification_Date</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>B2C_Update_Email_Sent_Flag_True</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>Outbound_Email_Reminder_to_Update_Information</name>
+                <type>Task</type>
+            </actions>
+            <offsetFromField>ServiceContract.Email_Notification_Date__c</offsetFromField>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C Send Email Notification For Subscription Info Updates English Recurring</fullName>
+        <active>false</active>
+        <description>B2C: R2 : US55801 : This workflow will send an email notification to customer to update scbscription information after every six months from installation date.</description>
+        <formula>AND (ISPICKVAL( Service_Status__c , &apos;Active&apos;), ISPICKVAL( Account.Language__c , &apos;English&apos;) , Email_Sent_Flag__c = true, RecordType.DeveloperName = &apos;Medical_Alert_Service&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_Update_Email_Sent_Flag_False</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>B2C_Update_Task_Due_Date_Recurring</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <offsetFromField>ServiceContract.Email_Notification_Date__c</offsetFromField>
+            <timeLength>-1</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C Send Email Notification For Subscription Info Updates Spanish</fullName>
+        <active>false</active>
+        <description>B2C: R2 : US55801 : This workflow will send an email notification to customer to update scbscription information after every six months from installation date.</description>
+        <formula>AND (ISPICKVAL( Service_Status__c , &apos;Active&apos;), ISPICKVAL( Account.Language__c , &apos;Spanish&apos;) , Email_Sent_Flag__c = false,RecordType.DeveloperName = &apos;Medical_Alert_Service&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_Send_Email_Alert_Spanish</name>
+                <type>Alert</type>
+            </actions>
+            <actions>
+                <name>B2C_Update_Email_Notification_Date</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>B2C_Update_Email_Sent_Flag_True</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>Outbound_Email_Reminder_to_Update_Information</name>
+                <type>Task</type>
+            </actions>
+            <offsetFromField>ServiceContract.Email_Notification_Date__c</offsetFromField>
+            <timeLength>0</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C Send Email Notification For Subscription Info Updates Spanish Recurring</fullName>
+        <active>false</active>
+        <description>B2C: R2 : US55801 : This workflow will send an email notification to customer to update scbscription information after every six months from installation date.</description>
+        <formula>AND (ISPICKVAL( Service_Status__c , &apos;Active&apos;), ISPICKVAL( Account.Language__c , &apos;Spanish&apos;) , Email_Sent_Flag__c = true, RecordType.DeveloperName = &apos;Medical_Alert_Service&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_Update_Email_Sent_Flag_False</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <actions>
+                <name>B2C_Update_Task_Due_Date_Recurring</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <offsetFromField>ServiceContract.Email_Notification_Date__c</offsetFromField>
+            <timeLength>-1</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C Service Status From New2DeActive</fullName>
+        <actions>
+            <name>B2C_Service_Status_From_New2DeActive</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>US101579 : Pre-activation cancellation report , This workflow is written to track the Service Agrrement whose Service Status changed from New to DeActive.</description>
+        <formula>AND( ISPICKVAL(PRIORVALUE( Service_Status__c ),&quot;New&quot;),   ISPICKVAL(Service_Status__c , &quot;Deactive&quot;))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Set Primary Subscriber</fullName>
+        <actions>
+            <name>B2C_Update_Primary_Subscriber</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C:R2: If a Multisub role is added under service contract this workflow rule will set the subscriber on the service contract.</description>
+        <formula>Service_Contract_Rollup__c &gt; 0 &amp;&amp;  !ISPICKVAL( Service_Status__c , &apos;Deactive&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update CPA Archiving Email field</fullName>
+        <actions>
+            <name>CPA_Archiving_Email_field_Update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>ServiceContract.AccountId</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>US231594 : Update archiving email field</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Contract Name</fullName>
+        <actions>
+            <name>B2C_Set_Contract_Name</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C:R2: This WF will update the Contract Name based on the Record Type</description>
+        <formula>NOT( ISBLANK( Text( Service_Contract_Type__c ) ) ) &amp;&amp; (($Profile.Name = &apos;HC Consumer Experience Manager&apos;) || ($Profile.Name = &apos;HC Operations Manager&apos;) || ($Profile.Name = &apos;HC Support Agent&apos;) || ($Profile.Name = &apos;System Administrator&apos;))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Update Email Notification Date</fullName>
+        <actions>
+            <name>B2C_Set_Email_Notification_Flag</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_Update_Email_Alert_Task_Due_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_Update_Email_Notification_Date_Once</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_Update_Service_Account_Email</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C: R2: US55801 : This workflow will update Email Notification date to 6 months from installation date.</description>
+        <formula>OR( ISCHANGED( Installation_Date__c ), AND ( Email_Notification_Flag__c = false,(OR ( NOT( ISNULL( Installation_Date__c )),  ISCHANGED(Installation_Date__c))),ISNULL( Email_Notification_Date__c ) ))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_MSODB_SCRule</fullName>
+        <actions>
+            <name>B2C_SalesforceMSODB_ServiceContract</name>
+            <type>OutboundMessage</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>ServiceContract.Service_Contract_Type__c</field>
+            <operation>equals</operation>
+            <value>Medical Alert Service</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_Update_End_Date</fullName>
+        <actions>
+            <name>B2C_Update_End_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>ServiceContract.Service_Status__c</field>
+            <operation>equals</operation>
+            <value>Deactive</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>ServiceContract.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Medical Alert Service</value>
+        </criteriaItems>
+        <description>When service contract becomes deactive this workflow will update the end date.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <tasks>
+        <fullName>Outbound_Email_Reminder_to_Update_Information</fullName>
+        <assignedTo>reddy.surya@philips.com</assignedTo>
+        <assignedToType>user</assignedToType>
+        <dueDateOffset>0</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <offsetFromField>ServiceContract.Email_Alert_Task_Due_Date__c</offsetFromField>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Completed</status>
+        <subject>Outbound Email – Reminder to Update Information</subject>
+    </tasks>
+</Workflow>

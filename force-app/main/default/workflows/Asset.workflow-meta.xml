@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>B2C_ActivationDate</fullName>
+        <field>Activation_Date__c</field>
+        <formula>TODAY()</formula>
+        <name>B2C_ActivationDate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Implement_Medical_for_HM_Products</fullName>
+        <description>B2C R2: US109178</description>
+        <field>Medical_Device__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C Implement Medical for HM Products</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Implement_Warranty_End_Date</fullName>
+        <description>B2C R2: US109178</description>
+        <field>Warranty_End_Date__c</field>
+        <formula>Activation_Date__c  + 365</formula>
+        <name>B2C Implement Warranty End Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Implement_Warrenty_for_HM_Products</fullName>
+        <description>B2C R2: US109178</description>
+        <field>Warranty__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C Implement Warrenty for HM Products</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_UpdateInstalldate</fullName>
+        <field>InstallDate</field>
+        <formula>TODAY()</formula>
+        <name>B2C_UpdateInstalldate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Uncheck_Retry_Flag</fullName>
+        <field>Set_SFMC_Prod_Reg_Retry__c</field>
+        <literalValue>0</literalValue>
+        <name>Uncheck Retry Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>B2C Implement Medical Device for HM Products</fullName>
+        <actions>
+            <name>B2C_Implement_Medical_for_HM_Products</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Product2.Medical_Device__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <description>B2C R2: US109178</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Implement Warranty for HM Products</fullName>
+        <actions>
+            <name>B2C_Implement_Warranty_End_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_Implement_Warrenty_for_HM_Products</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Product2.Warranty_Check__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Asset.Activation_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Asset.Status</field>
+            <operation>equals</operation>
+            <value>Active</value>
+        </criteriaItems>
+        <description>B2C R2: US109178</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PopulateActivation_Date</fullName>
+        <actions>
+            <name>B2C_ActivationDate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset.Status</field>
+            <operation>equals</operation>
+            <value>Active</value>
+        </criteriaItems>
+        <description>This rule will populate activation date when asset status becomes active.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>SFMC_RetryProdReg</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset.Set_SFMC_Prod_Reg_Retry__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>Uncheck_Retry_Flag</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <offsetFromField>Asset.CreatedDate</offsetFromField>
+            <timeLength>1</timeLength>
+            <workflowTimeTriggerUnit>Hours</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+</Workflow>

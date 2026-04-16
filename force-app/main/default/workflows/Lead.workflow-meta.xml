@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>SRC_Barry_Group_Enable_Date</fullName>
+        <description>SRC_Barry_Group_Enable_Date</description>
+        <field>SRC_Barry_Group_Enable_Date__c</field>
+        <formula>NOW()</formula>
+        <name>SRC_Barry_Group_Enable_Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SRC_Is_a_Dup</fullName>
+        <description>916640 - Build a workaround to allow duplicate leads creation through Web-To-Lead</description>
+        <field>SRC_Is_a_Dup__c</field>
+        <name>SRC_Is_a_Dup</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>SRC_Auto-task creation on changing Lead Stage</fullName>
+        <actions>
+            <name>New_task1_has_been_assigned_to_you</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>New_task2_has_been_assigned_to_you</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>New_task3_has_been_assigned_to_you</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>New_task4_has_been_assigned_to_you</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>New_task5_has_been_assigned_to_you</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>New_task7_has_been_assigned_to_you</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>New_task8_has_been_assigned_to_you</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>New_task_has_been_assigned_to_you</name>
+            <type>Task</type>
+        </actions>
+        <active>false</active>
+        <formula>OR( 	AND( 		AND( 			NOT(ISPICKVAL(PRIORVALUE(Status), &apos;Qualified&apos;)),  			ISPICKVAL(Status , &apos;Qualified&apos;) 		),  		NOT( 			OR( 				ISPICKVAL(PRIORVALUE(Status) , &apos;Disqualified&apos;),  				ISPICKVAL(PRIORVALUE(Status), &apos;Ordered&apos;),  				ISPICKVAL(PRIORVALUE(Status), &apos;In Progress&apos;) 			) 		) 	), 	AND( 		AND( 			OR( 				AND( 				NOT(ISPICKVAL(PRIORVALUE(Status), &apos;In Progress&apos;)), 				ISPICKVAL(Status , &apos;In Progress&apos;) 				), 				AND( 				ISPICKVAL(Status, &apos;In Progress&apos;), 				ISPICKVAL(LeadSource, &apos;Inbound Call&apos;), 				ISNEW() 				)		 			) 		), 		NOT( 			OR( 				ISPICKVAL(PRIORVALUE(Status) , &apos;Disqualified&apos;), 				ISPICKVAL(PRIORVALUE(Status), &apos;Ordered&apos;),  				ISPICKVAL(PRIORVALUE(Status), &apos;Qualified&apos;) 			) 		) 	) )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SRC_Barry_Group_Enable_Date</fullName>
+        <actions>
+            <name>SRC_Barry_Group_Enable_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Lead.SRC_Adhoc_Literarure_Request__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.SRC_Opt_In_Mail__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.SRC_Barry_Group_Enable_Date__c</field>
+            <operation>equals</operation>
+        </criteriaItems>
+        <description>SRC_Barry_Group_Enable_Date</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>SRC_UMG_Web_to_Lead</fullName>
+        <actions>
+            <name>SRC_Is_a_Dup</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <criteriaItems>
+            <field>Lead.SRC_Is_a_Dup__c</field>
+            <operation>equals</operation>
+            <value>NO</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.Status</field>
+            <operation>equals</operation>
+            <value>New Lead</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.LeadSource</field>
+            <operation>equals</operation>
+            <value>UMG Lead,Web</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Lead.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>SRC Lead</value>
+        </criteriaItems>
+        <description>916640 - Build a workaround to allow duplicate leads creation through Web-To-Lead</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <tasks>
+        <fullName>New_task1_has_been_assigned_to_you</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>7</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New task has been assigned to you</subject>
+    </tasks>
+    <tasks>
+        <fullName>New_task2_has_been_assigned_to_you</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>15</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New task has been assigned to you</subject>
+    </tasks>
+    <tasks>
+        <fullName>New_task3_has_been_assigned_to_you</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>30</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New task has been assigned to you</subject>
+    </tasks>
+    <tasks>
+        <fullName>New_task4_has_been_assigned_to_you</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>45</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New task has been assigned to you</subject>
+    </tasks>
+    <tasks>
+        <fullName>New_task5_has_been_assigned_to_you</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>60</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New task has been assigned to you</subject>
+    </tasks>
+    <tasks>
+        <fullName>New_task7_has_been_assigned_to_you</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>90</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New task has been assigned to you</subject>
+    </tasks>
+    <tasks>
+        <fullName>New_task8_has_been_assigned_to_you</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>120</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New task has been assigned to you</subject>
+    </tasks>
+    <tasks>
+        <fullName>New_task_has_been_assigned_to_you</fullName>
+        <assignedToType>owner</assignedToType>
+        <dueDateOffset>1</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New task has been assigned to you</subject>
+    </tasks>
+</Workflow>

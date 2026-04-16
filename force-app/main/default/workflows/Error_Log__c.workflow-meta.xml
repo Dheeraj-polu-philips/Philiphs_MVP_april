@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Auto_Email_Notification</fullName>
+        <description>Auto Email Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>no-reply-consumercare@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/B2C_Error_Log_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>B2C_Error_Log_Notofication</fullName>
+        <ccEmails>883b3ba1.Philips.onmicrosoft.com@emea.teams.ms</ccEmails>
+        <description>B2C_Error_Log_Notofication</description>
+        <protected>false</protected>
+        <senderAddress>no-reply-consumercare@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/B2C_Error_Log_Notofication</template>
+    </alerts>
+    <alerts>
+        <fullName>SDL_Project_Error_Log_Notification</fullName>
+        <ccEmails>DL_SFKM_SDLErrorNotification@philips.com</ccEmails>
+        <description>SDL Project Error Log Notification</description>
+        <protected>false</protected>
+        <senderAddress>no-reply-consumercare@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/B2C_Error_Log_Notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>B2C_Short_Description_update</fullName>
+        <field>Short_Description__c</field>
+        <formula>&quot;UNABLE_TO_LOCK_ROW&quot;</formula>
+        <name>B2C Short Description update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>B2C Auto Email Notification For Error Logs</fullName>
+        <actions>
+            <name>Auto_Email_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <booleanFilter>(1 OR 2 OR 3 OR 4 OR 6) AND 5</booleanFilter>
+        <criteriaItems>
+            <field>Error_Log__c.External_System__c</field>
+            <operation>equals</operation>
+            <value>Device Master</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Error_Log__c.External_System__c</field>
+            <operation>equals</operation>
+            <value>SAP</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Error_Log__c.External_System__c</field>
+            <operation>equals</operation>
+            <value>PSAP</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Error_Log__c.External_System__c</field>
+            <operation>equals</operation>
+            <value>Event Publisher</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Error_Log__c.Error_Status__c</field>
+            <operation>notEqual</operation>
+            <value>Closed</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Error_Log__c.External_System__c</field>
+            <operation>equals</operation>
+            <value>MSODB</value>
+        </criteriaItems>
+        <description>R6.5_US202026: This workflow will send an email to the record owner</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Error Log Notification</fullName>
+        <actions>
+            <name>B2C_Error_Log_Notofication</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Error_Log__c.Direction__c</field>
+            <operation>equals</operation>
+            <value>Inbound</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Error_Log__c.Error_Status__c</field>
+            <operation>equals</operation>
+            <value>New</value>
+        </criteriaItems>
+        <description>B2C R4 US152969: This workflow is fired whenever an error log is created for Inbound cases.</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C Populate Short Description</fullName>
+        <actions>
+            <name>B2C_Short_Description_update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND( OR( ISNEW(), ISCHANGED( Error_Description__c )), CONTAINS(Error_Description__c , &quot;UNABLE_TO_LOCK_ROW&quot;))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_SDL Error Log Notification</fullName>
+        <actions>
+            <name>SDL_Project_Error_Log_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Error_Log__c.External_System__c</field>
+            <operation>equals</operation>
+            <value>SDL</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+</Workflow>

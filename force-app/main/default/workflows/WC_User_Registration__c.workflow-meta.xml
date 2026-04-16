@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>WC_User_Registration_Email_Verification</fullName>
+        <description>WC_User_Registration_Email_Verification</description>
+        <protected>false</protected>
+        <recipients>
+            <field>WC_Email_Address__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>service.noreply@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>WC_Community_Auto_Response/WC_UserRegistrationVerifyLink</template>
+    </alerts>
+    <alerts>
+        <fullName>WC_User_Registration_Rejection</fullName>
+        <description>WC_User_Registration_Rejection</description>
+        <protected>false</protected>
+        <recipients>
+            <field>WC_Email_Address__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>service.noreply@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>WCMS_Email_Template/WC_Registration_Rejection</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>WC_User_Reg_Approve_Update</fullName>
+        <field>WC_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>WC User Reg Approve Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>WC_User_Reg_Reject_Update</fullName>
+        <field>WC_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>WC User Reg Reject Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <tasks>
+        <fullName>New_User_Registration_Request_Pending_for_Approval</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>Please approve the new user registration request</description>
+        <dueDateOffset>7</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Low</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>New User Registration Request Pending for Approval</subject>
+    </tasks>
+</Workflow>

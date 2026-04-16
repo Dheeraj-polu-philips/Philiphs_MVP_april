@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateInteraction</fullName>
+        <field>Update_Interaction__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C_PTP_UpdateInteraction</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BV2__Interaction_Auto_Create_Case</fullName>
+        <description>Make Auto_Case_Create__c flag true.</description>
+        <field>BV2__Auto_Case_Create__c</field>
+        <literalValue>1</literalValue>
+        <name>Interaction: Auto Create Case</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>BV2__Interaction_Create_Case</fullName>
+        <field>BV2__Create_Case__c</field>
+        <literalValue>1</literalValue>
+        <name>Interaction: Create Case</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>B2C_PTP_UpdateInteraction</fullName>
+        <actions>
+            <name>B2C_PTP_UpdateInteraction</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <formula>AND(NOT(ISNULL(BV2__Author1__c)), NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c)  )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>BV2__BV_Case_Create</fullName>
+        <actions>
+            <name>BV2__Interaction_Auto_Create_Case</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>BV2__Interaction_Create_Case</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>Bazaarvoice workflow for Creating the Case.</description>
+        <formula>BV2__Bazaarvoice_Setting__r.BV2__Allow_Case_Creation__c == true &amp;&amp; BV2__Create_Case__c == false &amp;&amp; ( TEXT(BV2__Interaction_Type__c) == &apos;Question&apos; || (TEXT(BV2__Interaction_Type__c) == &apos;Review&apos;)) &amp;&amp;((NOW() - BV2__Time__c) &lt;= BV2__Bazaarvoice_Setting__r.BV2__Auto_Case_Creation_Period__c)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

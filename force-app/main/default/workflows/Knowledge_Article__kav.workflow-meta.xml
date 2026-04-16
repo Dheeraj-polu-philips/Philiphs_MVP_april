@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>KM_Article_Approval_Alert</fullName>
+        <description>KM Article Approval Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>AssignedById</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>KM_Response/Article_Approval</template>
+    </alerts>
+    <alerts>
+        <fullName>KM_Article_Rejection_Alert</fullName>
+        <description>KM Article Rejection Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>AssignedById</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>KM_Response/Article_Rejection</template>
+    </alerts>
+    <alerts>
+        <fullName>KM_Article_Submission_Alert</fullName>
+        <description>KM Article Submission Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Owner__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>KM_Response/Article_Submission</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Approval_Status_Approved</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Approval_Status-Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approval_Status_InReview</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>In Review</literalValue>
+        <name>Approval_Status-InReview</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approval_Status_Recalled</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Not Started</literalValue>
+        <name>Approval_Status-Recalled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approval_Status_Rejected</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Approval_Status-Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Check_UpdatedBySDL_Checkbox</fullName>
+        <field>Updated_by_SDL__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C_Check_UpdatedBySDL_Checkbox</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Copy_Article_Category_To_Summary</fullName>
+        <description>B2C_R6_US182928: This field update will article category to summary field.</description>
+        <field>Summary</field>
+        <formula>Text( Article_category__c )</formula>
+        <name>B2C Copy Article Category To Summary</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_Copy_Owner</fullName>
+        <field>Owner_Text__c</field>
+        <formula>Owner__r.FirstName + &apos; &apos; + Owner__r.LastName</formula>
+        <name>B2C_Copy_Owner</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approver</fullName>
+        <field>Approval_Approver__c</field>
+        <formula>$User.Id</formula>
+        <name>Update Approver</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Approver_null</fullName>
+        <field>Approval_Approver__c</field>
+        <name>Update Approver_null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Submitter</fullName>
+        <field>Approval_Submitter__c</field>
+        <formula>$User.Id</formula>
+        <name>Update Submitter</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Submitter_null</fullName>
+        <field>Approval_Submitter__c</field>
+        <name>Update Submitter_null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <knowledgePublishes>
+        <fullName>Final_Approval_Publish</fullName>
+        <action>Publish</action>
+        <label>Final Approval Publish</label>
+        <language>en_US</language>
+        <protected>false</protected>
+    </knowledgePublishes>
+    <rules>
+        <fullName>B2C_Check_UpdatedBySDL_Checkbox</fullName>
+        <actions>
+            <name>B2C_Check_UpdatedBySDL_Checkbox</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>Knowledge_Article__kav.IsMasterLanguage</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Knowledge_Article__kav.SDL_Status__c</field>
+            <operation>equals</operation>
+            <value>SDL In Translation</value>
+        </criteriaItems>
+        <description>B2C KM US194739: This workflow is used to update a field for SDL for a master article.</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_Copy Article Category To Summary</fullName>
+        <actions>
+            <name>B2C_Copy_Article_Category_To_Summary</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C R6: US102144, CHG0028283 - This workflow will fire whenever an article is saved to copy the value on Article category to summary field.</description>
+        <formula>OR(AND(  NOT(ISPICKVAL(Article_category__c, &apos;&apos; )),  OR(ISCHANGED(Article_category__c), ISNEW())),  OR(ISPICKVAL(Language, &apos;en_GB&apos; ),  AND(ISPICKVAL(Language, &apos;fr&apos; ),ISPICKVAL(Article_category__c, &apos;Instructions&apos; )),  AND(ISPICKVAL(Language, &apos;nl_NL&apos; ),ISPICKVAL(Article_category__c, &apos;Troubleshoot&apos; )))  )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_Copy_Owner_Lookup_Value</fullName>
+        <actions>
+            <name>B2C_Copy_Owner</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C_R6_US192067: This rule will copy owner lookup value to owner text field.</description>
+        <formula>Owner__c  &lt;&gt; Null</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

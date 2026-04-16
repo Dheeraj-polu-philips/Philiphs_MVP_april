@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Service_Complaint_Closed_Alert</fullName>
+        <description>Service Complaint Closed Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>service.noreply@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Service_complaint_Email/Service_complaint_closed_Email</template>
+    </alerts>
+    <alerts>
+        <fullName>Service_complaint_Creation_Alert</fullName>
+        <description>Service complaint Creation Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>WC_Assigned_To__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderAddress>service.noreply@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Service_complaint_Email/Assigned_to_email</template>
+    </alerts>
+</Workflow>

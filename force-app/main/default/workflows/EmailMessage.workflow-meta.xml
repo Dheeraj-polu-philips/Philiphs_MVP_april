@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>B2C_Update_Case_Status_to_In_Progress</fullName>
+        <description>B2C R1: US53850 :- Updated Case Status to In Progress.</description>
+        <field>Status</field>
+        <literalValue>In Progress</literalValue>
+        <name>B2C_Update Case Status to In Progress</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>ParentId</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Case_Origin_R_R</fullName>
+        <field>Origin</field>
+        <literalValue>Rating &amp; Review</literalValue>
+        <name>Case Origin R&amp;R</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>ParentId</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Case_domain</fullName>
+        <field>Case_Domain__c</field>
+        <literalValue>Dealer</literalValue>
+        <name>Case domain</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>ParentId</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Case_domain_R_R</fullName>
+        <field>Case_Domain__c</field>
+        <literalValue>CARE</literalValue>
+        <name>Case domain R&amp;R</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>ParentId</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Case_reason</fullName>
+        <field>Case_Reason__c</field>
+        <literalValue>Dealer question</literalValue>
+        <name>Case reason</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>ParentId</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Case_resolution</fullName>
+        <field>Case_Action_Resolution__c</field>
+        <literalValue>Info Provided</literalValue>
+        <name>Case resolution</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>ParentId</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Case_type</fullName>
+        <field>Case_Type__c</field>
+        <literalValue>Dealer</literalValue>
+        <name>Case type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>ParentId</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>emailReplied</fullName>
+        <field>PTP_Consumer_Replied__c</field>
+        <literalValue>1</literalValue>
+        <name>emailReplied</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>ParentId</targetObject>
+    </fieldUpdates>
+    <rules>
+        <fullName>B2C Contact Form R%26R</fullName>
+        <actions>
+            <name>Case_Origin_R_R</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Case_domain_R_R</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>EmailMessage.Incoming</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>EmailMessage.ToAddress</field>
+            <operation>equals</operation>
+            <value>service.feedback@philips.com</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C On Email Inbound Update Case status to In-Progress</fullName>
+        <actions>
+            <name>B2C_Update_Case_Status_to_In_Progress</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>B2C R1: US53850 :- This workflow update case status to In Progress when an inbound email is received.</description>
+        <formula>Incoming = true &amp;&amp;  IsPickVal(Parent.Status , &apos;Closed&apos;)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>DealerCase</fullName>
+        <actions>
+            <name>Case_domain</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Case_reason</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Case_resolution</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Case_type</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <booleanFilter>1 AND 2</booleanFilter>
+        <criteriaItems>
+            <field>EmailMessage.Incoming</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>EmailMessage.ToAddress</field>
+            <operation>equals</operation>
+            <value>dealer.beneluxuat@gmail.com</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>PTP_CaseEmailIndicator</fullName>
+        <actions>
+            <name>emailReplied</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>EmailMessage.Incoming</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Case.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Product Tester</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

@@ -1,0 +1,1017 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>B2C_PTP_Remainder_Email_To_Country_Admin_For_Test_End_Date_Alert</fullName>
+        <description>B2C_PTP_Remainder_Email_To_Country_Admin_For_Test_End_Date_Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderAddress>producttesterplatform@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>B2C_PTP_Email_Templates/B2C_PTP_Remainder_Email_To_Country_Admin_For_Test_Closure</template>
+    </alerts>
+    <alerts>
+        <fullName>B2C_PTP_Reminder_Email_for_Product_Test_closure</fullName>
+        <description>B2C_PTP_Reminder_Email_for_Product_Test_closure</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderAddress>producttesterplatform@philips.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>B2C_PTP_Email_Templates/B2C_PTP_Remainder_Email_To_Country_Admin_For_Test_Closure</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>B2C_PTP_PopulateCampaignID</fullName>
+        <field>Campaign_ID__c</field>
+        <formula>IF( RecordType.DeveloperName==&apos;Unknown_Products&apos;,&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_&apos;+SUBSTITUTE(Unknwon_PDLM_Product_CTN__c, &quot;/&quot;, &quot;_&quot; )+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_&apos;+SUBSTITUTE(Product__r.Name, &quot;/&quot;, &quot;_&quot;)+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))))</formula>
+        <name>B2C_PTP_PopulateCampaignID</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Product_Country_Unknown</fullName>
+        <description>User Story #: US210653
+Description: Product Test Overview</description>
+        <field>Product_Country__c</field>
+        <formula>TEXT( $User.CountryCode )</formula>
+        <name>B2C_PTP Product Country Unknown</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct2Category</fullName>
+        <field>Product_Category_1__c</field>
+        <formula>Product2__r.Category__c</formula>
+        <name>B2C_PTP_UpdateProduct2Category</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct2Description</fullName>
+        <field>Product_Description_1__c</field>
+        <formula>Product2__r.Description</formula>
+        <name>B2C_PTP_UpdateProduct2Description</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct2DetailPageLink</fullName>
+        <field>Product_Detail_Page_1__c</field>
+        <formula>Product2__r.WebPDP__c</formula>
+        <name>B2C_PTP_UpdateProduct2DetailPageLink</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct2ImageURL</fullName>
+        <field>Product_Image_URL_1__c</field>
+        <formula>Product2__r.Image__c</formula>
+        <name>B2C_PTP_UpdateProduct2ImageURL</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct2Manual</fullName>
+        <field>Product_Manual_1__c</field>
+        <formula>Product2__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProduct2Manual</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct2ManualForTemplate</fullName>
+        <field>Product_Manual_URL_1__c</field>
+        <formula>Product2__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProduct2ManualForTemplate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct2Name</fullName>
+        <field>Product_Name_1__c</field>
+        <formula>Product2__r.ProductCode</formula>
+        <name>B2C_PTP_UpdateProduct2Name</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct3Category</fullName>
+        <field>Product_Category_2__c</field>
+        <formula>Product3__r.Category__c</formula>
+        <name>B2C_PTP_UpdateProduct3Category</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct3Description</fullName>
+        <field>Product_Description_2__c</field>
+        <formula>Product3__r.Description</formula>
+        <name>B2C_PTP_UpdateProduct3Description</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct3DetailPageLink</fullName>
+        <field>Product_Detail_Page_2__c</field>
+        <formula>Product3__r.WebPDP__c</formula>
+        <name>B2C_PTP_UpdateProduct3DetailPageLink</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct3ImageURL</fullName>
+        <field>Product_Image_URL_2__c</field>
+        <formula>Product3__r.Image__c</formula>
+        <name>B2C_PTP_UpdateProduct3ImageURL</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct3Manual</fullName>
+        <field>Product_Manual_2__c</field>
+        <formula>Product3__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProduct3Manual</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct3ManualForTemplates</fullName>
+        <field>Product_Manual_URL_2__c</field>
+        <formula>Product3__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProduct3ManualForTemplates</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct3Name</fullName>
+        <field>Product_Name_2__c</field>
+        <formula>Product3__r.ProductCode</formula>
+        <name>B2C_PTP_UpdateProduct3Name</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct4Category</fullName>
+        <field>Product_Category_3__c</field>
+        <formula>Product4__r.Category__c</formula>
+        <name>B2C_PTP_UpdateProduct4Category</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct4Description</fullName>
+        <field>Product_Description_3__c</field>
+        <formula>Product4__r.Description</formula>
+        <name>B2C_PTP_UpdateProduct4Description</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct4DetailPageLink</fullName>
+        <field>Product_Detail_Page_3__c</field>
+        <formula>Product4__r.WebPDP__c</formula>
+        <name>B2C_PTP_UpdateProduct4DetailPageLink</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct4ImageURL</fullName>
+        <field>Product_Image_URL_3__c</field>
+        <formula>Product4__r.Image__c</formula>
+        <name>B2C_PTP_UpdateProduct4ImageURL</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct4Manual</fullName>
+        <field>Product_Manual_3__c</field>
+        <formula>Product4__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProduct4Manual</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct4ManualForTemplate</fullName>
+        <field>Product_Manual_URL_3__c</field>
+        <formula>Product4__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProduct4ManualForTemplate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct4Name</fullName>
+        <field>Product_Name_3__c</field>
+        <formula>Product4__r.ProductCode</formula>
+        <name>B2C_PTP_UpdateProduct4Name</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct5Category</fullName>
+        <field>Product_Category_4__c</field>
+        <formula>Product5__r.Category__c</formula>
+        <name>B2C_PTP_UpdateProduct5Category</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct5Description</fullName>
+        <field>Product_Description_4__c</field>
+        <formula>Product5__r.Description</formula>
+        <name>B2C_PTP_UpdateProduct5Description</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct5DetailPageLink</fullName>
+        <field>Product_Detail_Page_4__c</field>
+        <formula>Product5__r.WebPDP__c</formula>
+        <name>B2C_PTP_UpdateProduct5DetailPageLink</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct5ImageURL</fullName>
+        <field>Product_Image_URL_4__c</field>
+        <formula>Product5__r.Image__c</formula>
+        <name>B2C_PTP_UpdateProduct5ImageURL</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct5Manual</fullName>
+        <field>Product_Manual_4__c</field>
+        <formula>Product5__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProduct5Manual</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct5ManualForTemplate</fullName>
+        <field>Product_Manual_URL_4__c</field>
+        <formula>Product5__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProduct5ManualForTemplate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProduct5Name</fullName>
+        <field>Product_Name_4__c</field>
+        <formula>Product5__r.ProductCode</formula>
+        <name>B2C_PTP_UpdateProduct5Name</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProductCategory</fullName>
+        <description>This field will update the Product Category on product test Object</description>
+        <field>Product_Category__c</field>
+        <formula>Product__r.Category__c</formula>
+        <name>B2C_PTP_UpdateProductCategory</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProductDescription</fullName>
+        <description>This field will update the Product Descriptionon product test Object</description>
+        <field>Product_Description__c</field>
+        <formula>Product__r.Description</formula>
+        <name>B2C_PTP_UpdateProductDescription</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProductDetailPageLink</fullName>
+        <field>Product_Detail_Page__c</field>
+        <formula>Product__r.WebPDP__c</formula>
+        <name>B2C_PTP_UpdateProductDetailPageLink</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProductImageURL</fullName>
+        <description>This field will update the Product Image URL on product test Object</description>
+        <field>Product_Imge_URL__c</field>
+        <formula>Product__r.Image__c</formula>
+        <name>B2C_PTP_UpdateProductImageURL</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProductManual</fullName>
+        <description>This field will update the Product Manual on product test Object</description>
+        <field>Product_Manual__c</field>
+        <formula>Product__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProductManual</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProductManualForTemplates</fullName>
+        <description>This field will update the Product Manual on product test Object</description>
+        <field>Product_Manual_URL__c</field>
+        <formula>Product__r.Manual__c</formula>
+        <name>B2C_PTP_UpdateProductManualForTemplates</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateProductName</fullName>
+        <description>This field will update the Product Name on product test Object</description>
+        <field>Product_Name__c</field>
+        <formula>Product__r.ProductCode</formula>
+        <name>B2C_PTP_UpdateProductName</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_UpdateStatus</fullName>
+        <description>Update Product Test status to &apos;Enlistment closed&apos;, when Maximum number of enlistments met 
+US230541 : Test Enlistment Screener</description>
+        <field>Status__c</field>
+        <literalValue>Enlistment Closed</literalValue>
+        <name>B2C_PTP_UpdateStatus</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Update_Attachment_ID_To_Null</fullName>
+        <description>Update Attachment ID To Null if recordtype is changed from known to unknown</description>
+        <field>AttachmentID__c</field>
+        <name>B2C_PTP_Update Attachment ID To Null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Update_Email_Sent_Remainder</fullName>
+        <field>EmailSentRemainder__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C_PTP_Update_Email_Sent_Remainder</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Update_Email_Sent_Remainder_Date</fullName>
+        <field>EmailSentRemainderTestEndDate__c</field>
+        <literalValue>1</literalValue>
+        <name>B2C_PTP_Update_Email_Sent_Remainder_Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Update_ProductManual_To_Null</fullName>
+        <field>Product_Manual__c</field>
+        <name>B2C_PTP_Update ProductManual To Null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Update_ProductManual_URL_To_Null</fullName>
+        <field>Product_Manual_URL__c</field>
+        <name>B2C_PTP_Update ProductManual URL To Null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Update_Product_URL_To_Null</fullName>
+        <description>Update Product URL To Null if recordtype is changed from known to unknown</description>
+        <field>Product_Imge_URL__c</field>
+        <name>B2C_PTP_Update Product URL To Null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Update_Test_Status</fullName>
+        <field>Status__c</field>
+        <literalValue>Closed - Published</literalValue>
+        <name>B2C_PTP_Update_Test_Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>B2C_PTP_Updates_Test_End_Date_Status</fullName>
+        <description>Update status to Closed-Published</description>
+        <field>Status__c</field>
+        <literalValue>Closed - Published</literalValue>
+        <name>B2C_PTP_Update_Test_End_Date_Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Capture_Closed_Date</fullName>
+        <field>Product_Test_Closed_Date__c</field>
+        <formula>LastModifiedDate</formula>
+        <name>Capture Closed Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>PTP_Set_First_Capture_Close_Date_to_True</fullName>
+        <field>First_Closure_Date_Captured__c</field>
+        <literalValue>1</literalValue>
+        <name>PTP Set First Capture Close Date to True</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Populate_Product_1_Campaign</fullName>
+        <field>Campaign_ID_1__c</field>
+        <formula>IF(AND(RecordType.DeveloperName==&apos;Unknown_Products&apos;, Unknwon_PDLM_Product_CTN_1__c &lt;&gt; null),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_1&apos;+&apos;_&apos;+SUBSTITUTE(Unknwon_PDLM_Product_CTN_1__c, &quot;/&quot;, &quot;_&quot; )+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+If(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product2__c &lt;&gt; null),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_&apos;+SUBSTITUTE(Product2__r.Name, &quot;/&quot;, &quot;_&quot;)+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+null))</formula>
+        <name>Populate Product 1 Campaign</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Populate_Product_2_Campaign_Id</fullName>
+        <field>Campaign_ID_2__c</field>
+        <formula>IF(AND(RecordType.DeveloperName==&apos;Unknown_Products&apos;,Unknwon_PDLM_Product_CTN_2__c &lt;&gt; null),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_2&apos;+&apos;_&apos;+SUBSTITUTE(Unknwon_PDLM_Product_CTN_2__c, &quot;/&quot;, &quot;_&quot; )+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+If(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;,Product3__r.Name &lt;&gt; null),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_&apos;+SUBSTITUTE(Product3__r.Name, &quot;/&quot;, &quot;_&quot;)+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+null))</formula>
+        <name>Populate Product 2 Campaign Id</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Populate_Product_3_Campaign_Id</fullName>
+        <field>Campaign_ID_3__c</field>
+        <formula>IF(AND(RecordType.DeveloperName==&apos;Unknown_Products&apos;, Unknwon_PDLM_Product_CTN_3__c &lt;&gt; null),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_3&apos;+&apos;_&apos;+SUBSTITUTE(Unknwon_PDLM_Product_CTN_3__c, &quot;/&quot;, &quot;_&quot; )+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+If(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;,Product4__r.Name &lt;&gt; null),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_&apos;+SUBSTITUTE(Product4__r.Name, &quot;/&quot;, &quot;_&quot;)+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+null))</formula>
+        <name>Populate Product 3 Campaign Id</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Populate_Product_4_Campaign_ID</fullName>
+        <field>Campaign_ID_4__c</field>
+        <formula>IF(AND(RecordType.DeveloperName==&apos;Unknown_Products&apos;, Unknwon_PDLM_Product_CTN_4__c &lt;&gt; null),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_4&apos;+&apos;_&apos;+SUBSTITUTE(Unknwon_PDLM_Product_CTN_4__c, &quot;/&quot;, &quot;_&quot; )+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+If(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product5__r.Name &lt;&gt; null),
+&apos;PTP_&apos;+&apos;PT&apos;+Product_Test_Number__c+&apos;_&apos;+SUBSTITUTE(Product5__r.Name, &quot;/&quot;, &quot;_&quot;)+&apos;_&apos;+TEXT(DATEVALUE(LEFT(TEXT(CreatedDate), 10))),
+null))</formula>
+        <name>Populate Product 4 Campaign ID</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Review_URL_1</fullName>
+        <field>Product_Review_links_for_retailers_1__c</field>
+        <formula>IF( AND(Product_Name_1__c &lt;&gt; null, No_Philips_Review__c = false), Preview_Link_1__c, null)</formula>
+        <name>Review URL 1</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Review_URL_2</fullName>
+        <field>Product_Review_links_for_retailers_2__c</field>
+        <formula>IF( AND(Product_Name_2__c &lt;&gt;  null, No_Philips_Review__c  = false), Preview_Link_2__c, null)</formula>
+        <name>Review URL 2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Review_URL_3</fullName>
+        <field>Product_Review_links_for_retailers_3__c</field>
+        <formula>IF( AND(Product_Name_3__c &lt;&gt; null, No_Philips_Review__c = false), Preview_Link_3__c, null)</formula>
+        <name>Review URL 3</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Review_URL_4</fullName>
+        <field>Product_Review_links_for_retailers_4__c</field>
+        <formula>IF( AND(Product_Name_4__c &lt;&gt; null, No_Philips_Review__c = false), Preview_Link_4__c, null)</formula>
+        <name>Review URL 4</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Product_Country_Field_Value</fullName>
+        <description>User Story #: US210653
+Description: Product Test Overview</description>
+        <field>Product_Country__c</field>
+        <formula>Product__r.Product_Country__c</formula>
+        <name>Set Product Country Field Value</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>B2C_PTP%3A Set Product Country Value</fullName>
+        <actions>
+            <name>Set_Product_Country_Field_Value</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <booleanFilter>1 OR  2</booleanFilter>
+        <criteriaItems>
+            <field>Product_Test__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Known Products</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Product_Test__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Campaign Product</value>
+        </criteriaItems>
+        <description>User Story #: US210653
+Description: Product Test Overview</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP%3A Set Product Country Value Unknown</fullName>
+        <actions>
+            <name>B2C_PTP_Product_Country_Unknown</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Product_Test__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Unknown Products</value>
+        </criteriaItems>
+        <description>User Story #: US210653
+Description: Product Test Overview</description>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_MaxEnlistmentsMet</fullName>
+        <actions>
+            <name>B2C_PTP_UpdateStatus</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>Update Product Test status to &apos;Enlistment closed&apos;, when Maximum number of enlistments met
+US230541 : Test Enlistment Screener</description>
+        <formula>AND(Enlistments__c  =  Maximum_Number_of_Eligible_Enlistments__c, NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c))</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_PopulateCampaignID</fullName>
+        <actions>
+            <name>B2C_PTP_PopulateCampaignID</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Populate_Product_1_Campaign</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Populate_Product_2_Campaign_Id</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Populate_Product_3_Campaign_Id</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Populate_Product_4_Campaign_ID</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Review_URL_1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Review_URL_2</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Review_URL_3</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Review_URL_4</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <formula>AND(NOT(ISNULL( Name )), NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c) )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Remainder_To_Country_Admin_For_Test_Closure</fullName>
+        <active>true</active>
+        <formula>AND(Calculate_Product_Test_Registration__c = TRUE,
+Test_End_Date__c &lt; TODAY(),
+OR(
+NOT(ISPICKVAL(Status__c, &quot;Closed - Published&quot;)),
+NOT(ISPICKVAL(Status__c, &quot;Closed - Archived&quot;))),
+NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c )
+)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_PTP_Update_Email_Sent_Remainder</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>2</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_PTP_Reminder_Email_for_Product_Test_closure</name>
+                <type>Alert</type>
+            </actions>
+            <timeLength>1</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Remainder_To_Country_Admin_For_Test_Closure_Field_Status_Update</fullName>
+        <active>true</active>
+        <description>Update product test status field after 7 days of email send remainder checked</description>
+        <formula>AND( EmailSentRemainder__c = TRUE, NOT(ISPICKVAL(Status__c, &quot;Closed - Archived&quot;)), NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c ) )</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_PTP_Update_Test_Status</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>6</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Remainder_To_Country_Admin_For_Test_End_DateClosure</fullName>
+        <active>true</active>
+        <description>After 1 week from the &quot;Test closed&quot; date, we send out a reminder to Country Admin to close the test.</description>
+        <formula>AND( Test_End_Date__c &lt; TODAY(),
+OR(
+NOT(ISPICKVAL(Status__c, &quot;Closed - Published&quot;)),
+NOT(ISPICKVAL(Status__c, &quot;Closed - Archived&quot;))),
+NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c )
+)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_PTP_Update_Email_Sent_Remainder_Date</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>8</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_PTP_Remainder_Email_To_Country_Admin_For_Test_End_Date_Alert</name>
+                <type>Alert</type>
+            </actions>
+            <timeLength>7</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Remainder_To_Country_Admin_For_Test_End_Date_Field_Status_Update</fullName>
+        <active>true</active>
+        <description>Update the Status to closed after product test end date</description>
+        <formula>AND( EmailSentRemainderTestEndDate__c = TRUE,
+(ISPICKVAL(Status__c, &quot;Closed - Archived&quot;)),
+NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c )
+)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>B2C_PTP_Updates_Test_End_Date_Status</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <timeLength>6</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Update Product 2 Details</fullName>
+        <actions>
+            <name>B2C_PTP_UpdateProduct2Category</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct2Description</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct2DetailPageLink</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct2ImageURL</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct2Manual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct2ManualForTemplate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct2Name</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>This workflow is created to get the details of product (Name,Description and Category) from product object to product test</description>
+        <formula>AND(RecordType.DeveloperName &lt;&gt; &apos;Unknown_Products&apos; &amp;&amp; (ISCHANGED( Product2__c ) || ISNEW()), NOT( $Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c ))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Update Product 3 Details</fullName>
+        <actions>
+            <name>B2C_PTP_UpdateProduct3Category</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct3Description</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct3DetailPageLink</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct3ImageURL</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct3Manual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct3ManualForTemplates</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct3Name</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>This workflow is created to get the details of product (Name,Description and Category) from product object to product test</description>
+        <formula>AND(RecordType.DeveloperName &lt;&gt; &apos;Unknown_Products&apos; &amp;&amp; (ISCHANGED( Product3__c ) || ISNEW()), NOT ($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c ))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Update Product 4 Details</fullName>
+        <actions>
+            <name>B2C_PTP_UpdateProduct4Category</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct4Description</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct4DetailPageLink</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct4ImageURL</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct4Manual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct4ManualForTemplate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct4Name</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>This workflow is created to get the details of product (Name,Description and Category) from product object to product test</description>
+        <formula>AND(RecordType.DeveloperName &lt;&gt; &apos;Unknown_Products&apos; &amp;&amp; (ISCHANGED( Product4__c ) || ISNEW()), NOT( $Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c ))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Update Product 5 Details</fullName>
+        <actions>
+            <name>B2C_PTP_UpdateProduct5Category</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct5Description</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct5DetailPageLink</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct5ImageURL</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct5Manual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct5ManualForTemplate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProduct5Name</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>This workflow is created to get the details of product (Name,Description and Category) from product object to product test</description>
+        <formula>AND(RecordType.DeveloperName &lt;&gt; &apos;Unknown_Products&apos; &amp;&amp; (ISCHANGED( Product5__c ) || ISNEW()),
+NOT( $Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c ))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Update Product Details</fullName>
+        <actions>
+            <name>B2C_PTP_UpdateProductCategory</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProductDescription</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProductDetailPageLink</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProductImageURL</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProductManual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProductManualForTemplates</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_UpdateProductName</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>This workflow is created to get the details of product (Name,Description and Category) from product object to product test</description>
+        <formula>AND(RecordType.DeveloperName &lt;&gt; &apos;Unknown_Products&apos; &amp;&amp; (ISCHANGED( Product__c ) || ISNEW()), NOT( $Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c ))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>B2C_PTP_Update Product URL and AttachmentID To Null</fullName>
+        <actions>
+            <name>B2C_PTP_Update_Attachment_ID_To_Null</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_Update_ProductManual_To_Null</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_Update_ProductManual_URL_To_Null</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>B2C_PTP_Update_Product_URL_To_Null</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <description>This workflow is created to Update Product URL and AttachmentID To Null when the record type is changed from known to unknown</description>
+        <formula>AND((ISCHANGED( RecordTypeId )|| ISCHANGED( Product__c ) )&amp;&amp;  ( NOT(ISBLANK( AttachmentID__c )) || NOT(ISNULL( AttachmentID__c )) ), NOT( $Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c ))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>PTP Capture First PT Closure Date</fullName>
+        <actions>
+            <name>Capture_Closed_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>PTP_Set_First_Capture_Close_Date_to_True</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>true</active>
+        <formula>AND( OR( ISPICKVAL( Status__c, &quot;Closed - Published&quot;), ISPICKVAL( Status__c, &quot;Closed - Archived&quot;)),  First_Closure_Date_Captured__c = False, NOT( $Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c ))</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>
