@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KM_Feedback_Mandate_Case_Close_Comment</fullName>
+    <active>true</active>
+    <description>This validation rule mandates case close comment for closure of KM Feedback cases.</description>
+    <errorConditionFormula>AND($RecordType.Name = &quot;KM Feedback&quot;, 
+ISBLANK( Comment_for_Agent__c ), 
+OR(ISPICKVAL(Status, &quot;Closed - Published&quot;),ISPICKVAL(Status, &quot;Closed - No Action Required&quot;)))</errorConditionFormula>
+    <errorDisplayField>Comment_for_Agent__c</errorDisplayField>
+    <errorMessage>Please fill Case Closure Comments.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,1572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Action_Resolution__c</fullName>
+    <description>B2C R2: US90487 : Added picklist values for Home monitoring. 
+B2C R1: US51784
+This field is used to store the Case Resolutions.</description>
+    <label>Case Action/ Resolution</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Case_Type__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Product Exchange</fullName>
+                <default>false</default>
+                <label>Product Exchange</label>
+            </value>
+            <value>
+                <fullName>Helped to resolve</fullName>
+                <default>false</default>
+                <label>Helped to resolve</label>
+            </value>
+            <value>
+                <fullName>Info Provided</fullName>
+                <default>false</default>
+                <label>Info Provided</label>
+            </value>
+            <value>
+                <fullName>Referred to Dealer</fullName>
+                <default>false</default>
+                <label>Referred to Dealer</label>
+            </value>
+            <value>
+                <fullName>Referred to Service</fullName>
+                <default>false</default>
+                <label>Referred to Service</label>
+            </value>
+            <value>
+                <fullName>Discount Code offered</fullName>
+                <default>false</default>
+                <label>Discount Code offered</label>
+            </value>
+            <value>
+                <fullName>LINK2PAY offered</fullName>
+                <default>false</default>
+                <label>LINK2PAY offered</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Suspected Fraud</fullName>
+                <default>false</default>
+                <label>Suspected Fraud</label>
+            </value>
+            <value>
+                <fullName>Ordered FOC</fullName>
+                <default>false</default>
+                <label>Ordered FOC</label>
+            </value>
+            <value>
+                <fullName>No solution possible</fullName>
+                <default>false</default>
+                <label>No solution possible</label>
+            </value>
+            <value>
+                <fullName>Price match retailer attempt</fullName>
+                <default>false</default>
+                <label>Price match retailer attempt</label>
+            </value>
+            <value>
+                <fullName>Home Repair</fullName>
+                <default>false</default>
+                <label>Home Repair</label>
+            </value>
+            <value>
+                <fullName>Referral</fullName>
+                <default>false</default>
+                <label>Referral</label>
+            </value>
+            <value>
+                <fullName>Link2Pay order</fullName>
+                <default>false</default>
+                <label>Link2Pay order</label>
+            </value>
+            <value>
+                <fullName>Satisfaction refund/voucher</fullName>
+                <default>false</default>
+                <label>Satisfaction refund/voucher</label>
+            </value>
+            <value>
+                <fullName>Return/RMA</fullName>
+                <default>false</default>
+                <label>Return/RMA</label>
+            </value>
+            <value>
+                <fullName>Product re-shipped</fullName>
+                <default>false</default>
+                <label>Product re-shipped</label>
+            </value>
+            <value>
+                <fullName>Discount provided</fullName>
+                <default>false</default>
+                <label>Discount provided</label>
+            </value>
+            <value>
+                <fullName>Consumer white listed</fullName>
+                <default>false</default>
+                <label>Consumer white listed</label>
+            </value>
+            <value>
+                <fullName>Subscription cancelled</fullName>
+                <default>false</default>
+                <label>Subscription cancelled</label>
+            </value>
+            <value>
+                <fullName>Handed over to Philips</fullName>
+                <default>false</default>
+                <label>Handed over to Philips</label>
+            </value>
+            <value>
+                <fullName>(virtual) Coaching</fullName>
+                <default>false</default>
+                <label>(virtual) Coaching</label>
+            </value>
+            <value>
+                <fullName>Accessory Ordered</fullName>
+                <default>false</default>
+                <label>Accessory Ordered</label>
+            </value>
+            <value>
+                <fullName>Account Payer Changed</fullName>
+                <default>false</default>
+                <label>Account Payer Changed</label>
+            </value>
+            <value>
+                <fullName>Advance Exchange</fullName>
+                <default>false</default>
+                <label>Advance Exchange</label>
+            </value>
+            <value>
+                <fullName>Appointment scheduled</fullName>
+                <default>false</default>
+                <label>Appointment scheduled</label>
+            </value>
+            <value>
+                <fullName>Approved request</fullName>
+                <default>false</default>
+                <label>Approved request</label>
+            </value>
+            <value>
+                <fullName>Assigned to field technician</fullName>
+                <default>false</default>
+                <label>Assigned to field technician</label>
+            </value>
+            <value>
+                <fullName>Assigned to Finance</fullName>
+                <default>false</default>
+                <label>Assigned to Finance</label>
+            </value>
+            <value>
+                <fullName>Assigned to Finance Team</fullName>
+                <default>false</default>
+                <label>Assigned to Finance Team</label>
+            </value>
+            <value>
+                <fullName>Assigned to Government Services</fullName>
+                <default>false</default>
+                <label>Assigned to Government Services</label>
+            </value>
+            <value>
+                <fullName>Assigned to Order Management</fullName>
+                <default>false</default>
+                <label>Assigned to Order Management</label>
+            </value>
+            <value>
+                <fullName>Assigned to Pricing Admin</fullName>
+                <default>false</default>
+                <label>Assigned to Pricing Admin</label>
+            </value>
+            <value>
+                <fullName>Assigned to quality team</fullName>
+                <default>false</default>
+                <label>Assigned to quality team</label>
+            </value>
+            <value>
+                <fullName>Assigned to Retention Team</fullName>
+                <default>false</default>
+                <label>Assigned to Retention Team</label>
+            </value>
+            <value>
+                <fullName>Assigned to sales team</fullName>
+                <default>false</default>
+                <label>Assigned to sales team</label>
+            </value>
+            <value>
+                <fullName>Assigned to service activation team</fullName>
+                <default>false</default>
+                <label>Assigned to service activation team</label>
+            </value>
+            <value>
+                <fullName>Assigned to supervisor</fullName>
+                <default>false</default>
+                <label>Assigned to supervisor</label>
+            </value>
+            <value>
+                <fullName>Assigned to Technical Support Team</fullName>
+                <default>false</default>
+                <label>Assigned to Technical Support Team</label>
+            </value>
+            <value>
+                <fullName>Assigned to tech support</fullName>
+                <default>false</default>
+                <label>Assigned to tech support</label>
+            </value>
+            <value>
+                <fullName>Automated soundbite call</fullName>
+                <default>false</default>
+                <label>Automated soundbite call</label>
+            </value>
+            <value>
+                <fullName>Autopay Payment Method Cancelled</fullName>
+                <default>false</default>
+                <label>Autopay Payment Method Cancelled</label>
+            </value>
+            <value>
+                <fullName>Autopay Payment Method Enrolled</fullName>
+                <default>false</default>
+                <label>Autopay Payment Method Enrolled</label>
+            </value>
+            <value>
+                <fullName>Availability</fullName>
+                <default>false</default>
+                <label>Availability</label>
+            </value>
+            <value>
+                <fullName>Awaiting Test Signal</fullName>
+                <default>false</default>
+                <label>Awaiting Test Signal</label>
+            </value>
+            <value>
+                <fullName>Backpack</fullName>
+                <default>false</default>
+                <label>Backpack</label>
+            </value>
+            <value>
+                <fullName>Billable</fullName>
+                <default>false</default>
+                <label>Billable</label>
+            </value>
+            <value>
+                <fullName>Billed for lost equipment</fullName>
+                <default>false</default>
+                <label>Billed for lost equipment</label>
+            </value>
+            <value>
+                <fullName>Box/Label/Return Instruction Requested Ordered</fullName>
+                <default>false</default>
+                <label>Box/Label/Return Instruction Requested Ordered</label>
+            </value>
+            <value>
+                <fullName>Bundle</fullName>
+                <default>false</default>
+                <label>Bundle</label>
+            </value>
+            <value>
+                <fullName>Call Center</fullName>
+                <default>false</default>
+                <label>Call Center</label>
+            </value>
+            <value>
+                <fullName>Called customer/pending follow-up call</fullName>
+                <default>false</default>
+                <label>Called customer/pending follow-up call</label>
+            </value>
+            <value>
+                <fullName>Called customer/service activated</fullName>
+                <default>false</default>
+                <label>Called customer/service activated</label>
+            </value>
+            <value>
+                <fullName>Cancelled</fullName>
+                <default>false</default>
+                <label>Cancelled</label>
+            </value>
+            <value>
+                <fullName>Cancelled auto pay</fullName>
+                <default>false</default>
+                <label>Cancelled auto pay</label>
+            </value>
+            <value>
+                <fullName>Cannula Kit</fullName>
+                <default>false</default>
+                <label>Cannula Kit</label>
+            </value>
+            <value>
+                <fullName>Captured feedback</fullName>
+                <default>false</default>
+                <label>Captured feedback</label>
+            </value>
+            <value>
+                <fullName>Changed Credit Card</fullName>
+                <default>false</default>
+                <label>Changed Credit Card</label>
+            </value>
+            <value>
+                <fullName>Changed payer</fullName>
+                <default>false</default>
+                <label>Changed payer</label>
+            </value>
+            <value>
+                <fullName>Changed to field technician activation</fullName>
+                <default>false</default>
+                <label>Changed to field technician activation</label>
+            </value>
+            <value>
+                <fullName>Changed to self-activation</fullName>
+                <default>false</default>
+                <label>Changed to self-activation</label>
+            </value>
+            <value>
+                <fullName>Charges waved for lost/missing</fullName>
+                <default>false</default>
+                <label>Charges waved for lost/missing</label>
+            </value>
+            <value>
+                <fullName>Coaching</fullName>
+                <default>false</default>
+                <label>Coaching</label>
+            </value>
+            <value>
+                <fullName>Complaint</fullName>
+                <default>false</default>
+                <label>Complaint</label>
+            </value>
+            <value>
+                <fullName>Completed FND Form - No Replacement</fullName>
+                <default>false</default>
+                <label>Completed FND Form - No Replacement</label>
+            </value>
+            <value>
+                <fullName>Completed Installation</fullName>
+                <default>false</default>
+                <label>Completed Installation</label>
+            </value>
+            <value>
+                <fullName>Completed Swap</fullName>
+                <default>false</default>
+                <label>Completed Swap</label>
+            </value>
+            <value>
+                <fullName>Concession Provided</fullName>
+                <default>false</default>
+                <label>Concession Provided</label>
+            </value>
+            <value>
+                <fullName>Connectivity</fullName>
+                <default>false</default>
+                <label>Connectivity</label>
+            </value>
+            <value>
+                <fullName>Connectivity Issue Computer</fullName>
+                <default>false</default>
+                <label>Connectivity Issue Computer</label>
+            </value>
+            <value>
+                <fullName>Connectivity Issue wireless</fullName>
+                <default>false</default>
+                <label>Connectivity Issue wireless</label>
+            </value>
+            <value>
+                <fullName>Consumer away</fullName>
+                <default>false</default>
+                <label>Consumer away</label>
+            </value>
+            <value>
+                <fullName>Consumer in HC facility</fullName>
+                <default>false</default>
+                <label>Consumer in HC facility</label>
+            </value>
+            <value>
+                <fullName>Consumer will drop-off</fullName>
+                <default>false</default>
+                <label>Consumer will drop-off</label>
+            </value>
+            <value>
+                <fullName>Consumer will mail</fullName>
+                <default>false</default>
+                <label>Consumer will mail</label>
+            </value>
+            <value>
+                <fullName>Contacted Agency / Case Manager</fullName>
+                <default>false</default>
+                <label>Contacted Agency / Case Manager</label>
+            </value>
+            <value>
+                <fullName>Contacted consumer</fullName>
+                <default>false</default>
+                <label>Contacted consumer</label>
+            </value>
+            <value>
+                <fullName>Contacted Local Office</fullName>
+                <default>false</default>
+                <label>Contacted Local Office</label>
+            </value>
+            <value>
+                <fullName>Contact will assist</fullName>
+                <default>false</default>
+                <label>Contact will assist</label>
+            </value>
+            <value>
+                <fullName>Coupon Issue</fullName>
+                <default>false</default>
+                <label>Coupon Issue</label>
+            </value>
+            <value>
+                <fullName>Created a cancel case</fullName>
+                <default>false</default>
+                <label>Created a cancel case</label>
+            </value>
+            <value>
+                <fullName>Created cancel request case</fullName>
+                <default>false</default>
+                <label>Created cancel request case</label>
+            </value>
+            <value>
+                <fullName>Credit Card Details Changed</fullName>
+                <default>false</default>
+                <label>Credit Card Details Changed</label>
+            </value>
+            <value>
+                <fullName>Credit note</fullName>
+                <default>false</default>
+                <label>Credit note</label>
+            </value>
+            <value>
+                <fullName>Customer Being Refunded</fullName>
+                <default>false</default>
+                <label>Customer Being Refunded</label>
+            </value>
+            <value>
+                <fullName>Customer Invoiced for Product</fullName>
+                <default>false</default>
+                <label>Customer Invoiced for Product</label>
+            </value>
+            <value>
+                <fullName>Customer will Drop Off Devices</fullName>
+                <default>false</default>
+                <label>Customer will Drop Off Devices</label>
+            </value>
+            <value>
+                <fullName>Customer will Mail In Devices</fullName>
+                <default>false</default>
+                <label>Customer will Mail In Devices</label>
+            </value>
+            <value>
+                <fullName>Deactivated</fullName>
+                <default>false</default>
+                <label>Deactivated</label>
+            </value>
+            <value>
+                <fullName>Dealer</fullName>
+                <default>false</default>
+                <label>Dealer</label>
+            </value>
+            <value>
+                <fullName>Deceased</fullName>
+                <default>false</default>
+                <label>Deceased</label>
+            </value>
+            <value>
+                <fullName>Denied request</fullName>
+                <default>false</default>
+                <label>Denied request</label>
+            </value>
+            <value>
+                <fullName>Device Being Replaced by Vendor</fullName>
+                <default>false</default>
+                <label>Device Being Replaced by Vendor</label>
+            </value>
+            <value>
+                <fullName>Difference between models</fullName>
+                <default>false</default>
+                <label>Difference between models</label>
+            </value>
+            <value>
+                <fullName>Difference with competitor</fullName>
+                <default>false</default>
+                <label>Difference with competitor</label>
+            </value>
+            <value>
+                <fullName>Dissatisfied</fullName>
+                <default>false</default>
+                <label>Dissatisfied</label>
+            </value>
+            <value>
+                <fullName>DME Declined</fullName>
+                <default>false</default>
+                <label>DME Declined</label>
+            </value>
+            <value>
+                <fullName>DME Sale</fullName>
+                <default>false</default>
+                <label>DME Sale</label>
+            </value>
+            <value>
+                <fullName>Duplicate</fullName>
+                <default>false</default>
+                <label>Duplicate</label>
+            </value>
+            <value>
+                <fullName>Duplicate - Concern Being Handled in Another Case</fullName>
+                <default>false</default>
+                <label>Duplicate - Concern Being Handled in Another Case</label>
+            </value>
+            <value>
+                <fullName>Emailed requested information</fullName>
+                <default>false</default>
+                <label>Emailed requested information</label>
+            </value>
+            <value>
+                <fullName>Enrolled in autopay</fullName>
+                <default>false</default>
+                <label>Enrolled in autopay</label>
+            </value>
+            <value>
+                <fullName>Equipment assigned</fullName>
+                <default>false</default>
+                <label>Equipment assigned</label>
+            </value>
+            <value>
+                <fullName>Equipment compatibility</fullName>
+                <default>false</default>
+                <label>Equipment compatibility</label>
+            </value>
+            <value>
+                <fullName>Equipment Ordered</fullName>
+                <default>false</default>
+                <label>Equipment Ordered</label>
+            </value>
+            <value>
+                <fullName>Equipment Ordered in Vantive</fullName>
+                <default>false</default>
+                <label>Equipment Ordered in Vantive</label>
+            </value>
+            <value>
+                <fullName>Equipment shipped</fullName>
+                <default>false</default>
+                <label>Equipment shipped</label>
+            </value>
+            <value>
+                <fullName>Escalated to Philips</fullName>
+                <default>false</default>
+                <label>Escalated to Philips</label>
+            </value>
+            <value>
+                <fullName>Explained</fullName>
+                <default>false</default>
+                <label>Explained</label>
+            </value>
+            <value>
+                <fullName>External Charger</fullName>
+                <default>false</default>
+                <label>External Charger</label>
+            </value>
+            <value>
+                <fullName>Extra Battery</fullName>
+                <default>false</default>
+                <label>Extra Battery</label>
+            </value>
+            <value>
+                <fullName>Extra Extended Battery</fullName>
+                <default>false</default>
+                <label>Extra Extended Battery</label>
+            </value>
+            <value>
+                <fullName>Family discussion</fullName>
+                <default>false</default>
+                <label>Family discussion</label>
+            </value>
+            <value>
+                <fullName>Faxed requested information</fullName>
+                <default>false</default>
+                <label>Faxed requested information</label>
+            </value>
+            <value>
+                <fullName>Feedback</fullName>
+                <default>false</default>
+                <label>Feedback</label>
+            </value>
+            <value>
+                <fullName>Feedback Captured</fullName>
+                <default>false</default>
+                <label>Feedback Captured</label>
+            </value>
+            <value>
+                <fullName>Feedback Captured in Notes</fullName>
+                <default>false</default>
+                <label>Feedback Captured in Notes</label>
+            </value>
+            <value>
+                <fullName>Field Service Visit Requested</fullName>
+                <default>false</default>
+                <label>Field Service Visit Requested</label>
+            </value>
+            <value>
+                <fullName>Follow-Up Required</fullName>
+                <default>false</default>
+                <label>Follow-Up Required</label>
+            </value>
+            <value>
+                <fullName>Full refund</fullName>
+                <default>false</default>
+                <label>Full refund</label>
+            </value>
+            <value>
+                <fullName>General</fullName>
+                <default>false</default>
+                <label>General</label>
+            </value>
+            <value>
+                <fullName>General information</fullName>
+                <default>false</default>
+                <label>General information</label>
+            </value>
+            <value>
+                <fullName>Home Pick up &amp; Return</fullName>
+                <default>false</default>
+                <label>Home Pick up &amp; Return</label>
+            </value>
+            <value>
+                <fullName>How To - Features</fullName>
+                <default>false</default>
+                <label>How To - Features</label>
+            </value>
+            <value>
+                <fullName>Info given</fullName>
+                <default>false</default>
+                <label>Info given</label>
+            </value>
+            <value>
+                <fullName>Info not available</fullName>
+                <default>false</default>
+                <label>Info not available</label>
+            </value>
+            <value>
+                <fullName>Information</fullName>
+                <default>false</default>
+                <label>Information</label>
+            </value>
+            <value>
+                <fullName>Information only</fullName>
+                <default>false</default>
+                <label>Information only</label>
+            </value>
+            <value>
+                <fullName>Information Updated</fullName>
+                <default>false</default>
+                <label>Information Updated</label>
+            </value>
+            <value>
+                <fullName>Installation Completed</fullName>
+                <default>false</default>
+                <label>Installation Completed</label>
+            </value>
+            <value>
+                <fullName>Insufficient customer info</fullName>
+                <default>false</default>
+                <label>Insufficient customer info</label>
+            </value>
+            <value>
+                <fullName>Invoice Adjusted</fullName>
+                <default>false</default>
+                <label>Invoice Adjusted</label>
+            </value>
+            <value>
+                <fullName>Invoiced for Services</fullName>
+                <default>false</default>
+                <label>Invoiced for Services</label>
+            </value>
+            <value>
+                <fullName>In Warranty</fullName>
+                <default>false</default>
+                <label>In Warranty</label>
+            </value>
+            <value>
+                <fullName>Issue - referred to engineering</fullName>
+                <default>false</default>
+                <label>Issue - referred to engineering</label>
+            </value>
+            <value>
+                <fullName>Issue reported</fullName>
+                <default>false</default>
+                <label>Issue reported</label>
+            </value>
+            <value>
+                <fullName>Issues</fullName>
+                <default>false</default>
+                <label>Issues</label>
+            </value>
+            <value>
+                <fullName>Issues on Promo</fullName>
+                <default>false</default>
+                <label>Issues on Promo</label>
+            </value>
+            <value>
+                <fullName>IT bug</fullName>
+                <default>false</default>
+                <label>IT bug</label>
+            </value>
+            <value>
+                <fullName>Left message for local office</fullName>
+                <default>false</default>
+                <label>Left message for local office</label>
+            </value>
+            <value>
+                <fullName>Left message with local office</fullName>
+                <default>false</default>
+                <label>Left message with local office</label>
+            </value>
+            <value>
+                <fullName>Lowered rate</fullName>
+                <default>false</default>
+                <label>Lowered rate</label>
+            </value>
+            <value>
+                <fullName>Made payment</fullName>
+                <default>false</default>
+                <label>Made payment</label>
+            </value>
+            <value>
+                <fullName>Mailed requested information</fullName>
+                <default>false</default>
+                <label>Mailed requested information</label>
+            </value>
+            <value>
+                <fullName>Measurement/accuracy</fullName>
+                <default>false</default>
+                <label>Measurement/accuracy</label>
+            </value>
+            <value>
+                <fullName>No action</fullName>
+                <default>false</default>
+                <label>No action</label>
+            </value>
+            <value>
+                <fullName>No Contact</fullName>
+                <default>false</default>
+                <label>No Contact</label>
+            </value>
+            <value>
+                <fullName>No Contact - Webform/Voicemail</fullName>
+                <default>false</default>
+                <label>No Contact - Webform/Voicemail</label>
+            </value>
+            <value>
+                <fullName>No longer needs portable oxygen</fullName>
+                <default>false</default>
+                <label>No longer needs portable oxygen</label>
+            </value>
+            <value>
+                <fullName>Non-Billable</fullName>
+                <default>false</default>
+                <label>Non-Billable</label>
+            </value>
+            <value>
+                <fullName>NONE</fullName>
+                <default>false</default>
+                <label>NONE</label>
+            </value>
+            <value>
+                <fullName>No prescription</fullName>
+                <default>false</default>
+                <label>No prescription</label>
+            </value>
+            <value>
+                <fullName>Not a POC inquiry</fullName>
+                <default>false</default>
+                <label>Not a POC inquiry</label>
+            </value>
+            <value>
+                <fullName>Notified case manager</fullName>
+                <default>false</default>
+                <label>Notified case manager</label>
+            </value>
+            <value>
+                <fullName>Notified consumer</fullName>
+                <default>false</default>
+                <label>Notified consumer</label>
+            </value>
+            <value>
+                <fullName>Notified contact</fullName>
+                <default>false</default>
+                <label>Notified contact</label>
+            </value>
+            <value>
+                <fullName>Notified finance</fullName>
+                <default>false</default>
+                <label>Notified finance</label>
+            </value>
+            <value>
+                <fullName>Notified local office</fullName>
+                <default>false</default>
+                <label>Notified local office</label>
+            </value>
+            <value>
+                <fullName>Order/ Delivery</fullName>
+                <default>false</default>
+                <label>Order/ Delivery</label>
+            </value>
+            <value>
+                <fullName>Ordered</fullName>
+                <default>false</default>
+                <label>Ordered</label>
+            </value>
+            <value>
+                <fullName>Ordered Equipment/ Accessory</fullName>
+                <default>false</default>
+                <label>Ordered Equipment/ Accessory</label>
+            </value>
+            <value>
+                <fullName>Ordered Equipment / Accessory</fullName>
+                <default>false</default>
+                <label>Ordered Equipment / Accessory</label>
+            </value>
+            <value>
+                <fullName>Ordered with competition</fullName>
+                <default>false</default>
+                <label>Ordered with competition</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Other - see notes</fullName>
+                <default>false</default>
+                <label>Other - see notes</label>
+            </value>
+            <value>
+                <fullName>Out of USA</fullName>
+                <default>false</default>
+                <label>Out of USA</label>
+            </value>
+            <value>
+                <fullName>Out Warranty</fullName>
+                <default>false</default>
+                <label>Out Warranty</label>
+            </value>
+            <value>
+                <fullName>Partial refund</fullName>
+                <default>false</default>
+                <label>Partial refund</label>
+            </value>
+            <value>
+                <fullName>Payer access approved</fullName>
+                <default>false</default>
+                <label>Payer access approved</label>
+            </value>
+            <value>
+                <fullName>Payer access denied</fullName>
+                <default>false</default>
+                <label>Payer access denied</label>
+            </value>
+            <value>
+                <fullName>Pending assignment-field tech</fullName>
+                <default>false</default>
+                <label>Pending assignment-field tech</label>
+            </value>
+            <value>
+                <fullName>Pending call back</fullName>
+                <default>false</default>
+                <label>Pending call back</label>
+            </value>
+            <value>
+                <fullName>Pending Field Technician assignment</fullName>
+                <default>false</default>
+                <label>Pending Field Technician assignment</label>
+            </value>
+            <value>
+                <fullName>Pending follow-up call</fullName>
+                <default>false</default>
+                <label>Pending follow-up call</label>
+            </value>
+            <value>
+                <fullName>Placed in Ally</fullName>
+                <default>false</default>
+                <label>Placed in Ally</label>
+            </value>
+            <value>
+                <fullName>Price</fullName>
+                <default>false</default>
+                <label>Price</label>
+            </value>
+            <value>
+                <fullName>Price - Can&apos;t Afford</fullName>
+                <default>false</default>
+                <label>Price - Can&apos;t Afford</label>
+            </value>
+            <value>
+                <fullName>Price - Finance declined</fullName>
+                <default>false</default>
+                <label>Price - Finance declined</label>
+            </value>
+            <value>
+                <fullName>Price - Financing Needed</fullName>
+                <default>false</default>
+                <label>Price - Financing Needed</label>
+            </value>
+            <value>
+                <fullName>Price - Financing not Sufficient</fullName>
+                <default>false</default>
+                <label>Price - Financing not Sufficient</label>
+            </value>
+            <value>
+                <fullName>Price - Financing Pending</fullName>
+                <default>false</default>
+                <label>Price - Financing Pending</label>
+            </value>
+            <value>
+                <fullName>Price - Think it over</fullName>
+                <default>false</default>
+                <label>Price - Think it over</label>
+            </value>
+            <value>
+                <fullName>Process change</fullName>
+                <default>false</default>
+                <label>Process change</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product</label>
+            </value>
+            <value>
+                <fullName>Product features</fullName>
+                <default>false</default>
+                <label>Product features</label>
+            </value>
+            <value>
+                <fullName>Product features PostSales</fullName>
+                <default>false</default>
+                <label>Product features PostSales</label>
+            </value>
+            <value>
+                <fullName>Product features PreSales</fullName>
+                <default>false</default>
+                <label>Product features PreSales</label>
+            </value>
+            <value>
+                <fullName>Product PostSales</fullName>
+                <default>false</default>
+                <label>Product PostSales</label>
+            </value>
+            <value>
+                <fullName>Product PreSales</fullName>
+                <default>false</default>
+                <label>Product PreSales</label>
+            </value>
+            <value>
+                <fullName>Program</fullName>
+                <default>false</default>
+                <label>Program</label>
+            </value>
+            <value>
+                <fullName>Program explanation</fullName>
+                <default>false</default>
+                <label>Program explanation</label>
+            </value>
+            <value>
+                <fullName>Provided contact number</fullName>
+                <default>false</default>
+                <label>Provided contact number</label>
+            </value>
+            <value>
+                <fullName>Provided explanation</fullName>
+                <default>false</default>
+                <label>Provided explanation</label>
+            </value>
+            <value>
+                <fullName>Provided number for local office</fullName>
+                <default>false</default>
+                <label>Provided number for local office</label>
+            </value>
+            <value>
+                <fullName>Provided Training</fullName>
+                <default>false</default>
+                <label>Provided Training</label>
+            </value>
+            <value>
+                <fullName>Qualified signal received</fullName>
+                <default>false</default>
+                <label>Qualified signal received</label>
+            </value>
+            <value>
+                <fullName>Received promise of payment</fullName>
+                <default>false</default>
+                <label>Received promise of payment</label>
+            </value>
+            <value>
+                <fullName>Referred to Agency / Case Manager</fullName>
+                <default>false</default>
+                <label>Referred to Agency / Case Manager</label>
+            </value>
+            <value>
+                <fullName>Referred to D2C (PH)</fullName>
+                <default>false</default>
+                <label>Referred to D2C (PH)</label>
+            </value>
+            <value>
+                <fullName>Referred to Inside Sales (HS)</fullName>
+                <default>false</default>
+                <label>Referred to Inside Sales (HS)</label>
+            </value>
+            <value>
+                <fullName>Referred to Service (HS)</fullName>
+                <default>false</default>
+                <label>Referred to Service (HS)</label>
+            </value>
+            <value>
+                <fullName>Referred to Servicer</fullName>
+                <default>false</default>
+                <label>Referred to Servicer</label>
+            </value>
+            <value>
+                <fullName>Referred to SM/KAM (PH)</fullName>
+                <default>false</default>
+                <label>Referred to SM/KAM (PH)</label>
+            </value>
+            <value>
+                <fullName>Refund of Money</fullName>
+                <default>false</default>
+                <label>Refund of Money</label>
+            </value>
+            <value>
+                <fullName>Registered new online user</fullName>
+                <default>false</default>
+                <label>Registered new online user</label>
+            </value>
+            <value>
+                <fullName>Registration</fullName>
+                <default>false</default>
+                <label>Registration</label>
+            </value>
+            <value>
+                <fullName>Registration Issue</fullName>
+                <default>false</default>
+                <label>Registration Issue</label>
+            </value>
+            <value>
+                <fullName>Repair/Exchange</fullName>
+                <default>false</default>
+                <label>Repair/Exchange</label>
+            </value>
+            <value>
+                <fullName>Replacement Parts installed</fullName>
+                <default>false</default>
+                <label>Replacement Parts installed</label>
+            </value>
+            <value>
+                <fullName>Request Documented</fullName>
+                <default>false</default>
+                <label>Request Documented</label>
+            </value>
+            <value>
+                <fullName>Requested Fulfillment</fullName>
+                <default>false</default>
+                <label>Requested Fulfillment</label>
+            </value>
+            <value>
+                <fullName>Resent Confirmation Email</fullName>
+                <default>false</default>
+                <label>Resent Confirmation Email</label>
+            </value>
+            <value>
+                <fullName>Resent Link to Access Portal</fullName>
+                <default>false</default>
+                <label>Resent Link to Access Portal</label>
+            </value>
+            <value>
+                <fullName>Resent Password</fullName>
+                <default>false</default>
+                <label>Resent Password</label>
+            </value>
+            <value>
+                <fullName>Resent Username</fullName>
+                <default>false</default>
+                <label>Resent Username</label>
+            </value>
+            <value>
+                <fullName>Reshipped</fullName>
+                <default>false</default>
+                <label>Reshipped</label>
+            </value>
+            <value>
+                <fullName>Resolved by troubleshooting</fullName>
+                <default>false</default>
+                <label>Resolved by troubleshooting</label>
+            </value>
+            <value>
+                <fullName>Return processed</fullName>
+                <default>false</default>
+                <label>Return processed</label>
+            </value>
+            <value>
+                <fullName>Satisfaction voucher</fullName>
+                <default>false</default>
+                <label>Satisfaction voucher</label>
+            </value>
+            <value>
+                <fullName>Saved /Retained Service</fullName>
+                <default>false</default>
+                <label>Saved /Retained Service</label>
+            </value>
+            <value>
+                <fullName>Saved / Retained Service for Customer</fullName>
+                <default>false</default>
+                <label>Saved / Retained Service for Customer</label>
+            </value>
+            <value>
+                <fullName>Saved / Retained Service for Customer - Concession Provided</fullName>
+                <default>false</default>
+                <label>Saved / Retained Service for Customer - Concession Provided</label>
+            </value>
+            <value>
+                <fullName>Scheduled follow-up call</fullName>
+                <default>false</default>
+                <label>Scheduled follow-up call</label>
+            </value>
+            <value>
+                <fullName>Sent box/label/return instructions</fullName>
+                <default>false</default>
+                <label>Sent box/label/return instructions</label>
+            </value>
+            <value>
+                <fullName>Sent for automated call</fullName>
+                <default>false</default>
+                <label>Sent for automated call</label>
+            </value>
+            <value>
+                <fullName>Sent Letter / Label</fullName>
+                <default>false</default>
+                <label>Sent Letter / Label</label>
+            </value>
+            <value>
+                <fullName>Sent link for portal registration</fullName>
+                <default>false</default>
+                <label>Sent link for portal registration</label>
+            </value>
+            <value>
+                <fullName>Sent requested information</fullName>
+                <default>false</default>
+                <label>Sent requested information</label>
+            </value>
+            <value>
+                <fullName>Sent temporary password</fullName>
+                <default>false</default>
+                <label>Sent temporary password</label>
+            </value>
+            <value>
+                <fullName>Sent to DME - Gave DME info</fullName>
+                <default>false</default>
+                <label>Sent to DME - Gave DME info</label>
+            </value>
+            <value>
+                <fullName>Sent to DME - Insurance will cover</fullName>
+                <default>false</default>
+                <label>Sent to DME - Insurance will cover</label>
+            </value>
+            <value>
+                <fullName>Sent to DME - Restricted state</fullName>
+                <default>false</default>
+                <label>Sent to DME - Restricted state</label>
+            </value>
+            <value>
+                <fullName>Sent to Finance</fullName>
+                <default>false</default>
+                <label>Sent to Finance</label>
+            </value>
+            <value>
+                <fullName>Sent to Pricing Admin</fullName>
+                <default>false</default>
+                <label>Sent to Pricing Admin</label>
+            </value>
+            <value>
+                <fullName>Sent username</fullName>
+                <default>false</default>
+                <label>Sent username</label>
+            </value>
+            <value>
+                <fullName>Service status</fullName>
+                <default>false</default>
+                <label>Service status</label>
+            </value>
+            <value>
+                <fullName>Shopping around</fullName>
+                <default>false</default>
+                <label>Shopping around</label>
+            </value>
+            <value>
+                <fullName>Shopping around - warranty</fullName>
+                <default>false</default>
+                <label>Shopping around - warranty</label>
+            </value>
+            <value>
+                <fullName>Software update</fullName>
+                <default>false</default>
+                <label>Software update</label>
+            </value>
+            <value>
+                <fullName>Status</fullName>
+                <default>false</default>
+                <label>Status</label>
+            </value>
+            <value>
+                <fullName>Suspended service</fullName>
+                <default>false</default>
+                <label>Suspended service</label>
+            </value>
+            <value>
+                <fullName>Suspended Service Temporarily</fullName>
+                <default>false</default>
+                <label>Suspended Service Temporarily</label>
+            </value>
+            <value>
+                <fullName>Switched product/service</fullName>
+                <default>false</default>
+                <label>Switched product/service</label>
+            </value>
+            <value>
+                <fullName>Terms &amp; Conditions</fullName>
+                <default>false</default>
+                <label>Terms &amp; Conditions</label>
+            </value>
+            <value>
+                <fullName>Transferred to related department</fullName>
+                <default>false</default>
+                <label>Transferred to related department</label>
+            </value>
+            <value>
+                <fullName>Transferred to retention</fullName>
+                <default>false</default>
+                <label>Transferred to retention</label>
+            </value>
+            <value>
+                <fullName>Transferred to Sales Team</fullName>
+                <default>false</default>
+                <label>Transferred to Sales Team</label>
+            </value>
+            <value>
+                <fullName>Transfer to Other CC</fullName>
+                <default>false</default>
+                <label>Transfer to Other CC</label>
+            </value>
+            <value>
+                <fullName>Unable to contact</fullName>
+                <default>false</default>
+                <label>Unable to contact</label>
+            </value>
+            <value>
+                <fullName>Under investigation</fullName>
+                <default>false</default>
+                <label>Under investigation</label>
+            </value>
+            <value>
+                <fullName>Under Review</fullName>
+                <default>false</default>
+                <label>Under Review</label>
+            </value>
+            <value>
+                <fullName>Updated existing payer info</fullName>
+                <default>false</default>
+                <label>Updated existing payer info</label>
+            </value>
+            <value>
+                <fullName>Updated information</fullName>
+                <default>false</default>
+                <label>Updated information</label>
+            </value>
+            <value>
+                <fullName>Upgrade / Replacement Parts reccomended</fullName>
+                <default>false</default>
+                <label>Upgrade / Replacement Parts recommended</label>
+            </value>
+            <value>
+                <fullName>Upgrade reccomended</fullName>
+                <default>false</default>
+                <label>Upgrade recommended</label>
+            </value>
+            <value>
+                <fullName>Utility issue</fullName>
+                <default>false</default>
+                <label>Utility issue</label>
+            </value>
+            <value>
+                <fullName>Vendor Has Shipped Product</fullName>
+                <default>false</default>
+                <label>Vendor Has Shipped Product</label>
+            </value>
+            <value>
+                <fullName>Voucher</fullName>
+                <default>false</default>
+                <label>Voucher</label>
+            </value>
+            <value>
+                <fullName>Waiting on Prescription/Doctor approval</fullName>
+                <default>false</default>
+                <label>Waiting on Prescription/Doctor approval</label>
+            </value>
+            <value>
+                <fullName>Website</fullName>
+                <default>false</default>
+                <label>Website</label>
+            </value>
+            <value>
+                <fullName>Where to buy</fullName>
+                <default>false</default>
+                <label>Where to buy</label>
+            </value>
+            <value>
+                <fullName>Work Order created for dispatch</fullName>
+                <default>false</default>
+                <label>Work Order created for dispatch</label>
+            </value>
+            <value>
+                <fullName>Product repair</fullName>
+                <default>false</default>
+                <label>Product repair</label>
+            </value>
+            <value>
+                <fullName>Referral/Info Provided</fullName>
+                <default>false</default>
+                <label>Referral/Info Provided</label>
+            </value>
+            <value>
+                <fullName>No Response Required</fullName>
+                <default>false</default>
+                <label>No Response Required</label>
+            </value>
+            <value>
+                <fullName>No Response from Customer</fullName>
+                <default>false</default>
+                <label>No Response from Customer</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Replacement Action</controllingFieldValue>
+            <controllingFieldValue>SAFETY ISSUE</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure - Professionals</controllingFieldValue>
+            <valueName>Product Exchange</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAFETY ISSUE</controllingFieldValue>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Subscribe</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Pre Order - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Pre Order - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <controllingFieldValue>Report Fraud</controllingFieldValue>
+            <controllingFieldValue>B2B Pre-Purchase</controllingFieldValue>
+            <controllingFieldValue>B2B Post-purchase</controllingFieldValue>
+            <controllingFieldValue>Product Information - Dealer</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure - Dealer</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure - Professionals</controllingFieldValue>
+            <valueName>Helped to resolve</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAFETY ISSUE</controllingFieldValue>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Subscribe</controllingFieldValue>
+            <controllingFieldValue>Product Information (Pre-purchase)</controllingFieldValue>
+            <controllingFieldValue>Product Information (Post-purchase)</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Promotions</controllingFieldValue>
+            <controllingFieldValue>Contact for Other Company (incl. BL) - Product Support</controllingFieldValue>
+            <controllingFieldValue>Philips Brand</controllingFieldValue>
+            <controllingFieldValue>Pre Order - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Contact for Other Company (incl. BL) - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Pre Order - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <controllingFieldValue>Contact for Other Company (incl. BL) - MyShop</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <controllingFieldValue>Report Fraud</controllingFieldValue>
+            <controllingFieldValue>B2B Pre-Purchase</controllingFieldValue>
+            <controllingFieldValue>B2B Post-purchase</controllingFieldValue>
+            <controllingFieldValue>Product Information - Dealer</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure - Dealer</controllingFieldValue>
+            <controllingFieldValue>Product Information</controllingFieldValue>
+            <valueName>Info Provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAFETY ISSUE</controllingFieldValue>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <valueName>Refund</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAFETY ISSUE</controllingFieldValue>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Subscribe</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <valueName>Suspected Fraud</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAFETY ISSUE</controllingFieldValue>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Product Information (Post-purchase)</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Promotions</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <controllingFieldValue>B2B Post-purchase</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure - Dealer</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure - Professionals</controllingFieldValue>
+            <valueName>No solution possible</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>SAFETY ISSUE</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Home Repair</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <valueName>Product re-shipped</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Subscribe</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <valueName>Discount provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Subscribe</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <valueName>Consumer white listed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ORDER ISSUES</controllingFieldValue>
+            <controllingFieldValue>Existing Subscription</controllingFieldValue>
+            <valueName>Subscription cancelled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Subscribe</controllingFieldValue>
+            <controllingFieldValue>Product Information (Post-purchase)</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Pre Order - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Contact for Other Company (incl. BL) - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Pre Order - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <controllingFieldValue>Contact for Other Company (incl. BL) - MyShop</controllingFieldValue>
+            <valueName>Referred to Dealer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product Information (Pre-purchase)</controllingFieldValue>
+            <controllingFieldValue>Product Information (Post-purchase)</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Promotions</controllingFieldValue>
+            <valueName>LINK2PAY offered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product Information (Post-purchase)</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Promotions</controllingFieldValue>
+            <controllingFieldValue>Pre Order - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Pre Order - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <valueName>Discount Code offered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product Information (Post-purchase)</controllingFieldValue>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <controllingFieldValue>Promotions</controllingFieldValue>
+            <controllingFieldValue>Product Information</controllingFieldValue>
+            <valueName>Ordered FOC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Referred to Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Contact for Other Company (incl. BL) - Product Support</controllingFieldValue>
+            <controllingFieldValue>Contact for Other Company (incl. BL) - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Contact for Other Company (incl. BL) - MyShop</controllingFieldValue>
+            <controllingFieldValue>Report Fraud</controllingFieldValue>
+            <valueName>Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre Order - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Pre Order - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <valueName>Link2Pay order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Pre Order - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Pre Order - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <valueName>Satisfaction refund/voucher</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Order Placed - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Received - Online Shop</controllingFieldValue>
+            <controllingFieldValue>Order Placed - MyShop</controllingFieldValue>
+            <controllingFieldValue>Order Received - MyShop</controllingFieldValue>
+            <valueName>Return/RMA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>B2B Pre-Purchase</controllingFieldValue>
+            <controllingFieldValue>B2B Post-purchase</controllingFieldValue>
+            <valueName>Handed over to Philips</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure - Professionals</controllingFieldValue>
+            <valueName>Product repair</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sales query</controllingFieldValue>
+            <controllingFieldValue>Other service query</controllingFieldValue>
+            <valueName>Referral/Info Provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Response Required</controllingFieldValue>
+            <valueName>No Response Required</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Response from Customer</controllingFieldValue>
+            <valueName>No Response from Customer</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

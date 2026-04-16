@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Good_Faith_Effort_attempts__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(TEXT(Q_R_Symptom_Coding__r.Good_Faith_Effort_attempts__c)) ,
+IF( Q_R_Symptom_Coding__r.Requires_Product_Return__c &amp;&amp; ISPICKVAL( Q_R_Symptom_Coding__r.Next_Action__c , &apos;Safety Escalation&apos;),
+&apos;3 attempts&apos;,&apos;&apos;) ,
+TEXT(Q_R_Symptom_Coding__r.Good_Faith_Effort_attempts__c))</formula>
+    <label>Good Faith Effort attempts</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Send_To_Warehouse__c</fullName>
+    <description>This is a field created for Flagship Store Module(XC R13). Purpose : To transfer case inbetween warehouses.</description>
+    <label>Assign To</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Backliner Agent</fullName>
+                <default>false</default>
+                <label>Backliner Agent</label>
+            </value>
+            <value>
+                <fullName>Warehouse Flex</fullName>
+                <default>false</default>
+                <label>Warehouse Flex</label>
+            </value>
+            <value>
+                <fullName>Warehouse Ceva</fullName>
+                <default>false</default>
+                <label>Warehouse Ceva</label>
+            </value>
+            <value>
+                <fullName>Order Desk</fullName>
+                <default>false</default>
+                <label>Order Desk</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

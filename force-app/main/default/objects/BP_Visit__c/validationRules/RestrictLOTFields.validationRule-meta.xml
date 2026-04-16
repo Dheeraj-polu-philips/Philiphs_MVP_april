@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RestrictLOTFields</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(ISPICKVAL(Bp_DidYouLeaveMaterialBehind__c, &apos;NO&apos;),ISBLANK(TEXT(Bp_DidYouLeaveMaterialBehind__c))) &amp;&amp; (NOT(ISBLANK( BP_LOT_nr_ZOOM_IO_6__c )) || NOT(ISBLANK( BP_LOT_nr_ZOOM_TH__c)))</errorConditionFormula>
+    <errorMessage>LOT nr ZOOM IO 6% and LOT nr ZOOM TH fields can be filled only when &quot;Yes&quot; is selected in &quot;Did you leave material behind&quot; field.</errorMessage>
+</ValidationRule>

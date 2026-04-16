@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Frontend_Filtering_Script_Validation</fullName>
+    <active>true</active>
+    <description>B2C_R6_US175272: This rule do not allow to select Issue Type equals to Null for Frontend Filtering Script Article Category.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Article_category__c ,&apos;Frontend Filtering Script&apos;), ISNULL(Issue_Type__c))</errorConditionFormula>
+    <errorMessage>Issue Type Should be filled for Frontend Filtering Script Article Category.</errorMessage>
+</ValidationRule>

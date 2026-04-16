@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Medical_Conditions_A_L__c</fullName>
+    <description>B2C R2: US89755
+This is a custom field to indicate Medical Conditions value for Person Account within range A-L.</description>
+    <label>Medical Conditions A-L</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None Reported</fullName>
+                <default>false</default>
+                <label>None Reported</label>
+            </value>
+            <value>
+                <fullName>Abdominal Disorder</fullName>
+                <default>false</default>
+                <label>Abdominal Disorder</label>
+            </value>
+            <value>
+                <fullName>Alcoholism</fullName>
+                <default>false</default>
+                <label>Alcoholism</label>
+            </value>
+            <value>
+                <fullName>ALS</fullName>
+                <default>false</default>
+                <label>ALS</label>
+            </value>
+            <value>
+                <fullName>Alzheimer&apos;s</fullName>
+                <default>false</default>
+                <label>Alzheimer&apos;s</label>
+            </value>
+            <value>
+                <fullName>Amputee</fullName>
+                <default>false</default>
+                <label>Amputee</label>
+            </value>
+            <value>
+                <fullName>Amyotrophic Lateral Sclerosis</fullName>
+                <default>false</default>
+                <label>Amyotrophic Lateral Sclerosis</label>
+            </value>
+            <value>
+                <fullName>Anemia</fullName>
+                <default>false</default>
+                <label>Anemia</label>
+            </value>
+            <value>
+                <fullName>Aneurysm</fullName>
+                <default>false</default>
+                <label>Aneurysm</label>
+            </value>
+            <value>
+                <fullName>Angina</fullName>
+                <default>false</default>
+                <label>Angina</label>
+            </value>
+            <value>
+                <fullName>Angioplasty</fullName>
+                <default>false</default>
+                <label>Angioplasty</label>
+            </value>
+            <value>
+                <fullName>Anorexia</fullName>
+                <default>false</default>
+                <label>Anorexia</label>
+            </value>
+            <value>
+                <fullName>Anticoagulant Therapy</fullName>
+                <default>false</default>
+                <label>Anticoagulant Therapy</label>
+            </value>
+            <value>
+                <fullName>Anxiety</fullName>
+                <default>false</default>
+                <label>Anxiety</label>
+            </value>
+            <value>
+                <fullName>Aorta Disease</fullName>
+                <default>false</default>
+                <label>Aorta Disease</label>
+            </value>
+            <value>
+                <fullName>Aortic Aneurysm</fullName>
+                <default>false</default>
+                <label>Aortic Aneurysm</label>
+            </value>
+            <value>
+                <fullName>Aortic Stenosis</fullName>
+                <default>false</default>
+                <label>Aortic Stenosis</label>
+            </value>
+            <value>
+                <fullName>Aphasia</fullName>
+                <default>false</default>
+                <label>Aphasia</label>
+            </value>
+            <value>
+                <fullName>Arrhythmia</fullName>
+                <default>false</default>
+                <label>Arrhythmia</label>
+            </value>
+            <value>
+                <fullName>Arteriosclerosis</fullName>
+                <default>false</default>
+                <label>Arteriosclerosis</label>
+            </value>
+            <value>
+                <fullName>Arthritis</fullName>
+                <default>false</default>
+                <label>Arthritis</label>
+            </value>
+            <value>
+                <fullName>Asthma</fullName>
+                <default>false</default>
+                <label>Asthma</label>
+            </value>
+            <value>
+                <fullName>Atrial Fibrillation</fullName>
+                <default>false</default>
+                <label>Atrial Fibrillation</label>
+            </value>
+            <value>
+                <fullName>Autonomic Neuropathy</fullName>
+                <default>false</default>
+                <label>Autonomic Neuropathy</label>
+            </value>
+            <value>
+                <fullName>Back Problems</fullName>
+                <default>false</default>
+                <label>Back Problems</label>
+            </value>
+            <value>
+                <fullName>Balance Problems</fullName>
+                <default>false</default>
+                <label>Balance Problems</label>
+            </value>
+            <value>
+                <fullName>Balance Problems/Unsteady Gait</fullName>
+                <default>false</default>
+                <label>Balance Problems/Unsteady Gait</label>
+            </value>
+            <value>
+                <fullName>Bedridden</fullName>
+                <default>false</default>
+                <label>Bedridden</label>
+            </value>
+            <value>
+                <fullName>Bell&apos;s Palsy</fullName>
+                <default>false</default>
+                <label>Bell&apos;s Palsy</label>
+            </value>
+            <value>
+                <fullName>Bipolar Disorder</fullName>
+                <default>false</default>
+                <label>Bipolar Disorder</label>
+            </value>
+            <value>
+                <fullName>Bladder Problems</fullName>
+                <default>false</default>
+                <label>Bladder Problems</label>
+            </value>
+            <value>
+                <fullName>Bleeding Disorder</fullName>
+                <default>false</default>
+                <label>Bleeding Disorder</label>
+            </value>
+            <value>
+                <fullName>Blind</fullName>
+                <default>false</default>
+                <label>Blind</label>
+            </value>
+            <value>
+                <fullName>Bradycardia</fullName>
+                <default>false</default>
+                <label>Bradycardia</label>
+            </value>
+            <value>
+                <fullName>Brain Aneurysm</fullName>
+                <default>false</default>
+                <label>Brain Aneurysm</label>
+            </value>
+            <value>
+                <fullName>Brain Injury</fullName>
+                <default>false</default>
+                <label>Brain Injury</label>
+            </value>
+            <value>
+                <fullName>Brain Tumor</fullName>
+                <default>false</default>
+                <label>Brain Tumor</label>
+            </value>
+            <value>
+                <fullName>Breathing Problems</fullName>
+                <default>false</default>
+                <label>Breathing Problems</label>
+            </value>
+            <value>
+                <fullName>Broken Hip</fullName>
+                <default>false</default>
+                <label>Broken Hip</label>
+            </value>
+            <value>
+                <fullName>Bronchitis</fullName>
+                <default>false</default>
+                <label>Bronchitis</label>
+            </value>
+            <value>
+                <fullName>Cancer</fullName>
+                <default>false</default>
+                <label>Cancer</label>
+            </value>
+            <value>
+                <fullName>Cancer-Bladder</fullName>
+                <default>false</default>
+                <label>Cancer-Bladder</label>
+            </value>
+            <value>
+                <fullName>Cancer-Bone</fullName>
+                <default>false</default>
+                <label>Cancer-Bone</label>
+            </value>
+            <value>
+                <fullName>Cancer-Brain</fullName>
+                <default>false</default>
+                <label>Cancer-Brain</label>
+            </value>
+            <value>
+                <fullName>Cancer-Breast</fullName>
+                <default>false</default>
+                <label>Cancer-Breast</label>
+            </value>
+            <value>
+                <fullName>Cancer-Cervical</fullName>
+                <default>false</default>
+                <label>Cancer-Cervical</label>
+            </value>
+            <value>
+                <fullName>Cancer-Colon</fullName>
+                <default>false</default>
+                <label>Cancer-Colon</label>
+            </value>
+            <value>
+                <fullName>Cancer-Kidney</fullName>
+                <default>false</default>
+                <label>Cancer-Kidney</label>
+            </value>
+            <value>
+                <fullName>Cancer-Liver</fullName>
+                <default>false</default>
+                <label>Cancer-Liver</label>
+            </value>
+            <value>
+                <fullName>Cancer-Lung</fullName>
+                <default>false</default>
+                <label>Cancer-Lung</label>
+            </value>
+            <value>
+                <fullName>Cancer-Ovarian</fullName>
+                <default>false</default>
+                <label>Cancer-Ovarian</label>
+            </value>
+            <value>
+                <fullName>Cancer-Pancreatic</fullName>
+                <default>false</default>
+                <label>Cancer-Pancreatic</label>
+            </value>
+            <value>
+                <fullName>Cancer-Prostate</fullName>
+                <default>false</default>
+                <label>Cancer-Prostate</label>
+            </value>
+            <value>
+                <fullName>Cancer-Skin</fullName>
+                <default>false</default>
+                <label>Cancer-Skin</label>
+            </value>
+            <value>
+                <fullName>Cancer-Thyroid</fullName>
+                <default>false</default>
+                <label>Cancer-Thyroid</label>
+            </value>
+            <value>
+                <fullName>Cancer-Uterine</fullName>
+                <default>false</default>
+                <label>Cancer-Uterine</label>
+            </value>
+            <value>
+                <fullName>Cane/Crutches/Walker</fullName>
+                <default>false</default>
+                <label>Cane/Crutches/Walker</label>
+            </value>
+            <value>
+                <fullName>Cardiomyopathy</fullName>
+                <default>false</default>
+                <label>Cardiomyopathy</label>
+            </value>
+            <value>
+                <fullName>Carotid Artery Disease</fullName>
+                <default>false</default>
+                <label>Carotid Artery Disease</label>
+            </value>
+            <value>
+                <fullName>Carpal Tunnel Syndrome</fullName>
+                <default>false</default>
+                <label>Carpal Tunnel Syndrome</label>
+            </value>
+            <value>
+                <fullName>Cataracts</fullName>
+                <default>false</default>
+                <label>Cataracts</label>
+            </value>
+            <value>
+                <fullName>Cellulitis</fullName>
+                <default>false</default>
+                <label>Cellulitis</label>
+            </value>
+            <value>
+                <fullName>Cerebral Palsy</fullName>
+                <default>false</default>
+                <label>Cerebral Palsy</label>
+            </value>
+            <value>
+                <fullName>Cerebrovascular Accident</fullName>
+                <default>false</default>
+                <label>Cerebrovascular Accident</label>
+            </value>
+            <value>
+                <fullName>Chronic Airway Obstruction</fullName>
+                <default>false</default>
+                <label>Chronic Airway Obstruction</label>
+            </value>
+            <value>
+                <fullName>Chronic Bronchitis</fullName>
+                <default>false</default>
+                <label>Chronic Bronchitis</label>
+            </value>
+            <value>
+                <fullName>Circulation Problems</fullName>
+                <default>false</default>
+                <label>Circulation Problems</label>
+            </value>
+            <value>
+                <fullName>Cirrhosis</fullName>
+                <default>false</default>
+                <label>Cirrhosis</label>
+            </value>
+            <value>
+                <fullName>Cognitive Impairment</fullName>
+                <default>false</default>
+                <label>Cognitive Impairment</label>
+            </value>
+            <value>
+                <fullName>Colostomy</fullName>
+                <default>false</default>
+                <label>Colostomy</label>
+            </value>
+            <value>
+                <fullName>Congenital Heart Disease</fullName>
+                <default>false</default>
+                <label>Congenital Heart Disease</label>
+            </value>
+            <value>
+                <fullName>Congestive Heart Failure</fullName>
+                <default>false</default>
+                <label>Congestive Heart Failure</label>
+            </value>
+            <value>
+                <fullName>COPD</fullName>
+                <default>false</default>
+                <label>COPD</label>
+            </value>
+            <value>
+                <fullName>Coronary Artery Disease</fullName>
+                <default>false</default>
+                <label>Coronary Artery Disease</label>
+            </value>
+            <value>
+                <fullName>Coronary Heart Disease</fullName>
+                <default>false</default>
+                <label>Coronary Heart Disease</label>
+            </value>
+            <value>
+                <fullName>Crohn&apos;s Disease</fullName>
+                <default>false</default>
+                <label>Crohn&apos;s Disease</label>
+            </value>
+            <value>
+                <fullName>Deep Vein Thrombosis</fullName>
+                <default>false</default>
+                <label>Deep Vein Thrombosis</label>
+            </value>
+            <value>
+                <fullName>Degenerative Bone Disease</fullName>
+                <default>false</default>
+                <label>Degenerative Bone Disease</label>
+            </value>
+            <value>
+                <fullName>Degenerative Joint Disease</fullName>
+                <default>false</default>
+                <label>Degenerative Joint Disease</label>
+            </value>
+            <value>
+                <fullName>Dementia</fullName>
+                <default>false</default>
+                <label>Dementia</label>
+            </value>
+            <value>
+                <fullName>Depression</fullName>
+                <default>false</default>
+                <label>Depression</label>
+            </value>
+            <value>
+                <fullName>Diabetes</fullName>
+                <default>false</default>
+                <label>Diabetes</label>
+            </value>
+            <value>
+                <fullName>Dialysis</fullName>
+                <default>false</default>
+                <label>Dialysis</label>
+            </value>
+            <value>
+                <fullName>Diverticulitis</fullName>
+                <default>false</default>
+                <label>Diverticulitis</label>
+            </value>
+            <value>
+                <fullName>Dizziness/Vertigo</fullName>
+                <default>false</default>
+                <label>Dizziness/Vertigo</label>
+            </value>
+            <value>
+                <fullName>Dysphagia</fullName>
+                <default>false</default>
+                <label>Dysphagia</label>
+            </value>
+            <value>
+                <fullName>Edema</fullName>
+                <default>false</default>
+                <label>Edema</label>
+            </value>
+            <value>
+                <fullName>Elephantiasis</fullName>
+                <default>false</default>
+                <label>Elephantiasis</label>
+            </value>
+            <value>
+                <fullName>Emphysema</fullName>
+                <default>false</default>
+                <label>Emphysema</label>
+            </value>
+            <value>
+                <fullName>Encephalitis</fullName>
+                <default>false</default>
+                <label>Encephalitis</label>
+            </value>
+            <value>
+                <fullName>End-stage Renal Disease</fullName>
+                <default>false</default>
+                <label>End-stage Renal Disease</label>
+            </value>
+            <value>
+                <fullName>Epilepsy</fullName>
+                <default>false</default>
+                <label>Epilepsy</label>
+            </value>
+            <value>
+                <fullName>Fainting/Syncope</fullName>
+                <default>false</default>
+                <label>Fainting/Syncope</label>
+            </value>
+            <value>
+                <fullName>Fatigue</fullName>
+                <default>false</default>
+                <label>Fatigue</label>
+            </value>
+            <value>
+                <fullName>Fibromyalgia</fullName>
+                <default>false</default>
+                <label>Fibromyalgia</label>
+            </value>
+            <value>
+                <fullName>Fracture</fullName>
+                <default>false</default>
+                <label>Fracture</label>
+            </value>
+            <value>
+                <fullName>Frail/Weak</fullName>
+                <default>false</default>
+                <label>Frail/Weak</label>
+            </value>
+            <value>
+                <fullName>Gastrointestinal Disorder</fullName>
+                <default>false</default>
+                <label>Gastrointestinal Disorder</label>
+            </value>
+            <value>
+                <fullName>GERD</fullName>
+                <default>false</default>
+                <label>GERD</label>
+            </value>
+            <value>
+                <fullName>Glasses</fullName>
+                <default>false</default>
+                <label>Glasses</label>
+            </value>
+            <value>
+                <fullName>Glaucoma</fullName>
+                <default>false</default>
+                <label>Glaucoma</label>
+            </value>
+            <value>
+                <fullName>Gout</fullName>
+                <default>false</default>
+                <label>Gout</label>
+            </value>
+            <value>
+                <fullName>Hearing Aid</fullName>
+                <default>false</default>
+                <label>Hearing Aid</label>
+            </value>
+            <value>
+                <fullName>Hearing Loss</fullName>
+                <default>false</default>
+                <label>Hearing Loss</label>
+            </value>
+            <value>
+                <fullName>Heart Condition</fullName>
+                <default>false</default>
+                <label>Heart Condition</label>
+            </value>
+            <value>
+                <fullName>Heart Disease</fullName>
+                <default>false</default>
+                <label>Heart Disease</label>
+            </value>
+            <value>
+                <fullName>Heart Murmur</fullName>
+                <default>false</default>
+                <label>Heart Murmur</label>
+            </value>
+            <value>
+                <fullName>Heart Valve Disease</fullName>
+                <default>false</default>
+                <label>Heart Valve Disease</label>
+            </value>
+            <value>
+                <fullName>Hemophilia</fullName>
+                <default>false</default>
+                <label>Hemophilia</label>
+            </value>
+            <value>
+                <fullName>Hepatitis</fullName>
+                <default>false</default>
+                <label>Hepatitis</label>
+            </value>
+            <value>
+                <fullName>Hernia</fullName>
+                <default>false</default>
+                <label>Hernia</label>
+            </value>
+            <value>
+                <fullName>Hiatal Hernia</fullName>
+                <default>false</default>
+                <label>Hiatal Hernia</label>
+            </value>
+            <value>
+                <fullName>High Blood Pressure</fullName>
+                <default>false</default>
+                <label>High Blood Pressure</label>
+            </value>
+            <value>
+                <fullName>High Cholesterol</fullName>
+                <default>false</default>
+                <label>High Cholesterol</label>
+            </value>
+            <value>
+                <fullName>Hip Condition</fullName>
+                <default>false</default>
+                <label>Hip Condition</label>
+            </value>
+            <value>
+                <fullName>Hip Fracture</fullName>
+                <default>false</default>
+                <label>Hip Fracture</label>
+            </value>
+            <value>
+                <fullName>Hip Replacement</fullName>
+                <default>false</default>
+                <label>Hip Replacement</label>
+            </value>
+            <value>
+                <fullName>History Falls</fullName>
+                <default>false</default>
+                <label>History Falls</label>
+            </value>
+            <value>
+                <fullName>History of Brain Injury</fullName>
+                <default>false</default>
+                <label>History of Brain Injury</label>
+            </value>
+            <value>
+                <fullName>History of Falls</fullName>
+                <default>false</default>
+                <label>History of Falls</label>
+            </value>
+            <value>
+                <fullName>History of General Allergies</fullName>
+                <default>false</default>
+                <label>History of General Allergies</label>
+            </value>
+            <value>
+                <fullName>History of Heart Attack</fullName>
+                <default>false</default>
+                <label>History of Heart Attack</label>
+            </value>
+            <value>
+                <fullName>History of Seizures</fullName>
+                <default>false</default>
+                <label>History of Seizures</label>
+            </value>
+            <value>
+                <fullName>History of Stroke</fullName>
+                <default>false</default>
+                <label>History of Stroke</label>
+            </value>
+            <value>
+                <fullName>Hodgkin&apos;s Disease</fullName>
+                <default>false</default>
+                <label>Hodgkin&apos;s Disease</label>
+            </value>
+            <value>
+                <fullName>Hyperglycemia</fullName>
+                <default>false</default>
+                <label>Hyperglycemia</label>
+            </value>
+            <value>
+                <fullName>Hypertension</fullName>
+                <default>false</default>
+                <label>Hypertension</label>
+            </value>
+            <value>
+                <fullName>Hyperthyroidism</fullName>
+                <default>false</default>
+                <label>Hyperthyroidism</label>
+            </value>
+            <value>
+                <fullName>Hypoglycemia</fullName>
+                <default>false</default>
+                <label>Hypoglycemia</label>
+            </value>
+            <value>
+                <fullName>Hypothyroidism</fullName>
+                <default>false</default>
+                <label>Hypothyroidism</label>
+            </value>
+            <value>
+                <fullName>ICD</fullName>
+                <default>false</default>
+                <label>ICD</label>
+            </value>
+            <value>
+                <fullName>Incontinence</fullName>
+                <default>false</default>
+                <label>Incontinence</label>
+            </value>
+            <value>
+                <fullName>Intellectual Disabilities</fullName>
+                <default>false</default>
+                <label>Intellectual Disabilities</label>
+            </value>
+            <value>
+                <fullName>Intestinal Disorder</fullName>
+                <default>false</default>
+                <label>Intestinal Disorder</label>
+            </value>
+            <value>
+                <fullName>Kidney Aneurysm</fullName>
+                <default>false</default>
+                <label>Kidney Aneurysm</label>
+            </value>
+            <value>
+                <fullName>Kidney Disease</fullName>
+                <default>false</default>
+                <label>Kidney Disease</label>
+            </value>
+            <value>
+                <fullName>Kidney Problems</fullName>
+                <default>false</default>
+                <label>Kidney Problems</label>
+            </value>
+            <value>
+                <fullName>Knee Problems</fullName>
+                <default>false</default>
+                <label>Knee Problems</label>
+            </value>
+            <value>
+                <fullName>Legally Blind</fullName>
+                <default>false</default>
+                <label>Legally Blind</label>
+            </value>
+            <value>
+                <fullName>Leukemia</fullName>
+                <default>false</default>
+                <label>Leukemia</label>
+            </value>
+            <value>
+                <fullName>Limited Mobility</fullName>
+                <default>false</default>
+                <label>Limited Mobility</label>
+            </value>
+            <value>
+                <fullName>Liver Disease</fullName>
+                <default>false</default>
+                <label>Liver Disease</label>
+            </value>
+            <value>
+                <fullName>Low Blood Pressure</fullName>
+                <default>false</default>
+                <label>Low Blood Pressure</label>
+            </value>
+            <value>
+                <fullName>Lung Condition</fullName>
+                <default>false</default>
+                <label>Lung Condition</label>
+            </value>
+            <value>
+                <fullName>Lung Disease</fullName>
+                <default>false</default>
+                <label>Lung Disease</label>
+            </value>
+            <value>
+                <fullName>Lupus</fullName>
+                <default>false</default>
+                <label>Lupus</label>
+            </value>
+            <value>
+                <fullName>Lyme Disease</fullName>
+                <default>false</default>
+                <label>Lyme Disease</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

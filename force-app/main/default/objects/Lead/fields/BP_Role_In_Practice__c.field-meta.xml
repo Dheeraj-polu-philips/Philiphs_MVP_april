@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Role_In_Practice__c</fullName>
+    <label>Role In Practice</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Dental Assistant</fullName>
+                <default>false</default>
+                <label>Dental Assistant</label>
+            </value>
+            <value>
+                <fullName>Dentist</fullName>
+                <default>false</default>
+                <label>Dentist</label>
+            </value>
+            <value>
+                <fullName>Hygienest</fullName>
+                <default>false</default>
+                <label>Hygienest</label>
+            </value>
+            <value>
+                <fullName>Office Manager</fullName>
+                <default>false</default>
+                <label>Office Manager</label>
+            </value>
+            <value>
+                <fullName>Practice Owner</fullName>
+                <default>false</default>
+                <label>Practice Owner</label>
+            </value>
+            <value>
+                <fullName>Student</fullName>
+                <default>false</default>
+                <label>Student</label>
+            </value>
+            <value>
+                <fullName>Assistant</fullName>
+                <default>false</default>
+                <label>Assistant</label>
+            </value>
+            <value>
+                <fullName>Counter assistant</fullName>
+                <default>false</default>
+                <label>Counter assistant</label>
+            </value>
+            <value>
+                <fullName>Hygenist</fullName>
+                <default>false</default>
+                <label>Hygenist</label>
+            </value>
+            <value>
+                <fullName>Implantologist</fullName>
+                <default>false</default>
+                <label>Implantologist</label>
+            </value>
+            <value>
+                <fullName>Oral surgeon</fullName>
+                <default>false</default>
+                <label>Oral surgeon</label>
+            </value>
+            <value>
+                <fullName>Orthodontist</fullName>
+                <default>false</default>
+                <label>Orthodontist</label>
+            </value>
+            <value>
+                <fullName>Pedodontist</fullName>
+                <default>false</default>
+                <label>Pedodontist</label>
+            </value>
+            <value>
+                <fullName>Periodontist</fullName>
+                <default>false</default>
+                <label>Periodontist</label>
+            </value>
+            <value>
+                <fullName>Prosthodontist</fullName>
+                <default>false</default>
+                <label>Prosthodontist</label>
+            </value>
+            <value>
+                <fullName>Student - Oral Hygiene</fullName>
+                <default>false</default>
+                <label>Student - Oral Hygiene</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

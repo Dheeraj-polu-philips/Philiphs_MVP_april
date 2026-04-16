@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Good_Faith_Effort_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(Additional_Information_MDR_1__c = true, Additional_Information_MDR__c =true , False)</errorConditionFormula>
+    <errorMessage>Please submit either &apos;3 Good Faith Effort&apos; or &apos;1 Good Faith Effort&apos;</errorMessage>
+</ValidationRule>

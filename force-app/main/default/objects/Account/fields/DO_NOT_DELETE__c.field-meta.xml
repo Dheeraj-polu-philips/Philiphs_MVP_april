@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DO_NOT_DELETE__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Visible and editable on both the person and business account objects so that one can prevent records from being deleted by the B2C_GDPR_BatchDeleteAccountWithNoCase  batch job.</description>
+    <label>DO NOT DELETE</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

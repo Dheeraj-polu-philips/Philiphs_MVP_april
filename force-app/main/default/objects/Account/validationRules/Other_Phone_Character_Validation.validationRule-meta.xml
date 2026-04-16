@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Other_Phone_Character_Validation</fullName>
+    <active>true</active>
+    <description>Allow only digits and + in other phone number.</description>
+    <errorConditionFormula>AND (RecordType.Name = &apos;Person Account&apos;, 
+(NOT($Profile.Name = &apos;Integration Agent&apos;)), 
+NOT(REGEX(PersonOtherPhone , &quot;[^A-Za-z]+&quot;)), NOT(PersonOtherPhone = &apos;&apos;))</errorConditionFormula>
+    <errorDisplayField>PersonOtherPhone</errorDisplayField>
+    <errorMessage>Characters can not be entered in Other Phone field.</errorMessage>
+</ValidationRule>

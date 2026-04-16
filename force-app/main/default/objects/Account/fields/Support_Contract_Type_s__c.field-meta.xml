@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Support_Contract_Type_s__c</fullName>
+    <description>ACG - Service - Account Configurations - Support Contracts-US-940335</description>
+    <label>Support Contract Type(s)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Blue Willow Monitoring Contract</fullName>
+                <default>false</default>
+                <label>Blue Willow Monitoring Contract</label>
+            </value>
+            <value>
+                <fullName>Phone Support Contract</fullName>
+                <default>false</default>
+                <label>Phone Support Contract</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

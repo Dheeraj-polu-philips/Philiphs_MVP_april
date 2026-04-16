@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_To__c</fullName>
+    <label>Escalation To</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>ASC</fullName>
+                <default>false</default>
+                <label>ASC</label>
+            </value>
+            <value>
+                <fullName>BSH</fullName>
+                <default>false</default>
+                <label>BSH</label>
+            </value>
+            <value>
+                <fullName>CSE</fullName>
+                <default>false</default>
+                <label>CSE</label>
+            </value>
+            <value>
+                <fullName>RCCM</fullName>
+                <default>false</default>
+                <label>RCCM</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

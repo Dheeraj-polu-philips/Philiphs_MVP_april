@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Proactive_Account_Validation_Rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( 
+$Profile.Name &lt;&gt; &quot;System Administrator&quot;,
+PRIORVALUE(PersonEmail) = &quot;proactiveuser@dummy.com&quot;,
+PRIORVALUE(LastName) = &quot;Dummy Account(Please do not edit)&quot;,
+OR(
+ISCHANGED(PersonEmail),
+ISCHANGED(PersonMailingCountry),
+ISCHANGED(PersonOtherCountry),
+ISCHANGED(ShippingCountry),
+ISCHANGED(BillingCountry),
+ISCHANGED(FirstName),
+ISCHANGED(LastName)
+   )
+)</errorConditionFormula>
+    <errorMessage>Editing of Proactive Account Fields is not allowed. Contact System Administrator</errorMessage>
+</ValidationRule>

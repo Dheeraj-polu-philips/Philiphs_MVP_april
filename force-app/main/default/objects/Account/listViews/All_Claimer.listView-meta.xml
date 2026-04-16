@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Claimer</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>WC_Business_Partner__c</columns>
+    <columns>WC_Customer__c</columns>
+    <columns>WC_Vendor__c</columns>
+    <columns>WC_Status__c</columns>
+    <columns>WC_Country__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Claimer</value>
+    </filters>
+    <label>All Claimers</label>
+    <sharedTo>
+        <role>WCMS</role>
+    </sharedTo>
+</ListView>

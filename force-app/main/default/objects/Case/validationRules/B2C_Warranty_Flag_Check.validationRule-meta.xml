@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Warranty_Flag_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>In_Warranty__c &amp;&amp;  B2C_Out_Of_Warranty__c</errorConditionFormula>
+    <errorMessage>Both &apos;In Warranty&apos; and &apos;Out Of Warranty&apos; should not be selected.</errorMessage>
+</ValidationRule>

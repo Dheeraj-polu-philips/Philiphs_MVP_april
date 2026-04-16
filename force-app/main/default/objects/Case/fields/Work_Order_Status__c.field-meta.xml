@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Work_Order_Status__c</fullName>
+    <description>B2C R3: US120030
+This field is used to describes the  work order  status on a case.</description>
+    <label>Work Order Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>111 - Order created partly</fullName>
+                <default>false</default>
+                <label>111 - Order created partly</label>
+            </value>
+            <value>
+                <fullName>111 - Order sent to workshop</fullName>
+                <default>false</default>
+                <label>111 - Order sent to workshop</label>
+            </value>
+            <value>
+                <fullName>112 - Order is created</fullName>
+                <default>false</default>
+                <label>112 - Order is created</label>
+            </value>
+            <value>
+                <fullName>113 - New jobsheet</fullName>
+                <default>false</default>
+                <label>113 - New jobsheet</label>
+            </value>
+            <value>
+                <fullName>113 - Order is created</fullName>
+                <default>false</default>
+                <label>113 - Order is created</label>
+            </value>
+            <value>
+                <fullName>121 - Order in Process</fullName>
+                <default>false</default>
+                <label>121 - Order in Process</label>
+            </value>
+            <value>
+                <fullName>128 - Technical solution pending</fullName>
+                <default>false</default>
+                <label>128 - Technical solution pending</label>
+            </value>
+            <value>
+                <fullName>131 - General Error</fullName>
+                <default>false</default>
+                <label>131 - General Error</label>
+            </value>
+            <value>
+                <fullName>131 - Order is refused</fullName>
+                <default>false</default>
+                <label>131 - Order is refused</label>
+            </value>
+            <value>
+                <fullName>132 - Order is refused</fullName>
+                <default>false</default>
+                <label>132 - Order is refused</label>
+            </value>
+            <value>
+                <fullName>141 - Order closed</fullName>
+                <default>false</default>
+                <label>141 - Order closed</label>
+            </value>
+            <value>
+                <fullName>142 - Order closed</fullName>
+                <default>false</default>
+                <label>142 - Order closed</label>
+            </value>
+            <value>
+                <fullName>143 - Order closed</fullName>
+                <default>false</default>
+                <label>143 - Order closed</label>
+            </value>
+            <value>
+                <fullName>151 - Order is deleted</fullName>
+                <default>false</default>
+                <label>151 - Order is deleted</label>
+            </value>
+            <value>
+                <fullName>161 - No defect found</fullName>
+                <default>false</default>
+                <label>161 - No defect found</label>
+            </value>
+            <value>
+                <fullName>161 - Order closed</fullName>
+                <default>false</default>
+                <label>161 - Order closed</label>
+            </value>
+            <value>
+                <fullName>162 - Order closed</fullName>
+                <default>false</default>
+                <label>162 - Order closed</label>
+            </value>
+            <value>
+                <fullName>171 - Order cancelled</fullName>
+                <default>false</default>
+                <label>171 - Order cancelled</label>
+            </value>
+            <value>
+                <fullName>171 - Workorder canceled by the customer</fullName>
+                <default>false</default>
+                <label>171 - Workorder canceled by the customer</label>
+            </value>
+            <value>
+                <fullName>172 - Order Cancelled</fullName>
+                <default>false</default>
+                <label>172 - Order Cancelled</label>
+            </value>
+            <value>
+                <fullName>181 - Order completed</fullName>
+                <default>false</default>
+                <label>181 - Order completed</label>
+            </value>
+            <value>
+                <fullName>212 - Job under process</fullName>
+                <default>false</default>
+                <label>212 - Job under process</label>
+            </value>
+            <value>
+                <fullName>212 - Repair in process</fullName>
+                <default>false</default>
+                <label>212 - Repair in process</label>
+            </value>
+            <value>
+                <fullName>213 - Auth. Request for Exchange/Late Repair requested</fullName>
+                <default>false</default>
+                <label>213 - Auth. Request for Exchange/Late Repair requested</label>
+            </value>
+            <value>
+                <fullName>213 - Awaiting approval for set replacement / refund</fullName>
+                <default>false</default>
+                <label>213 - Awaiting approval for set replacement / refund</label>
+            </value>
+            <value>
+                <fullName>213 - Product Exchange</fullName>
+                <default>false</default>
+                <label>213 - Product Exchange</label>
+            </value>
+            <value>
+                <fullName>214 - Auth. Request for Exchange/Late Repair approved</fullName>
+                <default>false</default>
+                <label>214 - Auth. Request for Exchange/Late Repair approved</label>
+            </value>
+            <value>
+                <fullName>215 - Pending Technical solution</fullName>
+                <default>false</default>
+                <label>215 - Pending Technical solution</label>
+            </value>
+            <value>
+                <fullName>215 - Standard Exchange Request Sent</fullName>
+                <default>false</default>
+                <label>215 - Standard Exchange Request Sent</label>
+            </value>
+            <value>
+                <fullName>215 - Unable to diagnose</fullName>
+                <default>false</default>
+                <label>215 - Unable to diagnose</label>
+            </value>
+            <value>
+                <fullName>227 - Home service finished</fullName>
+                <default>false</default>
+                <label>227 - Home service finished</label>
+            </value>
+            <value>
+                <fullName>228 - Change home service to pickup</fullName>
+                <default>false</default>
+                <label>228 - Change home service to pickup</label>
+            </value>
+            <value>
+                <fullName>231 - Fault Not Observed</fullName>
+                <default>false</default>
+                <label>231 - Fault Not Observed</label>
+            </value>
+            <value>
+                <fullName>231 - Repair finished</fullName>
+                <default>false</default>
+                <label>231 - Repair finished</label>
+            </value>
+            <value>
+                <fullName>233 - Pending repurchase option</fullName>
+                <default>false</default>
+                <label>233 - Pending repurchase option</label>
+            </value>
+            <value>
+                <fullName>234 - Replacement set arrived</fullName>
+                <default>false</default>
+                <label>234 - Replacement set arrived</label>
+            </value>
+            <value>
+                <fullName>241 - Product to be exchanged</fullName>
+                <default>false</default>
+                <label>241 - Product to be exchanged</label>
+            </value>
+            <value>
+                <fullName>242 - Product not repaired / Repair cancelled</fullName>
+                <default>false</default>
+                <label>242 - Product not repaired / Repair cancelled</label>
+            </value>
+            <value>
+                <fullName>243 - Start Refund</fullName>
+                <default>false</default>
+                <label>243 - Start Refund</label>
+            </value>
+            <value>
+                <fullName>245 - Refund Paid</fullName>
+                <default>false</default>
+                <label>245 - Refund Paid</label>
+            </value>
+            <value>
+                <fullName>251 - Forward to central workshop</fullName>
+                <default>false</default>
+                <label>251 - Forward to central workshop</label>
+            </value>
+            <value>
+                <fullName>253 - Product received from central workshop</fullName>
+                <default>false</default>
+                <label>253 - Product received from central workshop</label>
+            </value>
+            <value>
+                <fullName>311 - Pending Collection by Customer</fullName>
+                <default>false</default>
+                <label>311 - Pending Collection by Customer</label>
+            </value>
+            <value>
+                <fullName>311 - Pending Field repair / Delivery</fullName>
+                <default>false</default>
+                <label>311 - Pending Field repair / Delivery</label>
+            </value>
+            <value>
+                <fullName>311 - Ready for shipment / pickup</fullName>
+                <default>false</default>
+                <label>311 - Ready for shipment / pickup</label>
+            </value>
+            <value>
+                <fullName>315 - Replacement set shipped</fullName>
+                <default>false</default>
+                <label>315 - Replacement set shipped</label>
+            </value>
+            <value>
+                <fullName>331 - Replacement product is sent</fullName>
+                <default>false</default>
+                <label>331 - Replacement product is sent</label>
+            </value>
+            <value>
+                <fullName>333 - Product received from Central Repair workshop</fullName>
+                <default>false</default>
+                <label>333 - Product received from Central Repair workshop</label>
+            </value>
+            <value>
+                <fullName>337 - Replacement product delivered successfully</fullName>
+                <default>false</default>
+                <label>337 - Replacement product delivered successfully</label>
+            </value>
+            <value>
+                <fullName>345 - Return of product to consumer was successful</fullName>
+                <default>false</default>
+                <label>345 - Return of product to consumer was successful</label>
+            </value>
+            <value>
+                <fullName>345 - Set Collected</fullName>
+                <default>false</default>
+                <label>345 - Set Collected</label>
+            </value>
+            <value>
+                <fullName>345 - Set delivered</fullName>
+                <default>false</default>
+                <label>345 - Set delivered</label>
+            </value>
+            <value>
+                <fullName>431 - Approved AR</fullName>
+                <default>false</default>
+                <label>431 - Approved AR</label>
+            </value>
+            <value>
+                <fullName>431 - Approved AR for Exchange</fullName>
+                <default>false</default>
+                <label>431 - Approved AR for Exchange</label>
+            </value>
+            <value>
+                <fullName>441 - Set replacement request rejected</fullName>
+                <default>false</default>
+                <label>441 - Set replacement request rejected</label>
+            </value>
+            <value>
+                <fullName>447 - Outside Warranty</fullName>
+                <default>false</default>
+                <label>447 - Outside Warranty</label>
+            </value>
+            <value>
+                <fullName>44B - Unable to Diagnose</fullName>
+                <default>false</default>
+                <label>44B - Unable to Diagnose</label>
+            </value>
+            <value>
+                <fullName>461 - Approved AR for Exchange</fullName>
+                <default>false</default>
+                <label>461 - Approved AR for Exchange</label>
+            </value>
+            <value>
+                <fullName>461 - Error: Case already closed</fullName>
+                <default>false</default>
+                <label>461 - Error: Case already closed</label>
+            </value>
+            <value>
+                <fullName>512 - Spare part issued</fullName>
+                <default>false</default>
+                <label>512 - Spare part issued</label>
+            </value>
+            <value>
+                <fullName>513 - Spare part requested</fullName>
+                <default>false</default>
+                <label>513 - Spare part requested</label>
+            </value>
+            <value>
+                <fullName>514 - Spare unavailable</fullName>
+                <default>false</default>
+                <label>514 - Spare unavailable</label>
+            </value>
+            <value>
+                <fullName>611 - Cost estimation created</fullName>
+                <default>false</default>
+                <label>611 - Cost estimation created</label>
+            </value>
+            <value>
+                <fullName>611 - Pending quotation</fullName>
+                <default>false</default>
+                <label>611 - Pending quotation</label>
+            </value>
+            <value>
+                <fullName>613 - Cost estimate accepted</fullName>
+                <default>false</default>
+                <label>613 - Cost estimate accepted</label>
+            </value>
+            <value>
+                <fullName>614 - Cost estimate not accepted  (device returned</fullName>
+                <default>false</default>
+                <label>614 - Cost estimate not accepted  (device returned</label>
+            </value>
+            <value>
+                <fullName>615 - Cost estimate not accepted  (device scraped</fullName>
+                <default>false</default>
+                <label>615 - Cost estimate not accepted  (device scraped</label>
+            </value>
+            <value>
+                <fullName>616 - Pending for estimate</fullName>
+                <default>false</default>
+                <label>616 - Pending for estimate</label>
+            </value>
+            <value>
+                <fullName>617 - Quotation rejected</fullName>
+                <default>false</default>
+                <label>617 - Quotation rejected</label>
+            </value>
+            <value>
+                <fullName>A12 - Open appointment</fullName>
+                <default>false</default>
+                <label>A12 - Open appointment</label>
+            </value>
+            <value>
+                <fullName>A14 - Cancel appointment</fullName>
+                <default>false</default>
+                <label>A14 - Cancel appointment</label>
+            </value>
+            <value>
+                <fullName>C14 - No Reply / answer from Customer</fullName>
+                <default>false</default>
+                <label>C14 - No Reply / answer from Customer</label>
+            </value>
+            <value>
+                <fullName>C35 - Notification</fullName>
+                <default>false</default>
+                <label>C35 - Notification</label>
+            </value>
+            <value>
+                <fullName>CC1 - Refund - Consumer informed</fullName>
+                <default>false</default>
+                <label>CC1 - Refund - Consumer informed</label>
+            </value>
+            <value>
+                <fullName>DR4 - Delay Incomplete Manufacturer-Systems/Data/Documentations</fullName>
+                <default>false</default>
+                <label>DR4 - Delay Incomplete Manufacturer-Systems/Data/Documentations</label>
+            </value>
+            <value>
+                <fullName>DR8 - Delay Missing Sparepart</fullName>
+                <default>false</default>
+                <label>DR8 - Delay Missing Sparepart</label>
+            </value>
+            <value>
+                <fullName>DRC - Pending for decision from philips</fullName>
+                <default>false</default>
+                <label>DRC - Pending for decision from philips</label>
+            </value>
+            <value>
+                <fullName>EC0 - De-escalated</fullName>
+                <default>false</default>
+                <label>EC0 - De-escalated</label>
+            </value>
+            <value>
+                <fullName>EC1 - Escalation</fullName>
+                <default>false</default>
+                <label>EC1 - Escalation</label>
+            </value>
+            <value>
+                <fullName>EC1 - Escalation internal</fullName>
+                <default>false</default>
+                <label>EC1 - Escalation internal</label>
+            </value>
+            <value>
+                <fullName>EC2 - Escalation - Exchange with high priority</fullName>
+                <default>false</default>
+                <label>EC2 - Escalation - Exchange with high priority</label>
+            </value>
+            <value>
+                <fullName>EC3 - Marketing Refund requested</fullName>
+                <default>false</default>
+                <label>EC3 - Marketing Refund requested</label>
+            </value>
+            <value>
+                <fullName>EC4 - Escalation - Automatic exchange with high priority</fullName>
+                <default>false</default>
+                <label>EC4 - Escalation - Automatic exchange with high priority</label>
+            </value>
+            <value>
+                <fullName>EC5 - Escalation - Handle the case with highest priority</fullName>
+                <default>false</default>
+                <label>EC5 - Escalation - Handle the case with highest priority</label>
+            </value>
+            <value>
+                <fullName>I32 - Data Validation Issue</fullName>
+                <default>false</default>
+                <label>I32 - Data Validation Issue</label>
+            </value>
+            <value>
+                <fullName>I32 - Transaction validation error</fullName>
+                <default>false</default>
+                <label>I32 - Transaction validation error</label>
+            </value>
+            <value>
+                <fullName>Pending replacement</fullName>
+                <default>false</default>
+                <label>Pending replacement</label>
+            </value>
+            <value>
+                <fullName>Pending spare part</fullName>
+                <default>false</default>
+                <label>Pending spare part</label>
+            </value>
+            <value>
+                <fullName>R12 - Replacement order sent (Manual)</fullName>
+                <default>false</default>
+                <label>R12 - Replacement order sent (Manual)</label>
+            </value>
+            <value>
+                <fullName>R57 - Refund - Product will be refunded</fullName>
+                <default>false</default>
+                <label>R57 - Refund - Product will be refunded</label>
+            </value>
+            <value>
+                <fullName>R57 - Refund - Product will be refunded, finalize repair/exchange</fullName>
+                <default>false</default>
+                <label>R57 - Refund - Product will be refunded, finalize repair/exchange</label>
+            </value>
+            <value>
+                <fullName>STRB New work order created via Bulk upload</fullName>
+                <default>false</default>
+                <label>STRB New work order created via Bulk upload</label>
+            </value>
+            <value>
+                <fullName>XB1 - Part(s) shipped to Central Board workshop</fullName>
+                <default>false</default>
+                <label>XB1 - Part(s) shipped to Central Board workshop</label>
+            </value>
+            <value>
+                <fullName>XC1 - Product shipped to Central Repair workshop</fullName>
+                <default>false</default>
+                <label>XC1 - Product shipped to Central Repair workshop</label>
+            </value>
+            <value>
+                <fullName>XC3 - Product returned to workshop</fullName>
+                <default>false</default>
+                <label>XC3 - Product returned to workshop</label>
+            </value>
+            <value>
+                <fullName>XD1 - Commercial Return finished</fullName>
+                <default>false</default>
+                <label>XD1 - Commercial Return finished</label>
+            </value>
+            <value>
+                <fullName>XD2 - (Wall) installation/Demo finished</fullName>
+                <default>false</default>
+                <label>XD2 - (Wall) installation/Demo finished</label>
+            </value>
+            <value>
+                <fullName>XR1 - Refund - Check received</fullName>
+                <default>false</default>
+                <label>XR1 - Refund - Check received</label>
+            </value>
+            <value>
+                <fullName>XR2 - Refund - Check handed over to consumer</fullName>
+                <default>false</default>
+                <label>XR2 - Refund - Check handed over to consumer</label>
+            </value>
+            <value>
+                <fullName>XS1 - Spare part canceled</fullName>
+                <default>false</default>
+                <label>XS1 - Spare part canceled</label>
+            </value>
+            <value>
+                <fullName>XS2 - Spare part deleted</fullName>
+                <default>false</default>
+                <label>XS2 - Spare part deleted</label>
+            </value>
+            <value>
+                <fullName>XT1 - Tracking number updated</fullName>
+                <default>false</default>
+                <label>XT1 - Tracking number updated</label>
+            </value>
+            <value>
+                <fullName>XV0 - Voucher request rejected</fullName>
+                <default>false</default>
+                <label>XV0 - Voucher request rejected</label>
+            </value>
+            <value>
+                <fullName>XV1 - Voucher request submitted</fullName>
+                <default>false</default>
+                <label>XV1 - Voucher request submitted</label>
+            </value>
+            <value>
+                <fullName>XV2 - Voucher request accepted</fullName>
+                <default>false</default>
+                <label>XV2 - Voucher request accepted</label>
+            </value>
+            <value>
+                <fullName>XV3 - Voucher handed over</fullName>
+                <default>false</default>
+                <label>XV3 - Voucher handed over</label>
+            </value>
+            <value>
+                <fullName>XV4 - Voucher - Consumer informed</fullName>
+                <default>false</default>
+                <label>XV4 - Voucher - Consumer informed</label>
+            </value>
+            <value>
+                <fullName>XX1 - Replacement Order Created</fullName>
+                <default>false</default>
+                <label>XX1 - Replacement Order Created</label>
+            </value>
+            <value>
+                <fullName>XX2 - Replacement order sent (Automatic)</fullName>
+                <default>false</default>
+                <label>XX2 - Replacement order sent (Automatic)</label>
+            </value>
+            <value>
+                <fullName>XX3 - Product send to consumer by Central Repair workshop</fullName>
+                <default>false</default>
+                <label>XX3 - Product send to consumer by Central Repair workshop</label>
+            </value>
+            <value>
+                <fullName>XX3 - Replacement Order closed</fullName>
+                <default>false</default>
+                <label>XX3 - Replacement Order closed</label>
+            </value>
+            <value>
+                <fullName>XX3 - Replacement order closed (product sent to consumer)</fullName>
+                <default>false</default>
+                <label>XX3 - Replacement order closed (product sent to consumer)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

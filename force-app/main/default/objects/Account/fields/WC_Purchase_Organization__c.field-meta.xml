@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Purchase_Organization__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Vendor Purchase Organization</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <errorMessage>Please select Purchase Organization with Same Vendor Account</errorMessage>
+        <filterItems>
+            <field>WC_Purchase_Organization__c.WC_Vendor_Id__r.Id</field>
+            <operation>equals</operation>
+            <valueField>$Source.WC_Vendor__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>WC_Purchase_Organization__c.WC_Vendor_Id__r.Id</field>
+            <operation>equals</operation>
+            <valueField>$Source.WC_Vendor_Name__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>WC_Purchase_Organization__c</referenceTo>
+    <relationshipLabel>Purchase Organisation Partners</relationshipLabel>
+    <relationshipName>PO_Partner</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

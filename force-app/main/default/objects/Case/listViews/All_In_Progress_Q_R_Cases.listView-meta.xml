@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_In_Progress_Q_R_Cases</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Service_Contract__c</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Escalate_to_QnR_Team__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Added_to_Complaint_Tracking_System__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>All In Progress Q&amp;R Cases</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>HM_QnR_Team</group>
+    </sharedTo>
+</ListView>

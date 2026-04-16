@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2B2C_Validate_User_Creation_Required</fullName>
+    <active>true</active>
+    <description>US254780: Validate required data name, time zone,Role and email ID fields for User creation</description>
+    <errorConditionFormula>AND(
+  User_Certified__c = TRUE,
+  OR(
+  ISBLANK(Email),
+  ISPICKVAL(Time_Zone__c , &quot;&quot;),
+  ISPICKVAL(Role__c , &quot;&quot;)
+ )
+)</errorConditionFormula>
+    <errorMessage>Time Zone,Role and Email are mandatory fields for creation of a user</errorMessage>
+</ValidationRule>

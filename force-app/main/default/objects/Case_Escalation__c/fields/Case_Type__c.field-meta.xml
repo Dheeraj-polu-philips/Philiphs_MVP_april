@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Type__c</fullName>
+    <label>Case Type</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>D2C-DA E-Store</fullName>
+                <default>false</default>
+                <label>D2C-DA E-Store</label>
+            </value>
+            <value>
+                <fullName>Escalated by Call Center</fullName>
+                <default>false</default>
+                <label>Escalated by Call Center</label>
+            </value>
+            <value>
+                <fullName>Fresh Email Case</fullName>
+                <default>false</default>
+                <label>Fresh Email Case</label>
+            </value>
+            <value>
+                <fullName>Fresh Presidential Escalation</fullName>
+                <default>false</default>
+                <label>Fresh Presidential Escalation</label>
+            </value>
+            <value>
+                <fullName>Fresh Safety Case</fullName>
+                <default>false</default>
+                <label>Fresh Safety Case</label>
+            </value>
+            <value>
+                <fullName>Fresh Social Media Case</fullName>
+                <default>false</default>
+                <label>Fresh Social Media Case</label>
+            </value>
+            <value>
+                <fullName>Legal Escalation</fullName>
+                <default>false</default>
+                <label>Legal Escalation</label>
+            </value>
+            <value>
+                <fullName>Mail Channel Escalation</fullName>
+                <default>false</default>
+                <label>Mail Channel Escalation</label>
+            </value>
+            <value>
+                <fullName>Mother &amp; Child Care (Avent)</fullName>
+                <default>false</default>
+                <label>Mother &amp; Child Care (Avent)</label>
+            </value>
+            <value>
+                <fullName>NCH</fullName>
+                <default>false</default>
+                <label>NCH</label>
+            </value>
+            <value>
+                <fullName>No Call Back to Consumer</fullName>
+                <default>false</default>
+                <label>No Call Back to Consumer</label>
+            </value>
+            <value>
+                <fullName>Presidential Escalation</fullName>
+                <default>false</default>
+                <label>Presidential Escalation</label>
+            </value>
+            <value>
+                <fullName>Safety Case Escalation</fullName>
+                <default>false</default>
+                <label>Safety Case Escalation</label>
+            </value>
+            <value>
+                <fullName>Spare Sales</fullName>
+                <default>false</default>
+                <label>Spare Sales</label>
+            </value>
+            <value>
+                <fullName>Web Escalation</fullName>
+                <default>false</default>
+                <label>Web Escalation</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

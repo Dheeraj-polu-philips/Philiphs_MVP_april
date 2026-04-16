@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_Lead_Associated_with_Telemarketi__c</fullName>
+    <description>825074 - Add Campaign Name as a Field in Lead List View</description>
+    <formula>IF( ISPICKVAL(Type, &quot;Telemarketing&quot; ) &amp;&amp; ( StartDate &lt;=  TODAY() &amp;&amp; EndDate&gt;=  TODAY()  &amp;&amp;  IsActive ), true, false)</formula>
+    <label>Lead Associated with Telemarketing</label>
+    <type>Checkbox</type>
+</CustomField>

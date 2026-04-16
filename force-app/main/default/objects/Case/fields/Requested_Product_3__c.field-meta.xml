@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requested_Product_3__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>B2C R2.US110039 : This is lookup field for associated product.</description>
+    <label>Requested Product 3</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>(1 AND 2) OR (3 AND 4)</booleanFilter>
+        <filterItems>
+            <field>$Source.Transaction_Type__c</field>
+            <operation>equals</operation>
+            <value>New Order, Replacement, Request Replacement, Fulfill/ Assign, Request Return</value>
+        </filterItems>
+        <filterItems>
+            <field>Product2.Group__c</field>
+            <operation>equals</operation>
+            <value>Special Article, Handset, Home Communicator, Accessory</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Transaction_Type__c</field>
+            <operation>equals</operation>
+            <value>Request Parts</value>
+        </filterItems>
+        <filterItems>
+            <field>Product2.Group__c</field>
+            <operation>equals</operation>
+            <value>Parts</value>
+        </filterItems>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Product2</referenceTo>
+    <relationshipLabel>Cases (Product Name3)</relationshipLabel>
+    <relationshipName>Cases3</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

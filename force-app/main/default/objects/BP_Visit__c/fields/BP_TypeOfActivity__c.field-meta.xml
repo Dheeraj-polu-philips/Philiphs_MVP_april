@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_TypeOfActivity__c</fullName>
+    <label>Type of Activity</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Presentation</fullName>
+                <default>false</default>
+                <label>Presentation</label>
+            </value>
+            <value>
+                <fullName>Sonicare Lunch&amp;Learn</fullName>
+                <default>false</default>
+                <label>Sonicare Lunch&amp;Learn</label>
+            </value>
+            <value>
+                <fullName>Zoom! Demo</fullName>
+                <default>false</default>
+                <label>Zoom! Demo</label>
+            </value>
+            <value>
+                <fullName>Zoom! Retraining</fullName>
+                <default>false</default>
+                <label>Zoom! Retraining</label>
+            </value>
+            <value>
+                <fullName>Zoom! Lunch&amp;Learn</fullName>
+                <default>false</default>
+                <label>Zoom! Lunch&amp;Learn</label>
+            </value>
+            <value>
+                <fullName>Zoom! First instruction</fullName>
+                <default>false</default>
+                <label>Zoom! First instruction</label>
+            </value>
+            <value>
+                <fullName>PEM</fullName>
+                <default>false</default>
+                <label>PEM</label>
+            </value>
+            <value>
+                <fullName>Cold Visit</fullName>
+                <default>false</default>
+                <label>Cold Visit</label>
+            </value>
+            <value>
+                <fullName>Presentation Dental School (ZMF)</fullName>
+                <default>false</default>
+                <label>Presentation Dental School (ZMF)</label>
+            </value>
+            <value>
+                <fullName>Sonicare Virtual presentation via Teams</fullName>
+                <default>false</default>
+                <label>Sonicare Virtual presentation via Teams</label>
+            </value>
+            <value>
+                <fullName>Zoom! Virtual presentation via Teams</fullName>
+                <default>false</default>
+                <label>Zoom! Virtual presentation via Teams</label>
+            </value>
+            <value>
+                <fullName>Thermoforming unit training</fullName>
+                <default>false</default>
+                <label>Thermoforming unit training</label>
+            </value>
+            <value>
+                <fullName>CCA</fullName>
+                <default>false</default>
+                <label>CCA</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

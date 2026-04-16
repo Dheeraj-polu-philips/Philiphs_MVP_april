@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Orders_with_suppress_box_checked_report1</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>CASES.LAST_UPDATE_DATE_ONLY</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>Program_Channel__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed-max attempts,Closed - No Action Required</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>contains</operation>
+        <value>Ordered,Ordered Equipment/ Accessory,Ordered Equipment / Accessory</value>
+    </filters>
+    <filters>
+        <field>Suppress__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>HM - CS - Suppressed Orders</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Framingham_Manager</role>
+    </sharedTo>
+</ListView>

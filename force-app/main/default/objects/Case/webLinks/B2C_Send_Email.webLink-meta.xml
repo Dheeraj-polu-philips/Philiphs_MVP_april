@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Send_Email</fullName>
+    <availability>online</availability>
+    <description>B2C R1: US84130 
+This button is on Case Page Layout to default the From address to a specific Email Address.</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Send Email</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>var confirmation = &apos;{!Case.Case_Domain__c}&apos;; 
+
+if(confirmation == &apos;Online Shop&apos;){ 
+var fromaddress= &apos;{!$Label.B2C_OnlineShopAddress}&apos;;
+} 
+else {
+var fromaddress= &apos;{!$Label.B2C_Default_From_Address}&apos;;
+}
+location.replace(&apos;/email/author/emailauthor.jsp?retURL=/{!Case.Id}&amp;p3_lkid={!Case.Id}&amp;rtype=003&amp;p2_lkid={!Case.ContactId}&amp;p26=&apos; +fromaddress);</url>
+</WebLink>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Required_Case_Categorization</fullName>
+    <active>true</active>
+    <description>Case can NOT be closed if Case Domain, Case Type, Case Issue, Case Reason, Case Action/Resolution are empty</description>
+    <errorConditionFormula>AND(
+$User.LastName &lt;&gt; &apos;Platform Integration User&apos;,
+RecordType.DeveloperName = &apos;Consumer_Lifestyle&apos;,
+DATEVALUE(CreatedDate) &gt; Date(2025,9,13),
+$User.FirstName &lt;&gt; &apos;Integration&apos;,
+$User.LastName &lt;&gt; &apos;Integration&apos;,
+$User.FirstName &lt;&gt; &apos;Admin&apos;,
+$User.FirstName &lt;&gt; &apos;Automated&apos;,
+NOT(ISPICKVAL(Case_Reason__c, &apos;Abandoned Chat&apos;)),
+NOT(ISPICKVAL(Case_Reason__c, &apos;Abandoned Chat - Keyword&apos;)),
+NOT(ISPICKVAL(Case_Domain__c, &apos;IFU&apos;)),
+NOT(ISPICKVAL(Case_Type__c, &apos;Refund&apos;)),
+NOT(ISPICKVAL(Case_Domain__c, &apos;Sales&apos;)),
+
+OR(
+ISPICKVAL(Status, &apos;Waiting for consumer&apos;),
+AND(
+ISPICKVAL(Status, &apos;Closed&apos;),
+TEXT(Case_Reason__c) &lt;&gt; &apos;Spam Case&apos;,
+Deflected__c = False
+)
+),
+OR(
+ISPICKVAL(Case_Reason__c, &apos;&apos;),
+ISPICKVAL(Case_Domain__c, &apos;&apos;),
+ISPICKVAL(Case_Type__c, &apos;&apos;),
+ISPICKVAL(B2C_Case_Issue__c, &apos;&apos;),
+ISPICKVAL(Case_Action_Resolution__c, &apos;&apos;)
+)
+)</errorConditionFormula>
+    <errorMessage>Case can NOT be closed if &apos;none&apos; is selected in Case Domain, Case Type, Case Issue, Case Reason, Case Action/Resolution</errorMessage>
+</ValidationRule>

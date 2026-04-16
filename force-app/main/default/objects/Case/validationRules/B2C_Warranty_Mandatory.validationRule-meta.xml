@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Warranty_Mandatory</fullName>
+    <active>true</active>
+    <description>In Warranty should be true for case types Product Issue / technical failure.</description>
+    <errorConditionFormula>AND(
+ISPICKVAL(Case_Type__c, &apos;Product issue/ technical failure&apos;),
+NOT( Owner:User.Username = &quot;philipsbot@philips.com&quot; ),
+NOT(ISCHANGED( OwnerId )),
+NOT(In_Warranty__c),
+NOT (ISPICKVAL(Origin, &apos;WhatsApp&apos;)),
+NOT (ISPICKVAL(Origin, &apos;Chat&apos;)),
+NOT (ISPICKVAL(Origin, &apos;Line&apos;)),
+NOT(B2C_Out_Of_Warranty__c),
+NOT( $User.LastName ==&apos;Platform Integration User&apos;),
+$Profile.Name &lt;&gt; &quot;Integration Agent&quot;,
+NOT(CONTAINS($Profile.Name, &quot;ESW_Philips_Chat_Deploymen&quot;))
+)</errorConditionFormula>
+    <errorMessage>In Warranty or Out Of Warranty is required for case types Product Issue / technical failure</errorMessage>
+</ValidationRule>

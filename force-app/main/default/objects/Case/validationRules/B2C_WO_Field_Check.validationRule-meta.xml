@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_WO_Field_Check</fullName>
+    <active>true</active>
+    <description>B2C R3 US126268: This validation rule will restrict users to change the values of Work Order Type, Asset, Account, Workshop fields when Work Order number is not blank.</description>
+    <errorConditionFormula>!ISBLANK(Work_Order_No__c) 
+&amp;&amp;
+	(
+		ISCHANGED(Work_Order_Type__c)
+		||
+		(ISCHANGED(AssetId) &amp;&amp; !(PRIORVALUE(AssetId) == &apos;&apos;))
+		||
+		ISCHANGED(AccountId)
+		||
+		ISCHANGED(Workshop__c)
+	)
+&amp;&amp; 
+(RecordType.DeveloperName = &quot;Consumer_Lifestyle&quot;)
+&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorMessage>You cannot change Work Order Type, Asset, Account, or Workshop for an existing Work Order.</errorMessage>
+</ValidationRule>

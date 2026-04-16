@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Escalated_Cases_Validation_Rule</fullName>
+    <active>true</active>
+    <description>B2C_R1_S5_US85658_Rules on Case:
+Escalation Type field cannot be blank if value of Status field is &quot;Escalated&quot;.</description>
+    <errorConditionFormula>AND(
+ISPICKVAL(Status,&apos;Escalated&apos;),
+ISPICKVAL(Escalation_Type__c,&apos;&apos;)
+)&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorDisplayField>Escalation_Type__c</errorDisplayField>
+    <errorMessage>Please specify the escalation type</errorMessage>
+</ValidationRule>

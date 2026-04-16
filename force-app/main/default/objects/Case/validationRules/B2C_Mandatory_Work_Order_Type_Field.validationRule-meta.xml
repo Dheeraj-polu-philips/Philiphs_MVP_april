@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Mandatory_Work_Order_Type_Field</fullName>
+    <active>true</active>
+    <description>B2C R3: US120030
+This validation rule is used to prevent work order details from being filled if work  Work Order Type  field  is  null.</description>
+    <errorConditionFormula>AND(ISPICKVAL(Work_Order_Type__c ,&apos;&apos;),
+OR(
+Not(ISBLANK(Workshop__c)),
+Not(ISPICKVAL( Work_Order_Warranty__c,&apos;&apos;)),
+Not(ISPICKVAL( Service_Scenario__c ,&apos;&apos;)),
+Not(ISBLANK(Internal_Comments__c )),
+Not(ISBLANK(External_Comments__c )),
+Not(ISBLANK(Work_Order_Description__c)
+)))&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorDisplayField>Work_Order_Type__c</errorDisplayField>
+    <errorMessage>Please fill Work Order type before filling the work order details</errorMessage>
+</ValidationRule>

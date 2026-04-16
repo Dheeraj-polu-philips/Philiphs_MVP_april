@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Outcomes__c</fullName>
+    <label>Lead Outcomes</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Status</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Left Voicemail</fullName>
+                <default>false</default>
+                <label>Left Voicemail</label>
+            </value>
+            <value>
+                <fullName>Scheduled Call Future Date</fullName>
+                <default>false</default>
+                <label>Scheduled Call Future Date</label>
+            </value>
+            <value>
+                <fullName>Info Only</fullName>
+                <default>false</default>
+                <label>Info Only</label>
+            </value>
+            <value>
+                <fullName>Pending Customer Decision</fullName>
+                <default>false</default>
+                <label>Pending Customer Decision</label>
+            </value>
+            <value>
+                <fullName>Price</fullName>
+                <default>false</default>
+                <label>Price</label>
+            </value>
+            <value>
+                <fullName>Pending Prescription</fullName>
+                <default>false</default>
+                <label>Pending Prescription</label>
+            </value>
+            <value>
+                <fullName>DME Referral</fullName>
+                <default>false</default>
+                <label>DME Referral</label>
+            </value>
+            <value>
+                <fullName>S - Pending Doctors Appointment</fullName>
+                <default>false</default>
+                <label>S - Pending Doctors Appointment</label>
+            </value>
+            <value>
+                <fullName>S - Pending Sleep Test</fullName>
+                <default>false</default>
+                <label>S - Pending Sleep Test</label>
+            </value>
+            <value>
+                <fullName>S - Not ready for Referral</fullName>
+                <default>false</default>
+                <label>S - Not ready for Referral</label>
+            </value>
+            <value>
+                <fullName>S - Emailed Local DME Referral</fullName>
+                <default>false</default>
+                <label>S - Emailed Local DME Referral</label>
+            </value>
+            <value>
+                <fullName>S - 3way Local DME Referral</fullName>
+                <default>false</default>
+                <label>S - 3way Local DME Referral</label>
+            </value>
+            <value>
+                <fullName>S - Online- DME Referral</fullName>
+                <default>false</default>
+                <label>S - Online- DME Referral</label>
+            </value>
+            <value>
+                <fullName>S - Night Balance Inquiry</fullName>
+                <default>false</default>
+                <label>S - Night Balance Inquiry</label>
+            </value>
+            <value>
+                <fullName>Pending Family Discussion</fullName>
+                <default>false</default>
+                <label>Pending Family Discussion</label>
+            </value>
+            <value>
+                <fullName>Actively Shopping</fullName>
+                <default>false</default>
+                <label>Actively Shopping</label>
+            </value>
+            <value>
+                <fullName>Finance Pending</fullName>
+                <default>false</default>
+                <label>Finance Pending</label>
+            </value>
+            <value>
+                <fullName>Interested - Price</fullName>
+                <default>false</default>
+                <label>Interested - Price</label>
+            </value>
+            <value>
+                <fullName>Interested - Product</fullName>
+                <default>false</default>
+                <label>Interested - Product</label>
+            </value>
+            <value>
+                <fullName>Ready To Purchase</fullName>
+                <default>false</default>
+                <label>Ready To Purchase</label>
+            </value>
+            <value>
+                <fullName>DME Ref- Serial # Obtained</fullName>
+                <default>false</default>
+                <label>DME Ref- Serial # Obtained</label>
+            </value>
+            <value>
+                <fullName>DME Ref - No Serial #</fullName>
+                <default>false</default>
+                <label>DME Ref - No Serial #</label>
+            </value>
+            <value>
+                <fullName>S - DW Mask- Patient Received</fullName>
+                <default>false</default>
+                <label>S - DW Mask- Patient Received</label>
+            </value>
+            <value>
+                <fullName>S - DS/DS2 - No Serial</fullName>
+                <default>false</default>
+                <label>S - DS/DS2 - No Serial</label>
+            </value>
+            <value>
+                <fullName>S - DS/DS2- Serial # Obtained</fullName>
+                <default>false</default>
+                <label>S - DS/DS2- Serial # Obtained</label>
+            </value>
+            <value>
+                <fullName>S - DSGO - No Serial</fullName>
+                <default>false</default>
+                <label>S - DSGO - No Serial</label>
+            </value>
+            <value>
+                <fullName>S - DSGO - Serial #Obtained</fullName>
+                <default>false</default>
+                <label>S - DSGO - Serial #Obtained</label>
+            </value>
+            <value>
+                <fullName>S - Part- CPAP</fullName>
+                <default>false</default>
+                <label>S - Part- CPAP</label>
+            </value>
+            <value>
+                <fullName>S - Accessory - CPAP</fullName>
+                <default>false</default>
+                <label>S - Accessory - CPAP</label>
+            </value>
+            <value>
+                <fullName>S - Night Balance Pending</fullName>
+                <default>false</default>
+                <label>S - Night Balance Pending</label>
+            </value>
+            <value>
+                <fullName>Purchased Philips - RDD</fullName>
+                <default>false</default>
+                <label>Purchased Philips - RDD</label>
+            </value>
+            <value>
+                <fullName>DME Referral Verified</fullName>
+                <default>false</default>
+                <label>DME Referral Verified</label>
+            </value>
+            <value>
+                <fullName>DME Referral - Acc. Verified</fullName>
+                <default>false</default>
+                <label>DME Referral - Acc. Verified</label>
+            </value>
+            <value>
+                <fullName>Purchased Philips - Accessory</fullName>
+                <default>false</default>
+                <label>Purchased Philips - Accessory</label>
+            </value>
+            <value>
+                <fullName>Purchased Philips POC</fullName>
+                <default>false</default>
+                <label>Purchased Philips POC</label>
+            </value>
+            <value>
+                <fullName>DME Referral - POC Verified</fullName>
+                <default>false</default>
+                <label>DME Referral - POC Verified</label>
+            </value>
+            <value>
+                <fullName>Customer Declined Price</fullName>
+                <default>false</default>
+                <label>Customer Declined Price</label>
+            </value>
+            <value>
+                <fullName>Duplicate Lead</fullName>
+                <default>false</default>
+                <label>Duplicate Lead</label>
+            </value>
+            <value>
+                <fullName>Invalid Contact Information</fullName>
+                <default>false</default>
+                <label>Invalid Contact Information</label>
+            </value>
+            <value>
+                <fullName>Purchased Competition</fullName>
+                <default>false</default>
+                <label>Purchased Competition</label>
+            </value>
+            <value>
+                <fullName>DME Declined Referral</fullName>
+                <default>false</default>
+                <label>DME Declined Referral</label>
+            </value>
+            <value>
+                <fullName>Product Incompatibility</fullName>
+                <default>false</default>
+                <label>Product Incompatibility</label>
+            </value>
+            <value>
+                <fullName>Unable To Get Prescription</fullName>
+                <default>false</default>
+                <label>Unable To Get Prescription</label>
+            </value>
+            <value>
+                <fullName>Not a Philips Inquiry</fullName>
+                <default>false</default>
+                <label>Not a Philips Inquiry</label>
+            </value>
+            <value>
+                <fullName>Financing Declined</fullName>
+                <default>false</default>
+                <label>Financing Declined</label>
+            </value>
+            <value>
+                <fullName>Out Of USA</fullName>
+                <default>false</default>
+                <label>Out Of USA</label>
+            </value>
+            <value>
+                <fullName>Deceased</fullName>
+                <default>false</default>
+                <label>Deceased</label>
+            </value>
+            <value>
+                <fullName>S - Declined Referral</fullName>
+                <default>false</default>
+                <label>S - Declined Referral</label>
+            </value>
+            <value>
+                <fullName>S - Unable to Find Product</fullName>
+                <default>false</default>
+                <label>S - Unable to Find Product</label>
+            </value>
+            <value>
+                <fullName>S - Opt Out</fullName>
+                <default>false</default>
+                <label>S - Opt Out</label>
+            </value>
+            <value>
+                <fullName>Pending Literature Review</fullName>
+                <default>false</default>
+                <label>Pending Literature Review</label>
+            </value>
+            <value>
+                <fullName>Actively Shopping- Product</fullName>
+                <default>false</default>
+                <label>Actively Shopping- Product</label>
+            </value>
+            <value>
+                <fullName>Financing Pending</fullName>
+                <default>false</default>
+                <label>Financing Pending</label>
+            </value>
+            <value>
+                <fullName>DME Referral pending</fullName>
+                <default>false</default>
+                <label>DME Referral pending</label>
+            </value>
+            <value>
+                <fullName>DME Referral Completed-I</fullName>
+                <default>false</default>
+                <label>DME Referral Completed-I</label>
+            </value>
+            <value>
+                <fullName>DME Referral pending-R</fullName>
+                <default>false</default>
+                <label>DME Referral pending-R</label>
+            </value>
+            <value>
+                <fullName>Literature Request Only</fullName>
+                <default>false</default>
+                <label>Literature Request Only</label>
+            </value>
+            <value>
+                <fullName>Flow Setting Incompatibility</fullName>
+                <default>false</default>
+                <label>Flow Setting Incompatibility</label>
+            </value>
+            <value>
+                <fullName>No Longer Needs Portible Oxygen</fullName>
+                <default>false</default>
+                <label>No Longer Needs Portible Oxygen</label>
+            </value>
+            <value>
+                <fullName>Not a POC Inquiry</fullName>
+                <default>false</default>
+                <label>Not a POC Inquiry</label>
+            </value>
+            <value>
+                <fullName>Financing Insufficient</fullName>
+                <default>false</default>
+                <label>Financing Insufficient</label>
+            </value>
+            <value>
+                <fullName>Purchased Philips</fullName>
+                <default>false</default>
+                <label>Purchased Philips</label>
+            </value>
+            <value>
+                <fullName>DME Verified Order</fullName>
+                <default>false</default>
+                <label>DME Verified Order</label>
+            </value>
+            <value>
+                <fullName>RDD Ordered</fullName>
+                <default>false</default>
+                <label>RDD Ordered</label>
+            </value>
+            <value>
+                <fullName>Call Disposition</fullName>
+                <default>false</default>
+                <label>Call Disposition</label>
+            </value>
+            <value>
+                <fullName>B2B Lead</fullName>
+                <default>false</default>
+                <label>B2B Lead</label>
+            </value>
+            <value>
+                <fullName>Disconnected Number</fullName>
+                <default>false</default>
+                <label>Disconnected Number</label>
+            </value>
+            <value>
+                <fullName>DME Supplied Other Brand</fullName>
+                <default>false</default>
+                <label>DME Supplied Other Brand</label>
+            </value>
+            <value>
+                <fullName>NightBalance Ordered</fullName>
+                <default>false</default>
+                <label>NightBalance Ordered</label>
+            </value>
+            <value>
+                <fullName>Closed Customer Declined</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed Customer Declined</label>
+            </value>
+            <value>
+                <fullName>Closed Philips Purchase</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed Philips Purchase</label>
+            </value>
+            <value>
+                <fullName>Closed Purchased Competitor</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed Purchased Competitor</label>
+            </value>
+            <value>
+                <fullName>Closed Referral DME</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed Referral DME</label>
+            </value>
+            <value>
+                <fullName>Customer Declined Other</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Customer Declined Other</label>
+            </value>
+            <value>
+                <fullName>Invalid Contact</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Invalid Contact</label>
+            </value>
+            <value>
+                <fullName>Open Pending Customer Decision</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Open Pending Customer Decision</label>
+            </value>
+            <value>
+                <fullName>Open Referral DME</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Open Referral DME</label>
+            </value>
+            <value>
+                <fullName>Pending Doctors Appointment</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pending Doctors Appointment</label>
+            </value>
+            <value>
+                <fullName>S - NightBalance Ordered</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>S - NightBalance Ordered</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Pending Customer Decision</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Pending Prescription</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Pending Family Discussion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Actively Shopping</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Finance Pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Interested - Price</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Interested - Product</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Ready To Purchase</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>DME Ref- Serial # Obtained</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>DME Ref - No Serial #</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>S - DW Mask- Patient Received</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>S - DS/DS2 - No Serial</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>S - DS/DS2- Serial # Obtained</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>S - DSGO - No Serial</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>S - DSGO - Serial #Obtained</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>S - Part- CPAP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>S - Accessory - CPAP</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>S - Night Balance Pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Actively Shopping- Product</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>Financing Pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>DME Referral pending</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>DME Referral Completed-I</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Qualified</controllingFieldValue>
+            <valueName>DME Referral pending-R</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Customer Declined Price</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Duplicate Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Invalid Contact Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Purchased Competition</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>DME Declined Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Product Incompatibility</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Unable To Get Prescription</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Not a Philips Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Financing Declined</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Out Of USA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Deceased</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>S - Declined Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>S - Unable to Find Product</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>S - Opt Out</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Literature Request Only</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Flow Setting Incompatibility</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>No Longer Needs Portible Oxygen</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Not a POC Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Financing Insufficient</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Call Disposition</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>B2B Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>Disconnected Number</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disqualified</controllingFieldValue>
+            <valueName>DME Supplied Other Brand</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Left Voicemail</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Scheduled Call Future Date</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Info Only</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Price</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>DME Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>S - Pending Doctors Appointment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>S - Pending Sleep Test</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>S - Not ready for Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>S - Emailed Local DME Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>S - 3way Local DME Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>S - Online- DME Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>S - Night Balance Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>In Progress</controllingFieldValue>
+            <valueName>Pending Literature Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>Purchased Philips - RDD</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>DME Referral Verified</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>DME Referral - Acc. Verified</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>Purchased Philips - Accessory</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>Purchased Philips POC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>DME Referral - POC Verified</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>Purchased Philips</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>DME Verified Order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>RDD Ordered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Ordered</controllingFieldValue>
+            <valueName>NightBalance Ordered</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

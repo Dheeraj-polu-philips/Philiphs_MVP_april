@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Market_Check__c</fullName>
+    <formula>if( ((Text(BP_Market__c) == Text($User.BP_Market__c))||text($User.BP_Market__c)==&apos;&apos; ), true,false)</formula>
+    <label>Market Check</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

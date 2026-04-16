@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_VIP_LEVEL__c</fullName>
+    <label>Loyalty</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>PLP-Silver</fullName>
+                <default>false</default>
+                <label>PLP-Silver</label>
+            </value>
+            <value>
+                <fullName>PLP-Gold</fullName>
+                <default>false</default>
+                <label>PLP-Gold</label>
+            </value>
+            <value>
+                <fullName>PLP-Platinum</fullName>
+                <default>false</default>
+                <label>PLP-Platinum</label>
+            </value>
+            <value>
+                <fullName>Group PLP-Silver</fullName>
+                <default>false</default>
+                <label>Group PLP-Silver</label>
+            </value>
+            <value>
+                <fullName>Group PLP-Gold</fullName>
+                <default>false</default>
+                <label>Group PLP-Gold</label>
+            </value>
+            <value>
+                <fullName>Group PLP-Platinum</fullName>
+                <default>false</default>
+                <label>Group PLP-Platinum</label>
+            </value>
+            <value>
+                <fullName>PLP-Platinum Plus</fullName>
+                <default>false</default>
+                <label>PLP-Platinum Plus</label>
+            </value>
+            <value>
+                <fullName>Group PLP-Platinum Plus</fullName>
+                <default>false</default>
+                <label>Group PLP-Platinum Plus</label>
+            </value>
+            <value>
+                <fullName>L0</fullName>
+                <default>false</default>
+                <label>Price Level 0</label>
+            </value>
+            <value>
+                <fullName>L1</fullName>
+                <default>false</default>
+                <label>Price Level 1</label>
+            </value>
+            <value>
+                <fullName>L2</fullName>
+                <default>false</default>
+                <label>Price Level 2</label>
+            </value>
+            <value>
+                <fullName>L3</fullName>
+                <default>false</default>
+                <label>Price Level 3</label>
+            </value>
+            <value>
+                <fullName>L4</fullName>
+                <default>false</default>
+                <label>Price Level 4</label>
+            </value>
+            <value>
+                <fullName>L5</fullName>
+                <default>false</default>
+                <label>Price Level 5</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

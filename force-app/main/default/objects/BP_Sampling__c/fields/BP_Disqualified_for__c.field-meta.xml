@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Disqualified_for__c</fullName>
+    <description>To specify reason for sample process lead was disqualified</description>
+    <label>Disqualified for</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Disqualified - Requested info, no response</fullName>
+                <default>false</default>
+                <label>Disqualified - Requested info, no response</label>
+            </value>
+            <value>
+                <fullName>Disqualified - Made up info provided (000/XXX/1234)</fullName>
+                <default>false</default>
+                <label>Disqualified - Made up info provided (000/XXX/1234)</label>
+            </value>
+            <value>
+                <fullName>Disqualified - Not a Licensed DP</fullName>
+                <default>false</default>
+                <label>Disqualified - Not a Licensed DP</label>
+            </value>
+            <value>
+                <fullName>Disqualified - Not currently practicing.</fullName>
+                <default>false</default>
+                <label>Disqualified - Not currently practicing.</label>
+            </value>
+            <value>
+                <fullName>Disqualified - Received similar product from OHC in the past</fullName>
+                <default>false</default>
+                <label>Disqualified - Received similar product from OHC in the past</label>
+            </value>
+            <value>
+                <fullName>Disqualified - Duplicate request</fullName>
+                <default>false</default>
+                <label>Disqualified - Duplicate request</label>
+            </value>
+            <value>
+                <fullName>Disqualified - Other</fullName>
+                <default>false</default>
+                <label>Disqualified - Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

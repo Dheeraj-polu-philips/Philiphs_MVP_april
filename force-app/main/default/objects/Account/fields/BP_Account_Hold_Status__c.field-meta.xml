@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Account_Hold_Status__c</fullName>
+    <label>Account Hold Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ON HOLD</fullName>
+                <default>false</default>
+                <label>ON HOLD</label>
+            </value>
+            <value>
+                <fullName>INACTIVE</fullName>
+                <default>false</default>
+                <label>INACTIVE</label>
+            </value>
+            <value>
+                <fullName>COLLECTIONS</fullName>
+                <default>false</default>
+                <label>COLLECTIONS</label>
+            </value>
+            <value>
+                <fullName>01</fullName>
+                <default>false</default>
+                <label>01</label>
+            </value>
+            <value>
+                <fullName>Y1</fullName>
+                <default>false</default>
+                <label>Y1</label>
+            </value>
+            <value>
+                <fullName>Y2</fullName>
+                <default>false</default>
+                <label>Y2</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

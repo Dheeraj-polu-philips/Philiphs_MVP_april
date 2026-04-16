@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Send_Case_Number_TNT_Update__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>US220660 -  This field is used to send the case number back to workshops if it failed to send it on an insert.</description>
+    <label>Send Case Number TNT Update</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,910 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Detail__c</fullName>
+    <description>US208826 - Implement Non-Compliance Case Workflow</description>
+    <label>Case Detail</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Competition</fullName>
+                <default>false</default>
+                <label>Competition</label>
+            </value>
+            <value>
+                <fullName>Death</fullName>
+                <default>false</default>
+                <label>Death</label>
+            </value>
+            <value>
+                <fullName>Location change</fullName>
+                <default>false</default>
+                <label>Location change</label>
+            </value>
+            <value>
+                <fullName>N/A</fullName>
+                <default>false</default>
+                <label>N/A</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Reported lost</fullName>
+                <default>false</default>
+                <label>Reported lost</label>
+            </value>
+            <value>
+                <fullName>Spontaneous signals</fullName>
+                <default>false</default>
+                <label>Spontaneous signals</label>
+            </value>
+            <value>
+                <fullName>Vacation / International Travel</fullName>
+                <default>false</default>
+                <label>Vacation / International Travel</label>
+            </value>
+            <value>
+                <fullName>Field Technician</fullName>
+                <default>false</default>
+                <label>Field Technician</label>
+            </value>
+            <value>
+                <fullName>Dealer Technician</fullName>
+                <default>false</default>
+                <label>Dealer Technician</label>
+            </value>
+            <value>
+                <fullName>Shared</fullName>
+                <default>false</default>
+                <label>Shared</label>
+            </value>
+            <value>
+                <fullName>Keypad</fullName>
+                <default>false</default>
+                <label>Keypad</label>
+            </value>
+            <value>
+                <fullName>7000R Receiver</fullName>
+                <default>false</default>
+                <label>7000R Receiver</label>
+            </value>
+            <value>
+                <fullName>Legacy Receiver</fullName>
+                <default>false</default>
+                <label>Legacy Receiver</label>
+            </value>
+            <value>
+                <fullName>Pendant</fullName>
+                <default>false</default>
+                <label>Pendant</label>
+            </value>
+            <value>
+                <fullName>Training</fullName>
+                <default>false</default>
+                <label>Training</label>
+            </value>
+            <value>
+                <fullName>Maglock</fullName>
+                <default>false</default>
+                <label>Maglock</label>
+            </value>
+            <value>
+                <fullName>CMS</fullName>
+                <default>false</default>
+                <label>CMS</label>
+            </value>
+            <value>
+                <fullName>Pager/Paging</fullName>
+                <default>false</default>
+                <label>Pager/Paging</label>
+            </value>
+            <value>
+                <fullName>7800 Home Communicator</fullName>
+                <default>false</default>
+                <label>7800 Home Communicator</label>
+            </value>
+            <value>
+                <fullName>Smoke Detector</fullName>
+                <default>false</default>
+                <label>Smoke Detector</label>
+            </value>
+            <value>
+                <fullName>Motion Sensor</fullName>
+                <default>false</default>
+                <label>Motion Sensor</label>
+            </value>
+            <value>
+                <fullName>Pull Cord</fullName>
+                <default>false</default>
+                <label>Pull Cord</label>
+            </value>
+            <value>
+                <fullName>Window Sensor</fullName>
+                <default>false</default>
+                <label>Window Sensor</label>
+            </value>
+            <value>
+                <fullName>Door Contact</fullName>
+                <default>false</default>
+                <label>Door Contact</label>
+            </value>
+            <value>
+                <fullName>Help Button w/Call Ack</fullName>
+                <default>false</default>
+                <label>Help Button w/Call Ack</label>
+            </value>
+            <value>
+                <fullName>Mushroom Button</fullName>
+                <default>false</default>
+                <label>Mushroom Button</label>
+            </value>
+            <value>
+                <fullName>Universal Transmitter</fullName>
+                <default>false</default>
+                <label>Universal Transmitter</label>
+            </value>
+            <value>
+                <fullName>Wireless Link</fullName>
+                <default>false</default>
+                <label>Wireless Link</label>
+            </value>
+            <value>
+                <fullName>Splitter</fullName>
+                <default>false</default>
+                <label>Splitter</label>
+            </value>
+            <value>
+                <fullName>Central Alarm Receiver</fullName>
+                <default>false</default>
+                <label>Central Alarm Receiver</label>
+            </value>
+            <value>
+                <fullName>Wiring</fullName>
+                <default>false</default>
+                <label>Wiring</label>
+            </value>
+            <value>
+                <fullName>Door - Miscellaneous</fullName>
+                <default>false</default>
+                <label>Door - Miscellaneous</label>
+            </value>
+            <value>
+                <fullName>CarePoint - Miscellaneous</fullName>
+                <default>false</default>
+                <label>CarePoint - Miscellaneous</label>
+            </value>
+            <value>
+                <fullName>Database</fullName>
+                <default>false</default>
+                <label>Database</label>
+            </value>
+            <value>
+                <fullName>Call Cord</fullName>
+                <default>false</default>
+                <label>Call Cord</label>
+            </value>
+            <value>
+                <fullName>Bed / Chair Pad</fullName>
+                <default>false</default>
+                <label>Bed / Chair Pad</label>
+            </value>
+            <value>
+                <fullName>Power Supply</fullName>
+                <default>false</default>
+                <label>Power Supply</label>
+            </value>
+            <value>
+                <fullName>Change in Phone Service Type</fullName>
+                <default>false</default>
+                <label>Change in Phone Service Type</label>
+            </value>
+            <value>
+                <fullName>Customer Dissatisfied - See Notes</fullName>
+                <default>false</default>
+                <label>Customer Dissatisfied - See Notes</label>
+            </value>
+            <value>
+                <fullName>Customer Change of Status (Plan of Care)</fullName>
+                <default>false</default>
+                <label>Customer Change of Status (Plan of Care)</label>
+            </value>
+            <value>
+                <fullName>Customer No-Show</fullName>
+                <default>false</default>
+                <label>Customer No-Show</label>
+            </value>
+            <value>
+                <fullName>Customer Refused Service</fullName>
+                <default>false</default>
+                <label>Customer Refused Service</label>
+            </value>
+            <value>
+                <fullName>Delay in ISR Arriving at Appointment</fullName>
+                <default>false</default>
+                <label>Delay in ISR Arriving at Appointment</label>
+            </value>
+            <value>
+                <fullName>Delay in ISR Setting Up Appointment</fullName>
+                <default>false</default>
+                <label>Delay in ISR Setting Up Appointment</label>
+            </value>
+            <value>
+                <fullName>Delay in Receiving Product Shipment</fullName>
+                <default>false</default>
+                <label>Delay in Receiving Product Shipment</label>
+            </value>
+            <value>
+                <fullName>Enhanced Care - Permanent Placement</fullName>
+                <default>false</default>
+                <label>Enhanced Care - Permanent Placement</label>
+            </value>
+            <value>
+                <fullName>Enhanced Care - Temporary Placement</fullName>
+                <default>false</default>
+                <label>Enhanced Care - Temporary Placement</label>
+            </value>
+            <value>
+                <fullName>Equipment / Service Suitability</fullName>
+                <default>false</default>
+                <label>Equipment / Service Suitability</label>
+            </value>
+            <value>
+                <fullName>GoSafe Required, Not Approved</fullName>
+                <default>false</default>
+                <label>GoSafe Required, Not Approved</label>
+            </value>
+            <value>
+                <fullName>HomeSafe Wireless Required, Not Approved</fullName>
+                <default>false</default>
+                <label>HomeSafe Wireless Required, Not Approved</label>
+            </value>
+            <value>
+                <fullName>Hospitalized</fullName>
+                <default>false</default>
+                <label>Hospitalized</label>
+            </value>
+            <value>
+                <fullName>Infestation in Home</fullName>
+                <default>false</default>
+                <label>Infestation in Home</label>
+            </value>
+            <value>
+                <fullName>Nursing Home - Permanent Placement</fullName>
+                <default>false</default>
+                <label>Nursing Home - Permanent Placement</label>
+            </value>
+            <value>
+                <fullName>Nursing Home - Temporary Placement</fullName>
+                <default>false</default>
+                <label>Nursing Home - Temporary Placement</label>
+            </value>
+            <value>
+                <fullName>No Contact - Case Manager</fullName>
+                <default>false</default>
+                <label>No Contact - Case Manager</label>
+            </value>
+            <value>
+                <fullName>No Contact - Customer Unreachable</fullName>
+                <default>false</default>
+                <label>No Contact - Customer Unreachable</label>
+            </value>
+            <value>
+                <fullName>No Contact - Activation Contact Unreachable</fullName>
+                <default>false</default>
+                <label>No Contact - Activation Contact Unreachable</label>
+            </value>
+            <value>
+                <fullName>No Contact - Customer No Show</fullName>
+                <default>false</default>
+                <label>No Contact - Customer No Show</label>
+            </value>
+            <value>
+                <fullName>No Inventory Available</fullName>
+                <default>false</default>
+                <label>No Inventory Available</label>
+            </value>
+            <value>
+                <fullName>No Power in Customer Home</fullName>
+                <default>false</default>
+                <label>No Power in Customer Home</label>
+            </value>
+            <value>
+                <fullName>No Technician Available</fullName>
+                <default>false</default>
+                <label>No Technician Available</label>
+            </value>
+            <value>
+                <fullName>Price - Cannot Afford</fullName>
+                <default>false</default>
+                <label>Price - Cannot Afford</label>
+            </value>
+            <value>
+                <fullName>Price - Too Expensive</fullName>
+                <default>false</default>
+                <label>Price - Too Expensive</label>
+            </value>
+            <value>
+                <fullName>Product/Service Capabilities Misquoted</fullName>
+                <default>false</default>
+                <label>Product/Service Capabilities Misquoted</label>
+            </value>
+            <value>
+                <fullName>Product/Service Cost Misquoted</fullName>
+                <default>false</default>
+                <label>Product/Service Cost Misquoted</label>
+            </value>
+            <value>
+                <fullName>Protocol/Process Not Followed</fullName>
+                <default>false</default>
+                <label>Protocol/Process Not Followed</label>
+            </value>
+            <value>
+                <fullName>Protocol/Process Unclear</fullName>
+                <default>false</default>
+                <label>Protocol/Process Unclear</label>
+            </value>
+            <value>
+                <fullName>Recovered / Completed Rehab</fullName>
+                <default>false</default>
+                <label>Recovered / Completed Rehab</label>
+            </value>
+            <value>
+                <fullName>Shipped TSA, Not Installed</fullName>
+                <default>false</default>
+                <label>Shipped TSA, Not Installed</label>
+            </value>
+            <value>
+                <fullName>Unexpected Device Return</fullName>
+                <default>false</default>
+                <label>Unexpected Device Return</label>
+            </value>
+            <value>
+                <fullName>Requested Removal from Soundbite</fullName>
+                <default>false</default>
+                <label>Requested Removal from Soundbite</label>
+            </value>
+            <value>
+                <fullName>Requested Removal from Mailing Lists</fullName>
+                <default>false</default>
+                <label>Requested Removal from Mailing Lists</label>
+            </value>
+            <value>
+                <fullName>Requested Removal from Referrer Lists</fullName>
+                <default>false</default>
+                <label>Requested Removal from Referrer Lists</label>
+            </value>
+            <value>
+                <fullName>Added</fullName>
+                <default>false</default>
+                <label>Added</label>
+            </value>
+            <value>
+                <fullName>Removed</fullName>
+                <default>false</default>
+                <label>Removed</label>
+            </value>
+            <value>
+                <fullName>Change of Payer Information</fullName>
+                <default>false</default>
+                <label>Change of Payer Information</label>
+            </value>
+            <value>
+                <fullName>Change of Payment Method to CC</fullName>
+                <default>false</default>
+                <label>Change of Payment Method to CC</label>
+            </value>
+            <value>
+                <fullName>Change of Payment Method to DD</fullName>
+                <default>false</default>
+                <label>Change of Payment Method to DD</label>
+            </value>
+            <value>
+                <fullName>Change of Payment Method to Invoice</fullName>
+                <default>false</default>
+                <label>Change of Payment Method to Invoice</label>
+            </value>
+            <value>
+                <fullName>Autolearned to Communicator</fullName>
+                <default>false</default>
+                <label>Autolearned to Communicator</label>
+            </value>
+            <value>
+                <fullName>Cannot be Programmed to Communicator</fullName>
+                <default>false</default>
+                <label>Cannot be Programmed to Communicator</label>
+            </value>
+            <value>
+                <fullName>How to Test the Button</fullName>
+                <default>false</default>
+                <label>How to Test the Button</label>
+            </value>
+            <value>
+                <fullName>How to Test the Range</fullName>
+                <default>false</default>
+                <label>How to Test the Range</label>
+            </value>
+            <value>
+                <fullName>Product Being Returned for Refund</fullName>
+                <default>false</default>
+                <label>Product Being Returned for Refund</label>
+            </value>
+            <value>
+                <fullName>Signal Not Received</fullName>
+                <default>false</default>
+                <label>Signal Not Received</label>
+            </value>
+            <value>
+                <fullName>AutoAlert Help Button</fullName>
+                <default>false</default>
+                <label>AutoAlert Help Button</label>
+            </value>
+            <value>
+                <fullName>Mobile Help Button</fullName>
+                <default>false</default>
+                <label>Mobile Help Button</label>
+            </value>
+            <value>
+                <fullName>Personal Help Button</fullName>
+                <default>false</default>
+                <label>Personal Help Button</label>
+            </value>
+            <value>
+                <fullName>Not Compatible with Mobile Device</fullName>
+                <default>false</default>
+                <label>Not Compatible with Mobile Device</label>
+            </value>
+            <value>
+                <fullName>Problems with Connectivity</fullName>
+                <default>false</default>
+                <label>Problems with Connectivity</label>
+            </value>
+            <value>
+                <fullName>Problems with Enrollment / Setup</fullName>
+                <default>false</default>
+                <label>Problems with Enrollment / Setup</label>
+            </value>
+            <value>
+                <fullName>Problems with Location</fullName>
+                <default>false</default>
+                <label>Problems with Location</label>
+            </value>
+            <value>
+                <fullName>Requested Enhancement</fullName>
+                <default>false</default>
+                <label>Requested Enhancement</label>
+            </value>
+            <value>
+                <fullName>Requested Instruction on Use</fullName>
+                <default>false</default>
+                <label>Requested Instruction on Use</label>
+            </value>
+            <value>
+                <fullName>Service Not Available</fullName>
+                <default>false</default>
+                <label>Service Not Available</label>
+            </value>
+            <value>
+                <fullName>Aesthetics</fullName>
+                <default>false</default>
+                <label>Aesthetics</label>
+            </value>
+            <value>
+                <fullName>Broken Neck Cord</fullName>
+                <default>false</default>
+                <label>Broken Neck Cord</label>
+            </value>
+            <value>
+                <fullName>Flashing Lights</fullName>
+                <default>false</default>
+                <label>Flashing Lights</label>
+            </value>
+            <value>
+                <fullName>Incompatible - Height/Weight Requirements</fullName>
+                <default>false</default>
+                <label>Incompatible - Height/Weight Requirements</label>
+            </value>
+            <value>
+                <fullName>Length of Cord (Too Long or Too Short)</fullName>
+                <default>false</default>
+                <label>Length of Cord (Too Long or Too Short)</label>
+            </value>
+            <value>
+                <fullName>Buzzing / Static</fullName>
+                <default>false</default>
+                <label>Buzzing / Static</label>
+            </value>
+            <value>
+                <fullName>Charging Issues</fullName>
+                <default>false</default>
+                <label>Charging Issues</label>
+            </value>
+            <value>
+                <fullName>Customer Unable to Hear Response Center</fullName>
+                <default>false</default>
+                <label>Customer Unable to Hear Response Center</label>
+            </value>
+            <value>
+                <fullName>EPE Breakage</fullName>
+                <default>false</default>
+                <label>EPE Breakage</label>
+            </value>
+            <value>
+                <fullName>How to Charge the Button</fullName>
+                <default>false</default>
+                <label>How to Charge the Button</label>
+            </value>
+            <value>
+                <fullName>How to Use Airplane Mode (Turning the Button Off)</fullName>
+                <default>false</default>
+                <label>How to Use Airplane Mode (Turning the Button Off)</label>
+            </value>
+            <value>
+                <fullName>Incompatible - Pacemaker</fullName>
+                <default>false</default>
+                <label>Incompatible - Pacemaker</label>
+            </value>
+            <value>
+                <fullName>Product Being Returned Under Warranty</fullName>
+                <default>false</default>
+                <label>Product Being Returned Under Warranty</label>
+            </value>
+            <value>
+                <fullName>Response Center Unable to Hear Customer</fullName>
+                <default>false</default>
+                <label>Response Center Unable to Hear Customer</label>
+            </value>
+            <value>
+                <fullName>Broken Wrist Strap</fullName>
+                <default>false</default>
+                <label>Broken Wrist Strap</label>
+            </value>
+            <value>
+                <fullName>Power Cannot be Restored</fullName>
+                <default>false</default>
+                <label>Power Cannot be Restored</label>
+            </value>
+            <value>
+                <fullName>Unit was Unplugged</fullName>
+                <default>false</default>
+                <label>Unit was Unplugged</label>
+            </value>
+            <value>
+                <fullName>Incompatible Phone Service</fullName>
+                <default>false</default>
+                <label>Incompatible Phone Service</label>
+            </value>
+            <value>
+                <fullName>Lightning / Natural Disaster</fullName>
+                <default>false</default>
+                <label>Lightning / Natural Disaster</label>
+            </value>
+            <value>
+                <fullName>No Stay-On-Line</fullName>
+                <default>false</default>
+                <label>No Stay-On-Line</label>
+            </value>
+            <value>
+                <fullName>Initial Setup</fullName>
+                <default>false</default>
+                <label>Initial Setup</label>
+            </value>
+            <value>
+                <fullName>Reloading</fullName>
+                <default>false</default>
+                <label>Reloading</label>
+            </value>
+            <value>
+                <fullName>Loading Error - Customer</fullName>
+                <default>false</default>
+                <label>Loading Error - Customer</label>
+            </value>
+            <value>
+                <fullName>Loading Error - Caregiver</fullName>
+                <default>false</default>
+                <label>Loading Error - Caregiver</label>
+            </value>
+            <value>
+                <fullName>Machine Error - Jammed Cup</fullName>
+                <default>false</default>
+                <label>Machine Error - Jammed Cup</label>
+            </value>
+            <value>
+                <fullName>Machine Error - Other</fullName>
+                <default>false</default>
+                <label>Machine Error - Other</label>
+            </value>
+            <value>
+                <fullName>Schedule Update</fullName>
+                <default>false</default>
+                <label>Schedule Update</label>
+            </value>
+            <value>
+                <fullName>Missed Dose Alert</fullName>
+                <default>false</default>
+                <label>Missed Dose Alert</label>
+            </value>
+            <value>
+                <fullName>Missed Dose Alert - Maximum Missed Doses</fullName>
+                <default>false</default>
+                <label>Missed Dose Alert - Maximum Missed Doses</label>
+            </value>
+            <value>
+                <fullName>Machine Empty</fullName>
+                <default>false</default>
+                <label>Machine Empty</label>
+            </value>
+            <value>
+                <fullName>Missed Check-In</fullName>
+                <default>false</default>
+                <label>Missed Check-In</label>
+            </value>
+            <value>
+                <fullName>Missed Check-In - Final Notice</fullName>
+                <default>false</default>
+                <label>Missed Check-In - Final Notice</label>
+            </value>
+            <value>
+                <fullName>Repowered / Not Programmed</fullName>
+                <default>false</default>
+                <label>Repowered / Not Programmed</label>
+            </value>
+            <value>
+                <fullName>No Power</fullName>
+                <default>false</default>
+                <label>No Power</label>
+            </value>
+            <value>
+                <fullName>Parts Request</fullName>
+                <default>false</default>
+                <label>Parts Request</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product</label>
+            </value>
+            <value>
+                <fullName>Person</fullName>
+                <default>false</default>
+                <label>Person</label>
+            </value>
+            <value>
+                <fullName>Process</fullName>
+                <default>false</default>
+                <label>Process</label>
+            </value>
+            <value>
+                <fullName>Process Complaint</fullName>
+                <default>false</default>
+                <label>Process Complaint</label>
+            </value>
+            <value>
+                <fullName>Third Party Authorization Status</fullName>
+                <default>false</default>
+                <label>Third Party Authorization Status</label>
+            </value>
+            <value>
+                <fullName>Account Created</fullName>
+                <default>false</default>
+                <label>Account Created</label>
+            </value>
+            <value>
+                <fullName>Account Locked Out</fullName>
+                <default>false</default>
+                <label>Account Locked Out</label>
+            </value>
+            <value>
+                <fullName>Calls Directed to Contacts for My Service Plan</fullName>
+                <default>false</default>
+                <label>Calls Directed to Contacts for My Service Plan</label>
+            </value>
+            <value>
+                <fullName>Messaging Unclear</fullName>
+                <default>false</default>
+                <label>Messaging Unclear</label>
+            </value>
+            <value>
+                <fullName>Cannot Control Timing / Exclusion</fullName>
+                <default>false</default>
+                <label>Cannot Control Timing / Exclusion</label>
+            </value>
+            <value>
+                <fullName>Customer Satisfaction Survey</fullName>
+                <default>false</default>
+                <label>Customer Satisfaction Survey</label>
+            </value>
+            <value>
+                <fullName>Concerns About Lack of Empathy</fullName>
+                <default>false</default>
+                <label>Concerns About Lack of Empathy</label>
+            </value>
+            <value>
+                <fullName>Concerns About Lack of Ownership</fullName>
+                <default>false</default>
+                <label>Concerns About Lack of Ownership</label>
+            </value>
+            <value>
+                <fullName>Concerns About Listening Skills</fullName>
+                <default>false</default>
+                <label>Concerns About Listening Skills</label>
+            </value>
+            <value>
+                <fullName>Unprofessional Language / Tone</fullName>
+                <default>false</default>
+                <label>Unprofessional Language / Tone</label>
+            </value>
+            <value>
+                <fullName>Current Monthly Service Rate</fullName>
+                <default>false</default>
+                <label>Current Monthly Service Rate</label>
+            </value>
+            <value>
+                <fullName>Increase in Monthly Service Rate</fullName>
+                <default>false</default>
+                <label>Increase in Monthly Service Rate</label>
+            </value>
+            <value>
+                <fullName>New Monthly Service Rate for Upgrade</fullName>
+                <default>false</default>
+                <label>New Monthly Service Rate for Upgrade</label>
+            </value>
+            <value>
+                <fullName>One Time Fee - Exchange of Product</fullName>
+                <default>false</default>
+                <label>One Time Fee - Exchange of Product</label>
+            </value>
+            <value>
+                <fullName>One Time Fee - ISR Service Call</fullName>
+                <default>false</default>
+                <label>One Time Fee - ISR Service Call</label>
+            </value>
+            <value>
+                <fullName>One Time Fee - Mobile Help Button Purchase</fullName>
+                <default>false</default>
+                <label>One Time Fee - Mobile Help Button Purchase</label>
+            </value>
+            <value>
+                <fullName>One Time Fee - Replacement of Lost Product</fullName>
+                <default>false</default>
+                <label>One Time Fee - Replacement of Lost Product</label>
+            </value>
+            <value>
+                <fullName>Monthly Invoice and Check Processing Fee</fullName>
+                <default>false</default>
+                <label>Monthly Invoice and Check Processing Fee</label>
+            </value>
+            <value>
+                <fullName>One Time Fee - Restocking Fee</fullName>
+                <default>false</default>
+                <label>One Time Fee - Restocking Fee</label>
+            </value>
+            <value>
+                <fullName>One Time Fee - Shipping and Handling</fullName>
+                <default>false</default>
+                <label>One Time Fee - Shipping and Handling</label>
+            </value>
+            <value>
+                <fullName>Account History Requested</fullName>
+                <default>false</default>
+                <label>Account History Requested</label>
+            </value>
+            <value>
+                <fullName>Balance Request</fullName>
+                <default>false</default>
+                <label>Balance Request</label>
+            </value>
+            <value>
+                <fullName>Credit Card Declined</fullName>
+                <default>false</default>
+                <label>Credit Card Declined</label>
+            </value>
+            <value>
+                <fullName>Credit Request Status Update</fullName>
+                <default>false</default>
+                <label>Credit Request Status Update</label>
+            </value>
+            <value>
+                <fullName>Invoice Reprint Requested</fullName>
+                <default>false</default>
+                <label>Invoice Reprint Requested</label>
+            </value>
+            <value>
+                <fullName>Invoice Required Explaination</fullName>
+                <default>false</default>
+                <label>Invoice Required Explaination</label>
+            </value>
+            <value>
+                <fullName>Refund Request Status Update</fullName>
+                <default>false</default>
+                <label>Refund Request Status Update</label>
+            </value>
+            <value>
+                <fullName>Credit Card Did Not Get Charged</fullName>
+                <default>false</default>
+                <label>Credit Card Did Not Get Charged</label>
+            </value>
+            <value>
+                <fullName>Direct Debit Process Problem/Delay</fullName>
+                <default>false</default>
+                <label>Direct Debit Process Problem/Delay</label>
+            </value>
+            <value>
+                <fullName>Discount/Promotion Did Not Work</fullName>
+                <default>false</default>
+                <label>Discount/Promotion Did Not Work</label>
+            </value>
+            <value>
+                <fullName>Discount/Promotion Not Applied</fullName>
+                <default>false</default>
+                <label>Discount/Promotion Not Applied</label>
+            </value>
+            <value>
+                <fullName>Duplicate Billing Occurred</fullName>
+                <default>false</default>
+                <label>Duplicate Billing Occurred</label>
+            </value>
+            <value>
+                <fullName>Incorrect Billing Address Used</fullName>
+                <default>false</default>
+                <label>Incorrect Billing Address Used</label>
+            </value>
+            <value>
+                <fullName>Incorrect Payer Charged</fullName>
+                <default>false</default>
+                <label>Incorrect Payer Charged</label>
+            </value>
+            <value>
+                <fullName>No Billing Occurred</fullName>
+                <default>false</default>
+                <label>No Billing Occurred</label>
+            </value>
+            <value>
+                <fullName>Customer Delay - Cannot Use Service</fullName>
+                <default>false</default>
+                <label>Customer Delay - Cannot Use Service</label>
+            </value>
+            <value>
+                <fullName>Customer Delay - Customer in the Hospital</fullName>
+                <default>false</default>
+                <label>Customer Delay - Customer in the Hospital</label>
+            </value>
+            <value>
+                <fullName>Customer Delay - Customer in the Nursing Home</fullName>
+                <default>false</default>
+                <label>Customer Delay - Customer in the Nursing Home</label>
+            </value>
+            <value>
+                <fullName>Customer Delay - Customer on Vacation</fullName>
+                <default>false</default>
+                <label>Customer Delay - Customer on Vacation</label>
+            </value>
+            <value>
+                <fullName>Customer Delay - No Show for Appointment</fullName>
+                <default>false</default>
+                <label>Customer Delay - No Show for Appointment</label>
+            </value>
+            <value>
+                <fullName>Customer Delay - Unavailable for Scheduling</fullName>
+                <default>false</default>
+                <label>Customer Delay - Unavailable for Scheduling</label>
+            </value>
+            <value>
+                <fullName>Philips Delay - No Field Technician in Area</fullName>
+                <default>false</default>
+                <label>Philips Delay - No Field Technician in Area</label>
+            </value>
+            <value>
+                <fullName>Home Communicator</fullName>
+                <default>false</default>
+                <label>Home Communicator</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

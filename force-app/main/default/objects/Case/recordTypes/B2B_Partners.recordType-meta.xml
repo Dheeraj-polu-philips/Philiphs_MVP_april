@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2B_Partners</fullName>
+    <active>true</active>
+    <businessProcess>B2B Partners</businessProcess>
+    <description>US261082 - Case record type for B2B2C portal users</description>
+    <label>B2B Partners</label>
+    <picklistValues>
+        <picklist>Origin</picklist>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fax%2FWhite Mail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inbound call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Department</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Outbound call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voicemail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>XC Portal</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>Medium</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason</picklist>
+        <values>
+            <fullName>Add a person to service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add a secondary address</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add%2Fchange product</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Address%2FPhone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Advertising content</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auto pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Away notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Balance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing authorization</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing%2Fpayment history</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cannot afford</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Competitor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complex functionality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit%2Frefund status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Didn%27t want%2Fdidn%E2%80%99t need service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct debit form</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dissatisfied with service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Existing problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feedback</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>How to use</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>How to use portal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Idea%2Fsuggestion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Home Care</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Hospice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incident</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Initial Setup</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Installation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Instructions not clear</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interested in product</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interested in product%2Fservice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice reprint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lifeline service offering</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Log-in</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lost%2Fmissing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Make payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moving</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Landline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notes</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Notify</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nursing Home</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Order %2Fshipment status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Passed Away</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payer access to account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment method</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Programmed device</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promo code</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Protocol%2Fprocedures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quality issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request literature</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request supplies</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Responder</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Senior Living Facility</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service experience</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Short-term Care</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Status</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transferred to other program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>User didn%27t attend training</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warranty inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>functionality%2Ffeature inquiry</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Current product test</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Feature Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Problem</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Question</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Website Issues</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

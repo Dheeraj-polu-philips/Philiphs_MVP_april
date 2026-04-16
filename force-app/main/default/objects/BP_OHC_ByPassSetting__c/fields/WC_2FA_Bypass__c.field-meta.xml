@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_2FA_Bypass__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If True, user would not need to enter email OTP for login</description>
+    <label>WC 2FA Bypass</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

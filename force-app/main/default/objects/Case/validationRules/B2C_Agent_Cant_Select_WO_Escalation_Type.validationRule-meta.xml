@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Agent_Cant_Select_WO_Escalation_Type</fullName>
+    <active>true</active>
+    <description>B2C R3.1 US134754: This validation rule will restrict Call Center Agents to select &quot;Late Work Order&quot; and &quot;Work Order &gt; 24 Hours&quot; for Escalation Type field.</description>
+    <errorConditionFormula>(RecordType.DeveloperName = &quot;Consumer_Lifestyle&quot;)
+&amp;&amp;
+!ISBLANK(Work_Order_No__c)
+&amp;&amp;
+($Profile.Name &lt;&gt; &apos;Integration Agent&apos;)
+&amp;&amp;
+ISCHANGED(Escalation_Type__c)
+&amp;&amp;
+(ISPICKVAL(Escalation_Type__c, &apos;Late Work Order&apos;) || ISPICKVAL(Escalation_Type__c, &apos;Work Order &gt; 24 Hours&apos;))
+&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorDisplayField>Escalation_Type__c</errorDisplayField>
+    <errorMessage>You cannot select &quot;Late Work Order&quot; or &quot;Work Order &gt; 24 Hours&quot; for Escalation Type field.</errorMessage>
+</ValidationRule>

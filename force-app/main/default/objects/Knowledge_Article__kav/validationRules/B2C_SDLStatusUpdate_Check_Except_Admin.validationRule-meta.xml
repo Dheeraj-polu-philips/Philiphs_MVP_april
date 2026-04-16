@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_SDLStatusUpdate_Check_Except_Admin</fullName>
+    <active>true</active>
+    <description>B2C_R6:US194739  This validation rule has been used to restrict any business or IT profile to update SDL status</description>
+    <errorConditionFormula>NOT($Profile.Name = &quot;System Administrator&quot;) &amp;&amp; NOT(ISNEW()) &amp;&amp; ISCHANGED(SDL_Status__c) &amp;&amp; 
+(ISPICKVAL(SDL_Status__c, &quot;SDL Translation Rejected&quot;)|| ISPICKVAL(SDL_Status__c, &quot;SDL Translation Completed&quot;)) &amp;&amp; Updated_by_SDL__c == False</errorConditionFormula>
+    <errorMessage>You are not allowed to select any SDL Translation Value.</errorMessage>
+</ValidationRule>

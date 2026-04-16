@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ship_To_Party_Address__c</fullName>
+    <description>US210014:  This field will copy the Address information from the &quot;Billing Address/Mailing Address/ Shipping Adress/Home Address&quot; field on the selected Person or Business Account</description>
+    <label>Ship To Party Address</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Same as Home Address</fullName>
+                <default>true</default>
+                <label>Same as Home Address</label>
+            </value>
+            <value>
+                <fullName>Same as Billing Address</fullName>
+                <default>false</default>
+                <label>Same as Billing Address</label>
+            </value>
+            <value>
+                <fullName>Same as Mailing Address</fullName>
+                <default>false</default>
+                <label>Same as Mailing Address</label>
+            </value>
+            <value>
+                <fullName>Same as Shipping Address</fullName>
+                <default>false</default>
+                <label>Same as Shipping Address</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

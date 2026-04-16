@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sprout_Survey_Sent_for_Closed_Cases</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+NOT(ISPICKVAL(B2C_Sprout_Queue_Name__c, &apos;&apos;)),
+ISPICKVAL(Status, &apos;Closed&apos;),
+ISCHANGED(Status),
+NOT(B2C_Sprout_Survey_Sent__c),
+NOT(B2C_Bypass_Survey__c),
+NOT(ISBLANK( B2C_Sprout_Survey_Link__c ))
+)</errorConditionFormula>
+    <errorMessage>Please send out survey link before closing the case. Please go to the Social Survey Detail tab.</errorMessage>
+</ValidationRule>

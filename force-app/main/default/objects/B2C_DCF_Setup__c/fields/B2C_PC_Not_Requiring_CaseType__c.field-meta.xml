@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_PC_Not_Requiring_CaseType__c</fullName>
+    <description>This field is used to store the product categories which are not required to show case type field in dynamic contact form</description>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Add the Product categories in comma separated format which are not required to show Case Type</inlineHelpText>
+    <label>PC Not Requiring CaseType</label>
+    <length>130000</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

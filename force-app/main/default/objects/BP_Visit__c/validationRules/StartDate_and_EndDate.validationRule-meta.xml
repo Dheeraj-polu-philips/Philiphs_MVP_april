@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StartDate_and_EndDate</fullName>
+    <active>true</active>
+    <description>Start DateTime should be greater than End DateTime</description>
+    <errorConditionFormula>BP_Start__c &gt;= BP_End__c</errorConditionFormula>
+    <errorMessage>Start DateTime should not be greater than End DateTime.</errorMessage>
+</ValidationRule>

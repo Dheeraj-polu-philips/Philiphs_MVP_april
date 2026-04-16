@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AL_Diagnostic_Page__c</fullName>
+    <description>B2C R3 US128167: 
+This field will contain a link which will take to Diagnostic page.</description>
+    <externalId>false</externalId>
+    <formula>IF(Email &lt;&gt; Null, HYPERLINK(($Label.B2C_ALDiagnostic_Link &amp; Email),&quot;ALDiagnosticPage&quot;,&quot;&quot;), &apos;&apos;)</formula>
+    <label>AL Diagnostic Page</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

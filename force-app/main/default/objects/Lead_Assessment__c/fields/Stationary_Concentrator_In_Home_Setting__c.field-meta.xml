@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stationary_Concentrator_In_Home_Setting__c</fullName>
+    <label>Stationary Concentrator Setting</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Stationary</fullName>
+                <default>false</default>
+                <label>No Stationary</label>
+            </value>
+            <value>
+                <fullName>1LPM Continuous</fullName>
+                <default>false</default>
+                <label>1LPM Continuous</label>
+            </value>
+            <value>
+                <fullName>2LPM Continuous</fullName>
+                <default>false</default>
+                <label>2LPM Continuous</label>
+            </value>
+            <value>
+                <fullName>3LPM Continuous</fullName>
+                <default>false</default>
+                <label>3LPM Continuous</label>
+            </value>
+            <value>
+                <fullName>4LPM Continuous</fullName>
+                <default>false</default>
+                <label>4LPM Continuous</label>
+            </value>
+            <value>
+                <fullName>5LPM Continuous</fullName>
+                <default>false</default>
+                <label>5LPM Continuous</label>
+            </value>
+            <value>
+                <fullName>6+LPM Continuous</fullName>
+                <default>false</default>
+                <label>6+LPM Continuous</label>
+            </value>
+            <value>
+                <fullName>CF 1</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CF 1</label>
+            </value>
+            <value>
+                <fullName>CF 2</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CF 2</label>
+            </value>
+            <value>
+                <fullName>CF 3</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CF 3</label>
+            </value>
+            <value>
+                <fullName>CF 4</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CF 4</label>
+            </value>
+            <value>
+                <fullName>CF 5</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CF 5</label>
+            </value>
+            <value>
+                <fullName>CF 6+</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>CF 6+</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WA_Safety_Cases_Autoproc_CEE</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>B2C_Messaging_User__c</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Escalation_Type__c</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Country__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Case_Domain__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>WhatsApp</value>
+    </filters>
+    <filters>
+        <field>Case_Type__c</field>
+        <operation>equals</operation>
+        <value>SAFETY ISSUE</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>CZ,SK,HU,PL,BG,HR,RS,EE,LV,LT,MK,MD,ME,RO,SI,UA,BA,AM,AZ,GE,KZ,KG,TJ,TM,UZ</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>autoproc</value>
+    </filters>
+    <label>WA Safety Cases Autoproc CEE</label>
+</ListView>

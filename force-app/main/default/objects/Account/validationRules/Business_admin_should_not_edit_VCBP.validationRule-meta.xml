@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_admin_should_not_edit_VCBP</fullName>
+    <active>true</active>
+    <description>Business admin should not edit Vendor, Customer, Business Account and Partner type of records</description>
+    <errorConditionFormula>AND((OR(RecordType.DeveloperName=&apos;Partner&apos;,RecordType.DeveloperName=&apos;Vendor&apos;,RecordType.DeveloperName=&apos;Customer&apos;, RecordType.DeveloperName=&apos;Business Account&apos;)), 
+$Profile.Name = &apos;Business Admin&apos;
+)</errorConditionFormula>
+    <errorMessage>Business Admin Cannot edit Record type Vendor , Partner , Customer, Buisness Account</errorMessage>
+</ValidationRule>

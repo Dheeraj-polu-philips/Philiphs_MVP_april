@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_ProductDescription__c</fullName>
+    <label>Product Description</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ExpertClean</fullName>
+                <default>false</default>
+                <label>ExpertClean</label>
+            </value>
+            <value>
+                <fullName>DiamondClean Smart</fullName>
+                <default>false</default>
+                <label>DiamondClean Smart</label>
+            </value>
+            <value>
+                <fullName>DiamondClean Prestige 9900</fullName>
+                <default>false</default>
+                <label>DiamondClean Prestige 9900</label>
+            </value>
+            <value>
+                <fullName>Cordless Power Flosser</fullName>
+                <default>false</default>
+                <label>Cordless Power Flosser</label>
+            </value>
+            <value>
+                <fullName>Countertop Power Flosser</fullName>
+                <default>false</default>
+                <label>Countertop Power Flosser</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EAS_Queue_Case</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Suppress__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Service_Contract__c</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed-max attempts</value>
+    </filters>
+    <filters>
+        <field>Case_Domain__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>EAS Queue</label>
+    <language>en_US</language>
+    <queue>EAS_Queue</queue>
+    <sharedTo>
+        <group>EAS</group>
+        <role>Philips_Framingham_Manager</role>
+    </sharedTo>
+</ListView>

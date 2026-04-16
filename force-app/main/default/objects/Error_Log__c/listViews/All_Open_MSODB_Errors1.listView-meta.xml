@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Open_MSODB_Errors1</fullName>
+    <columns>CREATED_DATE</columns>
+    <columns>NAME</columns>
+    <columns>Direction__c</columns>
+    <columns>Error_Status__c</columns>
+    <columns>External_ID__c</columns>
+    <columns>Internal_ID__c</columns>
+    <columns>Error_Description__c</columns>
+    <columns>Resolution_Comments__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Error_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Direction__c</field>
+        <operation>equals</operation>
+        <value>Inbound,Outbound</value>
+    </filters>
+    <filters>
+        <field>External_System__c</field>
+        <operation>equals</operation>
+        <value>MSODB</value>
+    </filters>
+    <label>All Open MSODB Errors</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>B2C_Business_Error_Log_Group</group>
+        <group>B2C_SFDC_Error_Log_Group</group>
+    </sharedTo>
+</ListView>

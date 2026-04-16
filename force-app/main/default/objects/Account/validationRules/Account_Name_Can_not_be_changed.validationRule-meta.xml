@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Name_Can_not_be_changed</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND ((BP_is_OHC_Account__c = true),
+ISCHANGED(Name),NOT($Profile.Name = &apos;BP_OHC Integration Agent&apos;),
+NOT($Profile.Name = &apos;System Administrator&apos;),
+NOT($Profile.Name = &apos;Integration Agent&apos;), 
+NOT(BP_PowerCerv_Account_Id__c = NULL), 
+NOT($Setup.BP_OHC_ByPassSetting__c.BP_Account_ValidationByPass__c ))</errorConditionFormula>
+    <errorDisplayField>CurrencyIsoCode</errorDisplayField>
+    <errorMessage>Account Name cannot be changed</errorMessage>
+</ValidationRule>

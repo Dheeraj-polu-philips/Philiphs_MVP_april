@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PHM_All_Unassigned_Field_Tech_New_Inst</fullName>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Program_Code__c</columns>
+    <columns>State__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Service_Contract__c</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Age__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Case_Domain__c</field>
+        <operation>equals</operation>
+        <value>Medical Alert Service</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New,In Progress,Escalated</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Assigned to field technician</value>
+    </filters>
+    <filters>
+        <field>Case_Age__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>UPDATEDBY_USER.ALIAS</field>
+        <operation>notEqual</operation>
+        <value>cadi,Erica1,nalge,rcron,Meghan1,btann,Jason1,lheld</value>
+    </filters>
+    <label>HM - SAT - Cases In Need of Work Order</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>HM_SAT</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Safety Quality Information</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Safety Quality Informations</value>
+    </caseValues>
+    <layouts>
+        <layout>Safety Quality Information Layout</layout>
+        <sections>
+            <label><!-- Arrival of Product at Service Center --></label>
+            <section>Arrival of Product at Service Center</section>
+        </sections>
+        <sections>
+            <label><!-- Case Information --></label>
+            <section>Case Information</section>
+        </sections>
+        <sections>
+            <label><!-- Consumer Information --></label>
+            <section>Consumer Information</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Product Shipment Details --></label>
+            <section>Product Shipment Details</section>
+        </sections>
+    </layouts>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

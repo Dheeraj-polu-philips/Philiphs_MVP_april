@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_WO_Number_Check</fullName>
+    <active>true</active>
+    <description>B2C R3 US126268: This validation rule restrict users to select any value from Work Order Status field when Work Order No. is blank.
+B2C R4 US157984: Added EC2, EC4, EC5 codes.</description>
+    <errorConditionFormula>ISBLANK(External_Work_Order_Number__c) 
+&amp;&amp; 
+(ISPICKVAL(Work_Order_Status__c, &apos;C35 – Notification&apos;) || ISPICKVAL(Work_Order_Status__c, &apos;EC1 – Escalation&apos;) || ISPICKVAL(Work_Order_Status__c, &apos;EC2 – Escalation - Exchange with high priority&apos;) || 
+ISPICKVAL(Work_Order_Status__c, &apos;EC4 – Escalation - Automatic exchange with high priority&apos;) || ISPICKVAL(Work_Order_Status__c, &apos;EC5 – Escalation – Handle the case with highest priority&apos;)) 
+&amp;&amp; 
+(RecordType.DeveloperName = &quot;Consumer_Lifestyle&quot;)
+&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorMessage>Please select &apos;None&apos; as a value for work order status field for a new work order case.</errorMessage>
+</ValidationRule>

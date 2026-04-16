@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PHM_CS_Supervisor_Cases</fullName>
+    <booleanFilter>1 AND (2 OR 4 OR 5) AND 3  AND 6 AND (7 OR 8) and 9</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>Program_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed-max attempts</value>
+    </filters>
+    <filters>
+        <field>Escalation_Type__c</field>
+        <operation>equals</operation>
+        <value>Supervisor</value>
+    </filters>
+    <filters>
+        <field>Case_Domain__c</field>
+        <operation>equals</operation>
+        <value>Medical Alert Service</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Assigned to supervisor</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Forced Entry</value>
+    </filters>
+    <filters>
+        <field>Case_Type__c</field>
+        <operation>notEqual</operation>
+        <value>Senior Living</value>
+    </filters>
+    <filters>
+        <field>Program_Channel__c</field>
+        <operation>notEqual</operation>
+        <value>GSD</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>equals</operation>
+        <value>KY735,KY825</value>
+    </filters>
+    <filters>
+        <field>Case_Detail__c</field>
+        <operation>notEqual</operation>
+        <value>One Time Fee - Mobile Help Button Purchase</value>
+    </filters>
+    <label>HM - CS - Supervisor Cases</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Framingham_Manager</role>
+    </sharedTo>
+</ListView>

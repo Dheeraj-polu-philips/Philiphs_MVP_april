@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_of_Escalation__c</fullName>
+    <label>Source of Escalation</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Case_Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>CEO</fullName>
+                <default>false</default>
+                <label>CEO</label>
+            </value>
+            <value>
+                <fullName>Chat</fullName>
+                <default>false</default>
+                <label>Chat</label>
+            </value>
+            <value>
+                <fullName>Consumer Care Head</fullName>
+                <default>false</default>
+                <label>Consumer Care Head</label>
+            </value>
+            <value>
+                <fullName>Consumer Experience Manager</fullName>
+                <default>false</default>
+                <label>Consumer Experience Manager</label>
+            </value>
+            <value>
+                <fullName>Corp. communication</fullName>
+                <default>false</default>
+                <label>Corp. communication</label>
+            </value>
+            <value>
+                <fullName>CRDF</fullName>
+                <default>false</default>
+                <label>CRDF</label>
+            </value>
+            <value>
+                <fullName>Email</fullName>
+                <default>false</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>European Escalation</fullName>
+                <default>false</default>
+                <label>European Escalation</label>
+            </value>
+            <value>
+                <fullName>Facebook</fullName>
+                <default>false</default>
+                <label>Facebook</label>
+            </value>
+            <value>
+                <fullName>Global Team</fullName>
+                <default>false</default>
+                <label>Global Team</label>
+            </value>
+            <value>
+                <fullName>Instagram</fullName>
+                <default>false</default>
+                <label>Instagram</label>
+            </value>
+            <value>
+                <fullName>Investor Relations</fullName>
+                <default>false</default>
+                <label>Investor Relations</label>
+            </value>
+            <value>
+                <fullName>Legal Head</fullName>
+                <default>false</default>
+                <label>Legal Head</label>
+            </value>
+            <value>
+                <fullName>Mail Channel</fullName>
+                <default>false</default>
+                <label>Mail Channel</label>
+            </value>
+            <value>
+                <fullName>NCH Complaint Portal</fullName>
+                <default>false</default>
+                <label>NCH Complaint Portal</label>
+            </value>
+            <value>
+                <fullName>Other social media platform</fullName>
+                <default>false</default>
+                <label>Other social media platform</label>
+            </value>
+            <value>
+                <fullName>Philips HeatlhTech Head</fullName>
+                <default>false</default>
+                <label>Philips HeatlhTech Head</label>
+            </value>
+            <value>
+                <fullName>Phone</fullName>
+                <default>false</default>
+                <label>Phone</label>
+            </value>
+            <value>
+                <fullName>Presidential</fullName>
+                <default>false</default>
+                <label>Presidential</label>
+            </value>
+            <value>
+                <fullName>Rating /Review</fullName>
+                <default>false</default>
+                <label>Rating /Review</label>
+            </value>
+            <value>
+                <fullName>Rating &amp; Review</fullName>
+                <default>false</default>
+                <label>Rating &amp; Review</label>
+            </value>
+            <value>
+                <fullName>Safety</fullName>
+                <default>false</default>
+                <label>Safety</label>
+            </value>
+            <value>
+                <fullName>SFDC</fullName>
+                <default>false</default>
+                <label>SFDC</label>
+            </value>
+            <value>
+                <fullName>SFDC Mail</fullName>
+                <default>false</default>
+                <label>SFDC Mail</label>
+            </value>
+            <value>
+                <fullName>Short Code</fullName>
+                <default>false</default>
+                <label>Short Code</label>
+            </value>
+            <value>
+                <fullName>Social Media</fullName>
+                <default>false</default>
+                <label>Social Media</label>
+            </value>
+            <value>
+                <fullName>Twitter</fullName>
+                <default>false</default>
+                <label>Twitter</label>
+            </value>
+            <value>
+                <fullName>Web Mail</fullName>
+                <default>false</default>
+                <label>Web Mail</label>
+            </value>
+            <value>
+                <fullName>Web NPS</fullName>
+                <default>false</default>
+                <label>Web NPS</label>
+            </value>
+            <value>
+                <fullName>WhatsApp</fullName>
+                <default>false</default>
+                <label>WhatsApp</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Spare Sales</controllingFieldValue>
+            <controllingFieldValue>D2C-DA E-Store</controllingFieldValue>
+            <controllingFieldValue>Escalated by Call Center</controllingFieldValue>
+            <controllingFieldValue>Fresh Safety Case</controllingFieldValue>
+            <controllingFieldValue>Legal Escalation</controllingFieldValue>
+            <controllingFieldValue>Mail Channel Escalation</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <valueName>Chat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Spare Sales</controllingFieldValue>
+            <controllingFieldValue>D2C-DA E-Store</controllingFieldValue>
+            <controllingFieldValue>Escalated by Call Center</controllingFieldValue>
+            <controllingFieldValue>Fresh Safety Case</controllingFieldValue>
+            <controllingFieldValue>Legal Escalation</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <valueName>Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Legal Escalation</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <controllingFieldValue>NCH</controllingFieldValue>
+            <valueName>NCH Complaint Portal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Spare Sales</controllingFieldValue>
+            <controllingFieldValue>D2C-DA E-Store</controllingFieldValue>
+            <controllingFieldValue>Escalated by Call Center</controllingFieldValue>
+            <controllingFieldValue>Fresh Safety Case</controllingFieldValue>
+            <controllingFieldValue>Mail Channel Escalation</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <valueName>Phone</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <valueName>Presidential</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <valueName>Safety</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <valueName>Short Code</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Spare Sales</controllingFieldValue>
+            <controllingFieldValue>D2C-DA E-Store</controllingFieldValue>
+            <controllingFieldValue>Escalated by Call Center</controllingFieldValue>
+            <controllingFieldValue>Fresh Safety Case</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <valueName>Social Media</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Call Back to Consumer</controllingFieldValue>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Spare Sales</controllingFieldValue>
+            <controllingFieldValue>D2C-DA E-Store</controllingFieldValue>
+            <controllingFieldValue>Escalated by Call Center</controllingFieldValue>
+            <controllingFieldValue>Fresh Safety Case</controllingFieldValue>
+            <controllingFieldValue>Legal Escalation</controllingFieldValue>
+            <controllingFieldValue>Mail Channel Escalation</controllingFieldValue>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <valueName>WhatsApp</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>CEO</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>Consumer Care Head</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>Consumer Experience Manager</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>Corp. communication</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>European Escalation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>Global Team</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>Investor Relations</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>Legal Head</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Presidential Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Presidential Escalation</controllingFieldValue>
+            <valueName>Philips HeatlhTech Head</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Web Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Safety Case</controllingFieldValue>
+            <valueName>Rating &amp; Review</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety Case Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Safety Case</controllingFieldValue>
+            <valueName>SFDC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Web Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Social Media Case</controllingFieldValue>
+            <valueName>Facebook</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Web Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Social Media Case</controllingFieldValue>
+            <valueName>Instagram</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Web Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Social Media Case</controllingFieldValue>
+            <valueName>Other social media platform</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Web Escalation</controllingFieldValue>
+            <controllingFieldValue>Fresh Social Media Case</controllingFieldValue>
+            <valueName>Twitter</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Web Escalation</controllingFieldValue>
+            <valueName>Web NPS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fresh Email Case</controllingFieldValue>
+            <controllingFieldValue>Mail Channel Escalation</controllingFieldValue>
+            <valueName>SFDC Mail</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Fresh Email Case</controllingFieldValue>
+            <controllingFieldValue>Mail Channel Escalation</controllingFieldValue>
+            <valueName>Web Mail</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Mother &amp; Child Care (Avent)</controllingFieldValue>
+            <controllingFieldValue>NCH</controllingFieldValue>
+            <valueName>CRDF</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

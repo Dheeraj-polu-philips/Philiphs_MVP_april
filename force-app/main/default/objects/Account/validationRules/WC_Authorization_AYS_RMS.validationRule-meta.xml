@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Authorization_AYS_RMS</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+RecordType.DeveloperName =&quot;Claimer&quot;,
+ISBLANK (TEXT( WC_Authorization_AYS_RMS__c ))
+)</errorConditionFormula>
+    <errorDisplayField>WC_Authorization_AYS_RMS__c</errorDisplayField>
+    <errorMessage>Authorization AYS/RMS is required</errorMessage>
+</ValidationRule>

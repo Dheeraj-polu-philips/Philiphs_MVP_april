@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Specialty__c</fullName>
+    <label>Specialty</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <controllingField>BP_Market__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>General Dentistry</fullName>
+                <default>false</default>
+                <label>General Dentistry</label>
+            </value>
+            <value>
+                <fullName>Academic</fullName>
+                <default>false</default>
+                <label>Academic</label>
+            </value>
+            <value>
+                <fullName>Cosmetic/ Esthetic Dentistry</fullName>
+                <default>false</default>
+                <label>Cosmetic/ Esthetic Dentistry</label>
+            </value>
+            <value>
+                <fullName>Dental Lab</fullName>
+                <default>false</default>
+                <label>Dental Lab</label>
+            </value>
+            <value>
+                <fullName>Endodontics</fullName>
+                <default>false</default>
+                <label>Endodontics</label>
+            </value>
+            <value>
+                <fullName>Periodontics</fullName>
+                <default>false</default>
+                <label>Periodontics</label>
+            </value>
+            <value>
+                <fullName>General Practitioner</fullName>
+                <default>false</default>
+                <label>General Practitioner</label>
+            </value>
+            <value>
+                <fullName>Orthodontics</fullName>
+                <default>false</default>
+                <label>Orthodontics</label>
+            </value>
+            <value>
+                <fullName>Prosthodontist</fullName>
+                <default>false</default>
+                <label>Prosthodontist</label>
+            </value>
+            <value>
+                <fullName>Denturist</fullName>
+                <default>false</default>
+                <label>Denturist</label>
+            </value>
+            <value>
+                <fullName>Pediatric Dentistry</fullName>
+                <default>false</default>
+                <label>Pediatric Dentistry</label>
+            </value>
+            <value>
+                <fullName>Dental School Student</fullName>
+                <default>false</default>
+                <label>Dental School Student</label>
+            </value>
+            <value>
+                <fullName>Resident</fullName>
+                <default>false</default>
+                <label>Resident</label>
+            </value>
+            <value>
+                <fullName>Dental Technician</fullName>
+                <default>false</default>
+                <label>Dental Technician</label>
+            </value>
+            <value>
+                <fullName>Hygienist</fullName>
+                <default>false</default>
+                <label>Hygienist</label>
+            </value>
+            <value>
+                <fullName>Office Staff</fullName>
+                <default>false</default>
+                <label>Office Staff</label>
+            </value>
+            <value>
+                <fullName>Non Dental Professional</fullName>
+                <default>false</default>
+                <label>Non Dental Professional</label>
+            </value>
+            <value>
+                <fullName>Oral Surgery</fullName>
+                <default>false</default>
+                <label>Oral Surgery</label>
+            </value>
+            <value>
+                <fullName>Implantologists</fullName>
+                <default>false</default>
+                <label>Implantologists</label>
+            </value>
+            <value>
+                <fullName>Public Health Dentistry</fullName>
+                <default>false</default>
+                <label>Public Health Dentistry</label>
+            </value>
+            <value>
+                <fullName>Student</fullName>
+                <default>false</default>
+                <label>Student</label>
+            </value>
+            <value>
+                <fullName>Key Opinion Leader (KOL)</fullName>
+                <default>false</default>
+                <label>Key Opinion Leader (KOL)</label>
+            </value>
+            <value>
+                <fullName>Pharmacy</fullName>
+                <default>false</default>
+                <label>Pharmacy</label>
+            </value>
+            <value>
+                <fullName>Hospital</fullName>
+                <default>false</default>
+                <label>Hospital</label>
+            </value>
+            <value>
+                <fullName>Distributor(Dealer/Wholesaler)</fullName>
+                <default>false</default>
+                <label>Distributor(Dealer/Wholesaler)</label>
+            </value>
+            <value>
+                <fullName>Family Doctor</fullName>
+                <default>false</default>
+                <label>Family Doctor</label>
+            </value>
+            <value>
+                <fullName>Webshop</fullName>
+                <default>false</default>
+                <label>Webshop</label>
+            </value>
+            <value>
+                <fullName>Online</fullName>
+                <default>false</default>
+                <label>Online</label>
+            </value>
+            <value>
+                <fullName>Oral Health Therapist OHT</fullName>
+                <default>false</default>
+                <label>Oral Health Therapist OHT</label>
+            </value>
+            <value>
+                <fullName>Cosmetic / aesthetic dentistry</fullName>
+                <default>false</default>
+                <label>Cosmetic / aesthetic dentistry</label>
+            </value>
+            <value>
+                <fullName>Prosthodontics</fullName>
+                <default>false</default>
+                <label>Prosthodontics</label>
+            </value>
+            <value>
+                <fullName>Dental Lab-technician</fullName>
+                <default>false</default>
+                <label>Dental Lab-technician</label>
+            </value>
+            <value>
+                <fullName>University</fullName>
+                <default>false</default>
+                <label>University</label>
+            </value>
+            <value>
+                <fullName>NHS Dentistry</fullName>
+                <default>false</default>
+                <label>NHS Dentistry</label>
+            </value>
+            <value>
+                <fullName>Whitening Program</fullName>
+                <default>false</default>
+                <label>Whitening Program</label>
+            </value>
+            <value>
+                <fullName>Cosmetic/Esthetic Dentistry</fullName>
+                <default>false</default>
+                <label>Cosmetic/Esthetic Dentistry</label>
+            </value>
+            <value>
+                <fullName>Prophylaxeshop</fullName>
+                <default>false</default>
+                <label>Prophylaxeshop</label>
+            </value>
+            <value>
+                <fullName>Association</fullName>
+                <default>false</default>
+                <label>Association</label>
+            </value>
+            <value>
+                <fullName>Dental School for Assistant &amp; DH</fullName>
+                <default>false</default>
+                <label>Dental School for Assistant &amp; DH</label>
+            </value>
+            <value>
+                <fullName>Oral Surgeons</fullName>
+                <default>false</default>
+                <label>Oral Surgeons</label>
+            </value>
+            <value>
+                <fullName>Oral and maxillofacial surgery</fullName>
+                <default>false</default>
+                <label>Oral and maxillofacial surgery</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>General Dentistry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Academic</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Cosmetic/ Esthetic Dentistry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Dental Lab</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Endodontics</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Periodontics</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>General Practitioner</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Orthodontics</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Prosthodontist</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Denturist</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Pediatric Dentistry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Dental School Student</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Resident</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Dental Technician</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Hygienist</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Office Staff</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Non Dental Professional</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Oral Surgery</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Implantologists</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Public Health Dentistry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Student</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Key Opinion Leader (KOL)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Pharmacy</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Hospital</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Distributor(Dealer/Wholesaler)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Family Doctor</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Webshop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Online</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Oral Health Therapist OHT</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Cosmetic / aesthetic dentistry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Prosthodontics</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>University</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>NHS Dentistry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Prophylaxeshop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Association</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Dental School for Assistant &amp; DH</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Oral Surgeons</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Oral and maxillofacial surgery</valueName>
+        </valueSettings>
+    </valueSet>
+    <visibleLines>3</visibleLines>
+</CustomField>

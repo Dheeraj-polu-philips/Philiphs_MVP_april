@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_SC_Safety_Quality_EmailIDs__c</fullName>
+    <description>Stores the emailId to whom Safety Quality Information mail should goes</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <inlineHelpText>Please add the email Ids with comma separated to receive emails related to Safety Quality Information records</inlineHelpText>
+    <label>SC Safety Quality EmailIDs</label>
+    <length>255</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

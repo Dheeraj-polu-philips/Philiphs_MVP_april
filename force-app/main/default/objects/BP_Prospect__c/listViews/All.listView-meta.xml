@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>BP_CompanyName__c</columns>
+    <columns>BP_Email__c</columns>
+    <columns>BP_Is_Dental_Professional_Influencer__c</columns>
+    <columns>UPDATEDBY_USER</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>BP_Market__c</columns>
+    <columns>BP_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>BP_Market__c</field>
+        <operation>equals</operation>
+        <value>DACH</value>
+    </filters>
+    <filters>
+        <field>BP_Status__c</field>
+        <operation>equals</operation>
+        <value>Verified,Draft,Rejected,Submitted</value>
+    </filters>
+    <label>All</label>
+</ListView>

@@ -1,0 +1,1502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BV2__Locale_Filter_Data_Import__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Locale Filter (Data Import)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>prs_AF (Afghanistan - Dari)</fullName>
+                <default>false</default>
+                <label>prs_AF (Afghanistan - Dari)</label>
+            </value>
+            <value>
+                <fullName>ps_AF (Afghanistan - Pashto)</fullName>
+                <default>false</default>
+                <label>ps_AF (Afghanistan - Pashto)</label>
+            </value>
+            <value>
+                <fullName>sq_AL (Albania - Albanian)</fullName>
+                <default>false</default>
+                <label>sq_AL (Albania - Albanian)</label>
+            </value>
+            <value>
+                <fullName>ar_DZ (Algeria - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_DZ (Algeria - Arabic)</label>
+            </value>
+            <value>
+                <fullName>tzm_DZ (Algeria - Tamazight [Latin])</fullName>
+                <default>false</default>
+                <label>tzm_DZ (Algeria - Tamazight [Latin])</label>
+            </value>
+            <value>
+                <fullName>es_AR (Argentina - Spanish)</fullName>
+                <default>false</default>
+                <label>es_AR (Argentina - Spanish)</label>
+            </value>
+            <value>
+                <fullName>hy_AM (Armenia - Armenian)</fullName>
+                <default>false</default>
+                <label>hy_AM (Armenia - Armenian)</label>
+            </value>
+            <value>
+                <fullName>en_AU (Australia - English)</fullName>
+                <default>false</default>
+                <label>en_AU (Australia - English)</label>
+            </value>
+            <value>
+                <fullName>de_AT (Austria - German)</fullName>
+                <default>false</default>
+                <label>de_AT (Austria - German)</label>
+            </value>
+            <value>
+                <fullName>az_AZ (Azerbaijan - Azeri [Cyrillic])</fullName>
+                <default>false</default>
+                <label>az_AZ (Azerbaijan - Azeri [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>az_AZ (Azerbaijan - Azeri [Latin])</fullName>
+                <default>false</default>
+                <label>az_AZ (Azerbaijan - Azeri [Latin])</label>
+            </value>
+            <value>
+                <fullName>ar_BH (Bahrain - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_BH (Bahrain - Arabic)</label>
+            </value>
+            <value>
+                <fullName>bn_BD (Bangladesh - Bengali)</fullName>
+                <default>false</default>
+                <label>bn_BD (Bangladesh - Bengali)</label>
+            </value>
+            <value>
+                <fullName>be_BY (Belarus - Belarusian)</fullName>
+                <default>false</default>
+                <label>be_BY (Belarus - Belarusian)</label>
+            </value>
+            <value>
+                <fullName>nl_BE (Belgium - Dutch)</fullName>
+                <default>false</default>
+                <label>nl_BE (Belgium - Dutch)</label>
+            </value>
+            <value>
+                <fullName>fr_BE (Belgium - French)</fullName>
+                <default>false</default>
+                <label>fr_BE (Belgium - French)</label>
+            </value>
+            <value>
+                <fullName>en_BZ (Belize - English)</fullName>
+                <default>false</default>
+                <label>en_BZ (Belize - English)</label>
+            </value>
+            <value>
+                <fullName>es_VE (Bolivarian Republic of Venezuela - Spanish)</fullName>
+                <default>false</default>
+                <label>es_VE (Bolivarian Republic of Venezuela - Spanish)</label>
+            </value>
+            <value>
+                <fullName>quz_BO (Bolivia - Quechua)</fullName>
+                <default>false</default>
+                <label>quz_BO (Bolivia - Quechua)</label>
+            </value>
+            <value>
+                <fullName>es_BO (Bolivia - Spanish)</fullName>
+                <default>false</default>
+                <label>es_BO (Bolivia - Spanish)</label>
+            </value>
+            <value>
+                <fullName>bs_BA (Bosnia and Herzegovina - Bosnian [Cyrillic])</fullName>
+                <default>false</default>
+                <label>bs_BA (Bosnia and Herzegovina - Bosnian [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>bs_BA (Bosnia and Herzegovina - Bosnian [Latin])</fullName>
+                <default>false</default>
+                <label>bs_BA (Bosnia and Herzegovina - Bosnian [Latin])</label>
+            </value>
+            <value>
+                <fullName>hr_BA (Bosnia and Herzegovina - Croatian)</fullName>
+                <default>false</default>
+                <label>hr_BA (Bosnia and Herzegovina - Croatian)</label>
+            </value>
+            <value>
+                <fullName>sr_BA (Bosnia and Herzegovina - Serbian [Cyrillic])</fullName>
+                <default>false</default>
+                <label>sr_BA (Bosnia and Herzegovina - Serbian [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>sr_BA (Bosnia and Herzegovina - Serbian [Latin])</fullName>
+                <default>false</default>
+                <label>sr_BA (Bosnia and Herzegovina - Serbian [Latin])</label>
+            </value>
+            <value>
+                <fullName>pt_BR (Brazil - Portuguese)</fullName>
+                <default>false</default>
+                <label>pt_BR (Brazil - Portuguese)</label>
+            </value>
+            <value>
+                <fullName>ms_BN (Brunei Darussalam - Malay)</fullName>
+                <default>false</default>
+                <label>ms_BN (Brunei Darussalam - Malay)</label>
+            </value>
+            <value>
+                <fullName>bg_BG (Bulgaria - Bulgarian)</fullName>
+                <default>false</default>
+                <label>bg_BG (Bulgaria - Bulgarian)</label>
+            </value>
+            <value>
+                <fullName>km_KH (Cambodia - Khmer)</fullName>
+                <default>false</default>
+                <label>km_KH (Cambodia - Khmer)</label>
+            </value>
+            <value>
+                <fullName>en_CA (Canada - English)</fullName>
+                <default>false</default>
+                <label>en_CA (Canada - English)</label>
+            </value>
+            <value>
+                <fullName>fr_CA (Canada - French)</fullName>
+                <default>false</default>
+                <label>fr_CA (Canada - French)</label>
+            </value>
+            <value>
+                <fullName>iu_CA (Canada - Inuktitut [Latin])</fullName>
+                <default>false</default>
+                <label>iu_CA (Canada - Inuktitut [Latin])</label>
+            </value>
+            <value>
+                <fullName>iu_CA (Canada - Inuktitut [Syllabics])</fullName>
+                <default>false</default>
+                <label>iu_CA (Canada - Inuktitut [Syllabics])</label>
+            </value>
+            <value>
+                <fullName>moh_CA (Canada - Mohawk)</fullName>
+                <default>false</default>
+                <label>moh_CA (Canada - Mohawk)</label>
+            </value>
+            <value>
+                <fullName>en_029 (Caribbean - English)</fullName>
+                <default>false</default>
+                <label>en_029 (Caribbean - English)</label>
+            </value>
+            <value>
+                <fullName>arn_CL (Chile - Mapudungun)</fullName>
+                <default>false</default>
+                <label>arn_CL (Chile - Mapudungun)</label>
+            </value>
+            <value>
+                <fullName>es_CL (Chile - Spanish)</fullName>
+                <default>false</default>
+                <label>es_CL (Chile - Spanish)</label>
+            </value>
+            <value>
+                <fullName>es_CO (Colombia - Spanish)</fullName>
+                <default>false</default>
+                <label>es_CO (Colombia - Spanish)</label>
+            </value>
+            <value>
+                <fullName>es_CR (Costa Rica - Spanish)</fullName>
+                <default>false</default>
+                <label>es_CR (Costa Rica - Spanish)</label>
+            </value>
+            <value>
+                <fullName>hr_HR (Croatia - Croatian)</fullName>
+                <default>false</default>
+                <label>hr_HR (Croatia - Croatian)</label>
+            </value>
+            <value>
+                <fullName>cs_CZ (Czech Republic - Czech)</fullName>
+                <default>false</default>
+                <label>cs_CZ (Czech Republic - Czech)</label>
+            </value>
+            <value>
+                <fullName>da_DK (Denmark - Danish)</fullName>
+                <default>false</default>
+                <label>da_DK (Denmark - Danish)</label>
+            </value>
+            <value>
+                <fullName>es_DO (Dominican Republic - Spanish)</fullName>
+                <default>false</default>
+                <label>es_DO (Dominican Republic - Spanish)</label>
+            </value>
+            <value>
+                <fullName>quz_EC (Ecuador - Quechua)</fullName>
+                <default>false</default>
+                <label>quz_EC (Ecuador - Quechua)</label>
+            </value>
+            <value>
+                <fullName>es_EC (Ecuador - Spanish)</fullName>
+                <default>false</default>
+                <label>es_EC (Ecuador - Spanish)</label>
+            </value>
+            <value>
+                <fullName>ar_EG (Egypt - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_EG (Egypt - Arabic)</label>
+            </value>
+            <value>
+                <fullName>es_SV (El Salvador - Spanish)</fullName>
+                <default>false</default>
+                <label>es_SV (El Salvador - Spanish)</label>
+            </value>
+            <value>
+                <fullName>et_EE (Estonia - Estonian)</fullName>
+                <default>false</default>
+                <label>et_EE (Estonia - Estonian)</label>
+            </value>
+            <value>
+                <fullName>am_ET (Ethiopia - Amharic)</fullName>
+                <default>false</default>
+                <label>am_ET (Ethiopia - Amharic)</label>
+            </value>
+            <value>
+                <fullName>fo_FO (Faroe Islands - Faroese)</fullName>
+                <default>false</default>
+                <label>fo_FO (Faroe Islands - Faroese)</label>
+            </value>
+            <value>
+                <fullName>fi_FI (Finland - Finnish)</fullName>
+                <default>false</default>
+                <label>fi_FI (Finland - Finnish)</label>
+            </value>
+            <value>
+                <fullName>smn_FI (Finland - Sami [Inari])</fullName>
+                <default>false</default>
+                <label>smn_FI (Finland - Sami [Inari])</label>
+            </value>
+            <value>
+                <fullName>se_FI (Finland - Sami [Northern])</fullName>
+                <default>false</default>
+                <label>se_FI (Finland - Sami [Northern])</label>
+            </value>
+            <value>
+                <fullName>sms_FI (Finland - Sami [Skolt])</fullName>
+                <default>false</default>
+                <label>sms_FI (Finland - Sami [Skolt])</label>
+            </value>
+            <value>
+                <fullName>sv_FI (Finland - Swedish)</fullName>
+                <default>false</default>
+                <label>sv_FI (Finland - Swedish)</label>
+            </value>
+            <value>
+                <fullName>gsw_FR (France - Alsatian)</fullName>
+                <default>false</default>
+                <label>gsw_FR (France - Alsatian)</label>
+            </value>
+            <value>
+                <fullName>br_FR (France - Breton)</fullName>
+                <default>false</default>
+                <label>br_FR (France - Breton)</label>
+            </value>
+            <value>
+                <fullName>co_FR (France - Corsican)</fullName>
+                <default>false</default>
+                <label>co_FR (France - Corsican)</label>
+            </value>
+            <value>
+                <fullName>fr_FR (France - French)</fullName>
+                <default>false</default>
+                <label>fr_FR (France - French)</label>
+            </value>
+            <value>
+                <fullName>oc_FR (France - Occitan)</fullName>
+                <default>false</default>
+                <label>oc_FR (France - Occitan)</label>
+            </value>
+            <value>
+                <fullName>ka_GE (Georgia - Georgian)</fullName>
+                <default>false</default>
+                <label>ka_GE (Georgia - Georgian)</label>
+            </value>
+            <value>
+                <fullName>de_DE (Germany - German)</fullName>
+                <default>false</default>
+                <label>de_DE (Germany - German)</label>
+            </value>
+            <value>
+                <fullName>dsb_DE (Germany - Lower Sorbian)</fullName>
+                <default>false</default>
+                <label>dsb_DE (Germany - Lower Sorbian)</label>
+            </value>
+            <value>
+                <fullName>hsb_DE (Germany - Upper Sorbian)</fullName>
+                <default>false</default>
+                <label>hsb_DE (Germany - Upper Sorbian)</label>
+            </value>
+            <value>
+                <fullName>el_GR (Greece - Greek)</fullName>
+                <default>false</default>
+                <label>el_GR (Greece - Greek)</label>
+            </value>
+            <value>
+                <fullName>kl_GL (Greenland - Greenlandic)</fullName>
+                <default>false</default>
+                <label>kl_GL (Greenland - Greenlandic)</label>
+            </value>
+            <value>
+                <fullName>qut_GT (Guatemala - K&apos;iche)</fullName>
+                <default>false</default>
+                <label>qut_GT (Guatemala - K&apos;iche)</label>
+            </value>
+            <value>
+                <fullName>es_GT (Guatemala - Spanish)</fullName>
+                <default>false</default>
+                <label>es_GT (Guatemala - Spanish)</label>
+            </value>
+            <value>
+                <fullName>es_HN (Honduras - Spanish)</fullName>
+                <default>false</default>
+                <label>es_HN (Honduras - Spanish)</label>
+            </value>
+            <value>
+                <fullName>zh_HK (Hong Kong S.A.R. - Chinese [Traditional] Legacy)</fullName>
+                <default>false</default>
+                <label>zh_HK (Hong Kong S.A.R. - Chinese [Traditional] Legacy)</label>
+            </value>
+            <value>
+                <fullName>hu_HU (Hungary - Hungarian)</fullName>
+                <default>false</default>
+                <label>hu_HU (Hungary - Hungarian)</label>
+            </value>
+            <value>
+                <fullName>is_IS (Iceland - Icelandic)</fullName>
+                <default>false</default>
+                <label>is_IS (Iceland - Icelandic)</label>
+            </value>
+            <value>
+                <fullName>as_IN (India - Assamese)</fullName>
+                <default>false</default>
+                <label>as_IN (India - Assamese)</label>
+            </value>
+            <value>
+                <fullName>bn_IN (India - Bengali)</fullName>
+                <default>false</default>
+                <label>bn_IN (India - Bengali)</label>
+            </value>
+            <value>
+                <fullName>en_IN (India - English)</fullName>
+                <default>false</default>
+                <label>en_IN (India - English)</label>
+            </value>
+            <value>
+                <fullName>gu_IN (India - Gujarati)</fullName>
+                <default>false</default>
+                <label>gu_IN (India - Gujarati)</label>
+            </value>
+            <value>
+                <fullName>hi_IN (India - Hindi)</fullName>
+                <default>false</default>
+                <label>hi_IN (India - Hindi)</label>
+            </value>
+            <value>
+                <fullName>kn_IN (India - Kannada)</fullName>
+                <default>false</default>
+                <label>kn_IN (India - Kannada)</label>
+            </value>
+            <value>
+                <fullName>kok_IN (India - Konkani)</fullName>
+                <default>false</default>
+                <label>kok_IN (India - Konkani)</label>
+            </value>
+            <value>
+                <fullName>ml_IN (India - Malayalam)</fullName>
+                <default>false</default>
+                <label>ml_IN (India - Malayalam)</label>
+            </value>
+            <value>
+                <fullName>mr_IN (India - Marathi</fullName>
+                <default>false</default>
+                <label>mr_IN (India - Marathi</label>
+            </value>
+            <value>
+                <fullName>or_IN (India - Oriya)</fullName>
+                <default>false</default>
+                <label>or_IN (India - Oriya)</label>
+            </value>
+            <value>
+                <fullName>pa_IN (India - Punjabi)</fullName>
+                <default>false</default>
+                <label>pa_IN (India - Punjabi)</label>
+            </value>
+            <value>
+                <fullName>sa_IN (India - Sanskrit)</fullName>
+                <default>false</default>
+                <label>sa_IN (India - Sanskrit)</label>
+            </value>
+            <value>
+                <fullName>ta_IN (India - Tamil)</fullName>
+                <default>false</default>
+                <label>ta_IN (India - Tamil)</label>
+            </value>
+            <value>
+                <fullName>te_IN (India - Telugu)</fullName>
+                <default>false</default>
+                <label>te_IN (India - Telugu)</label>
+            </value>
+            <value>
+                <fullName>id_ID (Indonesia - Indonesian)</fullName>
+                <default>false</default>
+                <label>id_ID (Indonesia - Indonesian)</label>
+            </value>
+            <value>
+                <fullName>fa_IR (Iran - Persian)</fullName>
+                <default>false</default>
+                <label>fa_IR (Iran - Persian)</label>
+            </value>
+            <value>
+                <fullName>ar_IQ (Iraq - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_IQ (Iraq - Arabic)</label>
+            </value>
+            <value>
+                <fullName>en_IE (Ireland - English)</fullName>
+                <default>false</default>
+                <label>en_IE (Ireland - English)</label>
+            </value>
+            <value>
+                <fullName>ga_IE (Ireland - Irish)</fullName>
+                <default>false</default>
+                <label>ga_IE (Ireland - Irish)</label>
+            </value>
+            <value>
+                <fullName>ur_PK (Islamic Republic of Pakistan - Urdu)</fullName>
+                <default>false</default>
+                <label>ur_PK (Islamic Republic of Pakistan - Urdu)</label>
+            </value>
+            <value>
+                <fullName>he_IL (Israel - Hebrew)</fullName>
+                <default>false</default>
+                <label>he_IL (Israel - Hebrew)</label>
+            </value>
+            <value>
+                <fullName>it_IT (Italy - Italian)</fullName>
+                <default>false</default>
+                <label>it_IT (Italy - Italian)</label>
+            </value>
+            <value>
+                <fullName>en_JM (Jamaica - English)</fullName>
+                <default>false</default>
+                <label>en_JM (Jamaica - English)</label>
+            </value>
+            <value>
+                <fullName>ja_JP (Japan - Japanese)</fullName>
+                <default>false</default>
+                <label>ja_JP (Japan - Japanese)</label>
+            </value>
+            <value>
+                <fullName>ar_JO (Jordan - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_JO (Jordan - Arabic)</label>
+            </value>
+            <value>
+                <fullName>kk_KZ (Kazakhstan - Kazakh)</fullName>
+                <default>false</default>
+                <label>kk_KZ (Kazakhstan - Kazakh)</label>
+            </value>
+            <value>
+                <fullName>sw_KE (Kenya - Kiswahili)</fullName>
+                <default>false</default>
+                <label>sw_KE (Kenya - Kiswahili)</label>
+            </value>
+            <value>
+                <fullName>ko_KR (Korea - Korean)</fullName>
+                <default>false</default>
+                <label>ko_KR (Korea - Korean)</label>
+            </value>
+            <value>
+                <fullName>ar_KW (Kuwait - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_KW (Kuwait - Arabic)</label>
+            </value>
+            <value>
+                <fullName>ky_KG (Kyrgyzstan - Kyrgyz)</fullName>
+                <default>false</default>
+                <label>ky_KG (Kyrgyzstan - Kyrgyz)</label>
+            </value>
+            <value>
+                <fullName>lo_LA (Lao P.D.R. - Lao)</fullName>
+                <default>false</default>
+                <label>lo_LA (Lao P.D.R. - Lao)</label>
+            </value>
+            <value>
+                <fullName>lv_LV (Latvia - Latvian)</fullName>
+                <default>false</default>
+                <label>lv_LV (Latvia - Latvian)</label>
+            </value>
+            <value>
+                <fullName>ar_LB (Lebanon - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_LB (Lebanon - Arabic)</label>
+            </value>
+            <value>
+                <fullName>ar_LY (Libya - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_LY (Libya - Arabic)</label>
+            </value>
+            <value>
+                <fullName>de_LI (Liechtenstein - German)</fullName>
+                <default>false</default>
+                <label>de_LI (Liechtenstein - German)</label>
+            </value>
+            <value>
+                <fullName>lt_LT (Lithuania - Lithuanian)</fullName>
+                <default>false</default>
+                <label>lt_LT (Lithuania - Lithuanian)</label>
+            </value>
+            <value>
+                <fullName>fr_LU (Luxembourg - French)</fullName>
+                <default>false</default>
+                <label>fr_LU (Luxembourg - French)</label>
+            </value>
+            <value>
+                <fullName>de_LU (Luxembourg - German)</fullName>
+                <default>false</default>
+                <label>de_LU (Luxembourg - German)</label>
+            </value>
+            <value>
+                <fullName>lb_LU (Luxembourg - Luxembourgish)</fullName>
+                <default>false</default>
+                <label>lb_LU (Luxembourg - Luxembourgish)</label>
+            </value>
+            <value>
+                <fullName>zh_MO (Macao S.A.R. - Chinese [Traditional] Legacy)</fullName>
+                <default>false</default>
+                <label>zh_MO (Macao S.A.R. - Chinese [Traditional] Legacy)</label>
+            </value>
+            <value>
+                <fullName>mk_MK (Macedonia (FYROM) - Macedonian [FYROM])</fullName>
+                <default>false</default>
+                <label>mk_MK (Macedonia (FYROM) - Macedonian [FYROM])</label>
+            </value>
+            <value>
+                <fullName>en_MY (Malaysia - English)</fullName>
+                <default>false</default>
+                <label>en_MY (Malaysia - English)</label>
+            </value>
+            <value>
+                <fullName>ms_MY (Malaysia - Malay)</fullName>
+                <default>false</default>
+                <label>ms_MY (Malaysia - Malay)</label>
+            </value>
+            <value>
+                <fullName>dv_MV (Maldives - Divehi)</fullName>
+                <default>false</default>
+                <label>dv_MV (Maldives - Divehi)</label>
+            </value>
+            <value>
+                <fullName>mt_MT (Malta - Maltese)</fullName>
+                <default>false</default>
+                <label>mt_MT (Malta - Maltese)</label>
+            </value>
+            <value>
+                <fullName>es_MX (Mexico - Spanish)</fullName>
+                <default>false</default>
+                <label>es_MX (Mexico - Spanish)</label>
+            </value>
+            <value>
+                <fullName>mn_MN (Mongolia - Mongolian [Cyrillic])</fullName>
+                <default>false</default>
+                <label>mn_MN (Mongolia - Mongolian [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>sr_ME (Montenegro - Serbian [Cyrillic])</fullName>
+                <default>false</default>
+                <label>sr_ME (Montenegro - Serbian [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>sr_ME (Montenegro - Serbian [Latin])</fullName>
+                <default>false</default>
+                <label>sr_ME (Montenegro - Serbian [Latin])</label>
+            </value>
+            <value>
+                <fullName>ar_MA (Morocco - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_MA (Morocco - Arabic)</label>
+            </value>
+            <value>
+                <fullName>ne_NP (Nepal - Nepali)</fullName>
+                <default>false</default>
+                <label>ne_NP (Nepal - Nepali)</label>
+            </value>
+            <value>
+                <fullName>nl_NL (Netherlands - Dutch)</fullName>
+                <default>false</default>
+                <label>nl_NL (Netherlands - Dutch)</label>
+            </value>
+            <value>
+                <fullName>fy_NL (Netherlands - Frisian)</fullName>
+                <default>false</default>
+                <label>fy_NL (Netherlands - Frisian)</label>
+            </value>
+            <value>
+                <fullName>en_NZ (New Zealand - English)</fullName>
+                <default>false</default>
+                <label>en_NZ (New Zealand - English)</label>
+            </value>
+            <value>
+                <fullName>mi_NZ (New Zealand - Maori)</fullName>
+                <default>false</default>
+                <label>mi_NZ (New Zealand - Maori)</label>
+            </value>
+            <value>
+                <fullName>es_NI (Nicaragua - Spanish)</fullName>
+                <default>false</default>
+                <label>es_NI (Nicaragua - Spanish)</label>
+            </value>
+            <value>
+                <fullName>ha_NG (Nigeria - Hausa [Latin])</fullName>
+                <default>false</default>
+                <label>ha_NG (Nigeria - Hausa [Latin])</label>
+            </value>
+            <value>
+                <fullName>ig_NG (Nigeria - Igbo)</fullName>
+                <default>false</default>
+                <label>ig_NG (Nigeria - Igbo)</label>
+            </value>
+            <value>
+                <fullName>yo_NG (Nigeria - Yoruba)</fullName>
+                <default>false</default>
+                <label>yo_NG (Nigeria - Yoruba)</label>
+            </value>
+            <value>
+                <fullName>nb_NO (Norway - Norwegian [Bokmal])</fullName>
+                <default>false</default>
+                <label>nb_NO (Norway - Norwegian [Bokmal])</label>
+            </value>
+            <value>
+                <fullName>nn_NO (Norway - Norwegian [Nynorsk])</fullName>
+                <default>false</default>
+                <label>nn_NO (Norway - Norwegian [Nynorsk])</label>
+            </value>
+            <value>
+                <fullName>smj_NO (Norway - Sami [Lule])</fullName>
+                <default>false</default>
+                <label>smj_NO (Norway - Sami [Lule])</label>
+            </value>
+            <value>
+                <fullName>se_NO (Norway - Sami [Northern])</fullName>
+                <default>false</default>
+                <label>se_NO (Norway - Sami [Northern])</label>
+            </value>
+            <value>
+                <fullName>sma_NO (Norway - Sami [Southern])</fullName>
+                <default>false</default>
+                <label>sma_NO (Norway - Sami [Southern])</label>
+            </value>
+            <value>
+                <fullName>ar_OM (Oman - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_OM (Oman - Arabic)</label>
+            </value>
+            <value>
+                <fullName>es_PA (Panama - Spanish)</fullName>
+                <default>false</default>
+                <label>es_PA (Panama - Spanish)</label>
+            </value>
+            <value>
+                <fullName>es_PY (Paraguay - Spanish)</fullName>
+                <default>false</default>
+                <label>es_PY (Paraguay - Spanish)</label>
+            </value>
+            <value>
+                <fullName>zh_CN (People&apos;s Republic of China - Chinese [Simplified] Legacy)</fullName>
+                <default>false</default>
+                <label>zh_CN (People&apos;s Republic of China - Chinese [Simplified] Legacy)</label>
+            </value>
+            <value>
+                <fullName>mn_CN (People&apos;s Republic of China - Mongolian [Traditional Mongolian])</fullName>
+                <default>false</default>
+                <label>mn_CN (People&apos;s Republic of China - Mongolian [Traditional Mongolian])</label>
+            </value>
+            <value>
+                <fullName>bo_CN (People&apos;s Republic of China - Tibetan)</fullName>
+                <default>false</default>
+                <label>bo_CN (People&apos;s Republic of China - Tibetan)</label>
+            </value>
+            <value>
+                <fullName>ug_CN (People&apos;s Republic of China - Uyghur)</fullName>
+                <default>false</default>
+                <label>ug_CN (People&apos;s Republic of China - Uyghur)</label>
+            </value>
+            <value>
+                <fullName>ii_CN (People&apos;s Republic of China - Yi)</fullName>
+                <default>false</default>
+                <label>ii_CN (People&apos;s Republic of China - Yi)</label>
+            </value>
+            <value>
+                <fullName>quz_PE (Peru - Quechua)</fullName>
+                <default>false</default>
+                <label>quz_PE (Peru - Quechua)</label>
+            </value>
+            <value>
+                <fullName>es_PE (Peru - Spanish)</fullName>
+                <default>false</default>
+                <label>es_PE (Peru - Spanish)</label>
+            </value>
+            <value>
+                <fullName>fil_PH (Philippines - Filipino)</fullName>
+                <default>false</default>
+                <label>fil_PH (Philippines - Filipino)</label>
+            </value>
+            <value>
+                <fullName>pl_PL (Poland - Polish)</fullName>
+                <default>false</default>
+                <label>pl_PL (Poland - Polish)</label>
+            </value>
+            <value>
+                <fullName>pt_PT (Portugal - Portuguese)</fullName>
+                <default>false</default>
+                <label>pt_PT (Portugal - Portuguese)</label>
+            </value>
+            <value>
+                <fullName>fr_MC (Principality of Monaco - French)</fullName>
+                <default>false</default>
+                <label>fr_MC (Principality of Monaco - French)</label>
+            </value>
+            <value>
+                <fullName>es_PR (Puerto Rico - Spanish)</fullName>
+                <default>false</default>
+                <label>es_PR (Puerto Rico - Spanish)</label>
+            </value>
+            <value>
+                <fullName>ar_QA (Qatar - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_QA (Qatar - Arabic)</label>
+            </value>
+            <value>
+                <fullName>en_PH (Republic of the Philippines - English)</fullName>
+                <default>false</default>
+                <label>en_PH (Republic of the Philippines - English)</label>
+            </value>
+            <value>
+                <fullName>ro_RO (Romania - Romanian)</fullName>
+                <default>false</default>
+                <label>ro_RO (Romania - Romanian)</label>
+            </value>
+            <value>
+                <fullName>ba_RU (Russia - Bashkir)</fullName>
+                <default>false</default>
+                <label>ba_RU (Russia - Bashkir)</label>
+            </value>
+            <value>
+                <fullName>ru_RU (Russia - Russian)</fullName>
+                <default>false</default>
+                <label>ru_RU (Russia - Russian)</label>
+            </value>
+            <value>
+                <fullName>tt_RU (Russia - Tatar)</fullName>
+                <default>false</default>
+                <label>tt_RU (Russia - Tatar)</label>
+            </value>
+            <value>
+                <fullName>sah_RU (Russia - Yakut)</fullName>
+                <default>false</default>
+                <label>sah_RU (Russia - Yakut)</label>
+            </value>
+            <value>
+                <fullName>rw_RW (Rwanda - Kinyarwanda)</fullName>
+                <default>false</default>
+                <label>rw_RW (Rwanda - Kinyarwanda)</label>
+            </value>
+            <value>
+                <fullName>ar_SA (Saudi Arabia - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_SA (Saudi Arabia - Arabic)</label>
+            </value>
+            <value>
+                <fullName>wo_SN (Senegal - Wolof)</fullName>
+                <default>false</default>
+                <label>wo_SN (Senegal - Wolof)</label>
+            </value>
+            <value>
+                <fullName>sr_CS (Serbia and Montenegro [Former] - Serbian [Cyrillic])</fullName>
+                <default>false</default>
+                <label>sr_CS (Serbia and Montenegro [Former] - Serbian [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>sr_CS (Serbia and Montenegro [Former] - Serbian [Latin])</fullName>
+                <default>false</default>
+                <label>sr_CS (Serbia and Montenegro [Former] - Serbian [Latin])</label>
+            </value>
+            <value>
+                <fullName>sr_RS (Serbia - Serbian [Cyrillic])</fullName>
+                <default>false</default>
+                <label>sr_RS (Serbia - Serbian [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>sr_RS (Serbia - Serbian [Latin])</fullName>
+                <default>false</default>
+                <label>sr_RS (Serbia - Serbian [Latin])</label>
+            </value>
+            <value>
+                <fullName>zh_SG (Singapore - Chinese [Simplified] Legacy)</fullName>
+                <default>false</default>
+                <label>zh_SG (Singapore - Chinese [Simplified] Legacy)</label>
+            </value>
+            <value>
+                <fullName>en_SG (Singapore - English)</fullName>
+                <default>false</default>
+                <label>en_SG (Singapore - English)</label>
+            </value>
+            <value>
+                <fullName>sk_SK (Slovakia - Slovak)</fullName>
+                <default>false</default>
+                <label>sk_SK (Slovakia - Slovak)</label>
+            </value>
+            <value>
+                <fullName>sl_SI (Slovenia - Slovenian)</fullName>
+                <default>false</default>
+                <label>sl_SI (Slovenia - Slovenian)</label>
+            </value>
+            <value>
+                <fullName>af_ZA (South Africa - Afrikaans)</fullName>
+                <default>false</default>
+                <label>af_ZA (South Africa - Afrikaans)</label>
+            </value>
+            <value>
+                <fullName>en_ZA (South Africa - English)</fullName>
+                <default>false</default>
+                <label>en_ZA (South Africa - English)</label>
+            </value>
+            <value>
+                <fullName>xh_ZA (South Africa - isiXhosa)</fullName>
+                <default>false</default>
+                <label>xh_ZA (South Africa - isiXhosa)</label>
+            </value>
+            <value>
+                <fullName>zu_ZA (South Africa - isiZulu)</fullName>
+                <default>false</default>
+                <label>zu_ZA (South Africa - isiZulu)</label>
+            </value>
+            <value>
+                <fullName>nso_ZA (South Africa - Sesotho sa Leboa)</fullName>
+                <default>false</default>
+                <label>nso_ZA (South Africa - Sesotho sa Leboa)</label>
+            </value>
+            <value>
+                <fullName>tn_ZA (South Africa - Setswana)</fullName>
+                <default>false</default>
+                <label>tn_ZA (South Africa - Setswana)</label>
+            </value>
+            <value>
+                <fullName>eu_ES (Spain - Basque)</fullName>
+                <default>false</default>
+                <label>eu_ES (Spain - Basque)</label>
+            </value>
+            <value>
+                <fullName>ca_ES (Spain - Catalan)</fullName>
+                <default>false</default>
+                <label>ca_ES (Spain - Catalan)</label>
+            </value>
+            <value>
+                <fullName>gl_ES (Spain - Galician)</fullName>
+                <default>false</default>
+                <label>gl_ES (Spain - Galician)</label>
+            </value>
+            <value>
+                <fullName>es_ES (Spain - Spanish)</fullName>
+                <default>false</default>
+                <label>es_ES (Spain - Spanish)</label>
+            </value>
+            <value>
+                <fullName>si_LK (Sri Lanka - Sinhala)</fullName>
+                <default>false</default>
+                <label>si_LK (Sri Lanka - Sinhala)</label>
+            </value>
+            <value>
+                <fullName>smj_SE (Sweden - Sami [Lule])</fullName>
+                <default>false</default>
+                <label>smj_SE (Sweden - Sami [Lule])</label>
+            </value>
+            <value>
+                <fullName>se_SE (Sweden - Sami [Northern])</fullName>
+                <default>false</default>
+                <label>se_SE (Sweden - Sami [Northern])</label>
+            </value>
+            <value>
+                <fullName>sma_SE (Sweden - Sami [Southern])</fullName>
+                <default>false</default>
+                <label>sma_SE (Sweden - Sami [Southern])</label>
+            </value>
+            <value>
+                <fullName>sv_SE (Sweden - Swedish)</fullName>
+                <default>false</default>
+                <label>sv_SE (Sweden - Swedish)</label>
+            </value>
+            <value>
+                <fullName>fr_CH (Switzerland - French)</fullName>
+                <default>false</default>
+                <label>fr_CH (Switzerland - French)</label>
+            </value>
+            <value>
+                <fullName>de_CH (Switzerland - German)</fullName>
+                <default>false</default>
+                <label>de_CH (Switzerland - German)</label>
+            </value>
+            <value>
+                <fullName>it_CH (Switzerland - Italian)</fullName>
+                <default>false</default>
+                <label>it_CH (Switzerland - Italian)</label>
+            </value>
+            <value>
+                <fullName>rm_CH (Switzerland - Romansh)</fullName>
+                <default>false</default>
+                <label>rm_CH (Switzerland - Romansh)</label>
+            </value>
+            <value>
+                <fullName>ar_SY (Syria - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_SY (Syria - Arabic)</label>
+            </value>
+            <value>
+                <fullName>syr_SY (Syria - Syriac)</fullName>
+                <default>false</default>
+                <label>syr_SY (Syria - Syriac)</label>
+            </value>
+            <value>
+                <fullName>zh_TW (Taiwan - Chinese [Traditional] Legacy)</fullName>
+                <default>false</default>
+                <label>zh_TW (Taiwan - Chinese [Traditional] Legacy)</label>
+            </value>
+            <value>
+                <fullName>tg_TJ (Tajikistan - Tajik [Cyrillic])</fullName>
+                <default>false</default>
+                <label>tg_TJ (Tajikistan - Tajik [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>th_TH (Thailand - Thai)</fullName>
+                <default>false</default>
+                <label>th_TH (Thailand - Thai)</label>
+            </value>
+            <value>
+                <fullName>en_TT (Trinidad and Tobago - English)</fullName>
+                <default>false</default>
+                <label>en_TT (Trinidad and Tobago - English)</label>
+            </value>
+            <value>
+                <fullName>ar_TN (Tunisia - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_TN (Tunisia - Arabic)</label>
+            </value>
+            <value>
+                <fullName>tr_TR (Turkey - Turkish)</fullName>
+                <default>false</default>
+                <label>tr_TR (Turkey - Turkish)</label>
+            </value>
+            <value>
+                <fullName>tk_TM (Turkmenistan - Turkmen)</fullName>
+                <default>false</default>
+                <label>tk_TM (Turkmenistan - Turkmen)</label>
+            </value>
+            <value>
+                <fullName>ar_AE (U.A.E. - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_AE (U.A.E. - Arabic)</label>
+            </value>
+            <value>
+                <fullName>uk_UA (Ukraine - Ukrainian)</fullName>
+                <default>false</default>
+                <label>uk_UA (Ukraine - Ukrainian)</label>
+            </value>
+            <value>
+                <fullName>en_GB (United Kingdom - English)</fullName>
+                <default>false</default>
+                <label>en_GB (United Kingdom - English)</label>
+            </value>
+            <value>
+                <fullName>gd_GB (United Kingdom - Scottish Gaelic)</fullName>
+                <default>false</default>
+                <label>gd_GB (United Kingdom - Scottish Gaelic)</label>
+            </value>
+            <value>
+                <fullName>cy_GB (United Kingdom - Welsh)</fullName>
+                <default>false</default>
+                <label>cy_GB (United Kingdom - Welsh)</label>
+            </value>
+            <value>
+                <fullName>en_US (United States - English)</fullName>
+                <default>false</default>
+                <label>en_US (United States - English)</label>
+            </value>
+            <value>
+                <fullName>es_US (United States - Spanish)</fullName>
+                <default>false</default>
+                <label>es_US (United States - Spanish)</label>
+            </value>
+            <value>
+                <fullName>es_UY (Uruguay - Spanish)</fullName>
+                <default>false</default>
+                <label>es_UY (Uruguay - Spanish)</label>
+            </value>
+            <value>
+                <fullName>uz_UZ (Uzbekistan - Uzbek [Cyrillic])</fullName>
+                <default>false</default>
+                <label>uz_UZ (Uzbekistan - Uzbek [Cyrillic])</label>
+            </value>
+            <value>
+                <fullName>uz_UZ (Uzbekistan - Uzbek [Latin])</fullName>
+                <default>false</default>
+                <label>uz_UZ (Uzbekistan - Uzbek [Latin])</label>
+            </value>
+            <value>
+                <fullName>vi_VN (Vietnam - Vietnamese)</fullName>
+                <default>false</default>
+                <label>vi_VN (Vietnam - Vietnamese)</label>
+            </value>
+            <value>
+                <fullName>ar_YE (Yemen - Arabic)</fullName>
+                <default>false</default>
+                <label>ar_YE (Yemen - Arabic)</label>
+            </value>
+            <value>
+                <fullName>en_ZW (Zimbabwe - English)</fullName>
+                <default>false</default>
+                <label>en_ZW (Zimbabwe - English)</label>
+            </value>
+            <value>
+                <fullName>mr_IN (India - Marathi)</fullName>
+                <default>false</default>
+                <label>mr_IN (India - Marathi)</label>
+            </value>
+            <value>
+                <fullName>en_SA (English - Southern Africa)</fullName>
+                <default>false</default>
+                <label>en_SA (English - Southern Africa)</label>
+            </value>
+            <value>
+                <fullName>en_FR (France - English)</fullName>
+                <default>false</default>
+                <label>en_FR (France - English)</label>
+            </value>
+            <value>
+                <fullName>en_DE (Germany - English)</fullName>
+                <default>false</default>
+                <label>en_DE (Germany - English)</label>
+            </value>
+            <value>
+                <fullName>en_LT (Lithuania - English)</fullName>
+                <default>false</default>
+                <label>en_LT (Lithuania - English)</label>
+            </value>
+            <value>
+                <fullName>en_ES (Spain - English)</fullName>
+                <default>false</default>
+                <label>en_ES (Spain - English)</label>
+            </value>
+            <value>
+                <fullName>en_PA (Panama - English)</fullName>
+                <default>false</default>
+                <label>en_PA (Panama - English)</label>
+            </value>
+            <value>
+                <fullName>en_CN (China - English)</fullName>
+                <default>false</default>
+                <label>en_CN (China - English)</label>
+            </value>
+            <value>
+                <fullName>en_DK (Denmark - English)</fullName>
+                <default>false</default>
+                <label>en_DK (Denmark - English)</label>
+            </value>
+            <value>
+                <fullName>en_RO (Romania - English)</fullName>
+                <default>false</default>
+                <label>en_RO (Romania - English)</label>
+            </value>
+            <value>
+                <fullName>en_GR (Greece - English)</fullName>
+                <default>false</default>
+                <label>en_GR (Greece - English)</label>
+            </value>
+            <value>
+                <fullName>en_PT (Portugal - English)</fullName>
+                <default>false</default>
+                <label>en_PT (Portugal - English)</label>
+            </value>
+            <value>
+                <fullName>en_CH (Switzerland - English)</fullName>
+                <default>false</default>
+                <label>en_CH (Switzerland - English)</label>
+            </value>
+            <value>
+                <fullName>en_SK (Slovakia - English)</fullName>
+                <default>false</default>
+                <label>en_SK (Slovakia - English)</label>
+            </value>
+            <value>
+                <fullName>en_KE (Kenya - English)</fullName>
+                <default>false</default>
+                <label>en_KE (Kenya - English)</label>
+            </value>
+            <value>
+                <fullName>en_CL (Chile - English)</fullName>
+                <default>false</default>
+                <label>en_CL (Chile - English)</label>
+            </value>
+            <value>
+                <fullName>en_EG (Egypt - English)</fullName>
+                <default>false</default>
+                <label>en_EG (Egypt - English)</label>
+            </value>
+            <value>
+                <fullName>en_CO (Colombia - English)</fullName>
+                <default>false</default>
+                <label>en_CO (Colombia - English)</label>
+            </value>
+            <value>
+                <fullName>en_CZ (Czech - English)</fullName>
+                <default>false</default>
+                <label>en_CZ (Czech - English)</label>
+            </value>
+            <value>
+                <fullName>en_ID (Indonesia - English )</fullName>
+                <default>false</default>
+                <label>en_ID (Indonesia - English )</label>
+            </value>
+            <value>
+                <fullName>en_AE (United Arab Emirates - English)</fullName>
+                <default>false</default>
+                <label>en_AE (United Arab Emirates - English)</label>
+            </value>
+            <value>
+                <fullName>en_AT (Austria - English)</fullName>
+                <default>false</default>
+                <label>en_AT (Austria - English)</label>
+            </value>
+            <value>
+                <fullName>en_EE (Estonia - English)</fullName>
+                <default>false</default>
+                <label>en_EE (Estonia - English)</label>
+            </value>
+            <value>
+                <fullName>en_FI (Finland - English)</fullName>
+                <default>false</default>
+                <label>en_FI (Finland - English)</label>
+            </value>
+            <value>
+                <fullName>en_IT (Italy - English)</fullName>
+                <default>false</default>
+                <label>en_IT (Italy - English)</label>
+            </value>
+            <value>
+                <fullName>en_HU (Hungary - English)</fullName>
+                <default>false</default>
+                <label>en_HU (Hungary - English)</label>
+            </value>
+            <value>
+                <fullName>en_VN (Vietnam - English)</fullName>
+                <default>false</default>
+                <label>en_VN (Vietnam - English)</label>
+            </value>
+            <value>
+                <fullName>en_TR (Turkey - English)</fullName>
+                <default>false</default>
+                <label>en_TR (Turkey - English)</label>
+            </value>
+            <value>
+                <fullName>en_NO (Norway - English)</fullName>
+                <default>false</default>
+                <label>en_NO (Norway - English)</label>
+            </value>
+            <value>
+                <fullName>en_SI (Slovenia - English)</fullName>
+                <default>false</default>
+                <label>en_SI (Slovenia - English)</label>
+            </value>
+            <value>
+                <fullName>en_HR (Croatia - English)</fullName>
+                <default>false</default>
+                <label>en_HR (Croatia - English)</label>
+            </value>
+            <value>
+                <fullName>en_BR (Brazil - English)</fullName>
+                <default>false</default>
+                <label>en_BR (Brazil - English)</label>
+            </value>
+            <value>
+                <fullName>en_UA (Ukraine - English)</fullName>
+                <default>false</default>
+                <label>en_UA (Ukraine - English)</label>
+            </value>
+            <value>
+                <fullName>en_PL (Poland - English)</fullName>
+                <default>false</default>
+                <label>en_PL (Poland - English)</label>
+            </value>
+            <value>
+                <fullName>en_JP (Japan - English)</fullName>
+                <default>false</default>
+                <label>en_JP (Japan - English)</label>
+            </value>
+            <value>
+                <fullName>en_KW (Kuwait - English)</fullName>
+                <default>false</default>
+                <label>en_KW (Kuwait - English)</label>
+            </value>
+            <value>
+                <fullName>en_BG (Bulgaria - English)</fullName>
+                <default>false</default>
+                <label>en_BG (Bulgaria - English)</label>
+            </value>
+            <value>
+                <fullName>en_RU (Russia - English)</fullName>
+                <default>false</default>
+                <label>en_RU (Russia - English)</label>
+            </value>
+            <value>
+                <fullName>en_BE (Belgium - English)</fullName>
+                <default>false</default>
+                <label>en_BE (Belgium - English)</label>
+            </value>
+            <value>
+                <fullName>en_LV (Latvia - English)</fullName>
+                <default>false</default>
+                <label>en_LV (Latvia - English)</label>
+            </value>
+            <value>
+                <fullName>en_KR (South Korea - English)</fullName>
+                <default>false</default>
+                <label>en_KR (South Korea - English)</label>
+            </value>
+            <value>
+                <fullName>en_MX (Mexico - English)</fullName>
+                <default>false</default>
+                <label>en_MX (Mexico - English)</label>
+            </value>
+            <value>
+                <fullName>en_SE (Sweden - English)</fullName>
+                <default>false</default>
+                <label>en_SE (Sweden - English)</label>
+            </value>
+            <value>
+                <fullName>en_TH (Thailand - English)</fullName>
+                <default>false</default>
+                <label>en_TH (Thailand - English)</label>
+            </value>
+            <value>
+                <fullName>en_NL (Netherlands - English)</fullName>
+                <default>false</default>
+                <label>en_NL (Netherlands - English)</label>
+            </value>
+            <value>
+                <fullName>de_FR (France - German)</fullName>
+                <default>false</default>
+                <label>de_FR (France - German)</label>
+            </value>
+            <value>
+                <fullName>fr_DE (Germany - French)</fullName>
+                <default>false</default>
+                <label>fr_DE (Germany - French)</label>
+            </value>
+            <value>
+                <fullName>de_DK (Denmark - German)</fullName>
+                <default>false</default>
+                <label>de_DK (Denmark - German)</label>
+            </value>
+            <value>
+                <fullName>fr_GB (United Kingdom - French)</fullName>
+                <default>false</default>
+                <label>fr_GB (United Kingdom - French)</label>
+            </value>
+            <value>
+                <fullName>de_GB (United Kingdom - German)</fullName>
+                <default>false</default>
+                <label>de_GB (United Kingdom - German)</label>
+            </value>
+            <value>
+                <fullName>fr_EG (Egypt - French)</fullName>
+                <default>false</default>
+                <label>fr_EG (Egypt - French)</label>
+            </value>
+            <value>
+                <fullName>fr_SA (Saudi Arabia - French)</fullName>
+                <default>false</default>
+                <label>fr_SA (Saudi Arabia - French)</label>
+            </value>
+            <value>
+                <fullName>ru_EE (Estonia - Russian)</fullName>
+                <default>false</default>
+                <label>ru_EE (Estonia - Russian)</label>
+            </value>
+            <value>
+                <fullName>de_IT (Italy - German)</fullName>
+                <default>false</default>
+                <label>de_IT (Italy - German)</label>
+            </value>
+            <value>
+                <fullName>hr_HU (Hungary - Hungarian)</fullName>
+                <default>false</default>
+                <label>hr_HU (Hungary - Hungarian)</label>
+            </value>
+            <value>
+                <fullName>ru_UA (Ukraine - Russian)</fullName>
+                <default>false</default>
+                <label>ru_UA (Ukraine - Russian)</label>
+            </value>
+            <value>
+                <fullName>nl_BG (Bulgaria - Dutch)</fullName>
+                <default>false</default>
+                <label>nl_BG (Bulgaria - Dutch)</label>
+            </value>
+            <value>
+                <fullName>de_BE (Belgium - German)</fullName>
+                <default>false</default>
+                <label>de_BE (Belgium - German)</label>
+            </value>
+            <value>
+                <fullName>ru_LV (Latvia - Russian)</fullName>
+                <default>false</default>
+                <label>ru_LV (Latvia - Russian)</label>
+            </value>
+            <value>
+                <fullName>fi_SE (Sweden - Finnish)</fullName>
+                <default>false</default>
+                <label>fi_SE (Sweden - Finnish)</label>
+            </value>
+            <value>
+                <fullName>de_NL (Netherlands - German)</fullName>
+                <default>false</default>
+                <label>de_NL (Netherlands - German)</label>
+            </value>
+            <value>
+                <fullName>fr_NL (Netherlands - French)</fullName>
+                <default>false</default>
+                <label>fr_NL (Netherlands - French)</label>
+            </value>
+            <value>
+                <fullName>en_GT (Guatemala - English)</fullName>
+                <default>false</default>
+                <label>en_GT (Guatemala - English)</label>
+            </value>
+            <value>
+                <fullName>en_HN (Honduras - English)</fullName>
+                <default>false</default>
+                <label>en_HN (Honduras - English)</label>
+            </value>
+            <value>
+                <fullName>en_HK (Hong Kong - English)</fullName>
+                <default>false</default>
+                <label>en_HK (Hong Kong - English)</label>
+            </value>
+            <value>
+                <fullName>en_IR (Iran - English)</fullName>
+                <default>false</default>
+                <label>en_IR (Iran - English)</label>
+            </value>
+            <value>
+                <fullName>en_IL (Israel - English )</fullName>
+                <default>false</default>
+                <label>en_IL (Israel - English )</label>
+            </value>
+            <value>
+                <fullName>es_JM (Jamaica - Spanish)</fullName>
+                <default>false</default>
+                <label>es_JM (Jamaica - Spanish)</label>
+            </value>
+            <value>
+                <fullName>en_KZ (Kazakhstan - English)</fullName>
+                <default>false</default>
+                <label>en_KZ (Kazakhstan - English)</label>
+            </value>
+            <value>
+                <fullName>ru_KZ (Kazakhstan - Russian)</fullName>
+                <default>false</default>
+                <label>ru_KZ (Kazakhstan - Russian)</label>
+            </value>
+            <value>
+                <fullName>en_LY (Libya - English)</fullName>
+                <default>false</default>
+                <label>en_LY (Libya - English)</label>
+            </value>
+            <value>
+                <fullName>en_LU (Luxembourg - English )</fullName>
+                <default>false</default>
+                <label>en_LU (Luxembourg - English )</label>
+            </value>
+            <value>
+                <fullName>en_NI (Nicaragua - English)</fullName>
+                <default>false</default>
+                <label>en_NI (Nicaragua - English)</label>
+            </value>
+            <value>
+                <fullName>en_NG (Nigeria - English)</fullName>
+                <default>false</default>
+                <label>en_NG (Nigeria - English)</label>
+            </value>
+            <value>
+                <fullName>fi_NO (Norway - Finnish)</fullName>
+                <default>false</default>
+                <label>fi_NO (Norway - Finnish)</label>
+            </value>
+            <value>
+                <fullName>no_NO (Norway - Norwegian)</fullName>
+                <default>false</default>
+                <label>no_NO (Norway - Norwegian)</label>
+            </value>
+            <value>
+                <fullName>en_OM (Oman - English)</fullName>
+                <default>false</default>
+                <label>en_OM (Oman - English)</label>
+            </value>
+            <value>
+                <fullName>en_PR (Puerto Rico - English)</fullName>
+                <default>false</default>
+                <label>en_PR (Puerto Rico - English)</label>
+            </value>
+            <value>
+                <fullName>en_QA (Qatar - English )</fullName>
+                <default>false</default>
+                <label>en_QA (Qatar - English )</label>
+            </value>
+            <value>
+                <fullName>sl_SL (Slovenia - Slovenian)</fullName>
+                <default>false</default>
+                <label>sl_SL (Slovenia - Slovenian)</label>
+            </value>
+            <value>
+                <fullName>en_SD (Sudan - English)</fullName>
+                <default>false</default>
+                <label>en_SD (Sudan - English)</label>
+            </value>
+            <value>
+                <fullName>en_TW (Taiwan - English)</fullName>
+                <default>false</default>
+                <label>en_TW (Taiwan - English)</label>
+            </value>
+            <value>
+                <fullName>es_TT (Trinidad and Tobago - Spanish)</fullName>
+                <default>false</default>
+                <label>es_TT (Trinidad and Tobago - Spanish)</label>
+            </value>
+            <value>
+                <fullName>en_UY (Uruguay - English)</fullName>
+                <default>false</default>
+                <label>en_UY (Uruguay - English)</label>
+            </value>
+            <value>
+                <fullName>en_VE (Venezuela - English)</fullName>
+                <default>false</default>
+                <label>en_VE (Venezuela - English)</label>
+            </value>
+            <value>
+                <fullName>en_GH (Ghana - English)</fullName>
+                <default>false</default>
+                <label>en_GH (Ghana - English)</label>
+            </value>
+            <value>
+                <fullName>hr_HU (Hungary - Croatian)</fullName>
+                <default>false</default>
+                <label>hr_HU (Hungary - Croatian)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

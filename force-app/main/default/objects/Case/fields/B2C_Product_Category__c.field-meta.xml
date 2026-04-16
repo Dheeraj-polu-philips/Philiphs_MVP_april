@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Product_Category__c</fullName>
+    <label>Product Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Case_Type__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Electric toothbrushes</fullName>
+                <default>false</default>
+                <label>Electric toothbrushes</label>
+            </value>
+            <value>
+                <fullName>Power Flossers</fullName>
+                <default>false</default>
+                <label>Power Flossers</label>
+            </value>
+            <value>
+                <fullName>Lumea</fullName>
+                <default>false</default>
+                <label>Lumea</label>
+            </value>
+            <value>
+                <fullName>Other Beauty Products</fullName>
+                <default>false</default>
+                <label>Other Beauty Products</label>
+            </value>
+            <value>
+                <fullName>Shaving and Grooming</fullName>
+                <default>false</default>
+                <label>Shaving and Grooming</label>
+            </value>
+            <value>
+                <fullName>Baby Monitors</fullName>
+                <default>false</default>
+                <label>Baby Monitors</label>
+            </value>
+            <value>
+                <fullName>Breastpumps</fullName>
+                <default>false</default>
+                <label>Breastpumps</label>
+            </value>
+            <value>
+                <fullName>Other MCC Products</fullName>
+                <default>false</default>
+                <label>Other MCC Products</label>
+            </value>
+            <value>
+                <fullName>Beauty Products</fullName>
+                <default>false</default>
+                <label>Beauty Products</label>
+            </value>
+            <value>
+                <fullName>Avent Baby Products</fullName>
+                <default>false</default>
+                <label>Avent Baby Products</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Electric toothbrushes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Power Flossers</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Lumea</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Other Beauty Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Shaving and Grooming</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Baby Monitors</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Breastpumps</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Other MCC Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Beauty Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Avent Baby Products</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product issue/ technical failure</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

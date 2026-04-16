@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_ZoomCustomerLoyaltyProgram__c</fullName>
+    <label>Zoom Customer Loyalty Program</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Starter Bronze</fullName>
+                <default>false</default>
+                <label>Starter Bronze</label>
+            </value>
+            <value>
+                <fullName>Starter Silver</fullName>
+                <default>false</default>
+                <label>Starter Silver</label>
+            </value>
+            <value>
+                <fullName>Starter Gold</fullName>
+                <default>false</default>
+                <label>Starter Gold</label>
+            </value>
+            <value>
+                <fullName>Bronze advantage</fullName>
+                <default>false</default>
+                <label>Bronze advantage</label>
+            </value>
+            <value>
+                <fullName>Silver advantage</fullName>
+                <default>false</default>
+                <label>Silver advantage</label>
+            </value>
+            <value>
+                <fullName>Gold advantage</fullName>
+                <default>false</default>
+                <label>Gold advantage</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

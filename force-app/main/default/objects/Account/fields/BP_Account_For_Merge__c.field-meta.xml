@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Account_For_Merge__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Account For Merge</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Account.BP_is_OHC_Account__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.BP_Market__c</field>
+            <operation>equals</operation>
+            <valueField>$User.BP_Market__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Accounts (Account For Merge)</relationshipLabel>
+    <relationshipName>BP_Account_For_Merge</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

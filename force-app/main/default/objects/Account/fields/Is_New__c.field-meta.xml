@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_New__c</fullName>
+    <description>B2C_R1_S4_USUS55777:This field is used in report to check if the account is new or not.</description>
+    <formula>CreatedDate = LastModifiedDate</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is New</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

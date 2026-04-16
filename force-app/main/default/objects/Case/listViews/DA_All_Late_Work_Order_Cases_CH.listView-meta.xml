@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DA_All_Late_Work_Order_Cases_CH</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Escalation_Type__c</columns>
+    <columns>Country__c</columns>
+    <columns>Work_Order_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Escalated</value>
+    </filters>
+    <filters>
+        <field>Escalation_Type__c</field>
+        <operation>equals</operation>
+        <value>Late Work Order</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>CH</value>
+    </filters>
+    <filters>
+        <field>Work_Order_Status__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>Business_Type__c</field>
+        <operation>equals</operation>
+        <value>DA</value>
+    </filters>
+    <label>DA-All Late Work Order Cases – CH</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>DA_Cases_CH</group>
+        <roleAndSubordinates>SITEL_France_Manager</roleAndSubordinates>
+        <roleAndSubordinates>SITEL_Italy_Manager</roleAndSubordinates>
+        <roleAndSubordinates>SITEL_Wittenberg</roleAndSubordinates>
+    </sharedTo>
+</ListView>

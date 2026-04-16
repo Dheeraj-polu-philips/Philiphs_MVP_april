@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_Product_of_Interest__c</fullName>
+    <label>Product of Interest</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>RDD</fullName>
+                <default>false</default>
+                <label>RDD</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Platinum</fullName>
+                <default>false</default>
+                <label>SimplyGo Platinum</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Gold</fullName>
+                <default>false</default>
+                <label>SimplyGo Gold</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Silver</fullName>
+                <default>false</default>
+                <label>SimplyGo Silver</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Mini Platinum</fullName>
+                <default>false</default>
+                <label>SimplyGo Mini Platinum</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Mini Gold</fullName>
+                <default>false</default>
+                <label>SimplyGo Mini Gold</label>
+            </value>
+            <value>
+                <fullName>Simply Go Mini Silver</fullName>
+                <default>false</default>
+                <label>Simply Go Mini Silver</label>
+            </value>
+            <value>
+                <fullName>Warranty Only</fullName>
+                <default>false</default>
+                <label>Warranty Only</label>
+            </value>
+            <value>
+                <fullName>Accessory Only</fullName>
+                <default>false</default>
+                <label>Accessory Only</label>
+            </value>
+            <value>
+                <fullName>NightBalance</fullName>
+                <default>false</default>
+                <label>NightBalance</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Platinum</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Platinum</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Gold</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Gold</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Silver</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Silver</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Mini Platinum</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Mini Platinum</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Mini Gold</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Mini Gold</label>
+            </value>
+            <value>
+                <fullName>Oxygen - Simply Go Mini Silver</fullName>
+                <default>false</default>
+                <label>Oxygen - Simply Go Mini Silver</label>
+            </value>
+            <value>
+                <fullName>Oxygen - Warranty Only Silver to Platinum</fullName>
+                <default>false</default>
+                <label>Oxygen - Warranty Only Silver to Platinum</label>
+            </value>
+            <value>
+                <fullName>Oxygen - Warranty Only Gold to Platinum</fullName>
+                <default>false</default>
+                <label>Oxygen - Warranty Only Gold to Platinum</label>
+            </value>
+            <value>
+                <fullName>Oxygen - Accessory Only</fullName>
+                <default>false</default>
+                <label>Oxygen - Accessory Only</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Silver Refurbished</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Silver Refurbished</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Gold Refurbished</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Gold Refurbished</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Platinum Refurbished</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Platinum Refurbished</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Mini Platinum Refurbished</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Mini Platinum Refurbished</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Mini Gold Refurbished</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Mini Gold Refurbished</label>
+            </value>
+            <value>
+                <fullName>Oxygen - SimplyGo Mini Silver Refurbished</fullName>
+                <default>false</default>
+                <label>Oxygen - SimplyGo Mini Silver Refurbished</label>
+            </value>
+            <value>
+                <fullName>RDD - InnosSpire Go</fullName>
+                <default>false</default>
+                <label>RDD - InnosSpire Go</label>
+            </value>
+            <value>
+                <fullName>RDD - InnoSpire Elegance</fullName>
+                <default>false</default>
+                <label>RDD - InnoSpire Elegance</label>
+            </value>
+            <value>
+                <fullName>RDD - InnoSpire Mini</fullName>
+                <default>false</default>
+                <label>RDD - InnoSpire Mini</label>
+            </value>
+            <value>
+                <fullName>RDD - Sami the Seal Nebulizer</fullName>
+                <default>false</default>
+                <label>RDD - Sami the Seal Nebulizer</label>
+            </value>
+            <value>
+                <fullName>RDD - Willis the Whale Nebulizer</fullName>
+                <default>false</default>
+                <label>RDD - Willis the Whale Nebulizer</label>
+            </value>
+            <value>
+                <fullName>RDD - Accessory Only</fullName>
+                <default>false</default>
+                <label>RDD - Accessory Only</label>
+            </value>
+            <value>
+                <fullName>Sleep - NightBalance</fullName>
+                <default>false</default>
+                <label>Sleep - NightBalance</label>
+            </value>
+            <value>
+                <fullName>Sleep - Accessory Only</fullName>
+                <default>false</default>
+                <label>Sleep - Accessory Only</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

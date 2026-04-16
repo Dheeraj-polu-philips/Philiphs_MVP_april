@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HM_CS_AARP_Discounts</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Program_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Program_Channel__c</field>
+        <operation>equals</operation>
+        <value>OneSource</value>
+    </filters>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Inbound call</value>
+    </filters>
+    <filters>
+        <field>Case_Type__c</field>
+        <operation>equals</operation>
+        <value>Billing</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Concern About Cost Of Service,Concerned About Cost of Service</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Pending follow-up call</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Case_Detail__c</field>
+        <operation>equals</operation>
+        <value>Current Monthly Service Rate</value>
+    </filters>
+    <label>HM - CS - AARP Discounts</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Framingham_Agent</role>
+        <role>Philips_Framingham_Manager</role>
+    </sharedTo>
+</ListView>

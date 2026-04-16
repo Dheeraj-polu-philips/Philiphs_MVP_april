@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Branch__c</fullName>
+    <label>Branch</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Bangladesh</fullName>
+                <default>false</default>
+                <label>Bangladesh</label>
+            </value>
+            <value>
+                <fullName>Delhi &amp; NCR</fullName>
+                <default>false</default>
+                <label>Delhi &amp; NCR</label>
+            </value>
+            <value>
+                <fullName>Greater Punjab</fullName>
+                <default>false</default>
+                <label>Greater Punjab</label>
+            </value>
+            <value>
+                <fullName>Gujarat</fullName>
+                <default>false</default>
+                <label>Gujarat</label>
+            </value>
+            <value>
+                <fullName>Karnataka, Telangana &amp; Andhra</fullName>
+                <default>false</default>
+                <label>Karnataka, Telangana &amp; Andhra</label>
+            </value>
+            <value>
+                <fullName>MPCG &amp; ROM2</fullName>
+                <default>false</default>
+                <label>MPCG &amp; ROM2</label>
+            </value>
+            <value>
+                <fullName>Mumbai, ROM1 &amp; Goa</fullName>
+                <default>false</default>
+                <label>Mumbai, ROM1 &amp; Goa</label>
+            </value>
+            <value>
+                <fullName>Odisha, Bihar &amp; Jharkhand</fullName>
+                <default>false</default>
+                <label>Odisha, Bihar &amp; Jharkhand</label>
+            </value>
+            <value>
+                <fullName>Rajasthan &amp; Haryana</fullName>
+                <default>false</default>
+                <label>Rajasthan &amp; Haryana</label>
+            </value>
+            <value>
+                <fullName>Sri Lanka</fullName>
+                <default>false</default>
+                <label>Sri Lanka</label>
+            </value>
+            <value>
+                <fullName>Tamil Nadu &amp; Kerala</fullName>
+                <default>false</default>
+                <label>Tamil Nadu &amp; Kerala</label>
+            </value>
+            <value>
+                <fullName>Test Branch</fullName>
+                <default>false</default>
+                <label>Test Branch</label>
+            </value>
+            <value>
+                <fullName>TV</fullName>
+                <default>false</default>
+                <label>TV</label>
+            </value>
+            <value>
+                <fullName>Uttar Pradesh &amp; Uttarakhand</fullName>
+                <default>false</default>
+                <label>Uttar Pradesh &amp; Uttarakhand</label>
+            </value>
+            <value>
+                <fullName>West Bengal &amp; NE</fullName>
+                <default>false</default>
+                <label>West Bengal &amp; NE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

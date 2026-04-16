@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BV2__Moderation_Code_Filter_Case_Creation__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Moderation Code Filter (Case Creation)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CR (Competitor References)</fullName>
+                <default>false</default>
+                <label>CR (Competitor References)</label>
+            </value>
+            <value>
+                <fullName>CS (Customer Service)</fullName>
+                <default>false</default>
+                <label>CS (Customer Service)</label>
+            </value>
+            <value>
+                <fullName>GIU (Generally Inappropriate)</fullName>
+                <default>false</default>
+                <label>GIU (Generally Inappropriate)</label>
+            </value>
+            <value>
+                <fullName>IMG (Inappropriate image)</fullName>
+                <default>false</default>
+                <label>IMG (Inappropriate image)</label>
+            </value>
+            <value>
+                <fullName>LI (Legal/liability Issues)</fullName>
+                <default>false</default>
+                <label>LI (Legal/liability Issues)</label>
+            </value>
+            <value>
+                <fullName>PII (Personally identifying information)</fullName>
+                <default>false</default>
+                <label>PII (Personally identifying information)</label>
+            </value>
+            <value>
+                <fullName>PRF (Profanity)</fullName>
+                <default>false</default>
+                <label>PRF (Profanity)</label>
+            </value>
+            <value>
+                <fullName>PUX (Lack of purchase/User Experience)</fullName>
+                <default>false</default>
+                <label>PUX (Lack of purchase/User Experience)</label>
+            </value>
+            <value>
+                <fullName>SI (Shipping Issues)</fullName>
+                <default>false</default>
+                <label>SI (Shipping Issues)</label>
+            </value>
+            <value>
+                <fullName>UA (Underage user)</fullName>
+                <default>false</default>
+                <label>UA (Underage user)</label>
+            </value>
+            <value>
+                <fullName>VAC (Vacuous/Blank)</fullName>
+                <default>false</default>
+                <label>VAC (Vacuous/Blank)</label>
+            </value>
+            <value>
+                <fullName>WP (Wrong Product)</fullName>
+                <default>false</default>
+                <label>WP (Wrong Product)</label>
+            </value>
+            <value>
+                <fullName>RBC</fullName>
+                <default>false</default>
+                <label>RBC</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

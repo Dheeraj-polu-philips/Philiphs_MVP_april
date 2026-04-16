@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Activity_Type__c</fullName>
+    <label>Activity Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>BP_Activity_Class__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Both</fullName>
+                <default>false</default>
+                <label>Both</label>
+            </value>
+            <value>
+                <fullName>Phone Call  Inbound</fullName>
+                <default>false</default>
+                <label>Phone Call  Inbound</label>
+            </value>
+            <value>
+                <fullName>Phone Call Outbound</fullName>
+                <default>false</default>
+                <label>Phone Call Outbound</label>
+            </value>
+            <value>
+                <fullName>Planning Day</fullName>
+                <default>false</default>
+                <label>Planning Day</label>
+            </value>
+            <value>
+                <fullName>Sick Day</fullName>
+                <default>false</default>
+                <label>Sick Day</label>
+            </value>
+            <value>
+                <fullName>Sonicare</fullName>
+                <default>false</default>
+                <label>Sonicare</label>
+            </value>
+            <value>
+                <fullName>Trade Show Day</fullName>
+                <default>false</default>
+                <label>Trade Show Day</label>
+            </value>
+            <value>
+                <fullName>Training Day</fullName>
+                <default>false</default>
+                <label>Training Day</label>
+            </value>
+            <value>
+                <fullName>Vacation Day</fullName>
+                <default>false</default>
+                <label>Vacation Day</label>
+            </value>
+            <value>
+                <fullName>WH</fullName>
+                <default>false</default>
+                <label>WH</label>
+            </value>
+            <value>
+                <fullName>SC/Whitening</fullName>
+                <default>false</default>
+                <label>SC/Whitening</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Study Clubs/Evening Events</controllingFieldValue>
+            <controllingFieldValue>Webinar</controllingFieldValue>
+            <controllingFieldValue>Notes</controllingFieldValue>
+            <controllingFieldValue>Office Visit</controllingFieldValue>
+            <controllingFieldValue>Zoom Retrains</controllingFieldValue>
+            <controllingFieldValue>PE Event (in person)</controllingFieldValue>
+            <controllingFieldValue>Presentation (Face to Face)</controllingFieldValue>
+            <valueName>Both</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Study Clubs/Evening Events</controllingFieldValue>
+            <controllingFieldValue>Webinar</controllingFieldValue>
+            <controllingFieldValue>Notes</controllingFieldValue>
+            <controllingFieldValue>Office Visit</controllingFieldValue>
+            <controllingFieldValue>Zoom Retrains</controllingFieldValue>
+            <controllingFieldValue>PE Event (in person)</controllingFieldValue>
+            <controllingFieldValue>Presentation (Face to Face)</controllingFieldValue>
+            <valueName>Sonicare</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Study Clubs/Evening Events</controllingFieldValue>
+            <controllingFieldValue>Webinar</controllingFieldValue>
+            <controllingFieldValue>Notes</controllingFieldValue>
+            <controllingFieldValue>Office Visit</controllingFieldValue>
+            <controllingFieldValue>Zoom Retrains</controllingFieldValue>
+            <controllingFieldValue>PE Event (in person)</controllingFieldValue>
+            <controllingFieldValue>Presentation (Face to Face)</controllingFieldValue>
+            <valueName>WH</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Phone Call IB</controllingFieldValue>
+            <valueName>Phone Call  Inbound</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Phone Call OB</controllingFieldValue>
+            <valueName>Phone Call Outbound</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

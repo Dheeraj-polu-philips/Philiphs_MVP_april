@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spam</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Spam</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/58.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/58.0/apex.js&quot;)} 
+var url = parent.location.href;
+var records = {!GETRECORDIDS($ObjectType.Case)
+};
+var newRecords = [];
+var isValid = true;
+var strPrf = &quot;{!$Label.B2C_Spam_Case_Restrict_Profiles}&quot;;
+var resPrf = strPrf.split(&quot;,&quot;);
+var count = (strPrf.match(/,/g) || []).length;
+for (var i = 0; i &lt; count + 1; i++) {
+    resPrf[i] = resPrf[i].trim();
+}
+for (var i = 0; i &lt; count + 1; i++) {
+    if (&apos;{!User.Profile}&apos; == resPrf[i]) {
+        alert(&quot;You don&apos;t have enough permissions to perform this action. Please contact System Administrator &quot;);
+        isValid = false;
+    }
+}
+
+if (isValid == true) {
+    if (records[0] == null) {
+        alert(&quot;Please select at least one case.&quot;);
+    } else {
+        sforce.apex.execute(&quot;B2C_spamCases&quot;, &quot;updateCasesandActivities&quot;, {
+            caseIdList: records
+        });
+    }
+    //parent.location.href = url; 
+    /*sforce.connection.sessionId = &apos;{!$Api.Session_ID}&apos;;
+    var res = sforce.connection.describeSObjects([&apos;Case&apos;]);
+
+    var newId = res[0].keyPrefix;
+    window.location.href = &quot;/&quot;+newId; */
+    //window.location.reload();
+    var urlParam = getUrlParameters(&quot;fcf&quot;, &quot;&quot;, true);
+    ListViewport.instances[urlParam].refreshList();
+}
+
+function getUrlParameters(parameter, staticURL, decode) {
+    var currLocation = (staticURL.length) ? staticURL : window.location.search,
+        parArr = currLocation.split(&quot;?&quot;)[1].split(&quot;&amp;&quot;),
+        returnBool = true;
+
+    for (var i = 0; i &lt; parArr.length; i++) {
+        parr = parArr[i].split(&quot;=&quot;);
+        if (parr[0] == parameter) {
+            return (decode) ? decodeURIComponent(parr[1]) : parr[1];
+            returnBool = true;
+        } else {
+            returnBool = false;
+        }
+    }
+
+    if (!returnBool) return false;
+}</url>
+</WebLink>

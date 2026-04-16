@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Search_Hybris</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Search Hybris Order</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/xdomain/xdomain.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/58.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/support/console/28.0/integration.js&quot;)} 
+var id = &apos;{!Case.Id}&apos;; 
+
+function checkToOpenWindow() 
+{ 
+windowRef = window.open(&apos;/c/B2C_Search_Hybris_App.app?caseId=&apos;+id,&apos;Search Hybris Order&apos;); 
+checkWindowStatus(); 
+}; 
+
+checkToOpenWindow(); 
+
+setTimeout(checkToOpenWindow, 2*1000); 
+
+function checkWindowStatus() 
+{ 
+intervalId = setInterval(checkAndCloseWin, 5*1000); 
+}; 
+
+function checkAndCloseWin() 
+{ 
+if(windowRef.closed) 
+{ 
+clearInterval(intervalId); 
+window.parent.location.href = window.parent.location.href; 
+} 
+};</url>
+</WebLink>

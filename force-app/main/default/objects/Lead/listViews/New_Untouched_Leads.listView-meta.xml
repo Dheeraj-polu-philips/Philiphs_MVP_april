@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Untouched_Leads</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATE_CODE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.UNREAD</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Notes__c</columns>
+    <columns>Lead_Age__c</columns>
+    <columns>LEAD.LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>New Lead</value>
+    </filters>
+    <filters>
+        <field>LEAD.LAST_UPDATE</field>
+        <operation>lessOrEqual</operation>
+        <value>12/8/2019 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>Lead_Age__c</field>
+        <operation>greaterThan</operation>
+        <value>90</value>
+    </filters>
+    <label>New Leads - Untouched in 30 Days</label>
+    <sharedTo>
+        <roleAndSubordinatesInternal>SRC_Manager</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

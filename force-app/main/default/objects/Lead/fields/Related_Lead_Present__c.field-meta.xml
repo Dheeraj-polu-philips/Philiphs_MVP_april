@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Lead_Present__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+	HasRelatedLead__c = TRUE ,
+	IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;red&quot;,30, 30),
+	&quot;&quot;
+)</formula>
+    <label>Related Lead Present</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

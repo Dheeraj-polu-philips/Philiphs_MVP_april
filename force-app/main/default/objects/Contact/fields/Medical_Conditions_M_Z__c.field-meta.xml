@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Medical_Conditions_M_Z__c</fullName>
+    <description>B2C R2: US89755
+This is a custom field to indicate Medical Conditions I-Z value for Person Account from M-Z.</description>
+    <label>Medical Conditions M-Z</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None Reported</fullName>
+                <default>false</default>
+                <label>None Reported</label>
+            </value>
+            <value>
+                <fullName>Macular Degeneration</fullName>
+                <default>false</default>
+                <label>Macular Degeneration</label>
+            </value>
+            <value>
+                <fullName>Mastectomy</fullName>
+                <default>false</default>
+                <label>Mastectomy</label>
+            </value>
+            <value>
+                <fullName>Meniere&apos;s Disease</fullName>
+                <default>false</default>
+                <label>Meniere&apos;s Disease</label>
+            </value>
+            <value>
+                <fullName>Mobility Issues</fullName>
+                <default>false</default>
+                <label>Mobility Issues</label>
+            </value>
+            <value>
+                <fullName>Multiple Myeloma</fullName>
+                <default>false</default>
+                <label>Multiple Myeloma</label>
+            </value>
+            <value>
+                <fullName>Multiple Sclerosis</fullName>
+                <default>false</default>
+                <label>Multiple Sclerosis</label>
+            </value>
+            <value>
+                <fullName>Muscular Dystrophy</fullName>
+                <default>false</default>
+                <label>Muscular Dystrophy</label>
+            </value>
+            <value>
+                <fullName>Neuropathy</fullName>
+                <default>false</default>
+                <label>Neuropathy</label>
+            </value>
+            <value>
+                <fullName>Non-Hearing</fullName>
+                <default>false</default>
+                <label>Non-Hearing</label>
+            </value>
+            <value>
+                <fullName>Non-Hodgkin&apos;s Lymphoma</fullName>
+                <default>false</default>
+                <label>Non-Hodgkin&apos;s Lymphoma</label>
+            </value>
+            <value>
+                <fullName>Non-Speaking</fullName>
+                <default>false</default>
+                <label>Non-Speaking</label>
+            </value>
+            <value>
+                <fullName>Organ Transplant-Heart</fullName>
+                <default>false</default>
+                <label>Organ Transplant-Heart</label>
+            </value>
+            <value>
+                <fullName>Organ Transplant-Intestine</fullName>
+                <default>false</default>
+                <label>Organ Transplant-Intestine</label>
+            </value>
+            <value>
+                <fullName>Organ Transplant-Kidney</fullName>
+                <default>false</default>
+                <label>Organ Transplant-Kidney</label>
+            </value>
+            <value>
+                <fullName>Organ Transplant-Liver</fullName>
+                <default>false</default>
+                <label>Organ Transplant-Liver</label>
+            </value>
+            <value>
+                <fullName>Organ Transplant-Lung</fullName>
+                <default>false</default>
+                <label>Organ Transplant-Lung</label>
+            </value>
+            <value>
+                <fullName>Organ Transplant-Pancreas</fullName>
+                <default>false</default>
+                <label>Organ Transplant-Pancreas</label>
+            </value>
+            <value>
+                <fullName>Osteoarthritis</fullName>
+                <default>false</default>
+                <label>Osteoarthritis</label>
+            </value>
+            <value>
+                <fullName>Osteoporosis</fullName>
+                <default>false</default>
+                <label>Osteoporosis</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Oxygen Dependent</fullName>
+                <default>false</default>
+                <label>Oxygen Dependent</label>
+            </value>
+            <value>
+                <fullName>Pacemaker</fullName>
+                <default>false</default>
+                <label>Pacemaker</label>
+            </value>
+            <value>
+                <fullName>Paralysis</fullName>
+                <default>false</default>
+                <label>Paralysis</label>
+            </value>
+            <value>
+                <fullName>Paraplegia</fullName>
+                <default>false</default>
+                <label>Paraplegia</label>
+            </value>
+            <value>
+                <fullName>Parkinson&apos;s Disease</fullName>
+                <default>false</default>
+                <label>Parkinson&apos;s Disease</label>
+            </value>
+            <value>
+                <fullName>Pericardial Disease</fullName>
+                <default>false</default>
+                <label>Pericardial Disease</label>
+            </value>
+            <value>
+                <fullName>Peripheral Neuropathy</fullName>
+                <default>false</default>
+                <label>Peripheral Neuropathy</label>
+            </value>
+            <value>
+                <fullName>Pneumonia</fullName>
+                <default>false</default>
+                <label>Pneumonia</label>
+            </value>
+            <value>
+                <fullName>Polio</fullName>
+                <default>false</default>
+                <label>Polio</label>
+            </value>
+            <value>
+                <fullName>Polymyalgia Rheumatica</fullName>
+                <default>false</default>
+                <label>Polymyalgia Rheumatica</label>
+            </value>
+            <value>
+                <fullName>Post-Polio Syndrome</fullName>
+                <default>false</default>
+                <label>Post-Polio Syndrome</label>
+            </value>
+            <value>
+                <fullName>Power Chair/Scooter</fullName>
+                <default>false</default>
+                <label>Power Chair/Scooter</label>
+            </value>
+            <value>
+                <fullName>Quadraplegic</fullName>
+                <default>false</default>
+                <label>Quadraplegic</label>
+            </value>
+            <value>
+                <fullName>Quadriplegia</fullName>
+                <default>false</default>
+                <label>Quadriplegia</label>
+            </value>
+            <value>
+                <fullName>Renal Failure</fullName>
+                <default>false</default>
+                <label>Renal Failure</label>
+            </value>
+            <value>
+                <fullName>Retinopathy</fullName>
+                <default>false</default>
+                <label>Retinopathy</label>
+            </value>
+            <value>
+                <fullName>Rheumatoid Arthritis</fullName>
+                <default>false</default>
+                <label>Rheumatoid Arthritis</label>
+            </value>
+            <value>
+                <fullName>Risk of Falls</fullName>
+                <default>false</default>
+                <label>Risk of Falls</label>
+            </value>
+            <value>
+                <fullName>Scabies</fullName>
+                <default>false</default>
+                <label>Scabies</label>
+            </value>
+            <value>
+                <fullName>Schizophrenia</fullName>
+                <default>false</default>
+                <label>Schizophrenia</label>
+            </value>
+            <value>
+                <fullName>Scoliosis</fullName>
+                <default>false</default>
+                <label>Scoliosis</label>
+            </value>
+            <value>
+                <fullName>Seizure Disorder</fullName>
+                <default>false</default>
+                <label>Seizure Disorder</label>
+            </value>
+            <value>
+                <fullName>Sinemet</fullName>
+                <default>false</default>
+                <label>Sinemet</label>
+            </value>
+            <value>
+                <fullName>Sleep Apnea</fullName>
+                <default>false</default>
+                <label>Sleep Apnea</label>
+            </value>
+            <value>
+                <fullName>Speech Problems</fullName>
+                <default>false</default>
+                <label>Speech Problems</label>
+            </value>
+            <value>
+                <fullName>Spinal Stenosis</fullName>
+                <default>false</default>
+                <label>Spinal Stenosis</label>
+            </value>
+            <value>
+                <fullName>Stent</fullName>
+                <default>false</default>
+                <label>Stent</label>
+            </value>
+            <value>
+                <fullName>Stroke</fullName>
+                <default>false</default>
+                <label>Stroke</label>
+            </value>
+            <value>
+                <fullName>Tachycardia</fullName>
+                <default>false</default>
+                <label>Tachycardia</label>
+            </value>
+            <value>
+                <fullName>Tetanus</fullName>
+                <default>false</default>
+                <label>Tetanus</label>
+            </value>
+            <value>
+                <fullName>Thyroid Disease</fullName>
+                <default>false</default>
+                <label>Thyroid Disease</label>
+            </value>
+            <value>
+                <fullName>Transient Ischemic Attack</fullName>
+                <default>false</default>
+                <label>Transient Ischemic Attack</label>
+            </value>
+            <value>
+                <fullName>Tremors</fullName>
+                <default>false</default>
+                <label>Tremors</label>
+            </value>
+            <value>
+                <fullName>Tuberculosis</fullName>
+                <default>false</default>
+                <label>Tuberculosis</label>
+            </value>
+            <value>
+                <fullName>Ulcer</fullName>
+                <default>false</default>
+                <label>Ulcer</label>
+            </value>
+            <value>
+                <fullName>Universal Precautions</fullName>
+                <default>false</default>
+                <label>Universal Precautions</label>
+            </value>
+            <value>
+                <fullName>Urinary Tract Infection</fullName>
+                <default>false</default>
+                <label>Urinary Tract Infection</label>
+            </value>
+            <value>
+                <fullName>Valvular Heart Disease</fullName>
+                <default>false</default>
+                <label>Valvular Heart Disease</label>
+            </value>
+            <value>
+                <fullName>Vascular Disease</fullName>
+                <default>false</default>
+                <label>Vascular Disease</label>
+            </value>
+            <value>
+                <fullName>Ventricular Aneurysm</fullName>
+                <default>false</default>
+                <label>Ventricular Aneurysm</label>
+            </value>
+            <value>
+                <fullName>Vertigo</fullName>
+                <default>false</default>
+                <label>Vertigo</label>
+            </value>
+            <value>
+                <fullName>Vision Impaired</fullName>
+                <default>false</default>
+                <label>Vision Impaired</label>
+            </value>
+            <value>
+                <fullName>Wheelchair</fullName>
+                <default>false</default>
+                <label>Wheelchair</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

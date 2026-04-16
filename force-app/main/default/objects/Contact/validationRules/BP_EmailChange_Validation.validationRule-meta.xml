@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_EmailChange_Validation</fullName>
+    <active>true</active>
+    <description>If Marketing-Opt in is true , email address cannot be changed.</description>
+    <errorConditionFormula>BP_Is_OHC_Contact__c = TRUE &amp;&amp; 
+WC_WCMS_Contact__c = false &amp;&amp; IF( (BP_MarketingOptin__c = true) &amp;&amp; ISCHANGED(Email) , true ,false)</errorConditionFormula>
+    <errorMessage>Email Address cannot be changed for Marketing Opted-In contact</errorMessage>
+</ValidationRule>

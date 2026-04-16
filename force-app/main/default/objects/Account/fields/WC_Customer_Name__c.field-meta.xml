@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Customer_Name__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Used for Customer Partner</description>
+    <label>Sold To</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Customer Partner</relationshipLabel>
+    <relationshipName>Customer_Partners</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

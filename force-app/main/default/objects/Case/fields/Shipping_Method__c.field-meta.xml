@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shipping_Method__c</fullName>
+    <description>B2C.R2.US107890 : This is a custom field on Case object that is used to capture date on which it is shipped and will get its value from SAP</description>
+    <label>Shipping Method</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>FFF_GROUND</fullName>
+                <default>true</default>
+                <label>FFF_GROUND</label>
+            </value>
+            <value>
+                <fullName>FPF_RED</fullName>
+                <default>false</default>
+                <label>FPF_RED</label>
+            </value>
+            <value>
+                <fullName>FSF_SATURDAY</fullName>
+                <default>false</default>
+                <label>FSF_SATURDAY</label>
+            </value>
+            <value>
+                <fullName>SOF_RED SIGNATURE</fullName>
+                <default>false</default>
+                <label>SOF_RED SIGNATURE</label>
+            </value>
+            <value>
+                <fullName>SHF_GROUND SIGNATURE</fullName>
+                <default>false</default>
+                <label>SHF_GROUND SIGNATURE</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

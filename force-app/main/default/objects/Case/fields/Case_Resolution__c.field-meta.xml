@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Resolution__c</fullName>
+    <description>This formula field is created to capture the value from Case Action/ Resolution field. This field would be accessed to pass the value to the NPS system.</description>
+    <externalId>false</externalId>
+    <formula>TEXT( Case_Action_Resolution__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Case Resolution</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

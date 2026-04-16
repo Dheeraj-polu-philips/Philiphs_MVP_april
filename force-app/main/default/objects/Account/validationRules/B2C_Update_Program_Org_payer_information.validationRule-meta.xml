@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Update_Program_Org_payer_information</fullName>
+    <active>true</active>
+    <description>B2C_R5_US165228: This rule will give specific privileges to change information for a Business Account that is a Program or Organizational Payer</description>
+    <errorConditionFormula>AND( 
+	RecordType.Name = &apos;Business Account&apos;, 
+	$User.HC_System_Admin__c=False, 
+	OR(
+		$Profile.Name = &apos;HC Consumer Experience Manager&apos;, 
+		$Profile.Name = &apos;HC Operations Manager&apos;,
+		$Profile.Name = &apos;HC Support Agent&apos;,
+                $Profile.Name = &apos;HC Reporting Manager&apos;                
+	),
+	OR(
+		AND(
+			OR(
+				ISPICKVAL(Type,&apos;Program&apos;),
+				ISPICKVAL(Type,&apos;Organizational Payer&apos;)
+			),
+			OR(
+				ISCHANGED(Name),
+				ISCHANGED(Program_Code__c), 
+				ISCHANGED(Program_Channel__c)
+			)
+		),
+		OR(
+			AND(
+				ISCHANGED(Type),
+				ISPICKVAL(Type,&apos;Program&apos;)
+			),
+			AND(
+			ISPICKVAL(PRIORVALUE(Type),&apos;Program&apos;),
+			ISCHANGED(Type),
+			Not(ISPICKVAL(Type,&apos;Program&apos;))
+			)
+		),
+			OR(
+				AND(
+					ISCHANGED(Type),
+					ISPICKVAL(Type,&apos;Organizational Payer&apos;)
+				),
+				AND(
+				ISPICKVAL(PRIORVALUE(Type),&apos;Organizational Payer&apos;),
+				ISCHANGED(Type),
+				Not(ISPICKVAL(Type,&apos;Organizational Payer&apos;))
+				)
+			)
+		)
+)</errorConditionFormula>
+    <errorMessage>You are not allowed to change information for a Business Account that is a Program or Organizational Payer.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsPhoneAccount__c</fullName>
+    <description>B2C_R1_S4_US55777: This field will be evaluated based on below mentioned criteria</description>
+    <formula>IF(OR( 
+NOT(ISBLANK( Account.PersonContact.MobilePhone )), 
+NOT(ISBLANK( Account.PersonContact.HomePhone)), 
+NOT(ISBLANK( Account.PersonContact.AssistantPhone )), 
+NOT(ISBLANK( Account.PersonContact.OtherPhone )) 
+), true, false)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>IsPhoneAccount</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

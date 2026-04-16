@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Record</fullName>
+    <active>true</active>
+    <description>Event Record Type for OHC</description>
+    <label>BP Event Record</label>
+    <picklistValues>
+        <picklist>Subject</picklist>
+        <values>
+            <fullName>Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cold visit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lunch and Learn</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>QP Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sonicare Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Training session</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Visit 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Visit 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Visit 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webinar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zoom %26 Sonicare Training%2FDemo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zoom Demo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Zoom lead</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Meeting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

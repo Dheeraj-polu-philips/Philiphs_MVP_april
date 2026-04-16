@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>archived_articles</fullName>
+    <columns>ARTICLE_NUMBER</columns>
+    <columns>TITLE</columns>
+    <columns>Owner__c</columns>
+    <columns>Main_Article_Group_Code__c</columns>
+    <columns>All_CTN_Information__c</columns>
+    <columns>PUBLISH_STATUS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PUBLISH_STATUS</field>
+        <operation>equals</operation>
+        <value>3</value>
+    </filters>
+    <filters>
+        <field>Grant_Group__c</field>
+        <operation>equals</operation>
+        <value>Philips ACG</value>
+    </filters>
+    <label>ACG - Archived Articles</label>
+    <sharedTo>
+        <group>B2C_ACG_Content_Approver_Group</group>
+        <group>B2C_ACG_Content_Creator_Group</group>
+        <group>B2C_Consumer_Experience_Manager</group>
+        <group>B2C_KM_Manager_Group</group>
+        <group>B2C_Reports_Manager_Group</group>
+    </sharedTo>
+</ListView>

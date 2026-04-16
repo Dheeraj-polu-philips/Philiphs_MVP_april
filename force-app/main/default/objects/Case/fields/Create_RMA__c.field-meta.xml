@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Create_RMA__c</fullName>
+    <description>B2C R1: US91247
+This field is to be used populate the Create RMA link and pulling the link information from the case, asset and the person account record on the case.</description>
+    <externalId>false</externalId>
+    <formula>HYPERLINK($Label.B2C_SBELink
+ + IF( Account.PersonContact.FirstName == null &amp;&amp; Account.PersonContact.LastName == null , &quot;&quot;,&quot;&amp;name=&quot;)+ Account.PersonContact.FirstName + &quot; &quot; + Account.PersonContact.LastName
+ + IF( Contact.OtherStreet == null, &quot;&quot;, &quot;&amp;street=&quot; ) + Contact.OtherStreet
+ + IF( Contact.OtherPostalCode == null, &quot;&quot;, &quot;&amp;postalcode=&quot; ) + Contact.OtherPostalCode 
+ + IF( Contact.OtherCity == null, &quot;&quot;, &quot;&amp;city=&quot; ) + Contact.OtherCity 
+ + IF( Account.PersonContact.HomePhone == null, &quot;&quot;, &quot;&amp;homephone=&quot; ) + Account.PersonContact.HomePhone 
+ + IF( Account.PersonContact.MobilePhone == null, &quot;&quot;, &quot;&amp;mobilephone=&quot; ) + Account.PersonContact.MobilePhone
+ + IF( Contact.OtherCountry == null, &quot;&quot;, &quot;&amp;country=&quot; ) + Contact.OtherCountry 
+ + IF( Asset.SerialNumber == null, &quot;&quot;, &quot;&amp;serial=&quot; ) + Asset.SerialNumber
+ + IF( Asset.Product2.Name == null, &quot;&quot;, &quot;&amp;field_product=&quot; ) + Asset.Product2.Name  
+ + IF( CaseNumber == null, &quot;&quot;, &quot;&amp;ordernumber=&quot; ) + CaseNumber
+ + IF( CreatedBy.FirstName == null &amp;&amp; CreatedBy.LastName == null, &quot;&quot;, &quot;&amp;createdby=&quot; + CreatedBy.FirstName + &quot; &quot; + CreatedBy.LastName)  
+ + IF( Account.PersonContact.FirstName == null, &quot;&quot;, &quot;&amp;Firstname=&quot; ) + Account.PersonContact.FirstName
+ + IF( Account.PersonContact.LastName == null, &quot;&quot;, &quot;&amp;LastName=&quot; ) + Account.PersonContact.LastName
+ + IF( Account.Middle_Name__c == null, &quot;&quot;, &quot;&amp;MiddleName=&quot; ) + Account.Middle_Name__c  
+ + IF( ISBLANK(Asset.PurchaseDate), &quot;&quot;, &quot;&amp;PurchaseDate=&quot; + IF(MONTH(Asset.PurchaseDate) &lt; 10,  &quot;0&quot; + TEXT(MONTH(Asset.PurchaseDate)), TEXT(MONTH(Asset.PurchaseDate))) +&quot;/&quot; + IF(DAY(Asset.PurchaseDate) &lt; 10, &quot;0&quot; + TEXT(DAY(Asset.PurchaseDate)), TEXT(DAY(Asset.PurchaseDate)))+&quot;/&quot; +TEXT(YEAR(Asset.PurchaseDate)))  
+ + IF( Contact.OtherPhone == null, &quot;&quot;, &quot;&amp;WorkPhone=&quot; ) + Contact.OtherPhone 
+ + IF( CaseNumber == null, &quot;&quot;, &quot;&amp;Sr=&quot; ) + CaseNumber 
+ + IF( Account.PersonContact.Email == null, &quot;&quot;, &quot;&amp;Email=&quot; ) + Account.PersonContact.Email , &quot;SBE Link&quot; )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Create RMA</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

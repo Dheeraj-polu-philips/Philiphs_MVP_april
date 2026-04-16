@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_WO_Closure_Check</fullName>
+    <active>true</active>
+    <description>B2C R3 US126268: This validation rule would not allow to close a case with Work Order when there is an open Work Order (meaning the WO has not received a closing WO status).</description>
+    <errorConditionFormula>NOT(ISBLANK( Work_Order_No__c)) &amp;&amp;  NOT(ISPICKVAL(Work_Order_Status_Consumer__c, &quot;Order closed&quot;))  
+&amp;&amp; 
+(ISCHANGED(Status) &amp;&amp; CONTAINS(LOWER(TRIM(TEXT(Status))), &apos;closed&apos;)) &amp;&amp;  Deflected__c = False
+&amp;&amp; 
+(RecordType.DeveloperName = &quot;Consumer_Lifestyle&quot;)
+&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorMessage>You cannot close a case with an open Work Order.</errorMessage>
+</ValidationRule>

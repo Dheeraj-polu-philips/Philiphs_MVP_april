@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HM_GS_Supervisor_Cases_Report1</fullName>
+    <booleanFilter>1 AND (2 OR 4 OR 5 OR 6) AND 3 AND 7 AND 8</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>Case_Age__c</columns>
+    <columns>Program__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <columns>High_Level_BOM_No__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Escalation_Type__c</columns>
+    <columns>Program_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved</value>
+    </filters>
+    <filters>
+        <field>Escalation_Type__c</field>
+        <operation>equals</operation>
+        <value>Supervisor</value>
+    </filters>
+    <filters>
+        <field>Case_Domain__c</field>
+        <operation>equals</operation>
+        <value>Medical Alert Service</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Assigned to supervisor</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Negative Interaction with Agent</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Forced Entry</value>
+    </filters>
+    <filters>
+        <field>Case_Type__c</field>
+        <operation>notEqual</operation>
+        <value>System Driven - Home Communicator</value>
+    </filters>
+    <filters>
+        <field>Program_Channel__c</field>
+        <operation>equals</operation>
+        <value>GSD</value>
+    </filters>
+    <label>HM - GS - Supervisor Cases With Age</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Framingham_Manager</role>
+    </sharedTo>
+</ListView>

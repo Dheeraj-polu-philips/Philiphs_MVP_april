@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>D2B_Customer_Classification__c</fullName>
+    <label>D2B Customer Classification</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>A1 – Joint Business Builder</fullName>
+                <default>false</default>
+                <label>A1 – Joint Business Builder</label>
+            </value>
+            <value>
+                <fullName>A2 – Brand Promoter</fullName>
+                <default>false</default>
+                <label>A2 – Brand Promoter</label>
+            </value>
+            <value>
+                <fullName>B1 – Sales Driver</fullName>
+                <default>false</default>
+                <label>B1 – Sales Driver</label>
+            </value>
+            <value>
+                <fullName>C1 – Regular Customer</fullName>
+                <default>false</default>
+                <label>C1 – Regular Customer</label>
+            </value>
+            <value>
+                <fullName>Z1 – Other Customer</fullName>
+                <default>false</default>
+                <label>Z1 – Other Customer</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

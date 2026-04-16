@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Product_Class__c</fullName>
+    <label>Product Class</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sonicare Trial</fullName>
+                <default>false</default>
+                <label>Sonicare Trial</label>
+            </value>
+            <value>
+                <fullName>Airfloss</fullName>
+                <default>false</default>
+                <label>Airfloss</label>
+            </value>
+            <value>
+                <fullName>Powerflosser</fullName>
+                <default>false</default>
+                <label>Powerflosser</label>
+            </value>
+            <value>
+                <fullName>Diamond Clean</fullName>
+                <default>false</default>
+                <label>Diamond Clean</label>
+            </value>
+            <value>
+                <fullName>Protective Clean</fullName>
+                <default>false</default>
+                <label>Protective Clean</label>
+            </value>
+            <value>
+                <fullName>Expert Clean</fullName>
+                <default>false</default>
+                <label>Expert Clean</label>
+            </value>
+            <value>
+                <fullName>Sonicare for Kids</fullName>
+                <default>false</default>
+                <label>Sonicare for Kids</label>
+            </value>
+            <value>
+                <fullName>FlexCare</fullName>
+                <default>false</default>
+                <label>FlexCare</label>
+            </value>
+            <value>
+                <fullName>In office kits</fullName>
+                <default>false</default>
+                <label>In office kits</label>
+            </value>
+            <value>
+                <fullName>Zoom Lamp</fullName>
+                <default>false</default>
+                <label>Zoom Lamp</label>
+            </value>
+            <value>
+                <fullName>Take home</fullName>
+                <default>false</default>
+                <label>Take home</label>
+            </value>
+            <value>
+                <fullName>Teledentistry</fullName>
+                <default>false</default>
+                <label>Teledentistry</label>
+            </value>
+            <value>
+                <fullName>Simply Sonicare</fullName>
+                <default>false</default>
+                <label>Simply Sonicare</label>
+            </value>
+            <value>
+                <fullName>OH products</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OH products</label>
+            </value>
+            <value>
+                <fullName>Power Flosser</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Power Flosser</label>
+            </value>
+            <value>
+                <fullName>SC dispensing</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>SC dispensing</label>
+            </value>
+            <value>
+                <fullName>SC trials</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>SC trials</label>
+            </value>
+            <value>
+                <fullName>WH in office kits</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>WH in office kits</label>
+            </value>
+            <value>
+                <fullName>WH take home</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>WH take home</label>
+            </value>
+            <value>
+                <fullName>ZM Lamp</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>ZM Lamp</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

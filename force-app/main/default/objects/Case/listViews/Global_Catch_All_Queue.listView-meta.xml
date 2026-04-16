@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Global_Catch_All_Queue</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Product__c</columns>
+    <columns>Product_Category__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Country__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>CASES.EMAIL</columns>
+    <columns>B2C_Description__c</columns>
+    <columns>Send_To_Warehouse__c</columns>
+    <columns>caseCustomEmail__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Work_Order_No__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>8/1/2019 12:00 AM</value>
+    </filters>
+    <label>Global Catch All-Queue</label>
+    <language>en_US</language>
+    <queue>Global_Catch_All_Queue</queue>
+    <sharedTo>
+        <roleAndSubordinates>Philips_Global</roleAndSubordinates>
+    </sharedTo>
+</ListView>

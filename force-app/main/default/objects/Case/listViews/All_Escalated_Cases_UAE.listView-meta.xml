@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Escalated_Cases_UAE</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Country__c</columns>
+    <columns>Language__c</columns>
+    <columns>Escalation_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>AE,SA,KW,OM,BH,QA,IR,LB,YE,SY,JO,IQ</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Escalated</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>notEqual</operation>
+        <value>Case.Product_Tester</value>
+    </filters>
+    <filters>
+        <field>Business_Type__c</field>
+        <operation>notEqual</operation>
+        <value>DA</value>
+    </filters>
+    <label>All Escalated Cases - UAE</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Contactopia_Global</role>
+        <role>Contactopia_UAE</role>
+        <role>Philips_Global</role>
+        <roleAndSubordinates>Contactopia_UAE_Manager</roleAndSubordinates>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Approver_should_not_edit_and_create</fullName>
+    <active>true</active>
+    <description>Content Approver should not edit and create</description>
+    <errorConditionFormula>IF( AND( AND( NOT( $Profile.Name = &apos;ACG Content Specialist&apos;), NOT($Profile.Name = &apos;BL Content Specialist&apos;)), $Permission.PH_Content_Approver) , IF( $Permission.PH_Content_Creator , false, true) , false)</errorConditionFormula>
+    <errorMessage>You are not allowed to create or edit articles.</errorMessage>
+</ValidationRule>

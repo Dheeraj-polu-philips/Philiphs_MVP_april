@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DA_All_Open_Work_Order_Cases_CH</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Work_Order_Status__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Inbound_Activity_Indicator__c</columns>
+    <columns>Product__c</columns>
+    <columns>Country__c</columns>
+    <columns>Language__c</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.LAST_UPDATE_DATE_ONLY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>CH</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Work_Order_Status_Consumer__c</field>
+        <operation>notEqual</operation>
+        <value>Order closed</value>
+    </filters>
+    <filters>
+        <field>Work_Order_No__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Business_Type__c</field>
+        <operation>equals</operation>
+        <value>DA</value>
+    </filters>
+    <label>DA-All Open Work Order Cases-CH</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>DA_Cases_CH</group>
+        <roleAndSubordinates>SITEL_France_Manager</roleAndSubordinates>
+        <roleAndSubordinates>SITEL_Italy_Manager</roleAndSubordinates>
+        <roleAndSubordinates>SITEL_Wittenberg</roleAndSubordinates>
+    </sharedTo>
+</ListView>

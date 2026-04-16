@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_and_Assign</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Validate and Assign</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/58.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/58.0/apex.js&quot;)}
+
+var modeltype= &apos;{!Case.Id}&apos;
+var result=sforce.apex.execute(&quot;B2C_DeviceMasterServiceClass&quot;,&quot;getAccount&quot;,{caseid:modeltype});
+//alert(&quot;Request sent to class successfully&quot;);
+window.location.reload();</url>
+</WebLink>

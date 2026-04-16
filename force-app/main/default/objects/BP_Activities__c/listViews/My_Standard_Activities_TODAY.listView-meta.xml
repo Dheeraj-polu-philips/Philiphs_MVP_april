@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Standard_Activities_TODAY</fullName>
+    <columns>NAME</columns>
+    <columns>BP_Activity_Class__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>BP_Details__c</columns>
+    <columns>BP_Account__c</columns>
+    <columns>BP_Activity_Date__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>BP_Activity_Date__c</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>My Standard Activities TODAY</label>
+</ListView>

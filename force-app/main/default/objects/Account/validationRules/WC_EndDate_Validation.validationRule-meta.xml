@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_EndDate_Validation</fullName>
+    <active>true</active>
+    <description>End date cannot be in the past or before start date</description>
+    <errorConditionFormula>AND
+(RecordType.DeveloperName=&quot;Claimer&quot;,NOT(ISBLANK( WC_End_Date__c)),WC_End_Date__c&lt;=WC_Start_Date__c, ISCHANGED( WC_End_Date__c ) 
+)</errorConditionFormula>
+    <errorDisplayField>WC_End_Date__c</errorDisplayField>
+    <errorMessage>End date cannot be in the past or before start date and can&apos;t be Changed</errorMessage>
+</ValidationRule>

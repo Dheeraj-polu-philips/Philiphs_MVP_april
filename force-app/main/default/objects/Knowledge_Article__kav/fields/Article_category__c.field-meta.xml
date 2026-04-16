@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Article_category__c</fullName>
+    <description>B2C R6: US175272</description>
+    <inlineHelpText>The type of the article. This can be a Frequently Asked Question, Troubleshoot, or a Call Center Tip. The article creator selects the article category.</inlineHelpText>
+    <label>Article category</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Frequently Asked Question</fullName>
+                <default>false</default>
+                <label>Frequently Asked Question</label>
+            </value>
+            <value>
+                <fullName>Call Center Tip</fullName>
+                <default>false</default>
+                <label>Call Center Tip</label>
+            </value>
+            <value>
+                <fullName>Troubleshoot</fullName>
+                <default>false</default>
+                <label>Troubleshoot</label>
+            </value>
+            <value>
+                <fullName>TroubleShoot Tree</fullName>
+                <default>false</default>
+                <label>TroubleShoot Tree</label>
+            </value>
+            <value>
+                <fullName>Q &amp; A</fullName>
+                <default>false</default>
+                <label>Q &amp; A</label>
+            </value>
+            <value>
+                <fullName>Online Shop</fullName>
+                <default>false</default>
+                <label>Online Shop</label>
+            </value>
+            <value>
+                <fullName>News</fullName>
+                <default>false</default>
+                <label>News</label>
+            </value>
+            <value>
+                <fullName>Terminology</fullName>
+                <default>false</default>
+                <label>Terminology</label>
+            </value>
+            <value>
+                <fullName>Work Instructions</fullName>
+                <default>false</default>
+                <label>Work Instructions</label>
+            </value>
+            <value>
+                <fullName>Instructions</fullName>
+                <default>false</default>
+                <label>Instructions</label>
+            </value>
+            <value>
+                <fullName>Core Service Operations</fullName>
+                <default>false</default>
+                <label>Core Service Operations</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

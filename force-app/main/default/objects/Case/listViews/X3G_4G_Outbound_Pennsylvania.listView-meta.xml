@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X3G_4G_Outbound_Pennsylvania</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Service_Contract__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>3G/4G Outbound</value>
+    </filters>
+    <filters>
+        <field>CASES.SUBJECT</field>
+        <operation>contains</operation>
+        <value>Pennsylvania</value>
+    </filters>
+    <filters>
+        <field>Case_Detail__c</field>
+        <operation>notContain</operation>
+        <value>Needs Investigation</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>notEqual</operation>
+        <value>MA777. MA778</value>
+    </filters>
+    <filters>
+        <field>Requested_Product_1__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <label>3G/4G Outbound - Pennsylvania</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>KM_Global</role>
+        <role>Philips_Global</role>
+        <roleAndSubordinatesInternal>Philips_Framingham_Agent</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>Philips_Framingham_Manager</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

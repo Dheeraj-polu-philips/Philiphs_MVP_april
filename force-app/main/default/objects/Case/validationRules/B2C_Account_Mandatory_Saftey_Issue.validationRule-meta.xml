@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Account_Mandatory_Saftey_Issue</fullName>
+    <active>true</active>
+    <description>B2C R1:US85658
+Account field is mandatory if case type is &quot;Safety Issue&quot;</description>
+    <errorConditionFormula>AND(ISBLANK(AccountId),ISPICKVAL(Case_Type__c ,&apos;Safety Issue&apos;)) &amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos; &amp;&amp; $User.LastName &lt;&gt; &apos;Platform Integration User&apos;</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>Account Name cannot be blank for Case Type &quot;Safety Issue&quot;</errorMessage>
+</ValidationRule>

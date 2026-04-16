@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PH_Searchable_Articles</fullName>
+    <columns>ARTICLE_NUMBER</columns>
+    <columns>TITLE</columns>
+    <columns>PUBLISH_STATUS</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>LANGUAGE</columns>
+    <columns>LAST_PUBLISHED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Grant_Group__c</field>
+        <operation>equals</operation>
+        <value>Philips</value>
+    </filters>
+    <filters>
+        <field>Owner__c</field>
+        <operation>equals</operation>
+        <value>Helen Wadkins</value>
+    </filters>
+    <label>PH - Searchable Articles</label>
+    <sharedTo>
+        <group>B2C_Consumer_Experience_Manager</group>
+        <group>B2C_KM_Manager_Group</group>
+        <group>B2C_PH_Content_Approver_Group</group>
+        <group>B2C_PH_Content_Creator_group</group>
+        <group>B2C_Reports_Manager_Group</group>
+    </sharedTo>
+</ListView>

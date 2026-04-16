@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SDL_Status__c</fullName>
+    <description>B2C_R6_US194739:</description>
+    <inlineHelpText>If the article is in translation, it shows the translation status.</inlineHelpText>
+    <label>Translation status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SDL In Translation</fullName>
+                <default>false</default>
+                <label>SDL In Translation</label>
+            </value>
+            <value>
+                <fullName>SDL Translation Rejected</fullName>
+                <default>false</default>
+                <label>SDL Translation Rejected</label>
+            </value>
+            <value>
+                <fullName>SDL Translation Completed</fullName>
+                <default>false</default>
+                <label>SDL Translation Completed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

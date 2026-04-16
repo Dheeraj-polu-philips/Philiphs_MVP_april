@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Primary_Phone__c</fullName>
+    <description>B2C R1: US51438
+This field will capture Mobile or Home phone or other phone and map to the NPS system.</description>
+    <externalId>false</externalId>
+    <formula>IF(  PersonContact.MobilePhone  &lt;&gt; null , PersonContact.MobilePhone,  IF(  PersonContact.HomePhone  &lt;&gt; null ,  PersonContact.HomePhone ,  IF(  PersonOtherPhone  &lt;&gt; null,  PersonOtherPhone , &quot;&quot;) ) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Primary Phone</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

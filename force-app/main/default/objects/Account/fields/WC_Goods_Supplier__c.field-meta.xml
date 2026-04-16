@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Goods_Supplier__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Goods Supplier</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Account.WC_Vendor_Name__r.Id</field>
+            <operation>equals</operation>
+            <valueField>$Source.WC_Vendor__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Account.WC_Partner_Function__c</field>
+            <operation>equals</operation>
+            <value>WL - Goods supplier</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Claimers (Goods Supplier)</relationshipLabel>
+    <relationshipName>Vendor_Claimers</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>data</fullName>
+    <columns>MasterLabel</columns>
+    <columns>Domain__c</columns>
+    <columns>IsBotRequired__c</columns>
+    <columns>Queue__c</columns>
+    <columns>Queue_Id__c</columns>
+    <columns>DeveloperName</columns>
+    <columns>BusinessHours__c</columns>
+    <columns>country__c</columns>
+    <columns>Language__c</columns>
+    <columns>Channel_Type__c</columns>
+    <columns>Channel_Name__c</columns>
+    <columns>Product_Type__c</columns>
+    <columns>End_User_Language__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>country__c</field>
+        <operation>equals</operation>
+        <value>SA,AE,IQ,KW,ZA</value>
+    </filters>
+    <label>data</label>
+    <language>en_US</language>
+</ListView>

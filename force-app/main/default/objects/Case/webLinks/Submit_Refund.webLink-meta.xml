@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submit_Refund</fullName>
+    <availability>online</availability>
+    <description>B2C:R2:US147498: If the  refund amount is not entered and user tries to submit the refund they will receive an error.</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Submit Refund</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/58.0/connection.js&quot;)}; 
+{!REQUIRESCRIPT(&quot;/soap/ajax/58.0/apex.js&quot;)}; 
+
+
+var refundAmount = &apos;{!Case.Refund_Amount__c}&apos;; 
+var accountId = &apos;{!Case.AccountId}&apos;; 
+var workshopId = &apos;{!Case.WorkshopId__c}&apos;; 
+var assetId = &apos;{!Case.AssetId}&apos;; 
+var workorderType = &apos;{!Case.Work_Order_Type__c}&apos;; 
+var orderStatus = &apos;{!Case.Replacement_Order_Status__c}&apos;; 
+var exchangeModelId = &apos;{!Case.Exchange_By_ModelId__c}&apos;;
+var replacementOrderNumber = &apos;{!Case.Replacement_Order_Number__c}&apos;; 
+
+//Start - Yogesh Randive - Rally Id: US188510
+
+if((orderStatus.substring(0,3) == &apos;R61&apos; || orderStatus.substring(0,3) == &apos;000&apos; || orderStatus.substring(0,3) == &apos;111&apos; || orderStatus == &apos;&apos;) &amp;&amp; refundAmount == &apos;&apos; &amp;&amp; accountId != &apos;&apos; &amp;&amp; workshopId != &apos;&apos; &amp;&amp; workorderType != &apos;&apos;)
+
+//End - Yogesh Randive - Rally Id: US188510
+{ 
+	alert(&apos;You cannot submit for refund without filling Refund Amount&apos;); 
+}
+else if(accountId == &apos;&apos; || workshopId == &apos;&apos; || workorderType == &apos;&apos;)
+{ 
+	alert(&apos;Please create a Work Order before you submit for Refund&apos;); 
+}
+
+//Start - Yogesh Randive - Rally Id: US188510
+
+else if(orderStatus != &apos;&apos; &amp;&amp; orderStatus.substring(0,3) != &apos;R61&apos; &amp;&amp; orderStatus.substring(0,3) != &apos;000&apos; &amp;&amp; orderStatus.substring(0,3) != &apos;111&apos; &amp;&amp; accountId != &apos;&apos; &amp;&amp; workshopId != &apos;&apos; &amp;&amp; workorderType != &apos;&apos;)
+
+//End - Yogesh Randive - Rally Id: US188510
+
+{ 
+	alert(&apos;You cannot perform a Refund for an open Replacement Order&apos;); 
+}
+else
+{ 
+	var caseid = &apos;{!Case.Id}&apos;;
+	var result = sforce.apex.execute(&quot;B2C_CaseOrderServiceClass&quot;,&quot;submitRefundOrder&quot;,{caseid:caseid}); 
+	window.location.reload(); 
+}</url>
+</WebLink>

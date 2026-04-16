@@ -1,0 +1,1051 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Issue_Type__c</fullName>
+    <description>B2C R6: US175272
+
+US-206558 : Whenever a new value is added or old value is deleted. Kindly modify the same in the validation rule 
+(B2C_CCT_TT_SingleSelect_Validation).
+US-206562 : Shorten Issue Type list</description>
+    <inlineHelpText>If the article is a Troubleshoot, an issue type needs to be selected. Issue types are used to search for articles and navigate through the website.</inlineHelpText>
+    <label>Issue Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <controllingField>Article_category__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Accuracy/Measurements</fullName>
+                <default>false</default>
+                <label>Accuracy/Measurements</label>
+            </value>
+            <value>
+                <fullName>Alarm</fullName>
+                <default>false</default>
+                <label>Alarm</label>
+            </value>
+            <value>
+                <fullName>Apps</fullName>
+                <default>false</default>
+                <label>Apps</label>
+            </value>
+            <value>
+                <fullName>Attachments</fullName>
+                <default>false</default>
+                <label>Attachments</label>
+            </value>
+            <value>
+                <fullName>Audio</fullName>
+                <default>false</default>
+                <label>Audio</label>
+            </value>
+            <value>
+                <fullName>Brew group</fullName>
+                <default>false</default>
+                <label>Brew group</label>
+            </value>
+            <value>
+                <fullName>Buttons</fullName>
+                <default>false</default>
+                <label>Buttons</label>
+            </value>
+            <value>
+                <fullName>Calling</fullName>
+                <default>false</default>
+                <label>Calling</label>
+            </value>
+            <value>
+                <fullName>Channel and Signal input</fullName>
+                <default>false</default>
+                <label>Channel and Signal input</label>
+            </value>
+            <value>
+                <fullName>Cleaning and Maintenance</fullName>
+                <default>false</default>
+                <label>Cleaning and Maintenance</label>
+            </value>
+            <value>
+                <fullName>Coffee capsules</fullName>
+                <default>false</default>
+                <label>Coffee capsules</label>
+            </value>
+            <value>
+                <fullName>Compatibility</fullName>
+                <default>false</default>
+                <label>Compatibility</label>
+            </value>
+            <value>
+                <fullName>Dealer</fullName>
+                <default>false</default>
+                <label>Dealer</label>
+            </value>
+            <value>
+                <fullName>Descaling</fullName>
+                <default>false</default>
+                <label>Descaling</label>
+            </value>
+            <value>
+                <fullName>Device</fullName>
+                <default>false</default>
+                <label>Device</label>
+            </value>
+            <value>
+                <fullName>Dispensing</fullName>
+                <default>false</default>
+                <label>Dispensing</label>
+            </value>
+            <value>
+                <fullName>Display</fullName>
+                <default>false</default>
+                <label>Display</label>
+            </value>
+            <value>
+                <fullName>Drip stop</fullName>
+                <default>false</default>
+                <label>Drip stop</label>
+            </value>
+            <value>
+                <fullName>Error notifications</fullName>
+                <default>false</default>
+                <label>Error notifications</label>
+            </value>
+            <value>
+                <fullName>Eye safety</fullName>
+                <default>false</default>
+                <label>Eye safety</label>
+            </value>
+            <value>
+                <fullName>Filter</fullName>
+                <default>false</default>
+                <label>Filter</label>
+            </value>
+            <value>
+                <fullName>First use and Installation / Download</fullName>
+                <default>false</default>
+                <label>First use and Installation / Download</label>
+            </value>
+            <value>
+                <fullName>Functionality</fullName>
+                <default>false</default>
+                <label>Functionality</label>
+            </value>
+            <value>
+                <fullName>Glass filter / Window</fullName>
+                <default>false</default>
+                <label>Glass filter / Window</label>
+            </value>
+            <value>
+                <fullName>Grinder</fullName>
+                <default>false</default>
+                <label>Grinder</label>
+            </value>
+            <value>
+                <fullName>Indication Lights</fullName>
+                <default>false</default>
+                <label>Indication Lights</label>
+            </value>
+            <value>
+                <fullName>Internet and Smart TV</fullName>
+                <default>false</default>
+                <label>Internet and Smart TV</label>
+            </value>
+            <value>
+                <fullName>Leaking</fullName>
+                <default>false</default>
+                <label>Leaking</label>
+            </value>
+            <value>
+                <fullName>Maintenance</fullName>
+                <default>false</default>
+                <label>Maintenance</label>
+            </value>
+            <value>
+                <fullName>Milk</fullName>
+                <default>false</default>
+                <label>Milk</label>
+            </value>
+            <value>
+                <fullName>Registration</fullName>
+                <default>false</default>
+                <label>Registration</label>
+            </value>
+            <value>
+                <fullName>Noise</fullName>
+                <default>false</default>
+                <label>Noise</label>
+            </value>
+            <value>
+                <fullName>Overheating</fullName>
+                <default>false</default>
+                <label>Overheating</label>
+            </value>
+            <value>
+                <fullName>Pairing</fullName>
+                <default>false</default>
+                <label>Pairing</label>
+            </value>
+            <value>
+                <fullName>Parent unit</fullName>
+                <default>false</default>
+                <label>Parent unit</label>
+            </value>
+            <value>
+                <fullName>Parts and Accessories</fullName>
+                <default>false</default>
+                <label>Parts and Accessories</label>
+            </value>
+            <value>
+                <fullName>Performance</fullName>
+                <default>false</default>
+                <label>Performance</label>
+            </value>
+            <value>
+                <fullName>Philips Online Shop</fullName>
+                <default>false</default>
+                <label>Philips Online Shop</label>
+            </value>
+            <value>
+                <fullName>Policy / Procedure</fullName>
+                <default>false</default>
+                <label>Policy / Procedure</label>
+            </value>
+            <value>
+                <fullName>Power/ Charging / Battery life</fullName>
+                <default>false</default>
+                <label>Power/ Charging / Battery life</label>
+            </value>
+            <value>
+                <fullName>Product Usage and Results</fullName>
+                <default>false</default>
+                <label>Product Usage and Results</label>
+            </value>
+            <value>
+                <fullName>Program</fullName>
+                <default>false</default>
+                <label>Program</label>
+            </value>
+            <value>
+                <fullName>Promotions</fullName>
+                <default>false</default>
+                <label>Promotions</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product</label>
+            </value>
+            <value>
+                <fullName>Quit program</fullName>
+                <default>false</default>
+                <label>Quit program</label>
+            </value>
+            <value>
+                <fullName>Reception/Connectivity</fullName>
+                <default>false</default>
+                <label>Reception/Connectivity</label>
+            </value>
+            <value>
+                <fullName>Recording</fullName>
+                <default>false</default>
+                <label>Recording</label>
+            </value>
+            <value>
+                <fullName>Repair / Exchange</fullName>
+                <default>false</default>
+                <label>Repair / Exchange</label>
+            </value>
+            <value>
+                <fullName>Sensors</fullName>
+                <default>false</default>
+                <label>Sensors</label>
+            </value>
+            <value>
+                <fullName>Settings</fullName>
+                <default>false</default>
+                <label>Settings</label>
+            </value>
+            <value>
+                <fullName>Signal output</fullName>
+                <default>false</default>
+                <label>Signal output</label>
+            </value>
+            <value>
+                <fullName>Smell</fullName>
+                <default>false</default>
+                <label>Smell</label>
+            </value>
+            <value>
+                <fullName>Software and Firmware</fullName>
+                <default>false</default>
+                <label>Software and Firmware</label>
+            </value>
+            <value>
+                <fullName>Software and System behavior</fullName>
+                <default>false</default>
+                <label>Software and System behavior</label>
+            </value>
+            <value>
+                <fullName>Sound</fullName>
+                <default>false</default>
+                <label>Sound</label>
+            </value>
+            <value>
+                <fullName>Steam issues</fullName>
+                <default>false</default>
+                <label>Steam issues</label>
+            </value>
+            <value>
+                <fullName>Syncing</fullName>
+                <default>false</default>
+                <label>Syncing</label>
+            </value>
+            <value>
+                <fullName>Temperature issues</fullName>
+                <default>false</default>
+                <label>Temperature issues</label>
+            </value>
+            <value>
+                <fullName>Template</fullName>
+                <default>false</default>
+                <label>Template</label>
+            </value>
+            <value>
+                <fullName>UV sanitizer</fullName>
+                <default>false</default>
+                <label>UV sanitizer</label>
+            </value>
+            <value>
+                <fullName>Vibration</fullName>
+                <default>false</default>
+                <label>Vibration</label>
+            </value>
+            <value>
+                <fullName>Video</fullName>
+                <default>false</default>
+                <label>Video</label>
+            </value>
+            <value>
+                <fullName>Voucher code / Promotion</fullName>
+                <default>false</default>
+                <label>Voucher code / Promotion</label>
+            </value>
+            <value>
+                <fullName>Warranty / Leniency</fullName>
+                <default>false</default>
+                <label>Warranty / Leniency</label>
+            </value>
+            <value>
+                <fullName>White or brown stains</fullName>
+                <default>false</default>
+                <label>White or brown stains</label>
+            </value>
+            <value>
+                <fullName>Most Popular Questions</fullName>
+                <default>false</default>
+                <label>Most Popular Questions</label>
+            </value>
+            <value>
+                <fullName>Other Questions</fullName>
+                <default>false</default>
+                <label>Other Questions</label>
+            </value>
+            <value>
+                <fullName>Usage</fullName>
+                <default>false</default>
+                <label>Usage</label>
+            </value>
+            <value>
+                <fullName>Recycling or disposal</fullName>
+                <default>false</default>
+                <label>Recycling or disposal</label>
+            </value>
+            <value>
+                <fullName>Subscriptions</fullName>
+                <default>false</default>
+                <label>Subscriptions</label>
+            </value>
+            <value>
+                <fullName>General use</fullName>
+                <default>false</default>
+                <label>General use</label>
+            </value>
+            <value>
+                <fullName>Getting started</fullName>
+                <default>false</default>
+                <label>Getting started</label>
+            </value>
+            <value>
+                <fullName>Treatment schedule</fullName>
+                <default>false</default>
+                <label>Treatment schedule</label>
+            </value>
+            <value>
+                <fullName>Product knowledge</fullName>
+                <default>false</default>
+                <label>Product knowledge</label>
+            </value>
+            <value>
+                <fullName>Product comparisons</fullName>
+                <default>false</default>
+                <label>Product comparisons</label>
+            </value>
+            <value>
+                <fullName>Special features</fullName>
+                <default>false</default>
+                <label>Special features</label>
+            </value>
+            <value>
+                <fullName>Brush head</fullName>
+                <default>false</default>
+                <label>Brush head</label>
+            </value>
+            <value>
+                <fullName>Charging</fullName>
+                <default>false</default>
+                <label>Charging</label>
+            </value>
+            <value>
+                <fullName>Temperature</fullName>
+                <default>false</default>
+                <label>Temperature</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Accuracy/Measurements</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Alarm</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Apps</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Attachments</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Audio</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Brew group</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Buttons</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Calling</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Channel and Signal input</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Cleaning and Maintenance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Coffee capsules</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Compatibility</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Dealer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Descaling</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Device</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Dispensing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Display</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Drip stop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Error notifications</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Eye safety</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Filter</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>First use and Installation / Download</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Functionality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Glass filter / Window</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Grinder</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Indication Lights</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Internet and Smart TV</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Leaking</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Maintenance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Milk</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Registration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Overheating</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Pairing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Parent unit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Parts and Accessories</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Performance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Philips Online Shop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Policy / Procedure</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Power/ Charging / Battery life</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Product Usage and Results</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Program</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Promotions</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Product</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Quit program</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Reception/Connectivity</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Recording</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Repair / Exchange</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Sensors</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Settings</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Signal output</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Smell</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Software and Firmware</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Software and System behavior</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Sound</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Steam issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Syncing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Temperature issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Template</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>UV sanitizer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Vibration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Video</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Voucher code / Promotion</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Warranty / Leniency</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>White or brown stains</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Q &amp; A</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Most Popular Questions</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>TroubleShoot Tree</controllingFieldValue>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Q &amp; A</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Other Questions</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Usage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Recycling or disposal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Subscriptions</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>General use</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Getting started</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Treatment schedule</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Product knowledge</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Product comparisons</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Special features</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Brush head</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Charging</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Frequently Asked Question</controllingFieldValue>
+            <controllingFieldValue>Online Shop</controllingFieldValue>
+            <controllingFieldValue>Call Center Tip</controllingFieldValue>
+            <controllingFieldValue>Troubleshoot</controllingFieldValue>
+            <controllingFieldValue>Core Service Operations</controllingFieldValue>
+            <valueName>Temperature</valueName>
+        </valueSettings>
+    </valueSet>
+    <visibleLines>10</visibleLines>
+</CustomField>

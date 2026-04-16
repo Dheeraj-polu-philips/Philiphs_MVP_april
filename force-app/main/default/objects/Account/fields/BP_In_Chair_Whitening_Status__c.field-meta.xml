@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_In_Chair_Whitening_Status__c</fullName>
+    <label>In-Chair Whitening Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <controllingField>BP_Market__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Yes - Philips</fullName>
+                <default>false</default>
+                <label>Yes - Philips</label>
+            </value>
+            <value>
+                <fullName>Yes - Opalescence</fullName>
+                <default>false</default>
+                <label>Yes - Opalescence</label>
+            </value>
+            <value>
+                <fullName>Yes - Pola</fullName>
+                <default>false</default>
+                <label>Yes - Pola</label>
+            </value>
+            <value>
+                <fullName>Yes - Other</fullName>
+                <default>false</default>
+                <label>Yes - Other</label>
+            </value>
+            <value>
+                <fullName>Yes - Enlighten</fullName>
+                <default>false</default>
+                <label>Yes - Enlighten</label>
+            </value>
+            <value>
+                <fullName>Yes - Blanc One</fullName>
+                <default>false</default>
+                <label>Yes - Blanc One</label>
+            </value>
+            <value>
+                <fullName>Yes - WhiteWash</fullName>
+                <default>false</default>
+                <label>Yes - WhiteWash</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Beautiful smile</fullName>
+                <default>false</default>
+                <label>Beautiful smile</label>
+            </value>
+            <value>
+                <fullName>Beyond-Beyond Max5</fullName>
+                <default>false</default>
+                <label>Beyond-Beyond Max5</label>
+            </value>
+            <value>
+                <fullName>Blanc one - BlancOne CLICK</fullName>
+                <default>false</default>
+                <label>Blanc one - BlancOne CLICK</label>
+            </value>
+            <value>
+                <fullName>Bluedenta Flash</fullName>
+                <default>false</default>
+                <label>Bluedenta Flash</label>
+            </value>
+            <value>
+                <fullName>No Information</fullName>
+                <default>false</default>
+                <label>No Information</label>
+            </value>
+            <value>
+                <fullName>Kettenbach-Visalys</fullName>
+                <default>false</default>
+                <label>Kettenbach-Visalys</label>
+            </value>
+            <value>
+                <fullName>LyDenti</fullName>
+                <default>false</default>
+                <label>LyDenti</label>
+            </value>
+            <value>
+                <fullName>Philips - Zoom</fullName>
+                <default>false</default>
+                <label>Philips - Zoom</label>
+            </value>
+            <value>
+                <fullName>Private Labeling</fullName>
+                <default>false</default>
+                <label>Private Labeling</label>
+            </value>
+            <value>
+                <fullName>SDI Polar Office</fullName>
+                <default>false</default>
+                <label>SDI Polar Office</label>
+            </value>
+            <value>
+                <fullName>Ultradent Opalescene Boost</fullName>
+                <default>false</default>
+                <label>Ultradent Opalescene Boost</label>
+            </value>
+            <value>
+                <fullName>Philips ZOOM</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Philips ZOOM</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>No</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Yes - Philips</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Yes - Opalescence</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Pola</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Enlighten</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Blanc One</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - WhiteWash</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Beautiful smile</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Beyond-Beyond Max5</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Blanc one - BlancOne CLICK</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Bluedenta Flash</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>No Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Kettenbach-Visalys</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>LyDenti</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Philips - Zoom</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Private Labeling</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>SDI Polar Office</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Ultradent Opalescene Boost</valueName>
+        </valueSettings>
+    </valueSet>
+    <visibleLines>3</visibleLines>
+</CustomField>

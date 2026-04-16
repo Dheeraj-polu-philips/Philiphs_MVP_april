@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HM_CS_Direct_Debit_Req</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7 AND 8</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Case_Domain__c</field>
+        <operation>equals</operation>
+        <value>Medical Alert Service</value>
+    </filters>
+    <filters>
+        <field>Case_Type__c</field>
+        <operation>equals</operation>
+        <value>Billing</value>
+    </filters>
+    <filters>
+        <field>Case_Detail__c</field>
+        <operation>equals</operation>
+        <value>Change of Payment Method to DD</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed - Feedback to agent,Closed - Published</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Managed_Services</value>
+    </filters>
+    <filters>
+        <field>Program_Channel__c</field>
+        <operation>notEqual</operation>
+        <value>GSD</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2019 12:00 AM</value>
+    </filters>
+    <label>HM - CS - Direct Debit Req</label>
+    <language>en_US</language>
+</ListView>

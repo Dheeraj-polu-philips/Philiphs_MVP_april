@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Work_Order_Warranty_is_required</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( AND( ISPICKVAL(Case_Domain__c, &apos;CARE&apos;),  ISPICKVAL( Work_Order_Type__c , &apos;Repair&apos;),  ISPICKVAL(Work_Order_Warranty__c, &apos;&apos; )) , true , false)</errorConditionFormula>
+    <errorMessage>Please select the Work Order Warranty</errorMessage>
+</ValidationRule>

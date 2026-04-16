@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Event</fullName>
+    <availability>online</availability>
+    <description>US 97546 : This button is specifically created for Home Monitoring cases where Subject and Location are pre-populated.</description>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Event</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>/00U/e?who_id={!Account.Id}
+&amp;what_id={!Case.Id}
+&amp;evt5={!IF(TEXT(Case.Case_Action_Resolution__c)=&apos;Assigned to field technician&apos;,&apos;Installation: &apos;+Case.CaseNumber,&apos;&apos;)}
+&amp;retURL=%2F{!Case.Id}</url>
+</WebLink>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_ResultsOfActivity__c</fullName>
+    <label>Results of the activity</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Handed out a demo model</fullName>
+                <default>false</default>
+                <label>Handed out a demo model</label>
+            </value>
+            <value>
+                <fullName>Handed out marketing materials</fullName>
+                <default>false</default>
+                <label>Handed out marketing materials</label>
+            </value>
+            <value>
+                <fullName>Made a follow-up appointment</fullName>
+                <default>false</default>
+                <label>Made a follow-up appointment</label>
+            </value>
+            <value>
+                <fullName>Service</fullName>
+                <default>false</default>
+                <label>Service</label>
+            </value>
+            <value>
+                <fullName>Explained the success-guide Zoom!</fullName>
+                <default>false</default>
+                <label>Explained the success-guide Zoom!</label>
+            </value>
+            <value>
+                <fullName>Contract closing Sonicare</fullName>
+                <default>false</default>
+                <label>Contract closing Sonicare</label>
+            </value>
+            <value>
+                <fullName>Contract negotiation Zoom!</fullName>
+                <default>false</default>
+                <label>Contract negotiation Zoom!</label>
+            </value>
+            <value>
+                <fullName>Contract closing Zoom!</fullName>
+                <default>false</default>
+                <label>Contract closing Zoom!</label>
+            </value>
+            <value>
+                <fullName>Given tips &amp; tricks</fullName>
+                <default>false</default>
+                <label>Given tips &amp; tricks</label>
+            </value>
+            <value>
+                <fullName>Objection-handling</fullName>
+                <default>false</default>
+                <label>Objection-handling</label>
+            </value>
+            <value>
+                <fullName>No result</fullName>
+                <default>false</default>
+                <label>No result</label>
+            </value>
+            <value>
+                <fullName>Handed out 1 package of Sonicare voucher flyers</fullName>
+                <default>false</default>
+                <label>Handed out 1 package of Sonicare voucher flyers</label>
+            </value>
+            <value>
+                <fullName>Handed out 2 packages of Sonicare voucher flyers</fullName>
+                <default>false</default>
+                <label>Handed out 2 packages of Sonicare voucher flyers</label>
+            </value>
+            <value>
+                <fullName>Handed out 3 packages of Sonicare voucher flyers</fullName>
+                <default>false</default>
+                <label>Handed out 3 packages of Sonicare voucher flyers</label>
+            </value>
+            <value>
+                <fullName>Offers discussed</fullName>
+                <default>false</default>
+                <label>Offers discussed</label>
+            </value>
+            <value>
+                <fullName>No interest</fullName>
+                <default>false</default>
+                <label>No interest</label>
+            </value>
+            <value>
+                <fullName>Handed out a demomodell</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Handed out a demomodell</label>
+            </value>
+            <value>
+                <fullName>Handed out marketingmaterials</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Handed out marketingmaterials</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

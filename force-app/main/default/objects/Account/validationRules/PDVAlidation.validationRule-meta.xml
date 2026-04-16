@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PDVAlidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+Changed_from_PD_form__c=false,
+
+Contains($Profile.Name,&quot;Russia&quot;),
+
+OR(
+ISNEW(),
+ISCHANGED (LastName),
+ISCHANGED (FirstName),
+ISCHANGED (PersonEmail),
+ISCHANGED (Phone)
+)
+)</errorConditionFormula>
+    <errorMessage>Внесение/изменение персональных данных возможно только через специальную форму</errorMessage>
+</ValidationRule>

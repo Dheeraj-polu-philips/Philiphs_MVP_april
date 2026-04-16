@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PHM_SAT_Assigned_to_SAT_But_Not_in_Queue</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Serial_Number1__c</columns>
+    <columns>Asset_Model_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Assigned to service activation team</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed-max attempts</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>11/30/2016 12:00 AM</value>
+    </filters>
+    <label>HM - SAT - Assigned to SAT</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>HM_SAT</group>
+    </sharedTo>
+</ListView>

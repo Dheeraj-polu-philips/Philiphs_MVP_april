@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Upload_Digital_Assets16__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( CreatedById!= Null &amp;&amp; ISPICKVAL( PublishStatus ,&apos;Draft&apos;) ,HYPERLINK(&apos;/apex/B2C_KM_UploadFile_Merged?id=&apos;+Id+&apos;&amp;SectionId=16&amp;Img=&apos;+IF( Image16__c==Null,&apos;0&apos;,&apos;1&apos;)+&apos;&amp;Vid=&apos;+IF(Video16__c==Null,&apos;0&apos;,&apos;1&apos;)+&apos;&amp;Attach=&apos;+IF(Attachment16__c==Null,&apos;0&apos;,&apos;1&apos;), &quot;Click Here&quot;), &apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Upload Digital Assets 16</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

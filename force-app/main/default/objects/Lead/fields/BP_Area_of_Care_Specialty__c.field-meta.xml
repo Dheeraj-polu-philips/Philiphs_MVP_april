@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Area_of_Care_Specialty__c</fullName>
+    <label>Area of Care/Specialty</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>General Dentistry</fullName>
+                <default>false</default>
+                <label>General Dentistry</label>
+            </value>
+            <value>
+                <fullName>Implants</fullName>
+                <default>false</default>
+                <label>Implants</label>
+            </value>
+            <value>
+                <fullName>Orthodontics</fullName>
+                <default>false</default>
+                <label>Orthodontics</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Pediatrics</fullName>
+                <default>false</default>
+                <label>Pediatrics</label>
+            </value>
+            <value>
+                <fullName>Periodontics</fullName>
+                <default>false</default>
+                <label>Periodontics</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

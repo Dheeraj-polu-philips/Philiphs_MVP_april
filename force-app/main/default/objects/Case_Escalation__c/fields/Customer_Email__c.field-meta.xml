@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Email__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( Service_Request_Number__r.Account.IsPersonAccount ==True,  Service_Request_Number__r.Account.PersonContact.Email ,  Service_Request_Number__r.Account.Email_Address__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Customer Email</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

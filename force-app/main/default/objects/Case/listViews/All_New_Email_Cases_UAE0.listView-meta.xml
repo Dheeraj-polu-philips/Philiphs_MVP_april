@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_New_Email_Cases_UAE0</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Mine</filterScope>
+    <label>All New Email Cases UAE</label>
+    <sharedTo>
+        <roleAndSubordinatesInternal>Teleperformance_Dubai_Middle_East_Agent</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>Teleperformance_Dubai_Middle_East_Manager</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

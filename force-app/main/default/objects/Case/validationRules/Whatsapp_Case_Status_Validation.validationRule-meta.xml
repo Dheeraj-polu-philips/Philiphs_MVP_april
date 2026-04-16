@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Whatsapp_Case_Status_Validation</fullName>
+    <active>true</active>
+    <description>APODDAR:14-Aug-2020:Created for WhatsApp Auto-response</description>
+    <errorConditionFormula>AND(NOT(ISNULL(B2C_Messaging_User__c)), NOT(ISBLANK(B2C_Messaging_User__c)), ISPICKVAL(Status, &apos;New&apos;), ISPICKVAL(Origin, &apos;WhatsApp&apos;),NOT( $User.LastName ==&apos;Platform Integration User&apos;),NOT (Country__c = &apos;PT&apos; ),NOT(ISNULL(Country__c)))</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Status of this case cannot be New. Please select a different value.</errorMessage>
+</ValidationRule>

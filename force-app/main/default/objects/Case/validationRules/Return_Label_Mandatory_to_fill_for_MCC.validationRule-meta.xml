@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Return_Label_Mandatory_to_fill_for_MCC</fullName>
+    <active>true</active>
+    <description>Return Label Mandatory to fill for MCC Case before closing</description>
+    <errorConditionFormula>IF(AND(ISPICKVAL(Status ,&apos;Closed&apos; ), Deflected__c = False), AND(ISBLANK(Return_Label__c), Device_Sample_not_available__c == False, MCC_Return_Eligibility__c == TRUE), false)</errorConditionFormula>
+    <errorDisplayField>Return_Label__c</errorDisplayField>
+    <errorMessage>Return Label must be filled before closing the case</errorMessage>
+</ValidationRule>

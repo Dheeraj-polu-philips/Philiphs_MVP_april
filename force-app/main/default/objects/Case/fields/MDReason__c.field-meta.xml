@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MDReason__c</fullName>
+    <description>B2C R1 :US51778
+This field will indicate the reasons for Medical devices</description>
+    <label>Medical Device Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BRKN: Broken Device</fullName>
+                <default>false</default>
+                <label>BRKN: Broken Device</label>
+            </value>
+            <value>
+                <fullName>LBLD: Label on product or any content incorrect or questionable</fullName>
+                <default>false</default>
+                <label>LBLD: Label on product or any content incorrect or questionable</label>
+            </value>
+            <value>
+                <fullName>PCKG: Packaging related issue</fullName>
+                <default>false</default>
+                <label>PCKG: Packaging related issue</label>
+            </value>
+            <value>
+                <fullName>PREF: Performance issue(quality issue)</fullName>
+                <default>false</default>
+                <label>PREF: Performance issue(quality issue)</label>
+            </value>
+            <value>
+                <fullName>RQST: Request for information</fullName>
+                <default>false</default>
+                <label>RQST: Request for information</label>
+            </value>
+            <value>
+                <fullName>SFTY: Safety issue</fullName>
+                <default>false</default>
+                <label>SFTY: Safety issue</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

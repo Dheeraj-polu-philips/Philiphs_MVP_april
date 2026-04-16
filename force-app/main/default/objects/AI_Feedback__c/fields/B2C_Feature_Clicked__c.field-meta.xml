@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Feature_Clicked__c</fullName>
+    <label>Feature Clicked</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Language Selector</fullName>
+                <default>false</default>
+                <label>Language Selector</label>
+            </value>
+            <value>
+                <fullName>Refresh/Retry</fullName>
+                <default>false</default>
+                <label>Refresh/Retry</label>
+            </value>
+            <value>
+                <fullName>Request Summary</fullName>
+                <default>false</default>
+                <label>Request Summary</label>
+            </value>
+            <value>
+                <fullName>Update Case</fullName>
+                <default>false</default>
+                <label>Update Case</label>
+            </value>
+            <value>
+                <fullName>Request Customer Summary</fullName>
+                <default>false</default>
+                <label>Request Customer Summary</label>
+            </value>
+            <value>
+                <fullName>Update Personality Type</fullName>
+                <default>false</default>
+                <label>Update Personality Type</label>
+            </value>
+            <value>
+                <fullName>Delete Suggestion</fullName>
+                <default>false</default>
+                <label>Delete Suggestion</label>
+            </value>
+            <value>
+                <fullName>Edit Suggestion</fullName>
+                <default>false</default>
+                <label>Edit Suggestion</label>
+            </value>
+            <value>
+                <fullName>Delete Guidance</fullName>
+                <default>false</default>
+                <label>Delete Guidance</label>
+            </value>
+            <value>
+                <fullName>Agent Input</fullName>
+                <default>false</default>
+                <label>Agent Input</label>
+            </value>
+            <value>
+                <fullName>Message-shorten</fullName>
+                <default>false</default>
+                <label>Message-shorten</label>
+            </value>
+            <value>
+                <fullName>Message-clarity</fullName>
+                <default>false</default>
+                <label>Message-clarity</label>
+            </value>
+            <value>
+                <fullName>Message-concise</fullName>
+                <default>false</default>
+                <label>Message-concise</label>
+            </value>
+            <value>
+                <fullName>Message-friendly</fullName>
+                <default>false</default>
+                <label>Message-friendly</label>
+            </value>
+            <value>
+                <fullName>Message-empathetic</fullName>
+                <default>false</default>
+                <label>Message-empathetic</label>
+            </value>
+            <value>
+                <fullName>Message-formal</fullName>
+                <default>false</default>
+                <label>Message-formal</label>
+            </value>
+            <value>
+                <fullName>Guidance-clarity</fullName>
+                <default>false</default>
+                <label>Guidance-clarity</label>
+            </value>
+            <value>
+                <fullName>Quality Feedback</fullName>
+                <default>false</default>
+                <label>Quality Feedback</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_RestrictToMarkStatusAsConvered</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(BP_AccountDetail__r.Id  = NULL,  ISPICKVAL(BP_Status__c, &apos;Converted&apos;), $Profile.Name  &lt;&gt; &apos;System Administrator&apos;,$Profile.Name  &lt;&gt; &apos;BP_OHC Integration Agent&apos;)</errorConditionFormula>
+    <errorMessage>Account information is missing. Please use the Convert Sampling button to convert a sampling request.</errorMessage>
+</ValidationRule>

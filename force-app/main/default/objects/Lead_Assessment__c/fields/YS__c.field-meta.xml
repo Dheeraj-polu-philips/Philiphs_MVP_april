@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>YS__c</fullName>
+    <label>Years on Solution</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>&lt;3mos.</fullName>
+                <default>false</default>
+                <label>&lt;3mos.</label>
+            </value>
+            <value>
+                <fullName>1-2 years</fullName>
+                <default>false</default>
+                <label>1-2 years</label>
+            </value>
+            <value>
+                <fullName>3-5 years</fullName>
+                <default>false</default>
+                <label>3-5 years</label>
+            </value>
+            <value>
+                <fullName>5+ years</fullName>
+                <default>false</default>
+                <label>5+ years</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

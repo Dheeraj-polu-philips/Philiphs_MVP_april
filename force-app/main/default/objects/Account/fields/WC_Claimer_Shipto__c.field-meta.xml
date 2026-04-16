@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Claimer_Shipto__c</fullName>
+    <externalId>false</externalId>
+    <formula>/*WC_Ship_To_Partner__r.WC_Home_Address__Street__s+&apos;,&apos;+WC_Ship_To_Partner__r.WC_Home_Address__City__s+&apos;,&apos;+TEXT(WC_Ship_To_Partner__r.WC_Home_Address__StateCode__s)+&apos;,&apos;+TEXT(WC_Ship_To_Partner__r.WC_Home_Address__CountryCode__s)*/
+IF(
+ISBLANK(WC_Ship_To_Partner__r.WC_Home_Address__Street__s),
+&quot;&quot;,
+WC_Ship_To_Partner__r.WC_Home_Address__Street__s
+) &amp;
+IF(
+AND(
+NOT(ISBLANK(WC_Ship_To_Partner__r.WC_Home_Address__Street__s)),
+NOT(ISBLANK(WC_Ship_To_Partner__r.WC_Home_Address__City__s))
+),
+&quot;, &quot;,
+&quot;&quot;
+) &amp;
+IF(
+ISBLANK(WC_Ship_To_Partner__r.WC_Home_Address__City__s),
+&quot;&quot;,
+WC_Ship_To_Partner__r.WC_Home_Address__City__s
+) &amp;
+IF(
+AND(
+OR(
+NOT(ISBLANK(WC_Ship_To_Partner__r.WC_Home_Address__Street__s)),
+NOT(ISBLANK(WC_Ship_To_Partner__r.WC_Home_Address__City__s))
+),
+NOT(ISBLANK(TEXT(WC_Ship_To_Partner__r.WC_Home_Address__StateCode__s)))
+),
+&quot;, &quot;,
+&quot;&quot;
+) &amp;
+IF(
+ISBLANK(TEXT(WC_Ship_To_Partner__r.WC_Home_Address__StateCode__s)),
+&quot;&quot;,
+TEXT(WC_Ship_To_Partner__r.WC_Home_Address__StateCode__s)
+) &amp;
+IF(
+AND(
+OR(
+NOT(ISBLANK(WC_Ship_To_Partner__r.WC_Home_Address__Street__s)),
+NOT(ISBLANK(WC_Ship_To_Partner__r.WC_Home_Address__City__s)),
+NOT(ISBLANK(TEXT(WC_Ship_To_Partner__r.WC_Home_Address__StateCode__s)))
+),
+NOT(ISBLANK(TEXT(WC_Ship_To_Partner__r.WC_Home_Address__CountryCode__s)))
+),
+&quot;, &quot;,
+&quot;&quot;
+) &amp;
+IF(
+ISBLANK(TEXT(WC_Ship_To_Partner__r.WC_Home_Address__CountryCode__s)),
+&quot;&quot;,
+TEXT(WC_Ship_To_Partner__r.WC_Home_Address__CountryCode__s)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Address</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

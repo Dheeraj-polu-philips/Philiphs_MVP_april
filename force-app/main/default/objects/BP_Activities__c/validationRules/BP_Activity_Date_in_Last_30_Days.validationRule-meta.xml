@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Activity_Date_in_Last_30_Days</fullName>
+    <active>true</active>
+    <description>Activity date should not be more than 30 days before the activity creation date</description>
+    <errorConditionFormula>AND( ISNEW() &amp;&amp; NOT($Setup.BP_OHC_ByPassSetting__c.BP_StandardActivities_ValidationByPass__c)  ,BP_Inbound_Activity__c = false,(Today()-DATEVALUE(BP_Activity_Date__c))&gt;30)</errorConditionFormula>
+    <errorMessage>Activity Date should be within Last 30 Days</errorMessage>
+</ValidationRule>

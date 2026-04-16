@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IFU_Business_Group__c</fullName>
+    <description>This field is used in R!SE application for business group and queue selection.</description>
+    <label>Business Group</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Ambulatory Monitoring &amp; Diagnostics</fullName>
+                <default>false</default>
+                <label>Ambulatory Monitoring &amp; Diagnostics</label>
+            </value>
+            <value>
+                <fullName>Cardiovascular Informatics</fullName>
+                <default>false</default>
+                <label>Cardiovascular Informatics</label>
+            </value>
+            <value>
+                <fullName>Clinical Informatics</fullName>
+                <default>false</default>
+                <label>Clinical Informatics</label>
+            </value>
+            <value>
+                <fullName>Diagnostic X-ray</fullName>
+                <default>false</default>
+                <label>Diagnostic X-ray</label>
+            </value>
+            <value>
+                <fullName>EMR &amp; Care Management</fullName>
+                <default>false</default>
+                <label>EMR &amp; Care Management</label>
+            </value>
+            <value>
+                <fullName>Emergency Care</fullName>
+                <default>false</default>
+                <label>Emergency Care</label>
+            </value>
+            <value>
+                <fullName>Hospital Patient Monitoring</fullName>
+                <default>false</default>
+                <label>Hospital Patient Monitoring</label>
+            </value>
+            <value>
+                <fullName>Image-Guided Therapy Devices</fullName>
+                <default>false</default>
+                <label>Image-Guided Therapy Devices</label>
+            </value>
+            <value>
+                <fullName>Image-Guided Therapy Systems</fullName>
+                <default>false</default>
+                <label>Image-Guided Therapy Systems</label>
+            </value>
+            <value>
+                <fullName>Magnetic Resonance</fullName>
+                <default>false</default>
+                <label>Magnetic Resonance</label>
+            </value>
+            <value>
+                <fullName>Radiology Informatics</fullName>
+                <default>false</default>
+                <label>Radiology Informatics</label>
+            </value>
+            <value>
+                <fullName>Sleep &amp; Respiratory Care</fullName>
+                <default>false</default>
+                <label>Sleep &amp; Respiratory Care</label>
+            </value>
+            <value>
+                <fullName>Ultrasound</fullName>
+                <default>false</default>
+                <label>Ultrasound</label>
+            </value>
+            <value>
+                <fullName>Computed Tomography</fullName>
+                <default>false</default>
+                <label>Computed Tomography</label>
+            </value>
+            <value>
+                <fullName>Clinical Integration &amp; Insights</fullName>
+                <default>false</default>
+                <label>Clinical Integration &amp; Insights</label>
+            </value>
+            <value>
+                <fullName>Clinical Integration and Insights</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Clinical Integration and Insights</label>
+            </value>
+            <value>
+                <fullName>Emergence Care</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Emergence Care</label>
+            </value>
+            <value>
+                <fullName>Picture archiving and communication system (PACS)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Picture archiving and communication system (PACS)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

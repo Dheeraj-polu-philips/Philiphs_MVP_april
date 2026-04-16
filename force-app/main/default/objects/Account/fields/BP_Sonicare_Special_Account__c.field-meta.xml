@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Sonicare_Special_Account__c</fullName>
+    <label>Specialized Billing</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>BP_Market__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>GPO</fullName>
+                <default>false</default>
+                <label>GPO</label>
+            </value>
+            <value>
+                <fullName>Simply Sonicare / GPO</fullName>
+                <default>false</default>
+                <label>Simply Sonicare / GPO</label>
+            </value>
+            <value>
+                <fullName>Simply Sonicare</fullName>
+                <default>false</default>
+                <label>Simply Sonicare</label>
+            </value>
+            <value>
+                <fullName>PPP Account</fullName>
+                <default>false</default>
+                <label>PPP Account</label>
+            </value>
+            <value>
+                <fullName>Inman</fullName>
+                <default>false</default>
+                <label>Inman</label>
+            </value>
+            <value>
+                <fullName>IDH</fullName>
+                <default>false</default>
+                <label>IDH</label>
+            </value>
+            <value>
+                <fullName>Centralized Billing</fullName>
+                <default>false</default>
+                <label>Centralized Billing</label>
+            </value>
+            <value>
+                <fullName>De-Centralized Billing</fullName>
+                <default>false</default>
+                <label>De-Centralized Billing</label>
+            </value>
+            <value>
+                <fullName>Basic Lamp Plan</fullName>
+                <default>false</default>
+                <label>Basic Lamp Plan</label>
+            </value>
+            <value>
+                <fullName>Mid Lamp Plan</fullName>
+                <default>false</default>
+                <label>Mid Lamp Plan</label>
+            </value>
+            <value>
+                <fullName>Premium Lamp Plan</fullName>
+                <default>false</default>
+                <label>Premium Lamp Plan</label>
+            </value>
+            <value>
+                <fullName>Premium Take Home</fullName>
+                <default>false</default>
+                <label>Premium Take Home</label>
+            </value>
+            <value>
+                <fullName>Basic Take Home</fullName>
+                <default>false</default>
+                <label>Basic Take Home</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Ambassador</fullName>
+                <default>false</default>
+                <label>Ambassador</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>GPO</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Simply Sonicare / GPO</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Simply Sonicare</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>PPP Account</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Inman</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>IDH</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Centralized Billing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>De-Centralized Billing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Basic Lamp Plan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Mid Lamp Plan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Premium Lamp Plan</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Premium Take Home</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Basic Take Home</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

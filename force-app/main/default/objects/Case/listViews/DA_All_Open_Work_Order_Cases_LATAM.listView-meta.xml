@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DA_All_Open_Work_Order_Cases_LATAM</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Escalation_Type__c</columns>
+    <columns>Country__c</columns>
+    <columns>Work_Order_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>AR,PY,UY,BO,CL,CO,CR,EC,SV,GT,PA,PE,VE,DO,MX,HN,NI</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Work_Order_Status_Consumer__c</field>
+        <operation>notEqual</operation>
+        <value>Order closed</value>
+    </filters>
+    <filters>
+        <field>Work_Order_No__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Business_Type__c</field>
+        <operation>equals</operation>
+        <value>DA</value>
+    </filters>
+    <label>DA-All Open Work Order Cases - LATAM</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>DA_Cases_LATAM</group>
+        <role>NCR_Argentina</role>
+        <role>NCR_Argentina_Global</role>
+        <role>Philips_Global</role>
+        <roleAndSubordinates>NCR_Argentina_Manager</roleAndSubordinates>
+    </sharedTo>
+</ListView>

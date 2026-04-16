@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_SonicareClassification__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(  ISPICKVAL( BP_Market__c,&apos;DACH&apos;) &amp;&amp; BP_is_OHC_Account__c , 
+   IF( OR(ISBLANK(BP_Avg_patients_day__c ), ISBLANK(BP_Total_Ops__c),ISBLANK(BP_Total_ProphylaxisRoom__c)),&apos;D&apos;, 
+        IF(BP_Avg_patients_day__c &gt;= 17,&apos;A&apos;, 
+           IF( BP_Avg_patients_day__c &gt;=8 &amp;&amp; BP_Avg_patients_day__c &lt;= 16 ,&apos;B&apos;, 
+                IF(BP_Avg_patients_day__c &gt;=3 &amp;&amp; BP_Avg_patients_day__c  &lt;= 7, &apos;C&apos;, 
+                     IF(BP_Avg_patients_day__c &gt;=0 &amp;&amp; BP_Avg_patients_day__c  &lt;= 2, &apos;N&apos;,&apos;&apos;))))), &apos;&apos; )</formula>
+    <label>PH/Sonicare Classification</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

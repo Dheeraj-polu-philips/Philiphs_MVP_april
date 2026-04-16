@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IsShippingAddressAccount__c</fullName>
+    <description>B2C_R1_S4_US55777: This field will be evaluated based on below mentioned criteria</description>
+    <formula>IF( OR(AND( 
+NOT( ISBLANK( Account.ShippingCountry )), 
+NOT( ISBLANK( Account.ShippingStreet )), 
+NOT( ISBLANK( Account.ShippingPostalCode )) 
+), 
+AND( 
+NOT( ISBLANK( Account.ShippingPostalCode )), 
+NOT( ISBLANK( Account.Shipping_Address_PO_Box__c )) 
+) 
+) , true, false)</formula>
+    <label>IsShippingAddressAccount</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

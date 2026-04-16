@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_LatestCustomer</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>BP_PowerCerv_Account_Id__c</columns>
+    <columns>ACCOUNT.CREATED_DATE</columns>
+    <filterScope>MyTerritory</filterScope>
+    <filters>
+        <field>BP_PowerCerv_Account_Id__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>BP_is_OHC_Account__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Latest Customers</label>
+</ListView>

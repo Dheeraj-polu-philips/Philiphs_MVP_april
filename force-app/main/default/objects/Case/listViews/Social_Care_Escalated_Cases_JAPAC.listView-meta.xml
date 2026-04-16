@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Social_Care_Escalated_Cases_JAPAC</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>Country__c</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>B2C_Sprout_Queue_Name__c</columns>
+    <columns>Escalation_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Escalated</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Consumer_Lifestyle</value>
+    </filters>
+    <filters>
+        <field>B2C_Sprout_Queue_Name__c</field>
+        <operation>equals</operation>
+        <value>Social_Care_JAPAC_Indonesia,Social_Care_JAPAC_Korea,Social_Care_JAPAC_Malaysia,Social_Care_JAPAC_Thailand,Social_Care_JAPAC_Vietnam,Social_Care_JAPAC_Japan,Social_Care_JAPAC_ANZ_Sing_Phil</value>
+    </filters>
+    <filters>
+        <field>Escalation_Type__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Social Care - Escalated Cases JAPAC</label>
+    <sharedTo>
+        <group>Social_Care_Escalated_Cases_JAPAC</group>
+        <group>Social_Care_JAPAC_ANZ_Sing_Phil</group>
+        <group>Social_Care_JAPAC_Indonesia</group>
+        <group>Social_Care_JAPAC_Japan</group>
+        <group>Social_Care_JAPAC_Korea</group>
+        <group>Social_Care_JAPAC_Malaysia</group>
+        <group>Social_Care_JAPAC_Thailand</group>
+        <group>Social_Care_JAPAC_Vietnam</group>
+    </sharedTo>
+</ListView>

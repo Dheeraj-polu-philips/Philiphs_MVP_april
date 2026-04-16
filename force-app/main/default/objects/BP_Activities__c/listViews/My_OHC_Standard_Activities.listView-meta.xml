@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_OHC_Standard_Activities</fullName>
+    <columns>NAME</columns>
+    <columns>BP_Account__c</columns>
+    <columns>BP_Details__c</columns>
+    <columns>BP_Contact__c</columns>
+    <columns>BP_Activity_Date__c</columns>
+    <columns>BP_Activity_Class__c</columns>
+    <columns>BP_OHC_Created_User_Name__c</columns>
+    <columns>BP_Created_By_User_Email__c</columns>
+    <columns>BP_Inbound_Activity__c</columns>
+    <columns>BP_Activity_Type__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>BP_Account__c</field>
+        <operation>contains</operation>
+        <value>sample</value>
+    </filters>
+    <label>My OHC Standard Activities</label>
+    <sharedTo>
+        <group>BP_All_OHC_Users</group>
+    </sharedTo>
+</ListView>

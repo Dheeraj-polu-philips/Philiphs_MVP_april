@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Range_Waiting_Time__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(WaitTime), 0,IF( WaitTime &lt;11, 10, IF(WaitTime &lt;=20 &amp;&amp; WaitTime &gt;10, 20, 
+IF(WaitTime &lt;=30 &amp;&amp; WaitTime &gt;20, 30, 
+IF(WaitTime &lt;=40 &amp;&amp; WaitTime &gt;30 , 40, 
+50 ) ) ) ))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Range Waiting Time</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

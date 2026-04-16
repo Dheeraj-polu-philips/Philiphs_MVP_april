@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value><!-- Quote --></value>
+    </caseValues>
+    <nameFieldLabel><!-- Quote Name --></nameFieldLabel>
+    <recordTypes>
+        <description><!-- Record Type for Amendment Quote, assigned with Amendment Page Layout --></description>
+        <label><!-- Amendment --></label>
+        <name>zqu__Amendment</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Record Type for amend Subscription Quote after sent to Zuora, assigned with Amendment Read Only Page Layout --></description>
+        <label><!-- Amendment ReadOnly --></label>
+        <name>zqu__Amendment_ReadOnly</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Record Type for Cancellation Quote, assigned with Cancellation Page Layout --></description>
+        <label><!-- Cancellation --></label>
+        <name>zqu__Cancellation</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Record Type for Cancellation Quote, assigned with Cancellation Page Layout --></description>
+        <label><!-- Cancellation ReadOnly --></label>
+        <name>zqu__Cancellation_ReadOnly</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Record Type for Quote Default, assigned with Quote Default Page Layout --></description>
+        <label><!-- Default --></label>
+        <name>zqu__Default</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Parent --></label>
+        <name>zqu__Parent</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Parent ReadOnly --></label>
+        <name>zqu__Parent_ReadOnly</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Record Type for New Subscription Quote after sent to Zuora, assigned with Quote Read Only Page Layout --></description>
+        <label><!-- ReadOnly --></label>
+        <name>zqu__ReadOnly</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Record Type for Quote Renewal, assigned with Renewal Page Layout --></description>
+        <label><!-- Renewal --></label>
+        <name>zqu__Renewal</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Record Type for renew subscription Quote after sent to Zuora, assigned with Renewal Read Only Page Layout --></description>
+        <label><!-- Renewal ReadOnly --></label>
+        <name>zqu__Renewal_ReadOnly</name>
+    </recordTypes>
+</CustomObjectTranslation>

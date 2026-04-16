@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Partner_Function__c</fullName>
+    <label>Partner Function</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1A</fullName>
+                <default>false</default>
+                <label>1A - Customer hierarchy 1</label>
+            </value>
+            <value>
+                <fullName>1B</fullName>
+                <default>false</default>
+                <label>1B - Customer hierarchy 2</label>
+            </value>
+            <value>
+                <fullName>1C</fullName>
+                <default>false</default>
+                <label>1C - Customer hierarchy 3</label>
+            </value>
+            <value>
+                <fullName>1D</fullName>
+                <default>false</default>
+                <label>1D - Customer hierarchy 4</label>
+            </value>
+            <value>
+                <fullName>1E</fullName>
+                <default>false</default>
+                <label>1E - Customer hierarchy 5</label>
+            </value>
+            <value>
+                <fullName>1F</fullName>
+                <default>false</default>
+                <label>1F - Customer hierarchy 6</label>
+            </value>
+            <value>
+                <fullName>1G</fullName>
+                <default>false</default>
+                <label>1G - Customer hierarchy 7</label>
+            </value>
+            <value>
+                <fullName>YU</fullName>
+                <default>false</default>
+                <label>YU - Ultimate consignee</label>
+            </value>
+            <value>
+                <fullName>CA</fullName>
+                <default>false</default>
+                <label>CA - Contract address</label>
+            </value>
+            <value>
+                <fullName>CR</fullName>
+                <default>false</default>
+                <label>CR - Forwarding agent</label>
+            </value>
+            <value>
+                <fullName>TU</fullName>
+                <default>false</default>
+                <label>TU - Carrier</label>
+            </value>
+            <value>
+                <fullName>CP</fullName>
+                <default>false</default>
+                <label>CP - Address Contact Person</label>
+            </value>
+            <value>
+                <fullName>PA</fullName>
+                <default>false</default>
+                <label>PA - Contact Address</label>
+            </value>
+            <value>
+                <fullName>AP</fullName>
+                <default>false</default>
+                <label>AP - Contact person</label>
+            </value>
+            <value>
+                <fullName>TF</fullName>
+                <default>false</default>
+                <label>TF - Freight service agt</label>
+            </value>
+            <value>
+                <fullName>VE</fullName>
+                <default>false</default>
+                <label>VE - PE Sales Employee</label>
+            </value>
+            <value>
+                <fullName>AG</fullName>
+                <default>false</default>
+                <label>AG - Sold-to party</label>
+            </value>
+            <value>
+                <fullName>RE</fullName>
+                <default>false</default>
+                <label>RE - Bill-to party</label>
+            </value>
+            <value>
+                <fullName>RG</fullName>
+                <default>false</default>
+                <label>RG - Payer</label>
+            </value>
+            <value>
+                <fullName>WE</fullName>
+                <default>false</default>
+                <label>WE - Ship-to party</label>
+            </value>
+            <value>
+                <fullName>BA</fullName>
+                <default>false</default>
+                <label>BA - Ordering address</label>
+            </value>
+            <value>
+                <fullName>LF</fullName>
+                <default>false</default>
+                <label>LF - Vendor</label>
+            </value>
+            <value>
+                <fullName>RS</fullName>
+                <default>false</default>
+                <label>RS - Invoice presented</label>
+            </value>
+            <value>
+                <fullName>WL</fullName>
+                <default>false</default>
+                <label>WL - Goods supplier</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

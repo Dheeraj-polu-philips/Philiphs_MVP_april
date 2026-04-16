@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Reason__c</fullName>
+    <label>Outcome Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Price Concern</fullName>
+                <default>false</default>
+                <label>Price Concern</label>
+            </value>
+            <value>
+                <fullName>Price - Financing Needed</fullName>
+                <default>false</default>
+                <label>Price - Financing Needed</label>
+            </value>
+            <value>
+                <fullName>Price - Financing Pending</fullName>
+                <default>false</default>
+                <label>Price - Financing Pending</label>
+            </value>
+            <value>
+                <fullName>Dr. Discussion</fullName>
+                <default>false</default>
+                <label>Dr. Discussion</label>
+            </value>
+            <value>
+                <fullName>Family discussion</fullName>
+                <default>false</default>
+                <label>Family discussion</label>
+            </value>
+            <value>
+                <fullName>Waiting on Prescription/Doc Appt</fullName>
+                <default>false</default>
+                <label>Waiting on Prescription/Doc Appt</label>
+            </value>
+            <value>
+                <fullName>Shopping around</fullName>
+                <default>false</default>
+                <label>Shopping around</label>
+            </value>
+            <value>
+                <fullName>Requested Brochure</fullName>
+                <default>false</default>
+                <label>Requested Brochure</label>
+            </value>
+            <value>
+                <fullName>Equipment Cmpatability Unclear</fullName>
+                <default>false</default>
+                <label>Equipment Cmpatability Unclear</label>
+            </value>
+            <value>
+                <fullName>No Contact- Left Voicemail</fullName>
+                <default>false</default>
+                <label>No Contact- Left Voicemail</label>
+            </value>
+            <value>
+                <fullName>Pending Verification</fullName>
+                <default>false</default>
+                <label>Pending Verification</label>
+            </value>
+            <value>
+                <fullName>Equipment Compatibility Issue</fullName>
+                <default>false</default>
+                <label>Equipment Compatibility Issue</label>
+            </value>
+            <value>
+                <fullName>Declined Price - Can&apos;t afford</fullName>
+                <default>false</default>
+                <label>Declined Price - Can&apos;t afford</label>
+            </value>
+            <value>
+                <fullName>Declined Price - Finance declined</fullName>
+                <default>false</default>
+                <label>Declined Price - Finance declined</label>
+            </value>
+            <value>
+                <fullName>Declined Price - Financing not Sufficient</fullName>
+                <default>false</default>
+                <label>Declined Price - Financing not Sufficient</label>
+            </value>
+            <value>
+                <fullName>Declined - No Response</fullName>
+                <default>false</default>
+                <label>Declined - No Response</label>
+            </value>
+            <value>
+                <fullName>Declined No prescription</fullName>
+                <default>false</default>
+                <label>Declined No prescription</label>
+            </value>
+            <value>
+                <fullName>Declined Out of USA</fullName>
+                <default>false</default>
+                <label>Declined Out of USA</label>
+            </value>
+            <value>
+                <fullName>Declined - Customer Opt Out</fullName>
+                <default>false</default>
+                <label>Declined - Customer Opt Out</label>
+            </value>
+            <value>
+                <fullName>Declined- Caregiver No Purchasing Power</fullName>
+                <default>false</default>
+                <label>Declined- Caregiver No Purchasing Power</label>
+            </value>
+            <value>
+                <fullName>Declined Deceased</fullName>
+                <default>false</default>
+                <label>Declined Deceased</label>
+            </value>
+            <value>
+                <fullName>Declined No longer needs portable oxygen</fullName>
+                <default>false</default>
+                <label>Declined No longer needs portable oxygen</label>
+            </value>
+            <value>
+                <fullName>Declined Invalid/ Insufficing Contact Info</fullName>
+                <default>false</default>
+                <label>Declined Invalid/ Insufficing Contact Info</label>
+            </value>
+            <value>
+                <fullName>Not a POC inquiry</fullName>
+                <default>false</default>
+                <label>Not a POC inquiry</label>
+            </value>
+            <value>
+                <fullName>3-way Referral Verified DME Sale</fullName>
+                <default>false</default>
+                <label>3-way Referral Verified DME Sale</label>
+            </value>
+            <value>
+                <fullName>3-way Referral Restricted State</fullName>
+                <default>false</default>
+                <label>3-way Referral Restricted State</label>
+            </value>
+            <value>
+                <fullName>3-2ay Refefrral Lost to competition</fullName>
+                <default>false</default>
+                <label>3-2ay Refefrral Lost to competition</label>
+            </value>
+            <value>
+                <fullName>Vendor Refused Coverage</fullName>
+                <default>false</default>
+                <label>Vendor Refused Coverage</label>
+            </value>
+            <value>
+                <fullName>No Customer Response</fullName>
+                <default>false</default>
+                <label>No Customer Response</label>
+            </value>
+            <value>
+                <fullName>No DME Response</fullName>
+                <default>false</default>
+                <label>No DME Response</label>
+            </value>
+            <value>
+                <fullName>Unable to Fufill Flow Setting</fullName>
+                <default>false</default>
+                <label>Unable to Fufill Flow Setting</label>
+            </value>
+            <value>
+                <fullName>Consumer Preferred to Contact DME Directly</fullName>
+                <default>false</default>
+                <label>Consumer Preferred to Contact DME Directly</label>
+            </value>
+            <value>
+                <fullName>Inogen</fullName>
+                <default>false</default>
+                <label>Inogen</label>
+            </value>
+            <value>
+                <fullName>ResMed</fullName>
+                <default>false</default>
+                <label>ResMed</label>
+            </value>
+            <value>
+                <fullName>Local DME</fullName>
+                <default>false</default>
+                <label>Local DME</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Duplicate Lead</fullName>
+                <default>false</default>
+                <label>Duplicate Lead</label>
+            </value>
+            <value>
+                <fullName>Invalid Contact</fullName>
+                <default>false</default>
+                <label>Invalid Contact</label>
+            </value>
+            <value>
+                <fullName>Sale</fullName>
+                <default>false</default>
+                <label>Sale</label>
+            </value>
+            <value>
+                <fullName>Closed Customer Declined</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed Customer Declined</label>
+            </value>
+            <value>
+                <fullName>Closed Philips Purchase</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed Philips Purchase</label>
+            </value>
+            <value>
+                <fullName>Closed Purchased Competitor</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed Purchased Competitor</label>
+            </value>
+            <value>
+                <fullName>Closed Referral DME</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Closed Referral DME</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

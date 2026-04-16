@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Symptom_Code_Indicator_Report__c</fullName>
+    <description>US256037 :  field created to represent the &quot;Symptom code indicator&quot; image as string for reports</description>
+    <externalId>false</externalId>
+    <formula>IF(Symptom_Code_3__c != &apos;&apos; &amp;&amp; Symptom_code_required__c == True,&apos;Yes&apos;, 
+IF(Symptom_Code_3__c == &apos;&apos; &amp;&amp; Symptom_code_required__c == True,&apos;No&apos;,IF((Symptom_Code_3__c != &apos;&apos; || Symptom_Code_3__c == &apos;&apos; ) &amp;&amp; Symptom_code_required__c == False,&apos;&apos;,&apos;No&apos;)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Symptom Code Indicator Report</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Sections__c</fullName>
+    <label>Sections</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Case_Domain__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Details</fullName>
+                <default>false</default>
+                <label>Details</label>
+            </value>
+            <value>
+                <fullName>Hybris</fullName>
+                <default>false</default>
+                <label>Hybris</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product</label>
+            </value>
+            <value>
+                <fullName>WO</fullName>
+                <default>false</default>
+                <label>WO</label>
+            </value>
+            <value>
+                <fullName>Wrap Up</fullName>
+                <default>false</default>
+                <label>Wrap Up</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <controllingFieldValue>B2B Online Shop</controllingFieldValue>
+            <controllingFieldValue>New installation</controllingFieldValue>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <controllingFieldValue>IFU</controllingFieldValue>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <controllingFieldValue>Abandoned Chat</controllingFieldValue>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>Dealer</controllingFieldValue>
+            <controllingFieldValue>Oxygen</controllingFieldValue>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <controllingFieldValue>Home Monitoring</controllingFieldValue>
+            <controllingFieldValue>Product Inquiry</controllingFieldValue>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <controllingFieldValue>Cancellation</controllingFieldValue>
+            <controllingFieldValue>Account/log-in</controllingFieldValue>
+            <controllingFieldValue>Update Information</controllingFieldValue>
+            <controllingFieldValue>Abandoned Chat - Keyword</controllingFieldValue>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <valueName>Details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <controllingFieldValue>B2B Online Shop</controllingFieldValue>
+            <controllingFieldValue>New installation</controllingFieldValue>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <controllingFieldValue>IFU</controllingFieldValue>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <controllingFieldValue>Abandoned Chat</controllingFieldValue>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>Dealer</controllingFieldValue>
+            <controllingFieldValue>Oxygen</controllingFieldValue>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <controllingFieldValue>Home Monitoring</controllingFieldValue>
+            <controllingFieldValue>Product Inquiry</controllingFieldValue>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <controllingFieldValue>Cancellation</controllingFieldValue>
+            <controllingFieldValue>Account/log-in</controllingFieldValue>
+            <controllingFieldValue>Update Information</controllingFieldValue>
+            <controllingFieldValue>Abandoned Chat - Keyword</controllingFieldValue>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <valueName>Product</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <controllingFieldValue>B2B Online Shop</controllingFieldValue>
+            <controllingFieldValue>New installation</controllingFieldValue>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <controllingFieldValue>IFU</controllingFieldValue>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <controllingFieldValue>Abandoned Chat</controllingFieldValue>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>Dealer</controllingFieldValue>
+            <controllingFieldValue>Oxygen</controllingFieldValue>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <controllingFieldValue>Home Monitoring</controllingFieldValue>
+            <controllingFieldValue>Product Inquiry</controllingFieldValue>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <controllingFieldValue>Cancellation</controllingFieldValue>
+            <controllingFieldValue>Account/log-in</controllingFieldValue>
+            <controllingFieldValue>Update Information</controllingFieldValue>
+            <controllingFieldValue>Abandoned Chat - Keyword</controllingFieldValue>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <valueName>Wrap Up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>B2B Online Shop</controllingFieldValue>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <controllingFieldValue>Dealer</controllingFieldValue>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <valueName>Hybris</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>B2B Online Shop</controllingFieldValue>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <controllingFieldValue>Dealer</controllingFieldValue>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <valueName>WO</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

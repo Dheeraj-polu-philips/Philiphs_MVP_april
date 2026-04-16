@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Activity_Class__c</fullName>
+    <label>Activity Class</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>BP_Market__c</controllingField>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Competitive Info- Opal Go</fullName>
+                <default>false</default>
+                <label>Competitive Info- Opal Go</label>
+            </value>
+            <value>
+                <fullName>Customer Service</fullName>
+                <default>false</default>
+                <label>Customer Service</label>
+            </value>
+            <value>
+                <fullName>Email</fullName>
+                <default>false</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>Events</fullName>
+                <default>false</default>
+                <label>Events</label>
+            </value>
+            <value>
+                <fullName>Finance</fullName>
+                <default>false</default>
+                <label>Finance</label>
+            </value>
+            <value>
+                <fullName>Lunch &amp; Learn</fullName>
+                <default>false</default>
+                <label>Lunch &amp; Learn</label>
+            </value>
+            <value>
+                <fullName>Lunch and Learn (Digital)</fullName>
+                <default>false</default>
+                <label>Lunch and Learn (Digital)</label>
+            </value>
+            <value>
+                <fullName>Lunch and Learn (In Practice)</fullName>
+                <default>false</default>
+                <label>Lunch and Learn (In Practice)</label>
+            </value>
+            <value>
+                <fullName>Lunch and Learn +QP</fullName>
+                <default>false</default>
+                <label>Lunch and Learn +QP</label>
+            </value>
+            <value>
+                <fullName>Marketing</fullName>
+                <default>false</default>
+                <label>Marketing</label>
+            </value>
+            <value>
+                <fullName>Notes</fullName>
+                <default>false</default>
+                <label>Notes</label>
+            </value>
+            <value>
+                <fullName>Office Visit</fullName>
+                <default>false</default>
+                <label>Office Visit</label>
+            </value>
+            <value>
+                <fullName>PE Event (in person)</fullName>
+                <default>false</default>
+                <label>PE Event (in person)</label>
+            </value>
+            <value>
+                <fullName>PE Event (virtual)</fullName>
+                <default>false</default>
+                <label>PE Event (virtual)</label>
+            </value>
+            <value>
+                <fullName>Phone Call</fullName>
+                <default>false</default>
+                <label>Phone Call</label>
+            </value>
+            <value>
+                <fullName>Phone Call IB</fullName>
+                <default>false</default>
+                <label>Phone Call IB</label>
+            </value>
+            <value>
+                <fullName>Phone Call OB</fullName>
+                <default>false</default>
+                <label>Phone Call OB</label>
+            </value>
+            <value>
+                <fullName>Phone Call OB (Dim/Dark)</fullName>
+                <default>false</default>
+                <label>Phone Call OB (Dim/Dark)</label>
+            </value>
+            <value>
+                <fullName>Pre-Scheduled Key Appointment</fullName>
+                <default>false</default>
+                <label>Pre-Scheduled Key Appointment</label>
+            </value>
+            <value>
+                <fullName>Presentation (Face to Face)</fullName>
+                <default>false</default>
+                <label>Presentation (Face to Face)</label>
+            </value>
+            <value>
+                <fullName>Samples</fullName>
+                <default>false</default>
+                <label>Samples</label>
+            </value>
+            <value>
+                <fullName>Sonicare Demo</fullName>
+                <default>false</default>
+                <label>Sonicare Demo</label>
+            </value>
+            <value>
+                <fullName>Study Clubs/Evening Events</fullName>
+                <default>false</default>
+                <label>Study Clubs/Evening Events</label>
+            </value>
+            <value>
+                <fullName>TBM Eval Program</fullName>
+                <default>false</default>
+                <label>TBM Eval Program</label>
+            </value>
+            <value>
+                <fullName>TOT Business</fullName>
+                <default>false</default>
+                <label>TOT Business</label>
+            </value>
+            <value>
+                <fullName>TOT Personal</fullName>
+                <default>false</default>
+                <label>TOT Personal</label>
+            </value>
+            <value>
+                <fullName>TOT Vacation</fullName>
+                <default>false</default>
+                <label>TOT Vacation</label>
+            </value>
+            <value>
+                <fullName>Webinar</fullName>
+                <default>false</default>
+                <label>Webinar</label>
+            </value>
+            <value>
+                <fullName>Webshop</fullName>
+                <default>false</default>
+                <label>Webshop</label>
+            </value>
+            <value>
+                <fullName>Zoom Delivered Training</fullName>
+                <default>false</default>
+                <label>Zoom Delivered Training</label>
+            </value>
+            <value>
+                <fullName>Zoom Demos</fullName>
+                <default>false</default>
+                <label>Zoom Demos</label>
+            </value>
+            <value>
+                <fullName>Zoom Retrains</fullName>
+                <default>false</default>
+                <label>Zoom Retrains</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Competitive Info- Opal Go</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Customer Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Email</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Lunch &amp; Learn</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Notes</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Office Visit</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>PE Event (in person)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>PE Event (virtual)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Phone Call IB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Phone Call OB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Pre-Scheduled Key Appointment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Presentation (Face to Face)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Samples</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Study Clubs/Evening Events</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>TBM Eval Program</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>TOT Business</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>TOT Personal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>TOT Vacation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Webinar</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Zoom Delivered Training</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Zoom Demos</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Zoom Retrains</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Finance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Lunch and Learn (Digital)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Lunch and Learn (In Practice)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Marketing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Phone Call OB (Dim/Dark)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Webshop</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

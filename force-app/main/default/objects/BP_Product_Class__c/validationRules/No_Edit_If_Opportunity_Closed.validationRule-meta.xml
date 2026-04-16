@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Edit_If_Opportunity_Closed</fullName>
+    <active>true</active>
+    <description>User can&apos;t edit product class once opportunity is closed</description>
+    <errorConditionFormula>AND(NOT(ISNEW()), BP_Opportunity__r.IsClosed = True)</errorConditionFormula>
+    <errorMessage>Product Class record can&apos;t be edited on closed opportunities</errorMessage>
+</ValidationRule>

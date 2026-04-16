@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Product_Case_Reason__c</fullName>
+    <label>Product Case Reason</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>B2C_Product_Category__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>App Issues</fullName>
+                <default>false</default>
+                <label>App Issues</label>
+            </value>
+            <value>
+                <fullName>Connectivity Issue</fullName>
+                <default>false</default>
+                <label>Connectivity Issue</label>
+            </value>
+            <value>
+                <fullName>Brush Head Issues</fullName>
+                <default>false</default>
+                <label>Brush Head Issues</label>
+            </value>
+            <value>
+                <fullName>Charging Issues</fullName>
+                <default>false</default>
+                <label>Charging Issues</label>
+            </value>
+            <value>
+                <fullName>Not Working /turning on</fullName>
+                <default>false</default>
+                <label>Not Working /turning on</label>
+            </value>
+            <value>
+                <fullName>Loud noise</fullName>
+                <default>false</default>
+                <label>Loud noise</label>
+            </value>
+            <value>
+                <fullName>Shaft Issues</fullName>
+                <default>false</default>
+                <label>Shaft Issues</label>
+            </value>
+            <value>
+                <fullName>Vibrating less</fullName>
+                <default>false</default>
+                <label>Vibrating less</label>
+            </value>
+            <value>
+                <fullName>Turns off by itself</fullName>
+                <default>false</default>
+                <label>Turns off by itself</label>
+            </value>
+            <value>
+                <fullName>Unmet Expectations</fullName>
+                <default>false</default>
+                <label>Unmet Expectations</label>
+            </value>
+            <value>
+                <fullName>Nozzle Issues</fullName>
+                <default>false</default>
+                <label>Nozzle Issues</label>
+            </value>
+            <value>
+                <fullName>Reservoir Issues</fullName>
+                <default>false</default>
+                <label>Reservoir Issues</label>
+            </value>
+            <value>
+                <fullName>Performance Issues</fullName>
+                <default>false</default>
+                <label>Performance Issues</label>
+            </value>
+            <value>
+                <fullName>Blinking lights</fullName>
+                <default>false</default>
+                <label>Blinking lights</label>
+            </value>
+            <value>
+                <fullName>Not flashing</fullName>
+                <default>false</default>
+                <label>Not flashing</label>
+            </value>
+            <value>
+                <fullName>Cleaning Issue</fullName>
+                <default>false</default>
+                <label>Cleaning Issue</label>
+            </value>
+            <value>
+                <fullName>Broken part</fullName>
+                <default>false</default>
+                <label>Broken part</label>
+            </value>
+            <value>
+                <fullName>Adapter/Power cable issue</fullName>
+                <default>false</default>
+                <label>Adapter/Power cable issue</label>
+            </value>
+            <value>
+                <fullName>Error Messages</fullName>
+                <default>false</default>
+                <label>Error Messages</label>
+            </value>
+            <value>
+                <fullName>Screen/Video issue</fullName>
+                <default>false</default>
+                <label>Screen/Video issue</label>
+            </value>
+            <value>
+                <fullName>Audio issue</fullName>
+                <default>false</default>
+                <label>Audio issue</label>
+            </value>
+            <value>
+                <fullName>Leakage</fullName>
+                <default>false</default>
+                <label>Leakage</label>
+            </value>
+            <value>
+                <fullName>Damaged teat</fullName>
+                <default>false</default>
+                <label>Damaged teat</label>
+            </value>
+            <value>
+                <fullName>Mold or substance</fullName>
+                <default>false</default>
+                <label>Mold or substance</label>
+            </value>
+            <value>
+                <fullName>Flowrate issue</fullName>
+                <default>false</default>
+                <label>Flowrate issue</label>
+            </value>
+            <value>
+                <fullName>Part discoloration</fullName>
+                <default>false</default>
+                <label>Part discoloration</label>
+            </value>
+            <value>
+                <fullName>Marking issues</fullName>
+                <default>false</default>
+                <label>Marking issues</label>
+            </value>
+            <value>
+                <fullName>Water inside product</fullName>
+                <default>false</default>
+                <label>Water inside product</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <valueName>App Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <valueName>Connectivity Issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <valueName>Brush Head Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <controllingFieldValue>Power Flossers</controllingFieldValue>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Other Beauty Products</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <valueName>Charging Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <controllingFieldValue>Power Flossers</controllingFieldValue>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Other Beauty Products</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Not Working /turning on</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <controllingFieldValue>Power Flossers</controllingFieldValue>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Other Beauty Products</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <valueName>Loud noise</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <valueName>Shaft Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <valueName>Vibrating less</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <valueName>Turns off by itself</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Electric toothbrushes</controllingFieldValue>
+            <controllingFieldValue>Power Flossers</controllingFieldValue>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Other Beauty Products</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Unmet Expectations</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Power Flossers</controllingFieldValue>
+            <valueName>Nozzle Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Power Flossers</controllingFieldValue>
+            <valueName>Reservoir Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Other Beauty Products</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Performance Issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <valueName>Blinking lights</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <valueName>Not flashing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Cleaning Issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Lumea</controllingFieldValue>
+            <controllingFieldValue>Other Beauty Products</controllingFieldValue>
+            <controllingFieldValue>Shaving and Grooming</controllingFieldValue>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Broken part</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <valueName>Adapter/Power cable issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <valueName>Error Messages</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <valueName>Screen/Video issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Baby Monitors</controllingFieldValue>
+            <valueName>Audio issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Breastpumps</controllingFieldValue>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Leakage</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Damaged teat</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Mold or substance</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Flowrate issue</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Part discoloration</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Marking issues</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other MCC Products</controllingFieldValue>
+            <valueName>Water inside product</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

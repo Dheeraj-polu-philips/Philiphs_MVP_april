@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_NPS_Case_Type__c</fullName>
+    <label>Case Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Product Information (Pre-purchase)</fullName>
+                <default>false</default>
+                <label>Product Information (Pre-purchase)</label>
+            </value>
+            <value>
+                <fullName>B2B Post-purchase</fullName>
+                <default>false</default>
+                <label>B2B Post-purchase</label>
+            </value>
+            <value>
+                <fullName>B2B Pre-Purchase</fullName>
+                <default>false</default>
+                <label>B2B Pre-Purchase</label>
+            </value>
+            <value>
+                <fullName>Contact for Other Company (incl. BL) - MyShop</fullName>
+                <default>false</default>
+                <label>Contact for Other Company (incl. BL) - MyShop</label>
+            </value>
+            <value>
+                <fullName>Contact for Other Company (incl. BL) - Online Shop</fullName>
+                <default>false</default>
+                <label>Contact for Other Company (incl. BL) - Online Shop</label>
+            </value>
+            <value>
+                <fullName>Contact for Other Company (incl. BL) - Product Support</fullName>
+                <default>false</default>
+                <label>Contact for Other Company (incl. BL) - Product Support</label>
+            </value>
+            <value>
+                <fullName>Existing Case</fullName>
+                <default>false</default>
+                <label>Existing Case</label>
+            </value>
+            <value>
+                <fullName>Existing Subscription</fullName>
+                <default>false</default>
+                <label>Existing Subscription</label>
+            </value>
+            <value>
+                <fullName>No Response from Customer</fullName>
+                <default>false</default>
+                <label>No Response from Customer</label>
+            </value>
+            <value>
+                <fullName>No Response Required</fullName>
+                <default>false</default>
+                <label>No Response Required</label>
+            </value>
+            <value>
+                <fullName>ORDER ISSUES</fullName>
+                <default>false</default>
+                <label>ORDER ISSUES</label>
+            </value>
+            <value>
+                <fullName>Order Placed - MyShop</fullName>
+                <default>false</default>
+                <label>Order Placed - MyShop</label>
+            </value>
+            <value>
+                <fullName>Order Placed - Online Shop</fullName>
+                <default>false</default>
+                <label>Order Placed - Online Shop</label>
+            </value>
+            <value>
+                <fullName>Order Received - MyShop</fullName>
+                <default>false</default>
+                <label>Order Received - MyShop</label>
+            </value>
+            <value>
+                <fullName>Order Received - Online Shop</fullName>
+                <default>false</default>
+                <label>Order Received - Online Shop</label>
+            </value>
+            <value>
+                <fullName>Other service query</fullName>
+                <default>false</default>
+                <label>Other service query</label>
+            </value>
+            <value>
+                <fullName>Philips Brand</fullName>
+                <default>false</default>
+                <label>Philips Brand</label>
+            </value>
+            <value>
+                <fullName>Pre Order - MyShop</fullName>
+                <default>false</default>
+                <label>Pre Order - MyShop</label>
+            </value>
+            <value>
+                <fullName>Pre Order - Online Shop</fullName>
+                <default>false</default>
+                <label>Pre Order - Online Shop</label>
+            </value>
+            <value>
+                <fullName>Product Information</fullName>
+                <default>false</default>
+                <label>Product Information</label>
+            </value>
+            <value>
+                <fullName>Product Information (Post-purchase)</fullName>
+                <default>false</default>
+                <label>Product Information (Post-purchase)</label>
+            </value>
+            <value>
+                <fullName>Product issue/ technical failure</fullName>
+                <default>false</default>
+                <label>Product issue/ technical failure</label>
+            </value>
+            <value>
+                <fullName>Product issue/ technical failure - Dealer</fullName>
+                <default>false</default>
+                <label>Product issue/ technical failure - Dealer</label>
+            </value>
+            <value>
+                <fullName>Product issue/ technical failure - Professionals</fullName>
+                <default>false</default>
+                <label>Product issue/ technical failure - Professionals</label>
+            </value>
+            <value>
+                <fullName>Promotions</fullName>
+                <default>false</default>
+                <label>Promotions</label>
+            </value>
+            <value>
+                <fullName>Report Fraud</fullName>
+                <default>false</default>
+                <label>Report Fraud</label>
+            </value>
+            <value>
+                <fullName>SAFETY ISSUE</fullName>
+                <default>false</default>
+                <label>SAFETY ISSUE</label>
+            </value>
+            <value>
+                <fullName>Sales query</fullName>
+                <default>false</default>
+                <label>Sales query</label>
+            </value>
+            <value>
+                <fullName>Subscribe</fullName>
+                <default>false</default>
+                <label>Subscribe</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subscribers</fullName>
+    <booleanFilter>1 AND 2 AND 3</booleanFilter>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>PC_PHONE4</columns>
+    <columns>PC_ADDRESS1_CITY</columns>
+    <columns>PC_ADDRESS1_STATE_CODE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Number_of_Active_Service_Contract__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>PersonAccount.PersonAccount</value>
+    </filters>
+    <filters>
+        <field>Number_of_Active_Service_Contract__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Subscribers</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>B2B2C_Portal_Users</group>
+        <group>Partner_Portal_Public_Group</group>
+    </sharedTo>
+</ListView>

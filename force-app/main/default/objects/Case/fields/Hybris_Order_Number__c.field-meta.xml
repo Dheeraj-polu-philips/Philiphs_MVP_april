@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hybris_Order_Number__c</fullName>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&quot;/c/B2C_Search_Hybris_App.app?caseId=&quot;+Id+&quot;?orderNumber=&quot;+Order_Number1__c, Order_Number1__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Hybris Order Number</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X11_Product_not_yet_received_at_Servil_IW</fullName>
+    <booleanFilter>(1 OR 4) AND 2 AND 3 AND 5 AND 6 AND 7 AND 8</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>External_Work_Order_Number__c</columns>
+    <columns>Work_Order_Status__c</columns>
+    <columns>Work_Order_Status_Age__c</columns>
+    <columns>NAME</columns>
+    <columns>Product__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Work_Order_Age__c</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Work_Order_Status__c</field>
+        <operation>contains</operation>
+        <value>321</value>
+    </filters>
+    <filters>
+        <field>Workshop__c</field>
+        <operation>equals</operation>
+        <value>Servilux</value>
+    </filters>
+    <filters>
+        <field>Work_Order_Status_Age__c</field>
+        <operation>greaterThan</operation>
+        <value>7</value>
+    </filters>
+    <filters>
+        <field>Work_Order_Status__c</field>
+        <operation>contains</operation>
+        <value>DR9</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Escalated</value>
+    </filters>
+    <filters>
+        <field>Escalation_Type__c</field>
+        <operation>notEqual</operation>
+        <value>Control Tower</value>
+    </filters>
+    <filters>
+        <field>Work_Order_Warranty__c</field>
+        <operation>equals</operation>
+        <value>In Warranty,Leniancy,Extended Warranty</value>
+    </filters>
+    <filters>
+        <field>Work_Order_Creation_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>12/4/2017 12:00 AM</value>
+    </filters>
+    <label>11.Product not yet received at Servil_IW</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BNLX_Control_Tower</group>
+    </sharedTo>
+</ListView>

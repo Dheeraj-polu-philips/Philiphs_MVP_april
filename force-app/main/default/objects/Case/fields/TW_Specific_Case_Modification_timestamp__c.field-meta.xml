@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TW_Specific_Case_Modification_timestamp__c</fullName>
+    <description>Will be updated whenever Case has new comment/Change in Product/Change in selected Symptom code</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>TW Specific Case Modification timestamp</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Reason__c</fullName>
+    <description>This field defines the reason for which the Case is created.</description>
+    <label>Case Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>Adaptive Device</fullName>
+                <default>false</default>
+                <label>Adaptive Device</label>
+            </value>
+            <value>
+                <fullName>Audio or Connectivity Problems</fullName>
+                <default>false</default>
+                <label>Audio or Connectivity Problems</label>
+            </value>
+            <value>
+                <fullName>AutoAlert Help Button</fullName>
+                <default>false</default>
+                <label>AutoAlert Help Button</label>
+            </value>
+            <value>
+                <fullName>Billing Information</fullName>
+                <default>false</default>
+                <label>Billing Information</label>
+            </value>
+            <value>
+                <fullName>Business Account Information Update</fullName>
+                <default>false</default>
+                <label>Business Account Information Update</label>
+            </value>
+            <value>
+                <fullName>Check-In / Reminder</fullName>
+                <default>false</default>
+                <label>Check-In / Reminder</label>
+            </value>
+            <value>
+                <fullName>Communication / Mailing List</fullName>
+                <default>false</default>
+                <label>Communication / Mailing List</label>
+            </value>
+            <value>
+                <fullName>Concerned About Cost of Service</fullName>
+                <default>false</default>
+                <label>Concerned About Cost of Service</label>
+            </value>
+            <value>
+                <fullName>Customer Non-Compliant</fullName>
+                <default>false</default>
+                <label>Customer Non-Compliant</label>
+            </value>
+            <value>
+                <fullName>Customer Portal / Caregiver App</fullName>
+                <default>false</default>
+                <label>Customer Portal / Caregiver App</label>
+            </value>
+            <value>
+                <fullName>Device Activity</fullName>
+                <default>false</default>
+                <label>Device Activity</label>
+            </value>
+            <value>
+                <fullName>End of Service Process Complaint</fullName>
+                <default>false</default>
+                <label>End of Service Process Complaint</label>
+            </value>
+            <value>
+                <fullName>Expectations Not Met</fullName>
+                <default>false</default>
+                <label>Expectations Not Met</label>
+            </value>
+            <value>
+                <fullName>Failed Supervision</fullName>
+                <default>false</default>
+                <label>Failed Supervision</label>
+            </value>
+            <value>
+                <fullName>Fall Not Detected</fullName>
+                <default>false</default>
+                <label>Fall Not Detected</label>
+            </value>
+            <value>
+                <fullName>Field Service Visit</fullName>
+                <default>false</default>
+                <label>Field Service Visit</label>
+            </value>
+            <value>
+                <fullName>Field Technician-Rush</fullName>
+                <default>false</default>
+                <label>Field Technician-Rush</label>
+            </value>
+            <value>
+                <fullName>Field Technician-Standard</fullName>
+                <default>false</default>
+                <label>Field Technician-Standard</label>
+            </value>
+            <value>
+                <fullName>Forced Entry</fullName>
+                <default>false</default>
+                <label>Forced Entry</label>
+            </value>
+            <value>
+                <fullName>Hardware Failure</fullName>
+                <default>false</default>
+                <label>Hardware Failure</label>
+            </value>
+            <value>
+                <fullName>Incorrect Devices Received</fullName>
+                <default>false</default>
+                <label>Incorrect Devices Received</label>
+            </value>
+            <value>
+                <fullName>Incorrectly Billed</fullName>
+                <default>false</default>
+                <label>Incorrectly Billed</label>
+            </value>
+            <value>
+                <fullName>Installation</fullName>
+                <default>false</default>
+                <label>Installation</label>
+            </value>
+            <value>
+                <fullName>Loading Process</fullName>
+                <default>false</default>
+                <label>Loading Process</label>
+            </value>
+            <value>
+                <fullName>Lockbox</fullName>
+                <default>false</default>
+                <label>Lockbox</label>
+            </value>
+            <value>
+                <fullName>Long Wait Time</fullName>
+                <default>false</default>
+                <label>Long Wait Time</label>
+            </value>
+            <value>
+                <fullName>Lost / Missing - HC</fullName>
+                <default>false</default>
+                <label>Lost / Missing - HC</label>
+            </value>
+            <value>
+                <fullName>Lost / Missing - PD</fullName>
+                <default>false</default>
+                <label>Lost / Missing - PD</label>
+            </value>
+            <value>
+                <fullName>Low Battery</fullName>
+                <default>false</default>
+                <label>Low Battery</label>
+            </value>
+            <value>
+                <fullName>Medical Alert Service</fullName>
+                <default>false</default>
+                <label>Medical Alert Service</label>
+            </value>
+            <value>
+                <fullName>Missed ATC</fullName>
+                <default>false</default>
+                <label>Missed ATC</label>
+            </value>
+            <value>
+                <fullName>Mobile App Service</fullName>
+                <default>false</default>
+                <label>Mobile App Service</label>
+            </value>
+            <value>
+                <fullName>Mobile Help Button</fullName>
+                <default>false</default>
+                <label>Mobile Help Button</label>
+            </value>
+            <value>
+                <fullName>Negative Interaction with Agent</fullName>
+                <default>false</default>
+                <label>Negative Interaction with Agent</label>
+            </value>
+            <value>
+                <fullName>No Power</fullName>
+                <default>false</default>
+                <label>No Power</label>
+            </value>
+            <value>
+                <fullName>Not Home Monitoring Related</fullName>
+                <default>false</default>
+                <label>Not Home Monitoring Related</label>
+            </value>
+            <value>
+                <fullName>Person Account Information Update</fullName>
+                <default>false</default>
+                <label>Person Account Information Update</label>
+            </value>
+            <value>
+                <fullName>Personal Help Button</fullName>
+                <default>false</default>
+                <label>Personal Help Button</label>
+            </value>
+            <value>
+                <fullName>Phone Support</fullName>
+                <default>false</default>
+                <label>Phone Support</label>
+            </value>
+            <value>
+                <fullName>Positive Customer Feedback</fullName>
+                <default>false</default>
+                <label>Positive Customer Feedback</label>
+            </value>
+            <value>
+                <fullName>Question/Explaination Needed</fullName>
+                <default>false</default>
+                <label>Question/Explaination Needed</label>
+            </value>
+            <value>
+                <fullName>Service Contract Contacts Update</fullName>
+                <default>false</default>
+                <label>Service Contract Contacts Update</label>
+            </value>
+            <value>
+                <fullName>Service Contract Information Update</fullName>
+                <default>false</default>
+                <label>Service Contract Information Update</label>
+            </value>
+            <value>
+                <fullName>Smoke Detector</fullName>
+                <default>false</default>
+                <label>Smoke Detector</label>
+            </value>
+            <value>
+                <fullName>Software Failure</fullName>
+                <default>false</default>
+                <label>Software Failure</label>
+            </value>
+            <value>
+                <fullName>Soundbite Calls</fullName>
+                <default>false</default>
+                <label>Soundbite Calls</label>
+            </value>
+            <value>
+                <fullName>Suspension Policy</fullName>
+                <default>false</default>
+                <label>Suspension Policy</label>
+            </value>
+            <value>
+                <fullName>Telephone Supported Activation-Rush</fullName>
+                <default>false</default>
+                <label>Telephone Supported Activation-Rush</label>
+            </value>
+            <value>
+                <fullName>Telephone Supported Activation-Standard</fullName>
+                <default>false</default>
+                <label>Telephone Supported Activation-Standard</label>
+            </value>
+            <value>
+                <fullName>Unit - Software Failure</fullName>
+                <default>false</default>
+                <label>Unit - Software Failure</label>
+            </value>
+            <value>
+                <fullName>Updated Payment Information</fullName>
+                <default>false</default>
+                <label>Updated Payment Information</label>
+            </value>
+            <value>
+                <fullName>User Activity</fullName>
+                <default>false</default>
+                <label>User Activity</label>
+            </value>
+            <value>
+                <fullName>Virtual Service</fullName>
+                <default>false</default>
+                <label>Virtual Service</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

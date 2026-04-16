@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_KM_Requestor__c</fullName>
+    <externalId>false</externalId>
+    <formula>CreatedBy.FirstName + &apos; &apos; +  CreatedBy.LastName</formula>
+    <inlineHelpText>The user who submitted the content request.</inlineHelpText>
+    <label>Content Requestor</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

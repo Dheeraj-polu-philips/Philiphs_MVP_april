@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_NPS_Case_Reason__c</fullName>
+    <label>Case Reason</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Availability of product</fullName>
+                <default>false</default>
+                <label>Availability of product</label>
+            </value>
+            <value>
+                <fullName>Difference in models</fullName>
+                <default>false</default>
+                <label>Difference in models</label>
+            </value>
+            <value>
+                <fullName>Product features</fullName>
+                <default>false</default>
+                <label>Product features</label>
+            </value>
+            <value>
+                <fullName>What is included</fullName>
+                <default>false</default>
+                <label>What is included</label>
+            </value>
+            <value>
+                <fullName>Price query</fullName>
+                <default>false</default>
+                <label>Price query</label>
+            </value>
+            <value>
+                <fullName>First time set up</fullName>
+                <default>false</default>
+                <label>First time set up</label>
+            </value>
+            <value>
+                <fullName>Connectivity</fullName>
+                <default>false</default>
+                <label>Connectivity</label>
+            </value>
+            <value>
+                <fullName>Instructions for Use</fullName>
+                <default>false</default>
+                <label>Instructions for Use</label>
+            </value>
+            <value>
+                <fullName>User manual</fullName>
+                <default>false</default>
+                <label>User manual</label>
+            </value>
+            <value>
+                <fullName>Accessories/Parts not received - should be included</fullName>
+                <default>false</default>
+                <label>Accessories/Parts not received - should be included</label>
+            </value>
+            <value>
+                <fullName>Accessories/Parts not received - should not be included</fullName>
+                <default>false</default>
+                <label>Accessories/Parts not received - should not be included</label>
+            </value>
+            <value>
+                <fullName>Accessories/parts replacement needed</fullName>
+                <default>false</default>
+                <label>Accessories/parts replacement needed</label>
+            </value>
+            <value>
+                <fullName>Compatibility</fullName>
+                <default>false</default>
+                <label>Compatibility</label>
+            </value>
+            <value>
+                <fullName>Registration issues</fullName>
+                <default>false</default>
+                <label>Registration issues</label>
+            </value>
+            <value>
+                <fullName>Where to register</fullName>
+                <default>false</default>
+                <label>Where to register</label>
+            </value>
+            <value>
+                <fullName>Extended warranty issues</fullName>
+                <default>false</default>
+                <label>Extended warranty issues</label>
+            </value>
+            <value>
+                <fullName>KB Troubleshooting</fullName>
+                <default>false</default>
+                <label>KB Troubleshooting</label>
+            </value>
+            <value>
+                <fullName>Money Back Guarantee</fullName>
+                <default>false</default>
+                <label>Money Back Guarantee</label>
+            </value>
+            <value>
+                <fullName>Cashback</fullName>
+                <default>false</default>
+                <label>Cashback</label>
+            </value>
+            <value>
+                <fullName>Promotion registration issue</fullName>
+                <default>false</default>
+                <label>Promotion registration issue</label>
+            </value>
+            <value>
+                <fullName>Terms and conditions query</fullName>
+                <default>false</default>
+                <label>Terms and conditions query</label>
+            </value>
+            <value>
+                <fullName>Audio/ Lifestyle Entertainment</fullName>
+                <default>false</default>
+                <label>Audio/ Lifestyle Entertainment</label>
+            </value>
+            <value>
+                <fullName>Domestic appliances</fullName>
+                <default>false</default>
+                <label>Domestic appliances</label>
+            </value>
+            <value>
+                <fullName>Lighting</fullName>
+                <default>false</default>
+                <label>Lighting</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>SRC</fullName>
+                <default>false</default>
+                <label>SRC</label>
+            </value>
+            <value>
+                <fullName>TV</fullName>
+                <default>false</default>
+                <label>TV</label>
+            </value>
+            <value>
+                <fullName>Body harm/injury</fullName>
+                <default>false</default>
+                <label>Body harm/injury</label>
+            </value>
+            <value>
+                <fullName>Damage caused to property</fullName>
+                <default>false</default>
+                <label>Damage caused to property</label>
+            </value>
+            <value>
+                <fullName>Device related</fullName>
+                <default>false</default>
+                <label>Device related</label>
+            </value>
+            <value>
+                <fullName>Recall execution</fullName>
+                <default>false</default>
+                <label>Recall execution</label>
+            </value>
+            <value>
+                <fullName>Product design/ Reparability Inquiry</fullName>
+                <default>false</default>
+                <label>Product design/ Reparability Inquiry</label>
+            </value>
+            <value>
+                <fullName>Recycling queries</fullName>
+                <default>false</default>
+                <label>Recycling queries</label>
+            </value>
+            <value>
+                <fullName>General Sustainability queries</fullName>
+                <default>false</default>
+                <label>General Sustainability queries</label>
+            </value>
+            <value>
+                <fullName>Campaign/PR feedback, query</fullName>
+                <default>false</default>
+                <label>Campaign/PR feedback, query</label>
+            </value>
+            <value>
+                <fullName>Existing Case</fullName>
+                <default>false</default>
+                <label>Existing Case</label>
+            </value>
+            <value>
+                <fullName>No Response from Customer</fullName>
+                <default>false</default>
+                <label>No Response from Customer</label>
+            </value>
+            <value>
+                <fullName>Pricing</fullName>
+                <default>false</default>
+                <label>Pricing</label>
+            </value>
+            <value>
+                <fullName>Promotion/Voucher questions</fullName>
+                <default>false</default>
+                <label>Promotion/Voucher questions</label>
+            </value>
+            <value>
+                <fullName>Partner Promotions L&amp;I</fullName>
+                <default>false</default>
+                <label>Partner Promotions L&amp;I</label>
+            </value>
+            <value>
+                <fullName>Website content</fullName>
+                <default>false</default>
+                <label>Website content</label>
+            </value>
+            <value>
+                <fullName>Seeks help to place an order</fullName>
+                <default>false</default>
+                <label>Seeks help to place an order</label>
+            </value>
+            <value>
+                <fullName>Different Price</fullName>
+                <default>false</default>
+                <label>Different Price</label>
+            </value>
+            <value>
+                <fullName>Voucher not working</fullName>
+                <default>false</default>
+                <label>Voucher not working</label>
+            </value>
+            <value>
+                <fullName>Add to cart error</fullName>
+                <default>false</default>
+                <label>Add to cart error</label>
+            </value>
+            <value>
+                <fullName>Check out error</fullName>
+                <default>false</default>
+                <label>Check out error</label>
+            </value>
+            <value>
+                <fullName>Payment error</fullName>
+                <default>false</default>
+                <label>Payment error</label>
+            </value>
+            <value>
+                <fullName>Address input issue</fullName>
+                <default>false</default>
+                <label>Address input issue</label>
+            </value>
+            <value>
+                <fullName>Missing Payment method</fullName>
+                <default>false</default>
+                <label>Missing Payment method</label>
+            </value>
+            <value>
+                <fullName>Missing delivery method</fullName>
+                <default>false</default>
+                <label>Missing delivery method</label>
+            </value>
+            <value>
+                <fullName>Mistake in the order</fullName>
+                <default>false</default>
+                <label>Mistake in the order</label>
+            </value>
+            <value>
+                <fullName>Mistake in personal details</fullName>
+                <default>false</default>
+                <label>Mistake in personal details</label>
+            </value>
+            <value>
+                <fullName>Cancellation request</fullName>
+                <default>false</default>
+                <label>Cancellation request</label>
+            </value>
+            <value>
+                <fullName>Charged Incorrectly</fullName>
+                <default>false</default>
+                <label>Charged Incorrectly</label>
+            </value>
+            <value>
+                <fullName>Invoice Request</fullName>
+                <default>false</default>
+                <label>Invoice Request</label>
+            </value>
+            <value>
+                <fullName>No order confirmation email</fullName>
+                <default>false</default>
+                <label>No order confirmation email</label>
+            </value>
+            <value>
+                <fullName>Order status</fullName>
+                <default>false</default>
+                <label>Order status</label>
+            </value>
+            <value>
+                <fullName>Order cancelled by Philips</fullName>
+                <default>false</default>
+                <label>Order cancelled by Philips</label>
+            </value>
+            <value>
+                <fullName>No T&amp;T received</fullName>
+                <default>false</default>
+                <label>No T&amp;T received</label>
+            </value>
+            <value>
+                <fullName>T&amp;T not active</fullName>
+                <default>false</default>
+                <label>T&amp;T not active</label>
+            </value>
+            <value>
+                <fullName>Delivery takes long</fullName>
+                <default>false</default>
+                <label>Delivery takes long</label>
+            </value>
+            <value>
+                <fullName>Home delivery failed</fullName>
+                <default>false</default>
+                <label>Home delivery failed</label>
+            </value>
+            <value>
+                <fullName>Collection point delivery failed</fullName>
+                <default>false</default>
+                <label>Collection point delivery failed</label>
+            </value>
+            <value>
+                <fullName>Return to sender</fullName>
+                <default>false</default>
+                <label>Return to sender</label>
+            </value>
+            <value>
+                <fullName>Damaged box</fullName>
+                <default>false</default>
+                <label>Damaged box</label>
+            </value>
+            <value>
+                <fullName>Order shows delivered but not received</fullName>
+                <default>false</default>
+                <label>Order shows delivered but not received</label>
+            </value>
+            <value>
+                <fullName>Delivery address issue</fullName>
+                <default>false</default>
+                <label>Delivery address issue</label>
+            </value>
+            <value>
+                <fullName>DOA</fullName>
+                <default>false</default>
+                <label>DOA</label>
+            </value>
+            <value>
+                <fullName>Missing Item</fullName>
+                <default>false</default>
+                <label>Missing Item</label>
+            </value>
+            <value>
+                <fullName>Wrong product</fullName>
+                <default>false</default>
+                <label>Wrong product</label>
+            </value>
+            <value>
+                <fullName>Someone else&apos;s order</fullName>
+                <default>false</default>
+                <label>Someone else&apos;s order</label>
+            </value>
+            <value>
+                <fullName>How to return</fullName>
+                <default>false</default>
+                <label>How to return</label>
+            </value>
+            <value>
+                <fullName>Label/RMA request</fullName>
+                <default>false</default>
+                <label>Label/RMA request</label>
+            </value>
+            <value>
+                <fullName>DIY Issue</fullName>
+                <default>false</default>
+                <label>DIY Issue</label>
+            </value>
+            <value>
+                <fullName>Price matching Philips OLS</fullName>
+                <default>false</default>
+                <label>Price matching Philips OLS</label>
+            </value>
+            <value>
+                <fullName>Price matching other dealer</fullName>
+                <default>false</default>
+                <label>Price matching other dealer</label>
+            </value>
+            <value>
+                <fullName>Return status</fullName>
+                <default>false</default>
+                <label>Return status</label>
+            </value>
+            <value>
+                <fullName>Refund status</fullName>
+                <default>false</default>
+                <label>Refund status</label>
+            </value>
+            <value>
+                <fullName>Exchange status</fullName>
+                <default>false</default>
+                <label>Exchange status</label>
+            </value>
+            <value>
+                <fullName>Contact for Other Company (incl. BL)</fullName>
+                <default>false</default>
+                <label>Contact for Other Company (incl. BL)</label>
+            </value>
+            <value>
+                <fullName>No Response from Cutomer</fullName>
+                <default>false</default>
+                <label>No Response from Cutomer</label>
+            </value>
+            <value>
+                <fullName>Login Issue</fullName>
+                <default>false</default>
+                <label>Login Issue</label>
+            </value>
+            <value>
+                <fullName>Account question</fullName>
+                <default>false</default>
+                <label>Account question</label>
+            </value>
+            <value>
+                <fullName>Request MyShop card</fullName>
+                <default>false</default>
+                <label>Request MyShop card</label>
+            </value>
+            <value>
+                <fullName>Product support request</fullName>
+                <default>false</default>
+                <label>Product support request</label>
+            </value>
+            <value>
+                <fullName>Info Executive account</fullName>
+                <default>false</default>
+                <label>Info Executive account</label>
+            </value>
+            <value>
+                <fullName>Replenishment</fullName>
+                <default>false</default>
+                <label>Replenishment</label>
+            </value>
+            <value>
+                <fullName>Try &amp; Buy</fullName>
+                <default>false</default>
+                <label>Try &amp; Buy</label>
+            </value>
+            <value>
+                <fullName>Rental</fullName>
+                <default>false</default>
+                <label>Rental</label>
+            </value>
+            <value>
+                <fullName>How to sign up?</fullName>
+                <default>false</default>
+                <label>How to sign up?</label>
+            </value>
+            <value>
+                <fullName>No verification email received</fullName>
+                <default>false</default>
+                <label>No verification email received</label>
+            </value>
+            <value>
+                <fullName>Manage account settings</fullName>
+                <default>false</default>
+                <label>Manage account settings</label>
+            </value>
+            <value>
+                <fullName>Manage/change subscription plan</fullName>
+                <default>false</default>
+                <label>Manage/change subscription plan</label>
+            </value>
+            <value>
+                <fullName>Change frequency replenishment</fullName>
+                <default>false</default>
+                <label>Change frequency replenishment</label>
+            </value>
+            <value>
+                <fullName>Pause a subscription</fullName>
+                <default>false</default>
+                <label>Pause a subscription</label>
+            </value>
+            <value>
+                <fullName>Change payment method</fullName>
+                <default>false</default>
+                <label>Change payment method</label>
+            </value>
+            <value>
+                <fullName>Change address</fullName>
+                <default>false</default>
+                <label>Change address</label>
+            </value>
+            <value>
+                <fullName>Buy product</fullName>
+                <default>false</default>
+                <label>Buy product</label>
+            </value>
+            <value>
+                <fullName>Email communication unclear</fullName>
+                <default>false</default>
+                <label>Email communication unclear</label>
+            </value>
+            <value>
+                <fullName>Question about monthly charges</fullName>
+                <default>false</default>
+                <label>Question about monthly charges</label>
+            </value>
+            <value>
+                <fullName>Payment Failed</fullName>
+                <default>false</default>
+                <label>Payment Failed</label>
+            </value>
+            <value>
+                <fullName>Payment reminders -cancelled subscription</fullName>
+                <default>false</default>
+                <label>Payment reminders -cancelled subscription</label>
+            </value>
+            <value>
+                <fullName>Debt collection</fullName>
+                <default>false</default>
+                <label>Debt collection</label>
+            </value>
+            <value>
+                <fullName>Cannot cancel</fullName>
+                <default>false</default>
+                <label>Cannot cancel</label>
+            </value>
+            <value>
+                <fullName>Cancelled no confirmation</fullName>
+                <default>false</default>
+                <label>Cancelled no confirmation</label>
+            </value>
+            <value>
+                <fullName>Cancelled receiving shipments</fullName>
+                <default>false</default>
+                <label>Cancelled receiving shipments</label>
+            </value>
+            <value>
+                <fullName>Cancelled but still charged</fullName>
+                <default>false</default>
+                <label>Cancelled but still charged</label>
+            </value>
+            <value>
+                <fullName>Return label/DIY</fullName>
+                <default>false</default>
+                <label>Return label/DIY</label>
+            </value>
+            <value>
+                <fullName>Order cancelled</fullName>
+                <default>false</default>
+                <label>Order cancelled</label>
+            </value>
+            <value>
+                <fullName>E-Mail communication</fullName>
+                <default>false</default>
+                <label>E-Mail communication</label>
+            </value>
+            <value>
+                <fullName>Order received, but not ordered</fullName>
+                <default>false</default>
+                <label>Order received, but not ordered</label>
+            </value>
+            <value>
+                <fullName>Add to cart/checkout</fullName>
+                <default>false</default>
+                <label>Add to cart/checkout</label>
+            </value>
+            <value>
+                <fullName>Price</fullName>
+                <default>false</default>
+                <label>Price</label>
+            </value>
+            <value>
+                <fullName>Website features</fullName>
+                <default>false</default>
+                <label>Website features</label>
+            </value>
+            <value>
+                <fullName>Account</fullName>
+                <default>false</default>
+                <label>Account</label>
+            </value>
+            <value>
+                <fullName>Product features/stock/parts</fullName>
+                <default>false</default>
+                <label>Product features/stock/parts</label>
+            </value>
+            <value>
+                <fullName>Product portfolio</fullName>
+                <default>false</default>
+                <label>Product portfolio</label>
+            </value>
+            <value>
+                <fullName>Contract terms</fullName>
+                <default>false</default>
+                <label>Contract terms</label>
+            </value>
+            <value>
+                <fullName>Contract renewal</fullName>
+                <default>false</default>
+                <label>Contract renewal</label>
+            </value>
+            <value>
+                <fullName>Request to join Philips</fullName>
+                <default>false</default>
+                <label>Request to join Philips</label>
+            </value>
+            <value>
+                <fullName>Promotions</fullName>
+                <default>false</default>
+                <label>Promotions</label>
+            </value>
+            <value>
+                <fullName>Request for a quote</fullName>
+                <default>false</default>
+                <label>Request for a quote</label>
+            </value>
+            <value>
+                <fullName>Credit limit</fullName>
+                <default>false</default>
+                <label>Credit limit</label>
+            </value>
+            <value>
+                <fullName>Features</fullName>
+                <default>false</default>
+                <label>Features</label>
+            </value>
+            <value>
+                <fullName>Compability</fullName>
+                <default>false</default>
+                <label>Compability</label>
+            </value>
+            <value>
+                <fullName>Product information/training</fullName>
+                <default>false</default>
+                <label>Product information/training</label>
+            </value>
+            <value>
+                <fullName>Stock Availability</fullName>
+                <default>false</default>
+                <label>Stock Availability</label>
+            </value>
+            <value>
+                <fullName>Out of stock orders</fullName>
+                <default>false</default>
+                <label>Out of stock orders</label>
+            </value>
+            <value>
+                <fullName>Request to cancel/modify order by customer</fullName>
+                <default>false</default>
+                <label>Request to cancel/modify order by customer</label>
+            </value>
+            <value>
+                <fullName>Shipping/delivery</fullName>
+                <default>false</default>
+                <label>Shipping/delivery</label>
+            </value>
+            <value>
+                <fullName>Returns policy</fullName>
+                <default>false</default>
+                <label>Returns policy</label>
+            </value>
+            <value>
+                <fullName>Commercial return</fullName>
+                <default>false</default>
+                <label>Commercial return</label>
+            </value>
+            <value>
+                <fullName>DOA/DEFOA/Damaged</fullName>
+                <default>false</default>
+                <label>DOA/DEFOA/Damaged</label>
+            </value>
+            <value>
+                <fullName>Returns support</fullName>
+                <default>false</default>
+                <label>Returns support</label>
+            </value>
+            <value>
+                <fullName>Service/Warranty</fullName>
+                <default>false</default>
+                <label>Service/Warranty</label>
+            </value>
+            <value>
+                <fullName>Dispute/Claim</fullName>
+                <default>false</default>
+                <label>Dispute/Claim</label>
+            </value>
+            <value>
+                <fullName>Refusal</fullName>
+                <default>false</default>
+                <label>Refusal</label>
+            </value>
+            <value>
+                <fullName>Payment support</fullName>
+                <default>false</default>
+                <label>Payment support</label>
+            </value>
+            <value>
+                <fullName>Invoice</fullName>
+                <default>false</default>
+                <label>Invoice</label>
+            </value>
+            <value>
+                <fullName>Credit notes</fullName>
+                <default>false</default>
+                <label>Credit notes</label>
+            </value>
+            <value>
+                <fullName>Product query</fullName>
+                <default>false</default>
+                <label>Product query</label>
+            </value>
+            <value>
+                <fullName>Warranty claim issue</fullName>
+                <default>false</default>
+                <label>Warranty claim issue</label>
+            </value>
+            <value>
+                <fullName>How to use - Professionals</fullName>
+                <default>false</default>
+                <label>How to use - Professionals</label>
+            </value>
+            <value>
+                <fullName>Sales query</fullName>
+                <default>false</default>
+                <label>Sales query</label>
+            </value>
+            <value>
+                <fullName>Other service query</fullName>
+                <default>false</default>
+                <label>Other service query</label>
+            </value>
+            <value>
+                <fullName>No Response Required</fullName>
+                <default>false</default>
+                <label>No Response Required</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

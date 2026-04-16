@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Leads5</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.STATE_CODE</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.UNREAD</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>SRC_MarkAsHotLead__c</columns>
+    <columns>LEAD.LAST_ACTIVITY</columns>
+    <columns>SRC_Hot_Lead_Flag__c</columns>
+    <columns>SRC_Expected_Lead_Close_Date__c</columns>
+    <filterScope>Mine</filterScope>
+    <label>My Leads</label>
+    <sharedTo>
+        <role>SRC_Agent</role>
+    </sharedTo>
+</ListView>

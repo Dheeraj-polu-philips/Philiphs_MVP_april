@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Shipping_Method_Mandatory</fullName>
+    <active>true</active>
+    <description>B2C_R5_US161769: Shipping Method Field should be mandatory if Auto Replacement is true.</description>
+    <errorConditionFormula>AND(RecordType.DeveloperName = &apos;B2C_Maintenance_Alarm&apos;, Manual_Case__c = FALSE,ISBLANK(TEXT(Shipping_Method__c)))</errorConditionFormula>
+    <errorMessage>Please fill in the Shipping Method.</errorMessage>
+</ValidationRule>

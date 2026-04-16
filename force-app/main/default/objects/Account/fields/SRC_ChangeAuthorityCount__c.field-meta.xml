@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_ChangeAuthorityCount__c</fullName>
+    <description>US 450700 - Captures count of change authority - capped to 3. Decimal value denotes the count of POA enabled for over all change authority for each lead - capped to 1.
+
+Allowable values : 0.1; 1.1; 2.1 ; 3.1 ; 0.0 ; 1.0 ; 2.0 ; 3.0</description>
+    <externalId>false</externalId>
+    <label>Change Authority Count</label>
+    <precision>2</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

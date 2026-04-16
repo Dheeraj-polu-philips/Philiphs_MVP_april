@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_Sales_Outcome__c</fullName>
+    <label>Sales Outcome</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending Customer Decision</fullName>
+                <default>false</default>
+                <label>Pending Customer Decision</label>
+            </value>
+            <value>
+                <fullName>Customer Declined</fullName>
+                <default>false</default>
+                <label>Customer Declined</label>
+            </value>
+            <value>
+                <fullName>Already Purchased Philips</fullName>
+                <default>false</default>
+                <label>Already Purchased Philips</label>
+            </value>
+            <value>
+                <fullName>Duplicate Lead</fullName>
+                <default>false</default>
+                <label>Duplicate Lead</label>
+            </value>
+            <value>
+                <fullName>Literature Only</fullName>
+                <default>false</default>
+                <label>Literature Only</label>
+            </value>
+            <value>
+                <fullName>Invalid Contact</fullName>
+                <default>false</default>
+                <label>Invalid Contact</label>
+            </value>
+            <value>
+                <fullName>DME Referral</fullName>
+                <default>false</default>
+                <label>DME Referral</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

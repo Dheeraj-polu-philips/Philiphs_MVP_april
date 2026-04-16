@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_MandateFieldsForIberiaAcc</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+   ISNEW(),  
+   OR(
+      ISPICKVAL(BP_Market__c, &quot;Iberia&quot;),
+      ISPICKVAL(BP_Market__c, &quot;France&quot;)), NOT($Setup.BP_OHC_ByPassSetting__c.BP_Account_ValidationByPass__c),
+   OR(
+      AND(
+	  ISPICKVAL(BP_Market__c, &quot;France&quot;),
+	OR(
+             ISBLANK(BP_OHC_Email__c),
+             ISBLANK(TEXT(BP_Language__c)),
+             ISBLANK(Phone),
+             ISBLANK(TEXT(BP_Customer_Type__c))
+          )
+        ),
+	AND(
+	   ISPICKVAL(BP_Market__c, &quot;Iberia&quot;),
+	OR(
+               ISBLANK(TEXT(BP_Language__c)),
+               ISBLANK(Phone),
+               ISBLANK(TEXT(BP_Customer_Type__c))
+	)
+)
+)
+)</errorConditionFormula>
+    <errorMessage>Industry code 1, Email, Language and Phone Fields are mandatory.</errorMessage>
+</ValidationRule>

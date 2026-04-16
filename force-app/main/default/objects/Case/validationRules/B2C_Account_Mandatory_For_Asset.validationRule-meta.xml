@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Account_Mandatory_For_Asset</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(
+  ( $RecordType.Name = &quot;Products&quot; &amp;&amp;
+    NOT(ISBLANK(Workshop__c))&amp;&amp;
+    NOT(ISBLANK( Asset.Id )) &amp;&amp;
+    NOT( ISPICKVAL(Work_Order_Type__c,&apos;&apos;))
+  ) &amp;&amp;
+ISBLANK(AccountId),true,False)
+&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorDisplayField>AccountId</errorDisplayField>
+    <errorMessage>Account Name is mandatory when Asset, Workshop and Work Order Type is present</errorMessage>
+</ValidationRule>

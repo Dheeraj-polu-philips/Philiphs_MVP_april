@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_No_Info_Account_On_Case</fullName>
+    <active>true</active>
+    <description>B2C R1: US88028 and US 94434
+This is validation rule to Save the Case without Account Name.</description>
+    <errorConditionFormula>IF(AND(ISPICKVAL(Status ,&apos;Closed&apos; ),Deflected__c = False ),
+ AND(ISBLANK( AccountId ),(No_Info_Account__c == False)) , False)&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorDisplayField>No_Info_Account__c</errorDisplayField>
+    <errorMessage>Please select this checkbox if NO consumer information is available or Status is closed.</errorMessage>
+</ValidationRule>

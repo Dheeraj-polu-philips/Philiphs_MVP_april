@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PHM_WCR_New_TSA_Installs</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Case_Age__c</columns>
+    <columns>Program_Channel__c</columns>
+    <columns>Program_Code__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Telephone supported activation-rush,Telephone supported activation-standard</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Case_Age__c</field>
+        <operation>greaterThan</operation>
+        <value>3</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>notEqual</operation>
+        <value>Retention Queue</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>notEqual</operation>
+        <value>Assigned to Retention Team</value>
+    </filters>
+    <label>HM - WCR - New TSA Installs</label>
+    <language>en_US</language>
+    <queue>SAT_Queue</queue>
+    <sharedTo>
+        <group>HM_SAT</group>
+    </sharedTo>
+</ListView>

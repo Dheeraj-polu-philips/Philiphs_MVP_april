@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DA_All_Open_Cases_CA_Teleperformance</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Inbound_Activity_Indicator__c</columns>
+    <columns>Product__c</columns>
+    <columns>Product_Sub_Category__c</columns>
+    <columns>Ship_To_Country__c</columns>
+    <columns>Language__c</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Bounce_Indicator__c</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>CA</value>
+    </filters>
+    <filters>
+        <field>Case_Owner_Role__c</field>
+        <operation>contains</operation>
+        <value>Teleperformance</value>
+    </filters>
+    <filters>
+        <field>Business_Type__c</field>
+        <operation>equals</operation>
+        <value>DA</value>
+    </filters>
+    <label>DA-All Open Cases-CA Teleperformance</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>DA_Cases_CA</group>
+        <roleAndSubordinates>SITEL_North_America</roleAndSubordinates>
+        <roleAndSubordinates>Teleperformance_North_America</roleAndSubordinates>
+    </sharedTo>
+</ListView>

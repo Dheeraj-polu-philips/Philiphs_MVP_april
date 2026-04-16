@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Total_Chat_Duration__c</fullName>
+    <externalId>false</externalId>
+    <formula>TEXT(FLOOR(B2C_Total_Chat_Duration_in_Seconds__c / 3600)) &amp; &quot;:&quot; &amp;
+RIGHT(&quot;0&quot; &amp; TEXT(FLOOR(MOD(B2C_Total_Chat_Duration_in_Seconds__c, 3600) / 60)), 2) &amp; &quot;:&quot; &amp;
+RIGHT(&quot;0&quot; &amp; TEXT(MOD(B2C_Total_Chat_Duration_in_Seconds__c, 60)), 2)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Total Chat Duration</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

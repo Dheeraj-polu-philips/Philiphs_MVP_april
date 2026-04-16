@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_KM_Request_Intake_Record_Lock</fullName>
+    <active>true</active>
+    <description>Once the Status is Reject/Closed, the user will not able to edit the records.</description>
+    <errorConditionFormula>OR(TEXT(PRIORVALUE( B2C_KM_Status__c )) = &quot;Closed&quot; ,
+TEXT(PRIORVALUE( B2C_KM_Status__c )) = &quot;Rejected&quot;)</errorConditionFormula>
+    <errorMessage>You are not allowed to Edit the Record once the Status is Rejected or Closed</errorMessage>
+</ValidationRule>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Owner__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>B2C R6: US173340</description>
+    <inlineHelpText>User who is the owner of the content in the article.</inlineHelpText>
+    <label>Article Owner</label>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Knowledge_Article</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Lookup</type>
+</CustomField>

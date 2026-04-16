@@ -1,0 +1,1179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Type__c</fullName>
+    <description>B2C R2: US90487 Added picklist values for Home monitoring.
+B2C R1: US51784
+ This field is used to store the Case Types. It is a controlling field for Case Reason.</description>
+    <label>Case Type</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Case_Domain__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Product Information (Pre-purchase)</fullName>
+                <default>false</default>
+                <label>Product Information (Pre-purchase)</label>
+            </value>
+            <value>
+                <fullName>Product Information (Post-purchase)</fullName>
+                <default>false</default>
+                <label>Product Information (Post-purchase)</label>
+            </value>
+            <value>
+                <fullName>Product issue/ technical failure</fullName>
+                <default>false</default>
+                <label>Product issue/ technical failure</label>
+            </value>
+            <value>
+                <fullName>Promotions</fullName>
+                <default>false</default>
+                <label>Promotions</label>
+            </value>
+            <value>
+                <fullName>Contact for Other Company (incl. BL) - Product Support</fullName>
+                <default>false</default>
+                <label>Contact for Other Company (incl. BL) - Product Support</label>
+            </value>
+            <value>
+                <fullName>SAFETY ISSUE</fullName>
+                <default>false</default>
+                <label>SAFETY ISSUE</label>
+            </value>
+            <value>
+                <fullName>Philips Brand</fullName>
+                <default>false</default>
+                <label>Philips Brand</label>
+            </value>
+            <value>
+                <fullName>Pre Order - Online Shop</fullName>
+                <default>false</default>
+                <label>Pre Order - Online Shop</label>
+            </value>
+            <value>
+                <fullName>Order Placed - Online Shop</fullName>
+                <default>false</default>
+                <label>Order Placed - Online Shop</label>
+            </value>
+            <value>
+                <fullName>Order Received - Online Shop</fullName>
+                <default>false</default>
+                <label>Order Received - Online Shop</label>
+            </value>
+            <value>
+                <fullName>Contact for Other Company (incl. BL) - Online Shop</fullName>
+                <default>false</default>
+                <label>Contact for Other Company (incl. BL) - Online Shop</label>
+            </value>
+            <value>
+                <fullName>Pre Order - MyShop</fullName>
+                <default>false</default>
+                <label>Pre Order - MyShop</label>
+            </value>
+            <value>
+                <fullName>Order Placed - MyShop</fullName>
+                <default>false</default>
+                <label>Order Placed - MyShop</label>
+            </value>
+            <value>
+                <fullName>Order Received - MyShop</fullName>
+                <default>false</default>
+                <label>Order Received - MyShop</label>
+            </value>
+            <value>
+                <fullName>Contact for Other Company (incl. BL) - MyShop</fullName>
+                <default>false</default>
+                <label>Contact for Other Company (incl. BL) - MyShop</label>
+            </value>
+            <value>
+                <fullName>Subscribe</fullName>
+                <default>false</default>
+                <label>Subscribe</label>
+            </value>
+            <value>
+                <fullName>Existing Subscription</fullName>
+                <default>false</default>
+                <label>Existing Subscription</label>
+            </value>
+            <value>
+                <fullName>ORDER ISSUES</fullName>
+                <default>false</default>
+                <label>ORDER ISSUES</label>
+            </value>
+            <value>
+                <fullName>Report Fraud</fullName>
+                <default>false</default>
+                <label>Report Fraud</label>
+            </value>
+            <value>
+                <fullName>B2B Pre-Purchase</fullName>
+                <default>false</default>
+                <label>B2B Pre-Purchase</label>
+            </value>
+            <value>
+                <fullName>B2B Post-purchase</fullName>
+                <default>false</default>
+                <label>B2B Post-purchase</label>
+            </value>
+            <value>
+                <fullName>Product Information - Dealer</fullName>
+                <default>false</default>
+                <label>Product Information - Dealer</label>
+            </value>
+            <value>
+                <fullName>Product issue/ technical failure - Dealer</fullName>
+                <default>false</default>
+                <label>Product issue/ technical failure - Dealer</label>
+            </value>
+            <value>
+                <fullName>Product Information</fullName>
+                <default>false</default>
+                <label>Product Information</label>
+            </value>
+            <value>
+                <fullName>Product issue/ technical failure - Professionals</fullName>
+                <default>false</default>
+                <label>Product issue/ technical failure - Professionals</label>
+            </value>
+            <value>
+                <fullName>Sales query</fullName>
+                <default>false</default>
+                <label>Sales query</label>
+            </value>
+            <value>
+                <fullName>Other service query</fullName>
+                <default>false</default>
+                <label>Other service query</label>
+            </value>
+            <value>
+                <fullName>3G/4G Market Withdrawal</fullName>
+                <default>false</default>
+                <label>3G/4G Market Withdrawal</label>
+            </value>
+            <value>
+                <fullName>6200</fullName>
+                <default>false</default>
+                <label>6200</label>
+            </value>
+            <value>
+                <fullName>6500</fullName>
+                <default>false</default>
+                <label>6500</label>
+            </value>
+            <value>
+                <fullName>6600</fullName>
+                <default>false</default>
+                <label>6600</label>
+            </value>
+            <value>
+                <fullName>6700</fullName>
+                <default>false</default>
+                <label>6700</label>
+            </value>
+            <value>
+                <fullName>6800</fullName>
+                <default>false</default>
+                <label>6800</label>
+            </value>
+            <value>
+                <fullName>6800XT</fullName>
+                <default>false</default>
+                <label>6800XT</label>
+            </value>
+            <value>
+                <fullName>6900</fullName>
+                <default>false</default>
+                <label>6900</label>
+            </value>
+            <value>
+                <fullName>7000AHB</fullName>
+                <default>false</default>
+                <label>7000AHB</label>
+            </value>
+            <value>
+                <fullName>7000C</fullName>
+                <default>false</default>
+                <label>7000C</label>
+            </value>
+            <value>
+                <fullName>7000L</fullName>
+                <default>false</default>
+                <label>7000L</label>
+            </value>
+            <value>
+                <fullName>7000MHB</fullName>
+                <default>false</default>
+                <label>7000MHB</label>
+            </value>
+            <value>
+                <fullName>7000PHB</fullName>
+                <default>false</default>
+                <label>7000PHB</label>
+            </value>
+            <value>
+                <fullName>8500</fullName>
+                <default>false</default>
+                <label>8500</label>
+            </value>
+            <value>
+                <fullName>9000</fullName>
+                <default>false</default>
+                <label>9000</label>
+            </value>
+            <value>
+                <fullName>9500</fullName>
+                <default>false</default>
+                <label>9500</label>
+            </value>
+            <value>
+                <fullName>Abandoned Chat</fullName>
+                <default>false</default>
+                <label>Abandoned Chat</label>
+            </value>
+            <value>
+                <fullName>Abandoned Chat - Keyword</fullName>
+                <default>false</default>
+                <label>Abandoned Chat - Keyword</label>
+            </value>
+            <value>
+                <fullName>Accessory</fullName>
+                <default>false</default>
+                <label>Accessory</label>
+            </value>
+            <value>
+                <fullName>Account log-in</fullName>
+                <default>false</default>
+                <label>Account log-in</label>
+            </value>
+            <value>
+                <fullName>All</fullName>
+                <default>false</default>
+                <label>All</label>
+            </value>
+            <value>
+                <fullName>B2B Commercial</fullName>
+                <default>false</default>
+                <label>B2B Commercial</label>
+            </value>
+            <value>
+                <fullName>B2B Order</fullName>
+                <default>false</default>
+                <label>B2B Order</label>
+            </value>
+            <value>
+                <fullName>B2B Payment</fullName>
+                <default>false</default>
+                <label>B2B Payment</label>
+            </value>
+            <value>
+                <fullName>B2B Platform</fullName>
+                <default>false</default>
+                <label>B2B Platform</label>
+            </value>
+            <value>
+                <fullName>B2B Post sales</fullName>
+                <default>false</default>
+                <label>B2B Post sales</label>
+            </value>
+            <value>
+                <fullName>B2B Product</fullName>
+                <default>false</default>
+                <label>B2B Product</label>
+            </value>
+            <value>
+                <fullName>Billing</fullName>
+                <default>false</default>
+                <label>Billing</label>
+            </value>
+            <value>
+                <fullName>Brain Fitness</fullName>
+                <default>false</default>
+                <label>Brain Fitness</label>
+            </value>
+            <value>
+                <fullName>Business Partnership</fullName>
+                <default>false</default>
+                <label>Business Partnership</label>
+            </value>
+            <value>
+                <fullName>Cancel Request</fullName>
+                <default>false</default>
+                <label>Cancel Request</label>
+            </value>
+            <value>
+                <fullName>Cancel subscription</fullName>
+                <default>false</default>
+                <label>Cancel subscription</label>
+            </value>
+            <value>
+                <fullName>Caregiver App</fullName>
+                <default>false</default>
+                <label>Caregiver App</label>
+            </value>
+            <value>
+                <fullName>COMMERCIAL</fullName>
+                <default>false</default>
+                <label>COMMERCIAL</label>
+            </value>
+            <value>
+                <fullName>Communication/mailing list</fullName>
+                <default>false</default>
+                <label>Communication/mailing list</label>
+            </value>
+            <value>
+                <fullName>Complaint</fullName>
+                <default>false</default>
+                <label>Complaint</label>
+            </value>
+            <value>
+                <fullName>Contacts</fullName>
+                <default>false</default>
+                <label>Contacts</label>
+            </value>
+            <value>
+                <fullName>Customer details</fullName>
+                <default>false</default>
+                <label>Customer details</label>
+            </value>
+            <value>
+                <fullName>Customer Experience</fullName>
+                <default>false</default>
+                <label>Customer Experience</label>
+            </value>
+            <value>
+                <fullName>Customer Support</fullName>
+                <default>false</default>
+                <label>Customer Support</label>
+            </value>
+            <value>
+                <fullName>Dealer</fullName>
+                <default>false</default>
+                <label>Dealer</label>
+            </value>
+            <value>
+                <fullName>Declared State Of Emergency</fullName>
+                <default>false</default>
+                <label>Declared State Of Emergency</label>
+            </value>
+            <value>
+                <fullName>Delivered</fullName>
+                <default>false</default>
+                <label>Delivered</label>
+            </value>
+            <value>
+                <fullName>Delivered MyShop</fullName>
+                <default>false</default>
+                <label>Delivered MyShop</label>
+            </value>
+            <value>
+                <fullName>Delivered subs</fullName>
+                <default>false</default>
+                <label>Delivered subs</label>
+            </value>
+            <value>
+                <fullName>DELIVERY (ISSUES)</fullName>
+                <default>false</default>
+                <label>DELIVERY (ISSUES)</label>
+            </value>
+            <value>
+                <fullName>Delivery Issue</fullName>
+                <default>false</default>
+                <label>Delivery Issue</label>
+            </value>
+            <value>
+                <fullName>Delivery issue MyShop</fullName>
+                <default>false</default>
+                <label>Delivery issue MyShop</label>
+            </value>
+            <value>
+                <fullName>Delivery Issue subs</fullName>
+                <default>false</default>
+                <label>Delivery Issue subs</label>
+            </value>
+            <value>
+                <fullName>Device Management</fullName>
+                <default>false</default>
+                <label>Device Management</label>
+            </value>
+            <value>
+                <fullName>DT1000</fullName>
+                <default>false</default>
+                <label>DT1000</label>
+            </value>
+            <value>
+                <fullName>Exchange</fullName>
+                <default>false</default>
+                <label>Exchange</label>
+            </value>
+            <value>
+                <fullName>Exchange MyShop</fullName>
+                <default>false</default>
+                <label>Exchange MyShop</label>
+            </value>
+            <value>
+                <fullName>Existing Case Chat</fullName>
+                <default>false</default>
+                <label>Existing Case Chat</label>
+            </value>
+            <value>
+                <fullName>Feedback</fullName>
+                <default>false</default>
+                <label>Feedback</label>
+            </value>
+            <value>
+                <fullName>Feedback/Complaint</fullName>
+                <default>false</default>
+                <label>Feedback/Complaint</label>
+            </value>
+            <value>
+                <fullName>Field Action</fullName>
+                <default>false</default>
+                <label>Field Action</label>
+            </value>
+            <value>
+                <fullName>Finance and Billing</fullName>
+                <default>false</default>
+                <label>Finance and Billing</label>
+            </value>
+            <value>
+                <fullName>GENERIC INFO</fullName>
+                <default>false</default>
+                <label>GENERIC INFO</label>
+            </value>
+            <value>
+                <fullName>Helped to resolve</fullName>
+                <default>false</default>
+                <label>Helped to resolve</label>
+            </value>
+            <value>
+                <fullName>Home Communicator</fullName>
+                <default>false</default>
+                <label>Home Communicator</label>
+            </value>
+            <value>
+                <fullName>Household details</fullName>
+                <default>false</default>
+                <label>Household details</label>
+            </value>
+            <value>
+                <fullName>How to use question</fullName>
+                <default>false</default>
+                <label>How to use question</label>
+            </value>
+            <value>
+                <fullName>HSR activation-rush</fullName>
+                <default>false</default>
+                <label>HSR activation-rush</label>
+            </value>
+            <value>
+                <fullName>HSR activation-standard</fullName>
+                <default>false</default>
+                <label>HSR activation-standard</label>
+            </value>
+            <value>
+                <fullName>Information Needed</fullName>
+                <default>false</default>
+                <label>Information Needed</label>
+            </value>
+            <value>
+                <fullName>Inquiry</fullName>
+                <default>false</default>
+                <label>Inquiry</label>
+            </value>
+            <value>
+                <fullName>Issues with my account</fullName>
+                <default>false</default>
+                <label>Issues with my account</label>
+            </value>
+            <value>
+                <fullName>Key box</fullName>
+                <default>false</default>
+                <label>Key box</label>
+            </value>
+            <value>
+                <fullName>Manage subscription</fullName>
+                <default>false</default>
+                <label>Manage subscription</label>
+            </value>
+            <value>
+                <fullName>Medical Alert Service</fullName>
+                <default>false</default>
+                <label>Medical Alert Service</label>
+            </value>
+            <value>
+                <fullName>Medication Dispenser Device</fullName>
+                <default>false</default>
+                <label>Medication Dispenser Device</label>
+            </value>
+            <value>
+                <fullName>Medication Dispensing Service</fullName>
+                <default>false</default>
+                <label>Medication Dispensing Service</label>
+            </value>
+            <value>
+                <fullName>Med-Minder</fullName>
+                <default>false</default>
+                <label>Med-Minder</label>
+            </value>
+            <value>
+                <fullName>Membership MyShop</fullName>
+                <default>false</default>
+                <label>Membership MyShop</label>
+            </value>
+            <value>
+                <fullName>mSafe</fullName>
+                <default>false</default>
+                <label>mSafe</label>
+            </value>
+            <value>
+                <fullName>New installation</fullName>
+                <default>false</default>
+                <label>New installation</label>
+            </value>
+            <value>
+                <fullName>New Lead</fullName>
+                <default>false</default>
+                <label>New Lead</label>
+            </value>
+            <value>
+                <fullName>Order Status</fullName>
+                <default>false</default>
+                <label>Order Status</label>
+            </value>
+            <value>
+                <fullName>Order status MyShop</fullName>
+                <default>false</default>
+                <label>Order status MyShop</label>
+            </value>
+            <value>
+                <fullName>Order Status subs</fullName>
+                <default>false</default>
+                <label>Order Status subs</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Other MyShop</fullName>
+                <default>false</default>
+                <label>Other MyShop</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Other subs</fullName>
+                <default>false</default>
+                <label>Other subs</label>
+            </value>
+            <value>
+                <fullName>Payment</fullName>
+                <default>false</default>
+                <label>Payment</label>
+            </value>
+            <value>
+                <fullName>Payment MyShop</fullName>
+                <default>false</default>
+                <label>Payment MyShop</label>
+            </value>
+            <value>
+                <fullName>Payment subs</fullName>
+                <default>false</default>
+                <label>Payment subs</label>
+            </value>
+            <value>
+                <fullName>Personal Device</fullName>
+                <default>false</default>
+                <label>Personal Device</label>
+            </value>
+            <value>
+                <fullName>PMD</fullName>
+                <default>false</default>
+                <label>PMD</label>
+            </value>
+            <value>
+                <fullName>PRESALES</fullName>
+                <default>false</default>
+                <label>PRESALES</label>
+            </value>
+            <value>
+                <fullName>Pre Sales</fullName>
+                <default>false</default>
+                <label>Pre Sales</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product</label>
+            </value>
+            <value>
+                <fullName>PRODUCT ISSUES</fullName>
+                <default>false</default>
+                <label>PRODUCT ISSUES</label>
+            </value>
+            <value>
+                <fullName>Product related</fullName>
+                <default>false</default>
+                <label>Product related</label>
+            </value>
+            <value>
+                <fullName>Promo</fullName>
+                <default>false</default>
+                <label>Promo</label>
+            </value>
+            <value>
+                <fullName>Promo/MyPhilips</fullName>
+                <default>false</default>
+                <label>Promo/MyPhilips</label>
+            </value>
+            <value>
+                <fullName>Quality</fullName>
+                <default>false</default>
+                <label>Quality</label>
+            </value>
+            <value>
+                <fullName>Refer a friend</fullName>
+                <default>false</default>
+                <label>Refer a friend</label>
+            </value>
+            <value>
+                <fullName>REFERAL</fullName>
+                <default>false</default>
+                <label>REFERAL</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Refund MyShop</fullName>
+                <default>false</default>
+                <label>Refund MyShop</label>
+            </value>
+            <value>
+                <fullName>Refund subs</fullName>
+                <default>false</default>
+                <label>Refund subs</label>
+            </value>
+            <value>
+                <fullName>Request Information</fullName>
+                <default>false</default>
+                <label>Request Information</label>
+            </value>
+            <value>
+                <fullName>Request Literature</fullName>
+                <default>false</default>
+                <label>Request Literature</label>
+            </value>
+            <value>
+                <fullName>Request suspension</fullName>
+                <default>false</default>
+                <label>Request suspension</label>
+            </value>
+            <value>
+                <fullName>Reshipped</fullName>
+                <default>false</default>
+                <label>Reshipped</label>
+            </value>
+            <value>
+                <fullName>Return</fullName>
+                <default>false</default>
+                <label>Return</label>
+            </value>
+            <value>
+                <fullName>RETURN/REFUND</fullName>
+                <default>false</default>
+                <label>RETURN/REFUND</label>
+            </value>
+            <value>
+                <fullName>Return MyShop</fullName>
+                <default>false</default>
+                <label>Return MyShop</label>
+            </value>
+            <value>
+                <fullName>Return subs</fullName>
+                <default>false</default>
+                <label>Return subs</label>
+            </value>
+            <value>
+                <fullName>Sales &amp; Marketing</fullName>
+                <default>false</default>
+                <label>Sales &amp; Marketing</label>
+            </value>
+            <value>
+                <fullName>Self-Service Portal</fullName>
+                <default>false</default>
+                <label>Self-Service Portal</label>
+            </value>
+            <value>
+                <fullName>Senior Living</fullName>
+                <default>false</default>
+                <label>Senior Living</label>
+            </value>
+            <value>
+                <fullName>Service details</fullName>
+                <default>false</default>
+                <label>Service details</label>
+            </value>
+            <value>
+                <fullName>Shipped</fullName>
+                <default>false</default>
+                <label>Shipped</label>
+            </value>
+            <value>
+                <fullName>Shipped MyShop</fullName>
+                <default>false</default>
+                <label>Shipped MyShop</label>
+            </value>
+            <value>
+                <fullName>Shipped subs</fullName>
+                <default>false</default>
+                <label>Shipped subs</label>
+            </value>
+            <value>
+                <fullName>Subscription</fullName>
+                <default>false</default>
+                <label>Subscription</label>
+            </value>
+            <value>
+                <fullName>System Driven - Home Communicator</fullName>
+                <default>false</default>
+                <label>System Driven - Home Communicator</label>
+            </value>
+            <value>
+                <fullName>System Driven - Wearable Device</fullName>
+                <default>false</default>
+                <label>System Driven - Wearable Device</label>
+            </value>
+            <value>
+                <fullName>Telephone supported activation mSafe</fullName>
+                <default>false</default>
+                <label>Telephone supported activation mSafe</label>
+            </value>
+            <value>
+                <fullName>Telephone supported activation-rush</fullName>
+                <default>false</default>
+                <label>Telephone supported activation-rush</label>
+            </value>
+            <value>
+                <fullName>Telephone supported activation-standard</fullName>
+                <default>false</default>
+                <label>Telephone supported activation-standard</label>
+            </value>
+            <value>
+                <fullName>Update information</fullName>
+                <default>false</default>
+                <label>Update information</label>
+            </value>
+            <value>
+                <fullName>Updates</fullName>
+                <default>false</default>
+                <label>Updates</label>
+            </value>
+            <value>
+                <fullName>Wearable Device</fullName>
+                <default>false</default>
+                <label>Wearable Device</label>
+            </value>
+            <value>
+                <fullName>Website</fullName>
+                <default>false</default>
+                <label>Website</label>
+            </value>
+            <value>
+                <fullName>Website MyShop</fullName>
+                <default>false</default>
+                <label>Website MyShop</label>
+            </value>
+            <value>
+                <fullName>Zuora Subscription</fullName>
+                <default>false</default>
+                <label>Zuora Subscription</label>
+            </value>
+            <value>
+                <fullName>No Response Required</fullName>
+                <default>false</default>
+                <label>No Response Required</label>
+            </value>
+            <value>
+                <fullName>No Response from Customer</fullName>
+                <default>false</default>
+                <label>No Response from Customer</label>
+            </value>
+            <value>
+                <fullName>Replacement Action</fullName>
+                <default>false</default>
+                <label>Replacement Action</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <valueName>Pre Order - MyShop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <valueName>Order Placed - MyShop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <valueName>Order Received - MyShop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>MyShop</controllingFieldValue>
+            <valueName>Contact for Other Company (incl. BL) - MyShop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <valueName>Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <valueName>Feedback</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Inquiry</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <valueName>Refer a friend</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <valueName>Request Literature</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Customer Support</controllingFieldValue>
+            <valueName>Request suspension</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <valueName>Business Partnership</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Other</controllingFieldValue>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>B2B Online Shop</controllingFieldValue>
+            <valueName>B2B Pre-Purchase</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>B2B Online Shop</controllingFieldValue>
+            <valueName>B2B Post-purchase</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New installation</controllingFieldValue>
+            <valueName>HSR activation-rush</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New installation</controllingFieldValue>
+            <valueName>HSR activation-standard</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New installation</controllingFieldValue>
+            <valueName>Telephone supported activation mSafe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New installation</controllingFieldValue>
+            <valueName>Telephone supported activation-rush</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New installation</controllingFieldValue>
+            <valueName>Telephone supported activation-standard</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <valueName>Subscribe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <valueName>Existing Subscription</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <valueName>ORDER ISSUES</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <valueName>Report Fraud</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Subscription</controllingFieldValue>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <valueName>No Response from Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <valueName>SAFETY ISSUE</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <valueName>Feedback/Complaint</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <valueName>How to use question</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <valueName>Product related</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <valueName>Promo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <valueName>REFERAL</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>AL/DL</controllingFieldValue>
+            <valueName>Subscription</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>3G/4G Market Withdrawal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Accessory</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Billing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Cancel Request</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Customer Experience</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Declared State Of Emergency</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Device Management</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Field Action</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Finance and Billing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Home Communicator</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Medication Dispenser Device</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>New installation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Personal Device</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Sales &amp; Marketing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Senior Living</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>System Driven - Home Communicator</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>System Driven - Wearable Device</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Medical Alert Service</controllingFieldValue>
+            <valueName>Update information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Sales</controllingFieldValue>
+            <controllingFieldValue>Lighting</controllingFieldValue>
+            <valueName>Promo/MyPhilips</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dealer</controllingFieldValue>
+            <valueName>Product Information - Dealer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Dealer</controllingFieldValue>
+            <valueName>Product issue/ technical failure - Dealer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Oxygen</controllingFieldValue>
+            <valueName>New Lead</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <valueName>Product Information (Pre-purchase)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <valueName>Product Information (Post-purchase)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <valueName>Product issue/ technical failure</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <valueName>Promotions</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <valueName>Contact for Other Company (incl. BL) - Product Support</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <valueName>Philips Brand</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>CARE</controllingFieldValue>
+            <valueName>Replacement Action</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <valueName>Pre Order - Online Shop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <valueName>Order Placed - Online Shop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <valueName>Order Received - Online Shop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>ONLINE SHOP</controllingFieldValue>
+            <valueName>Contact for Other Company (incl. BL) - Online Shop</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product Inquiry</controllingFieldValue>
+            <controllingFieldValue>Cancellation</controllingFieldValue>
+            <controllingFieldValue>Account/log-in</controllingFieldValue>
+            <valueName>Brain Fitness</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product Inquiry</controllingFieldValue>
+            <valueName>Key box</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product Inquiry</controllingFieldValue>
+            <controllingFieldValue>Cancellation</controllingFieldValue>
+            <valueName>Medical Alert Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product Inquiry</controllingFieldValue>
+            <controllingFieldValue>Cancellation</controllingFieldValue>
+            <valueName>mSafe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Product Inquiry</controllingFieldValue>
+            <valueName>Quality</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Request Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Billing</controllingFieldValue>
+            <valueName>Updates</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cancellation</controllingFieldValue>
+            <valueName>All</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cancellation</controllingFieldValue>
+            <valueName>Medication Dispensing Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Account/log-in</controllingFieldValue>
+            <valueName>Caregiver App</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Account/log-in</controllingFieldValue>
+            <valueName>Self-Service Portal</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professionals</controllingFieldValue>
+            <valueName>Product Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professionals</controllingFieldValue>
+            <valueName>Product issue/ technical failure - Professionals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professionals</controllingFieldValue>
+            <valueName>Sales query</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Professionals</controllingFieldValue>
+            <valueName>Other service query</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Update Information</controllingFieldValue>
+            <valueName>Communication/mailing list</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Update Information</controllingFieldValue>
+            <valueName>Contacts</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Update Information</controllingFieldValue>
+            <valueName>Customer details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Update Information</controllingFieldValue>
+            <valueName>Household details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Update Information</controllingFieldValue>
+            <valueName>Service details</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>No Response Required</controllingFieldValue>
+            <valueName>No Response Required</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

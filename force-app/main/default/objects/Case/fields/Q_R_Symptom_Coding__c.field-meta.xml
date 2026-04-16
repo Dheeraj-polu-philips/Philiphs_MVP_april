@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Q_R_Symptom_Coding__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>This field is to maintail backend relationship with selected symptom code w.r.t. TW</description>
+    <label>Q&amp;R Symptom Coding</label>
+    <referenceTo>Q_R_Symptom_Coding__c</referenceTo>
+    <relationshipLabel>Cases</relationshipLabel>
+    <relationshipName>Cases</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Due_Social_Cases_CX_Company_Benelux</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Product__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Last_Outbound_Activity_Date__c</columns>
+    <columns>OWNER_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>BE,NL</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Social</value>
+    </filters>
+    <filters>
+        <field>Last_Activity_Type__c</field>
+        <operation>equals</operation>
+        <value>Email Outbound</value>
+    </filters>
+    <filters>
+        <field>Outbound_Activity_Age__c</field>
+        <operation>greaterThan</operation>
+        <value>1</value>
+    </filters>
+    <label>All Due Social Cases-CX Company-Benelux</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Global</role>
+        <roleAndSubordinatesInternal>CX_Company_Amsterdam</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>Teleperformance_Lisbon_Benelux_Manager</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

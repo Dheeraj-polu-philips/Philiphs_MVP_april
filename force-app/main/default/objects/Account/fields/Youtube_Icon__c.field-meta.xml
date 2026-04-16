@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Youtube_Icon__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(PTP_Locale__r.Youtube_Link__c !=Null , 
+&apos;https://philipsb2c--b2csit--c.cs105.content.force.com/servlet/servlet.ImageServer?id=0151w000000BEGb&amp;oid=00D1w0000008aIh&apos;,&apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Youtube Icon</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

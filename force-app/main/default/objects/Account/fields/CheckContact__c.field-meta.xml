@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CheckContact__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This checkbox is created so that the De-Duplication logic for PHM B2B can be bypassed when the partner is on Contact Tab of the B2B Community&apos;s Enrollment process.</description>
+    <label>CheckContact</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

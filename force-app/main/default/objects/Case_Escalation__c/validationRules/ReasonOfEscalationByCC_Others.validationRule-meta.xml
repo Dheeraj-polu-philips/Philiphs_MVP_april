@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ReasonOfEscalationByCC_Others</fullName>
+    <active>true</active>
+    <description>This validation is used to make Reason_of_Escalation_Others__c is mandatory if ReasonOfEscalationByCC selected as &quot;others&quot;</description>
+    <errorConditionFormula>AND(
+ TEXT(Reason_of_Escalation_by_CC__c) = &quot;Others&quot;,
+ ISBLANK(Reason_of_Escalation_Others__c)
+)</errorConditionFormula>
+    <errorDisplayField>Reason_of_Escalation_Others__c</errorDisplayField>
+    <errorMessage>Please fill the Reason of Escalation-Others</errorMessage>
+</ValidationRule>

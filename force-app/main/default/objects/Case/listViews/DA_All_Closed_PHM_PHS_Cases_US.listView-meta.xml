@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DA_All_Closed_PHM_PHS_Cases_US</fullName>
+    <booleanFilter>(1 AND (2 OR 3) AND 4) AND 5</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.REASON</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Consumer_Lifestyle</value>
+    </filters>
+    <filters>
+        <field>Case_Owner_Role__c</field>
+        <operation>equals</operation>
+        <value>Philips Framingham - Agent</value>
+    </filters>
+    <filters>
+        <field>Case_Owner_Role__c</field>
+        <operation>equals</operation>
+        <value>Philips Framingham - Manager</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Business_Type__c</field>
+        <operation>equals</operation>
+        <value>DA</value>
+    </filters>
+    <label>DA-All Closed PHM PHS Cases - US</label>
+    <sharedTo>
+        <group>DA_Cases_US</group>
+        <group>HC_PHS_Framingham_Group</group>
+    </sharedTo>
+</ListView>

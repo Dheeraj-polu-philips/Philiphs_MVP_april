@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Market_Checking</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(OR(Text($User.BP_Market__c)!=&apos;&apos;,Text($User.BP_Market__c)!=NULL ), Text(BP_Market__c)!=&apos;&apos; ,Text($User.BP_Market__c) !=  Text(BP_Market__c) )</errorConditionFormula>
+    <errorMessage>Please select the correct Market</errorMessage>
+</ValidationRule>

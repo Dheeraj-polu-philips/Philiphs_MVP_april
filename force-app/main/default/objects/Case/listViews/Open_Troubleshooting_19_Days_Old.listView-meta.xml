@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Troubleshooting_19_Days_Old</fullName>
+    <booleanFilter>1 AND (2 OR 3 OR 4) AND 5 AND 6 AND 7</booleanFilter>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Case_Age__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Status__c</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Device Initiated</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Button - Failed Supervision AAHB,Button - Failed Supervision AHB</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Button - Failed Supervision MHB,Button - Failed Supervision PHB</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Unit - No Power</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New,In Progress,Escalated</value>
+    </filters>
+    <filters>
+        <field>Transaction_Type__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>Case_Age__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>20</value>
+    </filters>
+    <label>PHM-EAS- No AC &amp; FS &gt; 19 Days Old</label>
+    <language>en_US</language>
+</ListView>

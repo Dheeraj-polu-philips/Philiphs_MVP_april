@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>D2B_Case_Sub_Category__c</fullName>
+    <label>D2B Case Sub Category</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Track my order</fullName>
+                <default>false</default>
+                <label>Track my order</label>
+            </value>
+            <value>
+                <fullName>Modify/cancel an order</fullName>
+                <default>false</default>
+                <label>Modify/cancel an order</label>
+            </value>
+            <value>
+                <fullName>Change delivery details</fullName>
+                <default>false</default>
+                <label>Change delivery details</label>
+            </value>
+            <value>
+                <fullName>I want a copy of an invoice</fullName>
+                <default>false</default>
+                <label>I want a copy of an invoice</label>
+            </value>
+            <value>
+                <fullName>I received a mis-shipment</fullName>
+                <default>false</default>
+                <label>I received a mis-shipment</label>
+            </value>
+            <value>
+                <fullName>I want to get a quote</fullName>
+                <default>false</default>
+                <label>I want to get a quote</label>
+            </value>
+            <value>
+                <fullName>Follow up on a back order</fullName>
+                <default>false</default>
+                <label>Follow up on a back order</label>
+            </value>
+            <value>
+                <fullName>Products compatibility</fullName>
+                <default>false</default>
+                <label>Products compatibility</label>
+            </value>
+            <value>
+                <fullName>I want to change my ship to details</fullName>
+                <default>false</default>
+                <label>I want to change my ship to details</label>
+            </value>
+            <value>
+                <fullName>Where to find my sold to account?</fullName>
+                <default>false</default>
+                <label>Where to find my sold to account?</label>
+            </value>
+            <value>
+                <fullName>I cannot login</fullName>
+                <default>false</default>
+                <label>I cannot login</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

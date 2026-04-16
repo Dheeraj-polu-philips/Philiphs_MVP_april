@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_ZoomRecommendationLadder__c</fullName>
+    <label>Zoom Recommendation ladder</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No interest</fullName>
+                <default>false</default>
+                <label>No interest</label>
+            </value>
+            <value>
+                <fullName>First Contact established</fullName>
+                <default>false</default>
+                <label>First Contact established</label>
+            </value>
+            <value>
+                <fullName>First Contact convinced</fullName>
+                <default>false</default>
+                <label>First Contact convinced</label>
+            </value>
+            <value>
+                <fullName>Entire Practice Team Convinced</fullName>
+                <default>false</default>
+                <label>Entire Practice Team Convinced</label>
+            </value>
+            <value>
+                <fullName>Active Recommendation</fullName>
+                <default>false</default>
+                <label>Active Recommendation</label>
+            </value>
+            <value>
+                <fullName>Ambassador</fullName>
+                <default>false</default>
+                <label>Ambassador</label>
+            </value>
+            <value>
+                <fullName>Entire Customer convinced</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Entire Customer convinced</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

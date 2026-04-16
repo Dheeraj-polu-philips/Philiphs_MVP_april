@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subject_Warehouse__c</fullName>
+    <description>Field to store Subject related to FSS</description>
+    <label>Subject</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Wrong Purchase</fullName>
+                <default>false</default>
+                <label>Wrong Purchase</label>
+            </value>
+            <value>
+                <fullName>Order Not Shipped</fullName>
+                <default>false</default>
+                <label>Order Not Shipped</label>
+            </value>
+            <value>
+                <fullName>Wrong Consumer Delivery</fullName>
+                <default>false</default>
+                <label>Wrong Consumer Delivery</label>
+            </value>
+            <value>
+                <fullName>Under Shipment</fullName>
+                <default>false</default>
+                <label>Under Shipment</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

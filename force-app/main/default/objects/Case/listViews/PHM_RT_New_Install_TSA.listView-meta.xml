@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PHM_RT_New_Install_TSA</fullName>
+    <booleanFilter>(1 OR 4) AND 2 AND 3</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Case_Age__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Program_Code__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Telephone supported activation-rush,Telephone supported activation-standard</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New,In Progress,Escalated,No Consumer Contact,Recall,On Hold</value>
+    </filters>
+    <filters>
+        <field>Case_Age__c</field>
+        <operation>greaterThan</operation>
+        <value>3</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Field technician-rush,Field technician-standard</value>
+    </filters>
+    <label>PHM-RT-New Install TSA</label>
+    <language>en_US</language>
+    <queue>Retention_Queue</queue>
+    <sharedTo>
+        <group>EAS</group>
+        <group>HM_Finance</group>
+        <group>HM_QnR_Team</group>
+        <group>HM_Retention</group>
+        <group>HM_SAT</group>
+        <group>HM_Tech_Support</group>
+        <group>PHM_U_S_Central_Field_Service_Region</group>
+        <group>PHM_U_S_Eastern_Field_Service_Region</group>
+        <group>PHM_U_S_Western_Field_Service_Region</group>
+    </sharedTo>
+</ListView>

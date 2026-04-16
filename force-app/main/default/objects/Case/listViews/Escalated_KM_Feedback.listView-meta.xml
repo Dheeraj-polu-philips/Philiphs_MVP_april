@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalated_KM_Feedback</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Article_Group__c</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.KM_Feedback</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Escalated</value>
+    </filters>
+    <label>Escalated KM Feedback</label>
+    <sharedTo>
+        <group>B2C_ACG_Content_Approver_Group</group>
+        <group>B2C_ACG_Content_Creator_Group</group>
+        <role>KM_Global</role>
+        <role>Philips_Global</role>
+    </sharedTo>
+</ListView>

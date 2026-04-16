@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Resolution_Provided__c</fullName>
+    <label>Resolution Provided</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Product Replaced</fullName>
+                <default>false</default>
+                <label>Product Replaced</label>
+            </value>
+            <value>
+                <fullName>Product Repaired</fullName>
+                <default>false</default>
+                <label>Product Repaired</label>
+            </value>
+            <value>
+                <fullName>Product adjusted</fullName>
+                <default>false</default>
+                <label>Product adjusted</label>
+            </value>
+            <value>
+                <fullName>Spare part changed</fullName>
+                <default>false</default>
+                <label>Spare part changed</label>
+            </value>
+            <value>
+                <fullName>Spare part/ accessory provided</fullName>
+                <default>false</default>
+                <label>Spare part/ accessory provided</label>
+            </value>
+            <value>
+                <fullName>FOC service</fullName>
+                <default>false</default>
+                <label>FOC service</label>
+            </value>
+            <value>
+                <fullName>PG matrix solution given</fullName>
+                <default>false</default>
+                <label>PG matrix solution given</label>
+            </value>
+            <value>
+                <fullName>Case cancelled</fullName>
+                <default>false</default>
+                <label>Case cancelled</label>
+            </value>
+            <value>
+                <fullName>Refund given</fullName>
+                <default>false</default>
+                <label>Refund given</label>
+            </value>
+            <value>
+                <fullName>Promo code/coupon provided</fullName>
+                <default>false</default>
+                <label>Promo code/coupon provided</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

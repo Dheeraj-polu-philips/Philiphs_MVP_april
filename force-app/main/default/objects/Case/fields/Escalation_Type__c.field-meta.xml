@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Escalation_Type__c</fullName>
+    <description>B2C R1: US51784
+ This field is used to store the Escalation Types of the Cases.</description>
+    <label>Escalation Type</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>&gt;24 Hours</fullName>
+                <default>false</default>
+                <label>&gt;24 Hours</label>
+            </value>
+            <value>
+                <fullName>B2B Backliner</fullName>
+                <default>false</default>
+                <label>B2B Backliner</label>
+            </value>
+            <value>
+                <fullName>B2B GSB/Masterdata</fullName>
+                <default>false</default>
+                <label>B2B GSB/Masterdata</label>
+            </value>
+            <value>
+                <fullName>B2B IT Support</fullName>
+                <default>false</default>
+                <label>B2B IT Support</label>
+            </value>
+            <value>
+                <fullName>B2B Order Desk</fullName>
+                <default>false</default>
+                <label>B2B Order Desk</label>
+            </value>
+            <value>
+                <fullName>B2B Store/Key Account Manager</fullName>
+                <default>false</default>
+                <label>B2B Store/Key Account Manager</label>
+            </value>
+            <value>
+                <fullName>Call Center</fullName>
+                <default>false</default>
+                <label>Call Center</label>
+            </value>
+            <value>
+                <fullName>Commercial</fullName>
+                <default>false</default>
+                <label>Commercial</label>
+            </value>
+            <value>
+                <fullName>Control Tower</fullName>
+                <default>false</default>
+                <label>Control Tower</label>
+            </value>
+            <value>
+                <fullName>Escalated to Philips</fullName>
+                <default>false</default>
+                <label>Escalated to Philips</label>
+            </value>
+            <value>
+                <fullName>Escalated to Service Center</fullName>
+                <default>false</default>
+                <label>Escalated to Service Center</label>
+            </value>
+            <value>
+                <fullName>Escalated to Supervisor</fullName>
+                <default>false</default>
+                <label>Escalated to Supervisor</label>
+            </value>
+            <value>
+                <fullName>Executive</fullName>
+                <default>false</default>
+                <label>Executive</label>
+            </value>
+            <value>
+                <fullName>Fraud Consumer</fullName>
+                <default>false</default>
+                <label>Fraud Consumer</label>
+            </value>
+            <value>
+                <fullName>Incident</fullName>
+                <default>false</default>
+                <label>Incident</label>
+            </value>
+            <value>
+                <fullName>Late Work Order</fullName>
+                <default>false</default>
+                <label>Late Work Order</label>
+            </value>
+            <value>
+                <fullName>Legal</fullName>
+                <default>false</default>
+                <label>Legal</label>
+            </value>
+            <value>
+                <fullName>Logistical</fullName>
+                <default>false</default>
+                <label>Logistical</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Quality Escalation</fullName>
+                <default>false</default>
+                <label>Quality Escalation</label>
+            </value>
+            <value>
+                <fullName>Recall</fullName>
+                <default>false</default>
+                <label>Recall</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Safety Escalation</fullName>
+                <default>false</default>
+                <label>Safety Escalation</label>
+            </value>
+            <value>
+                <fullName>Supervisor</fullName>
+                <default>false</default>
+                <label>Supervisor</label>
+            </value>
+            <value>
+                <fullName>Technical</fullName>
+                <default>false</default>
+                <label>Technical</label>
+            </value>
+            <value>
+                <fullName>Work Order &gt; 24 Hours</fullName>
+                <default>false</default>
+                <label>Work Order &gt; 24 Hours</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

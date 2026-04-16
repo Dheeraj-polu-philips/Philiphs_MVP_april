@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Article_Category_Mandatory_For_KM</fullName>
+    <active>true</active>
+    <description>B2C_R6_US175272: The Article Category is mandatory for all KM Articles.</description>
+    <errorConditionFormula>AND( 
+OR(RecordTypeId == &apos;&apos; ,$RecordType.DeveloperName == &apos;B2C_KM_Old&apos;,$RecordType.DeveloperName == &apos;B2C_KM_Q_A&apos;,$RecordType.DeveloperName == &apos;B2C_KM_Troubleshoot_Tree&apos;), 
+ISPICKVAL(Article_category__c,&apos;&apos;), 
+NOT( 
+AND(OR(ISPICKVAL(SDL_Status__c , &apos;SDL In Translation&apos;),ISPICKVAL(SDL_Status__c , &apos;SDL Translation Rejected&apos;)), 
+OR(ISCHANGED(SDL_Status__c), ISNEW() ) 
+)))</errorConditionFormula>
+    <errorMessage>Article category cannot be blank for Knowledge Articles.</errorMessage>
+</ValidationRule>

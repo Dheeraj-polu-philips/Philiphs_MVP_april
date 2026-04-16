@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Type_of_practice__c</fullName>
+    <label>Type of practice</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Independant</fullName>
+                <default>false</default>
+                <label>Independant</label>
+            </value>
+            <value>
+                <fullName>DSO</fullName>
+                <default>false</default>
+                <label>DSO</label>
+            </value>
+            <value>
+                <fullName>Public Health</fullName>
+                <default>false</default>
+                <label>Public Health</label>
+            </value>
+            <value>
+                <fullName>Independent</fullName>
+                <default>false</default>
+                <label>Independent</label>
+            </value>
+            <value>
+                <fullName>University</fullName>
+                <default>false</default>
+                <label>University</label>
+            </value>
+            <value>
+                <fullName>Large practice</fullName>
+                <default>false</default>
+                <label>Large practice</label>
+            </value>
+            <value>
+                <fullName>Group practice (2 or 3 practices)</fullName>
+                <default>false</default>
+                <label>Group practice (2 or 3 practices)</label>
+            </value>
+            <value>
+                <fullName>Group practice (4 or 6 practices)</fullName>
+                <default>false</default>
+                <label>Group practice (4 or 6 practices)</label>
+            </value>
+            <value>
+                <fullName>Group practice (7 or more practices)</fullName>
+                <default>false</default>
+                <label>Group practice (7 or more practices)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

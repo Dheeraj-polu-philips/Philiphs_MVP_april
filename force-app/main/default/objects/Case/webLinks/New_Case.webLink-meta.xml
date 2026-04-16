@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Case</fullName>
+    <availability>online</availability>
+    <description>B2C R2 :US97549
+Button for New Case creation.</description>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Case</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>/500/e?CF00Nw0000008973V={!ServiceContract.Name}&amp;CF00Nw0000008973V_lkid={!ServiceContract.Id}&amp;retURL=%2F{!ServiceContract.Id}&amp;RecordType=012w0000000Ur5t&amp;ent=Case&amp;cas4_lkid={!ServiceContract.AccountId}</url>
+</WebLink>

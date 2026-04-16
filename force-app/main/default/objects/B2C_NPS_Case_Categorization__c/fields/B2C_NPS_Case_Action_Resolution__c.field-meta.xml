@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_NPS_Case_Action_Resolution__c</fullName>
+    <label>Case Action/Resolution</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>B2C_Send_NPS_Survey__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Info Provided</fullName>
+                <default>false</default>
+                <label>Info Provided</label>
+            </value>
+            <value>
+                <fullName>LINK2PAY offered</fullName>
+                <default>false</default>
+                <label>LINK2PAY offered</label>
+            </value>
+            <value>
+                <fullName>Referred to Dealer</fullName>
+                <default>false</default>
+                <label>Referred to Dealer</label>
+            </value>
+            <value>
+                <fullName>Discount Code offered</fullName>
+                <default>false</default>
+                <label>Discount Code offered</label>
+            </value>
+            <value>
+                <fullName>Ordered FOC</fullName>
+                <default>false</default>
+                <label>Ordered FOC</label>
+            </value>
+            <value>
+                <fullName>No solution possible</fullName>
+                <default>false</default>
+                <label>No solution possible</label>
+            </value>
+            <value>
+                <fullName>Product Exchange</fullName>
+                <default>false</default>
+                <label>Product Exchange</label>
+            </value>
+            <value>
+                <fullName>Referred to Service</fullName>
+                <default>false</default>
+                <label>Referred to Service</label>
+            </value>
+            <value>
+                <fullName>Home Repair</fullName>
+                <default>false</default>
+                <label>Home Repair</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+            <value>
+                <fullName>Helped to resolve</fullName>
+                <default>false</default>
+                <label>Helped to resolve</label>
+            </value>
+            <value>
+                <fullName>Suspected Fraud</fullName>
+                <default>false</default>
+                <label>Suspected Fraud</label>
+            </value>
+            <value>
+                <fullName>Referral</fullName>
+                <default>false</default>
+                <label>Referral</label>
+            </value>
+            <value>
+                <fullName>Existing Case</fullName>
+                <default>false</default>
+                <label>Existing Case</label>
+            </value>
+            <value>
+                <fullName>No Response from Customer</fullName>
+                <default>false</default>
+                <label>No Response from Customer</label>
+            </value>
+            <value>
+                <fullName>Link2Pay order</fullName>
+                <default>false</default>
+                <label>Link2Pay order</label>
+            </value>
+            <value>
+                <fullName>Satisfaction refund/voucher</fullName>
+                <default>false</default>
+                <label>Satisfaction refund/voucher</label>
+            </value>
+            <value>
+                <fullName>Return/RMA</fullName>
+                <default>false</default>
+                <label>Return/RMA</label>
+            </value>
+            <value>
+                <fullName>Product re-shipped</fullName>
+                <default>false</default>
+                <label>Product re-shipped</label>
+            </value>
+            <value>
+                <fullName>No Response from Cutomer</fullName>
+                <default>false</default>
+                <label>No Response from Cutomer</label>
+            </value>
+            <value>
+                <fullName>Discount provided</fullName>
+                <default>false</default>
+                <label>Discount provided</label>
+            </value>
+            <value>
+                <fullName>Consumer white listed</fullName>
+                <default>false</default>
+                <label>Consumer white listed</label>
+            </value>
+            <value>
+                <fullName>Subscription cancelled</fullName>
+                <default>false</default>
+                <label>Subscription cancelled</label>
+            </value>
+            <value>
+                <fullName>Handed over to Philips</fullName>
+                <default>false</default>
+                <label>Handed over to Philips</label>
+            </value>
+            <value>
+                <fullName>Product repair</fullName>
+                <default>false</default>
+                <label>Product repair</label>
+            </value>
+            <value>
+                <fullName>Referral/Info Provided</fullName>
+                <default>false</default>
+                <label>Referral/Info Provided</label>
+            </value>
+            <value>
+                <fullName>No Response Required</fullName>
+                <default>false</default>
+                <label>No Response Required</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>unchecked</controllingFieldValue>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Info Provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>unchecked</controllingFieldValue>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>LINK2PAY offered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Referred to Dealer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Discount Code offered</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Ordered FOC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>No solution possible</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Product Exchange</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Referred to Service</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Home Repair</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Refund</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Helped to resolve</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Suspected Fraud</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Referral</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Existing Case</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>No Response from Customer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Link2Pay order</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Satisfaction refund/voucher</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Return/RMA</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Product re-shipped</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>No Response from Cutomer</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Discount provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Consumer white listed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Subscription cancelled</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Handed over to Philips</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Product repair</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>Referral/Info Provided</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>checked</controllingFieldValue>
+            <valueName>No Response Required</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

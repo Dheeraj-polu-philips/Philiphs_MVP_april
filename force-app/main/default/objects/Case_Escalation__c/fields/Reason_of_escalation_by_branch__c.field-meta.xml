@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_of_escalation_by_branch__c</fullName>
+    <label>Reason of Escalation by Branch</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Delay by ASC</fullName>
+                <default>false</default>
+                <label>Delay by ASC</label>
+            </value>
+            <value>
+                <fullName>Commitment failure by ASC</fullName>
+                <default>false</default>
+                <label>Commitment failure by ASC</label>
+            </value>
+            <value>
+                <fullName>Non informed consumer</fullName>
+                <default>false</default>
+                <label>Non informed consumer</label>
+            </value>
+            <value>
+                <fullName>Fresh complaint email</fullName>
+                <default>false</default>
+                <label>Fresh complaint email</label>
+            </value>
+            <value>
+                <fullName>Fresh complaint social media</fullName>
+                <default>false</default>
+                <label>Fresh complaint social media</label>
+            </value>
+            <value>
+                <fullName>Fresh Safety complaint</fullName>
+                <default>false</default>
+                <label>Fresh Safety complaint</label>
+            </value>
+            <value>
+                <fullName>Behavior of technician</fullName>
+                <default>false</default>
+                <label>Behavior of technician</label>
+            </value>
+            <value>
+                <fullName>Product quality</fullName>
+                <default>false</default>
+                <label>Product quality</label>
+            </value>
+            <value>
+                <fullName>Spare Unavailability in ASC</fullName>
+                <default>false</default>
+                <label>Spare Unavailability in ASC</label>
+            </value>
+            <value>
+                <fullName>Repeat repair</fullName>
+                <default>false</default>
+                <label>Repeat repair</label>
+            </value>
+            <value>
+                <fullName>Case closed without resolution</fullName>
+                <default>false</default>
+                <label>Case closed without resolution</label>
+            </value>
+            <value>
+                <fullName>Replacement delay</fullName>
+                <default>false</default>
+                <label>Replacement delay</label>
+            </value>
+            <value>
+                <fullName>Ungenuine service charge demand</fullName>
+                <default>false</default>
+                <label>Ungenuine service charge demand</label>
+            </value>
+            <value>
+                <fullName>Upcountry</fullName>
+                <default>false</default>
+                <label>Upcountry</label>
+            </value>
+            <value>
+                <fullName>Legal</fullName>
+                <default>false</default>
+                <label>Legal</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

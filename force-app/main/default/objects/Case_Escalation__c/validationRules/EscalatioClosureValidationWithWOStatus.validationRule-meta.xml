@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EscalatioClosureValidationWithWOStatus</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(AND(
+NOT(ISPICKVAL(Service_Request_Number__r.Work_Order_Status__c,&quot;161 - Order closed&quot;)),
+NOT(ISPICKVAL(Service_Request_Number__r.Work_Order_Status__c,&quot;141 - Order closed&quot;)),
+NOT(ISPICKVAL(Service_Request_Number__r.Work_Order_Status__c,&quot;171 - Order cancelled&quot;)),
+NOT(ISPICKVAL(Service_Request_Number__r.Work_Order_Status__c,&quot;172 - Order Cancelled&quot;))
+),NOT(ISBlank(Service_Request_Number__r.Workshop__c)),
+OR(
+ISPICKVAL(Status__c, &quot;Cancel&quot;),
+ISPICKVAL(Status__c, &quot;Closed&quot;)
+)
+)</errorConditionFormula>
+    <errorMessage>You cannot close the escalation case since Work order is not in closed or cancelled status.</errorMessage>
+</ValidationRule>

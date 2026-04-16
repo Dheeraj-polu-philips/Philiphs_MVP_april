@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_One_Active_Address_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>( Is_Active_Home_Address__c = True &amp;&amp; Is_Active_Shipping_Address__c = True ) || ( Is_Active_Home_Address__c = True &amp;&amp; Is_Active_Alternate_Address__c = True ) || ( Is_Active_Shipping_Address__c = True &amp;&amp; Is_Active_Alternate_Address__c = True ) || ( Is_Active_Home_Address__c = True &amp;&amp; Is_Active_Shipping_Address__c = True &amp;&amp; Is_Active_Alternate_Address__c = True )</errorConditionFormula>
+    <errorMessage>Only one address can be marked as &apos;Active Service Address&apos;.</errorMessage>
+</ValidationRule>

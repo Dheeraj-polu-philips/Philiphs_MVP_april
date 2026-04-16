@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Resolution__c</fullName>
+    <description>This field is used to capture the Case Reason for the cases created during Maintenance Alarm on Assets.</description>
+    <label>Case Resolution</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Assigned to Field Technician</fullName>
+                <default>false</default>
+                <label>Assigned to Field Technician</label>
+            </value>
+            <value>
+                <fullName>Assigned to Service Activation Team</fullName>
+                <default>false</default>
+                <label>Assigned to Service Activation Team</label>
+            </value>
+            <value>
+                <fullName>Equipment Shipped</fullName>
+                <default>false</default>
+                <label>Equipment Shipped</label>
+            </value>
+            <value>
+                <fullName>Equipment Assigned</fullName>
+                <default>false</default>
+                <label>Equipment Assigned</label>
+            </value>
+            <value>
+                <fullName>Unable to Contact</fullName>
+                <default>false</default>
+                <label>Unable to Contact</label>
+            </value>
+            <value>
+                <fullName>Assigned to Government Services</fullName>
+                <default>false</default>
+                <label>Assigned to Government Services</label>
+            </value>
+            <value>
+                <fullName>Assigned to Retention Team</fullName>
+                <default>false</default>
+                <label>Assigned to Retention Team</label>
+            </value>
+            <value>
+                <fullName>Customer will Drop Off Devices</fullName>
+                <default>false</default>
+                <label>Customer will Drop Off Devices</label>
+            </value>
+            <value>
+                <fullName>Customer will Mail In Devices</fullName>
+                <default>false</default>
+                <label>Customer will Mail In Devices</label>
+            </value>
+            <value>
+                <fullName>Left Message with Local Office</fullName>
+                <default>false</default>
+                <label>Left Message with Local Office</label>
+            </value>
+            <value>
+                <fullName>Pending Follow-Up Call</fullName>
+                <default>false</default>
+                <label>Pending Follow-Up Call</label>
+            </value>
+            <value>
+                <fullName>Provided Number for Local Office</fullName>
+                <default>false</default>
+                <label>Provided Number for Local Office</label>
+            </value>
+            <value>
+                <fullName>Saved / Retained Service for Customer</fullName>
+                <default>false</default>
+                <label>Saved / Retained Service for Customer</label>
+            </value>
+            <value>
+                <fullName>Saved / Retained Service for Customer - Concession Provided</fullName>
+                <default>false</default>
+                <label>Saved / Retained Service for Customer - Concession Provided</label>
+            </value>
+            <value>
+                <fullName>Sent Letter / Label</fullName>
+                <default>false</default>
+                <label>Sent Letter / Label</label>
+            </value>
+            <value>
+                <fullName>Suspended Service Temporarily</fullName>
+                <default>false</default>
+                <label>Suspended Service Temporarily</label>
+            </value>
+            <value>
+                <fullName>Work Order Created for Dispatch</fullName>
+                <default>false</default>
+                <label>Work Order Created for Dispatch</label>
+            </value>
+            <value>
+                <fullName>Request Documented</fullName>
+                <default>false</default>
+                <label>Request Documented</label>
+            </value>
+            <value>
+                <fullName>Updated Information</fullName>
+                <default>false</default>
+                <label>Updated Information</label>
+            </value>
+            <value>
+                <fullName>Assigned to Finance</fullName>
+                <default>false</default>
+                <label>Assigned to Finance</label>
+            </value>
+            <value>
+                <fullName>Concession Provided</fullName>
+                <default>false</default>
+                <label>Concession Provided</label>
+            </value>
+            <value>
+                <fullName>Provided Explaination</fullName>
+                <default>false</default>
+                <label>Provided Explaination</label>
+            </value>
+            <value>
+                <fullName>Sent Requested Information</fullName>
+                <default>false</default>
+                <label>Sent Requested Information</label>
+            </value>
+            <value>
+                <fullName>Awaiting Test Signal</fullName>
+                <default>false</default>
+                <label>Awaiting Test Signal</label>
+            </value>
+            <value>
+                <fullName>Ordered Equipment / Accessory</fullName>
+                <default>false</default>
+                <label>Ordered Equipment / Accessory</label>
+            </value>
+            <value>
+                <fullName>Completed FND Form - No Replacement</fullName>
+                <default>false</default>
+                <label>Completed FND Form - No Replacement</label>
+            </value>
+            <value>
+                <fullName>Duplicate - Concern Being Handled in Another Case</fullName>
+                <default>false</default>
+                <label>Duplicate - Concern Being Handled in Another Case</label>
+            </value>
+            <value>
+                <fullName>Contacted Agency / Case Manager</fullName>
+                <default>false</default>
+                <label>Contacted Agency / Case Manager</label>
+            </value>
+            <value>
+                <fullName>Resolved by Troubleshooting</fullName>
+                <default>false</default>
+                <label>Resolved by Troubleshooting</label>
+            </value>
+            <value>
+                <fullName>Contacted Local Office</fullName>
+                <default>false</default>
+                <label>Contacted Local Office</label>
+            </value>
+            <value>
+                <fullName>Feedback Captured in Notes</fullName>
+                <default>false</default>
+                <label>Feedback Captured in Notes</label>
+            </value>
+            <value>
+                <fullName>Referred to Agency / Case Manager</fullName>
+                <default>false</default>
+                <label>Referred to Agency / Case Manager</label>
+            </value>
+            <value>
+                <fullName>Resent Link to Access Portal</fullName>
+                <default>false</default>
+                <label>Resent Link to Access Portal</label>
+            </value>
+            <value>
+                <fullName>Resent Confirmation Email</fullName>
+                <default>false</default>
+                <label>Resent Confirmation Email</label>
+            </value>
+            <value>
+                <fullName>Resent Password</fullName>
+                <default>false</default>
+                <label>Resent Password</label>
+            </value>
+            <value>
+                <fullName>Resent Username</fullName>
+                <default>false</default>
+                <label>Resent Username</label>
+            </value>
+            <value>
+                <fullName>Installation Completed</fullName>
+                <default>false</default>
+                <label>Installation Completed</label>
+            </value>
+            <value>
+                <fullName>Billable</fullName>
+                <default>false</default>
+                <label>Billable</label>
+            </value>
+            <value>
+                <fullName>Non-Billable</fullName>
+                <default>false</default>
+                <label>Non-Billable</label>
+            </value>
+            <value>
+                <fullName>Field Service Visit Requested</fullName>
+                <default>false</default>
+                <label>Field Service Visit Requested</label>
+            </value>
+            <value>
+                <fullName>Assigned to Tech Support</fullName>
+                <default>false</default>
+                <label>Assigned to Tech Support</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

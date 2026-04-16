@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Service_Role_Validation</fullName>
+    <active>true</active>
+    <description>B2C R2 US95219: This validation rule will not allow the user to change the Permission Granted to &quot;Never Contact&quot; for any person account record who have any Active Service Role.</description>
+    <errorConditionFormula>IF(((ISPICKVAL( Permission_Granted__c, &apos;Never Contact&apos;)) &amp;&amp; ( RecordType.Name = &apos;Person Account&apos;) &amp;&amp; (No_of_Active_Service_Role__c &gt; 0)), true, false)</errorConditionFormula>
+    <errorDisplayField>Permission_Granted__c</errorDisplayField>
+    <errorMessage>Since the account has a service role for the existing service agreements, Permission Granted can’t be set to Never Contact.</errorMessage>
+</ValidationRule>

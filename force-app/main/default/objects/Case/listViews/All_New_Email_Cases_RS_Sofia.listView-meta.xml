@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_New_Email_Cases_RS_Sofia</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Email_SLA_Indicator__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Product__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Country__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>RS</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Consumer_Lifestyle</value>
+    </filters>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Email,Web</value>
+    </filters>
+    <filters>
+        <field>Business_Type__c</field>
+        <operation>notEqual</operation>
+        <value>DA</value>
+    </filters>
+    <label>All New Email Cases – RS – Sofia</label>
+    <language>en_US</language>
+    <queue>Sitel_Sofia</queue>
+    <sharedTo>
+        <role>SITEL_Bosnia_Croatia_Serbia_Manager</role>
+        <roleAndSubordinatesInternal>Sitel_Sofia_Serbia_Manager</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

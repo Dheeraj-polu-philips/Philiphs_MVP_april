@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Office_size__c</fullName>
+    <label>Office size</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Large office:1+ associate, 5+ operatories, 2+ FT RDHs</fullName>
+                <default>false</default>
+                <label>Large office:1+ associate, 5+ operatories, 2+ FT RDHs</label>
+            </value>
+            <value>
+                <fullName>Medium office: 3-4 operatories, at lest 1 FT RDH</fullName>
+                <default>false</default>
+                <label>Medium office: 3-4 operatories, at lest 1 FT RDH</label>
+            </value>
+            <value>
+                <fullName>Small office: 1-2 operatories, may or may not have FT RDH</fullName>
+                <default>false</default>
+                <label>Small office: 1-2 operatories, may or may not have FT RDH</label>
+            </value>
+            <value>
+                <fullName>Group practive 7+ offices</fullName>
+                <default>false</default>
+                <label>Group practive 7+ offices</label>
+            </value>
+            <value>
+                <fullName>Group practice 4-6 offices</fullName>
+                <default>false</default>
+                <label>Group practice 4-6 offices</label>
+            </value>
+            <value>
+                <fullName>Group practice 2-3 offices</fullName>
+                <default>false</default>
+                <label>Group practice 2-3 offices</label>
+            </value>
+            <value>
+                <fullName>B - Medium office: 3-4 operatories, at lest 1 FT RDH</fullName>
+                <default>false</default>
+                <label>B - Medium office: 3-4 operatories, at lest 1 FT RDH</label>
+            </value>
+            <value>
+                <fullName>C - Small office: 1-2 operatories, may or may not have FT RDH</fullName>
+                <default>false</default>
+                <label>C - Small office: 1-2 operatories, may or may not have FT RDH</label>
+            </value>
+            <value>
+                <fullName>A - Large office:1+ associate, 5+ operatories, 2+ FT RDHs</fullName>
+                <default>false</default>
+                <label>A - Large office:1+ associate, 5+ operatories, 2+ FT RDHs</label>
+            </value>
+            <value>
+                <fullName>CG - Group practice 2-3 offices</fullName>
+                <default>false</default>
+                <label>CG - Group practice 2-3 offices</label>
+            </value>
+            <value>
+                <fullName>AG - Group practive 7+ offices</fullName>
+                <default>false</default>
+                <label>AG - Group practive 7+ offices</label>
+            </value>
+            <value>
+                <fullName>BG - Group practice 4-6 offices</fullName>
+                <default>false</default>
+                <label>BG - Group practice 4-6 offices</label>
+            </value>
+            <value>
+                <fullName>D - Hygienist</fullName>
+                <default>false</default>
+                <label>D - Hygienist</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

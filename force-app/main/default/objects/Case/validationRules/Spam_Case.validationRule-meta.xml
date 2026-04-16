@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spam_Case</fullName>
+    <active>true</active>
+    <description>Addition of validation rule to block spam cases on Case Object</description>
+    <errorConditionFormula>Date_of_purchase__c = DATE(2003,1,26)  ||   AccountId = &apos;0015I00000932Gr&apos; ||   AccountId = &apos;0012X00001rGU7U&apos;</errorConditionFormula>
+    <errorMessage>Case cannot be created.</errorMessage>
+</ValidationRule>

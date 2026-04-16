@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2B2C_PortalUser_CertifiedMandatory</fullName>
+    <active>true</active>
+    <description>US255987 : This validation rule will make User Certified mandatory to check for Portal user</description>
+    <errorConditionFormula>AND( ISNEW(), 
+User_Certified__c = FALSE, 
+OR($Profile.Name = &quot;HC Partner Admin&quot; , $Profile.Name = &quot;HC Partner Admin Login Based&quot;) 
+)</errorConditionFormula>
+    <errorMessage>Please check User Certified checkbox to activate Portal User for this Contact</errorMessage>
+</ValidationRule>

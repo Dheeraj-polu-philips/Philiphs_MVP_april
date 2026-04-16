@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Product_Mandatory</fullName>
+    <active>true</active>
+    <description>B2C R1 US86439 and US94434:
+Product field is mandatory if asset field is blank</description>
+    <errorConditionFormula>AND(
+ISBLANK(AssetId),
+ISBLANK(Product__c),
+ISPICKVAL(Status, &quot;Closed&quot;),
+Deflected__c = FALSE,
+NOT(ISPICKVAL(Case_Domain__c, &quot;IFU&quot;)),
+RecordType.DeveloperName = &quot;Consumer_Lifestyle&quot;,
+$Profile.Name &lt;&gt; &quot;Integration Agent&quot;,
+TEXT(Case_Reason__c) &lt;&gt; &quot;Spam Case&quot;,
+TEXT(Case_Reason__c) &lt;&gt; &quot;No Response from Customer&quot;,
+TEXT(Case_Reason__c) &lt;&gt; &quot;No Response Required&quot;,
+NOT(ISPICKVAL(B2C_Case_Issue__c, &quot;No Response from Customer&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Product__c</errorDisplayField>
+    <errorMessage>Please fill the Product</errorMessage>
+</ValidationRule>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PTP_Lithuania</fullName>
+    <booleanFilter>(1 AND 2) OR (2 AND 3 AND 4)</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>Consumer_Replied_Flag__c</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Escalation_Type__c</columns>
+    <columns>PTP_Country__c</columns>
+    <columns>Language__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Account_Shipping_Country__c</field>
+        <operation>equals</operation>
+        <value>Lithuania</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Product_Tester</value>
+    </filters>
+    <filters>
+        <field>PTP_Country__c</field>
+        <operation>equals</operation>
+        <value>LT</value>
+    </filters>
+    <filters>
+        <field>Account_Shipping_Country__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>PTP Lithuania</label>
+    <sharedTo>
+        <group>Lithuania_Public_Group</group>
+        <group>PTP_General_Public_Group</group>
+        <group>PTP_LT_DA_Group</group>
+        <group>PTP_LT_PH_Group</group>
+        <role>Webhelp_Latvia</role>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Work_Order_Status_Consumer__c</fullName>
+    <description>B2C R3: US120030
+This field is used to describes the consumer status of a  work order on a case.
+B2C R4:US151665
+The data type has been changed to Picklist from text.</description>
+    <label>Work Order Status (Consumer)</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Order is created</fullName>
+                <default>false</default>
+                <label>Order is created</label>
+            </value>
+            <value>
+                <fullName>Order closed</fullName>
+                <default>false</default>
+                <label>Order closed</label>
+            </value>
+            <value>
+                <fullName>Home service repair</fullName>
+                <default>false</default>
+                <label>Home service repair</label>
+            </value>
+            <value>
+                <fullName>Exchange pending</fullName>
+                <default>false</default>
+                <label>Exchange pending</label>
+            </value>
+            <value>
+                <fullName>Pickup of product scheduled</fullName>
+                <default>false</default>
+                <label>Pickup of product scheduled</label>
+            </value>
+            <value>
+                <fullName>Pickup of product failed</fullName>
+                <default>false</default>
+                <label>Pickup of product failed</label>
+            </value>
+            <value>
+                <fullName>Product to be returned</fullName>
+                <default>false</default>
+                <label>Product to be returned</label>
+            </value>
+            <value>
+                <fullName>Return of product failed</fullName>
+                <default>false</default>
+                <label>Return of product failed</label>
+            </value>
+            <value>
+                <fullName>Return of product was succesful</fullName>
+                <default>false</default>
+                <label>Return of product was succesful</label>
+            </value>
+            <value>
+                <fullName>Return of device was succesful</fullName>
+                <default>false</default>
+                <label>Return of device was succesful</label>
+            </value>
+            <value>
+                <fullName>Order is in process</fullName>
+                <default>false</default>
+                <label>Order is in process</label>
+            </value>
+            <value>
+                <fullName>Repair in process</fullName>
+                <default>false</default>
+                <label>Repair in process</label>
+            </value>
+            <value>
+                <fullName>Repair finished</fullName>
+                <default>false</default>
+                <label>Repair finished</label>
+            </value>
+            <value>
+                <fullName>Product to be exchanged</fullName>
+                <default>false</default>
+                <label>Product to be exchanged</label>
+            </value>
+            <value>
+                <fullName>Repair cancelled</fullName>
+                <default>false</default>
+                <label>Repair cancelled</label>
+            </value>
+            <value>
+                <fullName>Ready for shipment / pickup</fullName>
+                <default>false</default>
+                <label>Ready for shipment / pickup</label>
+            </value>
+            <value>
+                <fullName>Ready for shipment</fullName>
+                <default>false</default>
+                <label>Ready for shipment</label>
+            </value>
+            <value>
+                <fullName>Pickup of defective product</fullName>
+                <default>false</default>
+                <label>Pickup of defective product</label>
+            </value>
+            <value>
+                <fullName>Pickup of product successful</fullName>
+                <default>false</default>
+                <label>Pickup of product successful</label>
+            </value>
+            <value>
+                <fullName>Delivery of replacement product failed</fullName>
+                <default>false</default>
+                <label>Delivery of replacement product failed</label>
+            </value>
+            <value>
+                <fullName>Delivery of replacement product failed - new attempt will follow</fullName>
+                <default>false</default>
+                <label>Delivery of replacement product failed - new attempt will follow</label>
+            </value>
+            <value>
+                <fullName>Replacement product delivered succesfully</fullName>
+                <default>false</default>
+                <label>Replacement product delivered succesfully</label>
+            </value>
+            <value>
+                <fullName>Pending cost estimate</fullName>
+                <default>false</default>
+                <label>Pending cost estimate</label>
+            </value>
+            <value>
+                <fullName>Cost estimate accepted</fullName>
+                <default>false</default>
+                <label>Cost estimate accepted</label>
+            </value>
+            <value>
+                <fullName>Cost estimate not accepted</fullName>
+                <default>false</default>
+                <label>Cost estimate not accepted</label>
+            </value>
+            <value>
+                <fullName>Appointment proposed</fullName>
+                <default>false</default>
+                <label>Appointment proposed</label>
+            </value>
+            <value>
+                <fullName>Appointment accepted</fullName>
+                <default>false</default>
+                <label>Appointment accepted</label>
+            </value>
+            <value>
+                <fullName>Appointment not accepted</fullName>
+                <default>false</default>
+                <label>Appointment not accepted</label>
+            </value>
+            <value>
+                <fullName>pending feedback consumer</fullName>
+                <default>false</default>
+                <label>pending feedback consumer</label>
+            </value>
+            <value>
+                <fullName>feedback consumer received</fullName>
+                <default>false</default>
+                <label>feedback consumer received</label>
+            </value>
+            <value>
+                <fullName>Exchange approved</fullName>
+                <default>false</default>
+                <label>Exchange approved</label>
+            </value>
+            <value>
+                <fullName>Error: Case already closed</fullName>
+                <default>false</default>
+                <label>Error: Case already closed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Make_Country_Mandatory</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF((No_Info_Account__c = False) &amp;&amp;
+NOT(OR(ISPICKVAL( Case_Type__c ,&quot;Abandoned Chat - Keyword&quot;),ISPICKVAL( Case_Type__c ,&quot;Abandoned Chat&quot;)))
+&amp;&amp;
+ISPICKVAL( Status ,&quot;Waiting for Consumer&quot;)&amp;&amp;
+ISBLANK(Account.PersonContact.OtherCountry ) &amp;&amp;
+($Profile.Name &lt;&gt; &quot;Integration Agent&quot;) &amp;&amp;
+( RecordType.Name = &quot;Products&quot;) &amp;&amp;
+( Account.IsPersonAccount= True ) , True, False)
+&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Please select a valid Country.</errorMessage>
+</ValidationRule>

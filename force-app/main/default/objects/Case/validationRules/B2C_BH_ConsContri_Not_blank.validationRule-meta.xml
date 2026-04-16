@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_BH_ConsContri_Not_blank</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( AND(NOT(ISNEW()), ISNULL(Consumer_Contribution_Amount__c  ),  $Profile.Name = &quot;BackLiner Agent&quot;   ) , true, false)</errorConditionFormula>
+    <errorDisplayField>Consumer_Contribution_Amount__c</errorDisplayField>
+    <errorMessage>Consumer Contribution Amount should not be blank.</errorMessage>
+</ValidationRule>

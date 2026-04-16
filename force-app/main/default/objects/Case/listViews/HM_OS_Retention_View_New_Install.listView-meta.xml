@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HM_OS_Retention_View_New_Install</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 and 6 and 7 and 8</booleanFilter>
+    <columns>Service_Contract__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Account_Name__c</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Tracking_Number__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <columns>Program_Code__c</columns>
+    <columns>Program_Channel__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed-max attempts</value>
+    </filters>
+    <filters>
+        <field>Program_Channel__c</field>
+        <operation>equals</operation>
+        <value>OneSource</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>notEqual</operation>
+        <value>XL666,CF917,CF918,CF919,CF920,CF921,CF922,CF923,CF924,CF925,CF926,CF927,CF928</value>
+    </filters>
+    <filters>
+        <field>Case_Type__c</field>
+        <operation>equals</operation>
+        <value>New installation</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>notEqual</operation>
+        <value>CT921,GA875,GA876,GA878,NY572,NY573,NY574,NY575,NY576,NY577,TE922,TX923,TX952</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>notEqual</operation>
+        <value>TX953,TX954,TX955,VA937,TE930,TE931,NY562,NY559,FR914,FR915,FR916,FR917,NJ921</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>LAST_N_DAYS:60</value>
+    </filters>
+    <filters>
+        <field>CASES.SUBJECT</field>
+        <operation>notContain</operation>
+        <value>MHB</value>
+    </filters>
+    <label>HM - OS - Retention New Install</label>
+    <language>en_US</language>
+    <queue>Retention_Queue</queue>
+    <sharedTo>
+        <group>HM_Retention</group>
+    </sharedTo>
+</ListView>

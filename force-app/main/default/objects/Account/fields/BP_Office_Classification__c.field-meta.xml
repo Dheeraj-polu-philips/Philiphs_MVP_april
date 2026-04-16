@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Office_Classification__c</fullName>
+    <label>Office Classification</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>BP_Market__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>3  - Resistant to clinical claims</fullName>
+                <default>false</default>
+                <label>3  - Resistant to clinical claims</label>
+            </value>
+            <value>
+                <fullName>A - Opportunists</fullName>
+                <default>false</default>
+                <label>A - Opportunists</label>
+            </value>
+            <value>
+                <fullName>B - Motivators</fullName>
+                <default>false</default>
+                <label>B - Motivators</label>
+            </value>
+            <value>
+                <fullName>C - Slow and Steady</fullName>
+                <default>false</default>
+                <label>C - Slow and Steady</label>
+            </value>
+            <value>
+                <fullName>D - Conventionalists</fullName>
+                <default>false</default>
+                <label>D - Conventionalists</label>
+            </value>
+            <value>
+                <fullName>E - Connected</fullName>
+                <default>false</default>
+                <label>E - Connected</label>
+            </value>
+            <value>
+                <fullName>1 - PTB and/or WH advocates</fullName>
+                <default>false</default>
+                <label>1 - PTB and/or WH advocates</label>
+            </value>
+            <value>
+                <fullName>2 - Traditional office, cautious about new technology</fullName>
+                <default>false</default>
+                <label>2 - Traditional office, cautious about new technology</label>
+            </value>
+            <value>
+                <fullName>S - None</fullName>
+                <default>false</default>
+                <label>S - None</label>
+            </value>
+            <value>
+                <fullName>S - Other (specify in notes)</fullName>
+                <default>false</default>
+                <label>S - Other (specify in notes)</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>3  - Resistant to clinical claims</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>B - Motivators</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>1 - PTB and/or WH advocates</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>2 - Traditional office, cautious about new technology</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>S - None</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>S - Other (specify in notes)</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

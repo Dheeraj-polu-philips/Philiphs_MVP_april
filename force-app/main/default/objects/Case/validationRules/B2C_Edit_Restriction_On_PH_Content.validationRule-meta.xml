@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Edit_Restriction_On_PH_Content</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND($Profile.Name = &quot;PH Content Specialist&quot;, RecordTypeId != &quot;012w0000000kcrV&quot;)</errorConditionFormula>
+    <errorMessage>PH Content Specialist can only edit KM feedback cases</errorMessage>
+</ValidationRule>

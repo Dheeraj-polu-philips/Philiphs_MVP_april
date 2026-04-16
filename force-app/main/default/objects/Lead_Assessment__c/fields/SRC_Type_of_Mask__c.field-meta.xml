@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_Type_of_Mask__c</fullName>
+    <label>What Type of Mask are you using?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>N/A</fullName>
+                <default>false</default>
+                <label>N/A</label>
+            </value>
+            <value>
+                <fullName>Philips DreamWear Mask</fullName>
+                <default>false</default>
+                <label>Philips DreamWear Mask</label>
+            </value>
+            <value>
+                <fullName>Philips Mask</fullName>
+                <default>false</default>
+                <label>Philips Mask</label>
+            </value>
+            <value>
+                <fullName>Competitor Mask</fullName>
+                <default>false</default>
+                <label>Competitor Mask</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

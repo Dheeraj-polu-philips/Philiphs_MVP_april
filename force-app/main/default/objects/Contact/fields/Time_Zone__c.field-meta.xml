@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Time_Zone__c</fullName>
+    <description>US254780: Set the Time Zone for Contact which be used to create Community users</description>
+    <label>Time Zone</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>America/Sao_Paulo</fullName>
+                <default>false</default>
+                <label>(GMT-02:00) Brasilia Summer Time (America/Sao_Paulo)</label>
+            </value>
+            <value>
+                <fullName>America/Argentina/Buenos_Aires</fullName>
+                <default>false</default>
+                <label>(GMT-03:00) Argentina Time (America/Argentina/Buenos_Aires)</label>
+            </value>
+            <value>
+                <fullName>America/Santiago</fullName>
+                <default>false</default>
+                <label>(GMT-03:00) Chile Summer Time (America/Santiago)</label>
+            </value>
+            <value>
+                <fullName>America/St_Johns</fullName>
+                <default>false</default>
+                <label>(GMT-03:30) Newfoundland Standard Time (America/St_Johns)</label>
+            </value>
+            <value>
+                <fullName>America/Halifax</fullName>
+                <default>false</default>
+                <label>(GMT-04:00) Atlantic Standard Time (America/Halifax)</label>
+            </value>
+            <value>
+                <fullName>America/Puerto_Rico</fullName>
+                <default>false</default>
+                <label>(GMT-04:00) Atlantic Standard Time (America/Puerto_Rico)</label>
+            </value>
+            <value>
+                <fullName>America/Caracas</fullName>
+                <default>false</default>
+                <label>(GMT-04:30) Venezuela Time (America/Caracas)</label>
+            </value>
+            <value>
+                <fullName>America/Bogota</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Colombia Time (America/Bogota)</label>
+            </value>
+            <value>
+                <fullName>America/Indiana/Indianapolis</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Eastern Standard Time (America/Indiana/Indianapolis)</label>
+            </value>
+            <value>
+                <fullName>America/Lima</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Peru Time (America/Lima)</label>
+            </value>
+            <value>
+                <fullName>America/New_York</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Eastern Standard Time (America/New_York)</label>
+            </value>
+            <value>
+                <fullName>America/Panama</fullName>
+                <default>false</default>
+                <label>(GMT-05:00) Eastern Standard Time (America/Panama)</label>
+            </value>
+            <value>
+                <fullName>America/Chicago</fullName>
+                <default>false</default>
+                <label>(GMT-06:00) Central Standard Time (America/Chicago)</label>
+            </value>
+            <value>
+                <fullName>America/El_Salvador</fullName>
+                <default>false</default>
+                <label>(GMT-06:00) Central Standard Time (America/El_Salvador)</label>
+            </value>
+            <value>
+                <fullName>America/Mexico_City</fullName>
+                <default>false</default>
+                <label>(GMT-06:00) Central Standard Time (America/Mexico_City)</label>
+            </value>
+            <value>
+                <fullName>America/Denver</fullName>
+                <default>false</default>
+                <label>(GMT-07:00) Mountain Standard Time (America/Denver)</label>
+            </value>
+            <value>
+                <fullName>America/Phoenix</fullName>
+                <default>false</default>
+                <label>(GMT-07:00) Mountain Standard Time (America/Phoenix)</label>
+            </value>
+            <value>
+                <fullName>America/Los_Angeles</fullName>
+                <default>false</default>
+                <label>(GMT-08:00) Pacific Standard Time (America/Los_Angeles)</label>
+            </value>
+            <value>
+                <fullName>America/Tijuana</fullName>
+                <default>false</default>
+                <label>(GMT-08:00) Pacific Standard Time (America/Tijuana)</label>
+            </value>
+            <value>
+                <fullName>America/Anchorage</fullName>
+                <default>false</default>
+                <label>(GMT-09:00) Alaska Standard Time (America/Anchorage)</label>
+            </value>
+            <value>
+                <fullName>Atlantic/Azores</fullName>
+                <default>false</default>
+                <label>(GMT+00:00) Azores Summer Time (Atlantic/Azores)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

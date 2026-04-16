@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BV2__Rating__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Rating Filter (Data Import)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>All Contents</fullName>
+                <default>true</default>
+                <label>All Contents</label>
+            </value>
+            <value>
+                <fullName>4 or Fewer Stars</fullName>
+                <default>false</default>
+                <label>4 or Fewer Stars</label>
+            </value>
+            <value>
+                <fullName>3 or Fewer Stars</fullName>
+                <default>false</default>
+                <label>3 or Fewer Stars</label>
+            </value>
+            <value>
+                <fullName>2 or Fewer Stars</fullName>
+                <default>false</default>
+                <label>2 or Fewer Stars</label>
+            </value>
+            <value>
+                <fullName>1 Star</fullName>
+                <default>false</default>
+                <label>1 Star</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

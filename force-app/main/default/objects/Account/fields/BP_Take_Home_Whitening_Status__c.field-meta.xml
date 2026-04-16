@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Take_Home_Whitening_Status__c</fullName>
+    <description>BP_Take_Home_Whitening_Status</description>
+    <label>Take-Home Whitening Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <controllingField>BP_Market__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Yes - Other</fullName>
+                <default>false</default>
+                <label>Yes - Other</label>
+            </value>
+            <value>
+                <fullName>Yes - Philips</fullName>
+                <default>false</default>
+                <label>Yes - Philips</label>
+            </value>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Yes - Opalescence</fullName>
+                <default>false</default>
+                <label>Yes - Opalescence</label>
+            </value>
+            <value>
+                <fullName>Yes - Pola</fullName>
+                <default>false</default>
+                <label>Yes - Pola</label>
+            </value>
+            <value>
+                <fullName>Yes - White Dental Beauty</fullName>
+                <default>false</default>
+                <label>Yes - White Dental Beauty</label>
+            </value>
+            <value>
+                <fullName>Yes - Colgate</fullName>
+                <default>false</default>
+                <label>Yes - Colgate</label>
+            </value>
+            <value>
+                <fullName>Yes - Bianco</fullName>
+                <default>false</default>
+                <label>Yes - Bianco</label>
+            </value>
+            <value>
+                <fullName>Yes - Boutique</fullName>
+                <default>false</default>
+                <label>Yes - Boutique</label>
+            </value>
+            <value>
+                <fullName>Yes - Enlighten</fullName>
+                <default>false</default>
+                <label>Yes - Enlighten</label>
+            </value>
+            <value>
+                <fullName>Yes - WhiteWash</fullName>
+                <default>false</default>
+                <label>Yes - WhiteWash</label>
+            </value>
+            <value>
+                <fullName>3M (e.g. True Definitiion)</fullName>
+                <default>false</default>
+                <label>3M (e.g. True Definitiion)</label>
+            </value>
+            <value>
+                <fullName>3shape TRIOS</fullName>
+                <default>false</default>
+                <label>3shape TRIOS</label>
+            </value>
+            <value>
+                <fullName>Planmeca Emerald</fullName>
+                <default>false</default>
+                <label>Planmeca Emerald</label>
+            </value>
+            <value>
+                <fullName>Dentsply Sirona (e.g. Omnicam)</fullName>
+                <default>false</default>
+                <label>Dentsply Sirona (e.g. Omnicam)</label>
+            </value>
+            <value>
+                <fullName>Dental Wings</fullName>
+                <default>false</default>
+                <label>Dental Wings</label>
+            </value>
+            <value>
+                <fullName>iTero</fullName>
+                <default>false</default>
+                <label>iTero</label>
+            </value>
+            <value>
+                <fullName>Carestream Dental</fullName>
+                <default>false</default>
+                <label>Carestream Dental</label>
+            </value>
+            <value>
+                <fullName>Cerec</fullName>
+                <default>false</default>
+                <label>Cerec</label>
+            </value>
+            <value>
+                <fullName>Straumann (e.g. CARES)</fullName>
+                <default>false</default>
+                <label>Straumann (e.g. CARES)</label>
+            </value>
+            <value>
+                <fullName>Other (specify in notes)</fullName>
+                <default>false</default>
+                <label>Other (specify in notes)</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Bluedenta Flash</fullName>
+                <default>false</default>
+                <label>Bluedenta Flash</label>
+            </value>
+            <value>
+                <fullName>No Information</fullName>
+                <default>false</default>
+                <label>No Information</label>
+            </value>
+            <value>
+                <fullName>Kettenbach-Visalys</fullName>
+                <default>false</default>
+                <label>Kettenbach-Visalys</label>
+            </value>
+            <value>
+                <fullName>Philips ZOOM DW/NW</fullName>
+                <default>false</default>
+                <label>Philips ZOOM DW/NW</label>
+            </value>
+            <value>
+                <fullName>Pola</fullName>
+                <default>false</default>
+                <label>Pola</label>
+            </value>
+            <value>
+                <fullName>Private labeling</fullName>
+                <default>false</default>
+                <label>Private labeling</label>
+            </value>
+            <value>
+                <fullName>SDI - Polar day/night</fullName>
+                <default>false</default>
+                <label>SDI - Polar day/night</label>
+            </value>
+            <value>
+                <fullName>Ultradent Opalescene Boost</fullName>
+                <default>false</default>
+                <label>Ultradent Opalescene Boost</label>
+            </value>
+            <value>
+                <fullName>SDI Polar Office</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>SDI Polar Office</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Yes - Philips</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>No</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <valueName>Yes - Opalescence</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Pola</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - White Dental Beauty</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Colgate</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Bianco</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Boutique</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Enlighten</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - WhiteWash</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>3M (e.g. True Definitiion)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>3shape TRIOS</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Planmeca Emerald</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Dentsply Sirona (e.g. Omnicam)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Dental Wings</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>iTero</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Carestream Dental</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Cerec</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Straumann (e.g. CARES)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Other (specify in notes)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Bluedenta Flash</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>No Information</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Kettenbach-Visalys</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Philips ZOOM DW/NW</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Pola</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Private labeling</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>SDI - Polar day/night</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Ultradent Opalescene Boost</valueName>
+        </valueSettings>
+    </valueSet>
+    <visibleLines>3</visibleLines>
+</CustomField>

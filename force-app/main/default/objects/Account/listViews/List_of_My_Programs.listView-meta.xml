@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>List_of_My_Programs</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Program_Code__c</columns>
+    <columns>Program_Channel__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>IS_PERSON_ACCOUNT</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.TYPE</field>
+        <operation>equals</operation>
+        <value>Program</value>
+    </filters>
+    <label>List of My Programs</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>B2B2C_Portal_Users</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HM_Welcome_Team_TSA_Cases_AZ</fullName>
+    <booleanFilter>1 AND 2 AND (3 OR 4) AND 5 AND 6 AND 7  AND 8</booleanFilter>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Program_Code__c</columns>
+    <columns>Program_Channel__c</columns>
+    <columns>Date_Shipped__c</columns>
+    <columns>Tracking_Number__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <columns>Case_Age__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Program__c</columns>
+    <columns>CASES.STATUS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Telephone supported activation-rush,Telephone supported activation-standard</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Assigned to service activation team</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Equipment shipped,Ordered Equipment / Accessory</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>LAST_N_DAYS:100</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>equals</operation>
+        <value>AZ908,AZ914</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>notEqual</operation>
+        <value>dros,lindsey1,dwill,rdyer,rmalo,drosi</value>
+    </filters>
+    <filters>
+        <field>CASES.SUBJECT</field>
+        <operation>notContain</operation>
+        <value>HSR</value>
+    </filters>
+    <label>HM - Welcome Team TSA Cases AZ UHC</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Framingham_Agent</role>
+    </sharedTo>
+</ListView>

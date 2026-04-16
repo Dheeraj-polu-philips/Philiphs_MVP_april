@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Category__c</fullName>
+    <label>Product Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Country__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>DiamondClean toothbrushes</fullName>
+                <default>false</default>
+                <label>DiamondClean toothbrushes</label>
+            </value>
+            <value>
+                <fullName>DiamondClean Smart toothbrushes</fullName>
+                <default>false</default>
+                <label>DiamondClean Smart toothbrushes</label>
+            </value>
+            <value>
+                <fullName>Sonicare Other Toothbrushes</fullName>
+                <default>false</default>
+                <label>Sonicare Other Toothbrushes</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>GB</controllingFieldValue>
+            <valueName>DiamondClean toothbrushes</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

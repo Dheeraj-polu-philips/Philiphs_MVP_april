@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Recommender_Status__c</fullName>
+    <label>Contact PTB Recommender Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Yes</fullName>
+                <default>false</default>
+                <label>Yes</label>
+            </value>
+            <value>
+                <fullName>Recommend Oral B</fullName>
+                <default>false</default>
+                <label>Recommend Oral B</label>
+            </value>
+            <value>
+                <fullName>Recommend Other</fullName>
+                <default>false</default>
+                <label>Recommend Other</label>
+            </value>
+            <value>
+                <fullName>Recommend Philips</fullName>
+                <default>false</default>
+                <label>Recommend Philips</label>
+            </value>
+            <value>
+                <fullName>Recommend Both</fullName>
+                <default>false</default>
+                <label>Recommend Both</label>
+            </value>
+            <value>
+                <fullName>Not Assigned</fullName>
+                <default>false</default>
+                <label>Not Assigned</label>
+            </value>
+            <value>
+                <fullName>Sonicare Passive Recommender</fullName>
+                <default>false</default>
+                <label>Sonicare Passive Recommender</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

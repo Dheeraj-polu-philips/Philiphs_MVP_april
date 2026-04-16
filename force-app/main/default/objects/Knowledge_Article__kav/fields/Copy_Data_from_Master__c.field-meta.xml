@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_Data_from_Master__c</fullName>
+    <description>US180284 : This field is used to launch the VF page to copy values to Translated Article.</description>
+    <externalId>false</externalId>
+    <formula>IF( Id!=Null &amp;&amp; IsMasterLanguage == False  &amp;&amp; ISPICKVAL( PublishStatus ,&apos;Draft&apos;) ,HYPERLINK(&quot;/apex/B2C_KM_CopyValues_Translation&quot;+ &quot;?id=&quot;+ Id , &quot;Click Here&quot;), &apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Copy Data from Master</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_Email_Opt_Out__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>If customer not providing anything related to Opt In then this should be checked .
+This filed is created for the SRC User Story #  393430 - Email Capture</description>
+    <inlineHelpText>If consumer select Opt In Email but not having email id then this should be checked .</inlineHelpText>
+    <label>No Email</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

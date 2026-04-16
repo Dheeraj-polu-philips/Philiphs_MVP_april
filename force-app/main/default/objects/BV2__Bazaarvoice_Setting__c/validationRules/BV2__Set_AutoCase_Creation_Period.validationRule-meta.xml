@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BV2__Set_AutoCase_Creation_Period</fullName>
+    <active>true</active>
+    <description>When a user attempts to save a BV Setting, if auto-case create&quot; setting is checked, then a validation error should appear if the auto-case creation period is not set to a valid value</description>
+    <errorConditionFormula>(BV2__Allow_Case_Creation__c) &amp;&amp; (ISBLANK( (BV2__Auto_Case_Creation_Period__c)) || (BV2__Auto_Case_Creation_Period__c  &lt;= 0))</errorConditionFormula>
+    <errorDisplayField>BV2__Auto_Case_Creation_Period__c</errorDisplayField>
+    <errorMessage>When Auto-Case Creation is selected, you must enter a valid value for Auto-Case Creation Period.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_KM_Request_Intake_Due_Date</fullName>
+    <active>true</active>
+    <description>Due Date can not be in the Past.</description>
+    <errorConditionFormula>ISPICKVAL( B2C_KM_Status__c , &apos;Draft&apos;) &amp;&amp; B2C_KM_Due_Date__c &lt;  TODAY()</errorConditionFormula>
+    <errorDisplayField>B2C_KM_Due_Date__c</errorDisplayField>
+    <errorMessage>Due Date can not be in the Past.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TypeOfActivityValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR((AND(ISPICKVAL(BP_TypeOfActivity__c , &quot;ZOOM! Demo&quot;) ,ISBLANK(TEXT(Bp_DidYouLeaveMaterialBehind__c)))),(AND(NOT(ISPICKVAL(BP_TypeOfActivity__c , &quot;ZOOM! Demo&quot;)) ,NOT(ISBLANK(TEXT(Bp_DidYouLeaveMaterialBehind__c))))))</errorConditionFormula>
+    <errorMessage>Did you leave material behind  field need to be updated when Zoom! Demo is selected in Type of Activity.</errorMessage>
+</ValidationRule>

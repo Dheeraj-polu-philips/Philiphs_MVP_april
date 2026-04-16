@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Social_Care_Safety_Escalated_Cases_CEE</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND (4 OR 5 OR 6)</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>Country__c</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>B2C_Sprout_Queue_Name__c</columns>
+    <columns>Escalation_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Escalated</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Consumer_Lifestyle</value>
+    </filters>
+    <filters>
+        <field>Escalation_Type__c</field>
+        <operation>equals</operation>
+        <value>Safety Escalation</value>
+    </filters>
+    <filters>
+        <field>B2C_Sprout_Queue_Name__c</field>
+        <operation>equals</operation>
+        <value>Social_Care_CEE_Czechia,Social_Care_CEE_Estonia,Social_Care_CEE_Hungary,Social_Care_CEE_Latvia,Social_Care_CEE_Lithuania,Social_Care_CEE_Poland,Social_Care_CEE_Romania,Social_Care_CEE_Ukraine,Social_Care_CEE_Macedonia</value>
+    </filters>
+    <filters>
+        <field>B2C_Sprout_Queue_Name__c</field>
+        <operation>equals</operation>
+        <value>Social_Care_CEE_Bulgaria,Social_Care_CEE_Bosnia,Social_Care_CEE_Croatia,Social_Care_CEE_Serbia,Social_Care_CEE_Slovenia,Social_Care_CEE_Kazakh,Social_Care_CEE_Azerbaijan,Social_Care_CEE_Armenia,Social_Care_CEE_Georgia</value>
+    </filters>
+    <filters>
+        <field>B2C_Sprout_Queue_Name__c</field>
+        <operation>equals</operation>
+        <value>Social_Care_CEE_Albania</value>
+    </filters>
+    <label>Social Care - Safety Escalated Cases CEE</label>
+    <sharedTo>
+        <group>Social_Care_Adriatics</group>
+        <group>Social_Care_CEE_Albania</group>
+        <group>Social_Care_CEE_Armenia</group>
+        <group>Social_Care_CEE_Azerbaijan</group>
+        <group>Social_Care_CEE_Bulgaria</group>
+        <group>Social_Care_CEE_Czechia</group>
+        <group>Social_Care_CEE_Estonia</group>
+        <group>Social_Care_CEE_Georgia</group>
+        <group>Social_Care_CEE_Hungary</group>
+        <group>Social_Care_CEE_Kazakh</group>
+        <group>Social_Care_CEE_Latvia</group>
+        <group>Social_Care_CEE_Lithuania</group>
+        <group>Social_Care_CEE_Macedonia</group>
+        <group>Social_Care_CEE_Poland</group>
+        <group>Social_Care_CEE_Romania</group>
+        <group>Social_Care_CEE_Ukraine</group>
+        <group>Social_Care_Safety_Escalated_Cases_CEE</group>
+    </sharedTo>
+</ListView>

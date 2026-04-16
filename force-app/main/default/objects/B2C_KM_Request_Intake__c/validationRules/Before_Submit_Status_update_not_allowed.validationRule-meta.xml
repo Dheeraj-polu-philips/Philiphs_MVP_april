@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Before_Submit_Status_update_not_allowed</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+$Profile.Name &lt;&gt; &apos;System Administrator&apos;,
+(ISPICKVAL( B2C_KM_Status__c ,&apos;Draft&apos;)),
+TEXT(PRIORVALUE( B2C_KM_Status__c ))  =  &apos;Draft&apos;,
+OR (
+ISCHANGED( B2C_KM_Status__c  ),
+ISCHANGED( B2C_KM_Content_Creator__c ),
+ISCHANGED( B2C_KM_Comments__c )
+)
+)</errorConditionFormula>
+    <errorMessage>After submitting the record Status, Content creator and Comments fields are allowed for an update.</errorMessage>
+</ValidationRule>

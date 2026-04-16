@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Sales_Area__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Sales Area</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <errorMessage>Please select Sales  Area with Same Customer Account.</errorMessage>
+        <filterItems>
+            <field>WC_Sales_Area__c.WC_Customer_Id__r.Id</field>
+            <operation>equals</operation>
+            <valueField>$Source.WC_Customer_Name__c</valueField>
+        </filterItems>
+        <filterItems>
+            <field>WC_Sales_Area__c.WC_Customer_Id__r.Id</field>
+            <operation>equals</operation>
+            <valueField>$Source.WC_Customer__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>WC_Sales_Area__c</referenceTo>
+    <relationshipLabel>Sales Area - Partners</relationshipLabel>
+    <relationshipName>SA_Partner</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

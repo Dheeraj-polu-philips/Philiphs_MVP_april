@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Missing_Product_Checkbox_Textbox</fullName>
+    <active>true</active>
+    <description>Product Checkbox , Product Textbox</description>
+    <errorConditionFormula>OR(AND(Missing_Product__c = True, ISBLANK( Missing_Product1__c)),AND(NOT(ISBLANK(Missing_Product1__c)),NOT(Missing_Product__c)))</errorConditionFormula>
+    <errorMessage>Both Missing Product checkbox and Missing Product text field should be filled.</errorMessage>
+</ValidationRule>

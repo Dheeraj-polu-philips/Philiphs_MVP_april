@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HM_CS_Philips_Cares</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Customer Portal / Caregiver App</value>
+    </filters>
+    <filters>
+        <field>Case_Domain__c</field>
+        <operation>equals</operation>
+        <value>Medical Alert Service</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed-max attempts,Closed - Feedback to agent</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>11/15/2019 12:00 AM</value>
+    </filters>
+    <label>HM - CS - Philips Cares</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Framingham_Agent</role>
+        <role>Philips_Framingham_Manager</role>
+    </sharedTo>
+</ListView>

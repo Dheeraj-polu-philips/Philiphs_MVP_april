@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Woox_Published_Articles</fullName>
+    <columns>TITLE</columns>
+    <columns>ABSTRACT</columns>
+    <columns>ARTICLE_NUMBER</columns>
+    <columns>LANGUAGE</columns>
+    <columns>OWNER_ID</columns>
+    <columns>Owner__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PUBLISH_STATUS</field>
+        <operation>equals</operation>
+        <value>2</value>
+    </filters>
+    <filters>
+        <field>LANGUAGE</field>
+        <operation>equals</operation>
+        <value>en_US</value>
+    </filters>
+    <filters>
+        <field>Grant_Group__c</field>
+        <operation>equals</operation>
+        <value>Woox</value>
+    </filters>
+    <label>Woox- Published Articles</label>
+    <sharedTo>
+        <group>B2C_KM_Manager_Group</group>
+        <group>B2C_Reports_Manager_Group</group>
+        <group>B2C_Woox</group>
+        <role>Woox</role>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Time_Spent_Hours__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISNULL( B2C_End_Date_Time__c ), ((NOW() - CreatedDate) *24), (( B2C_End_Date_Time__c - CreatedDate) *24) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Time Spent (Hours)</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

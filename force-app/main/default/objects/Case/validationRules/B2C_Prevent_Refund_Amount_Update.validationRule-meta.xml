@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Prevent_Refund_Amount_Update</fullName>
+    <active>true</active>
+    <description>B2C : R4: US148497 : This rule will not allow user to update refund amount if WO(Consumer) staus is Order closed</description>
+    <errorConditionFormula>($Profile.Name != &apos;Integration Agent&apos;)
+&amp;&amp; (RecordType.DeveloperName = &quot;Consumer_Lifestyle&quot;)
+&amp;&amp;
+ISCHANGED( Refund_Amount__c )
+&amp;&amp; LOWER(Text(Work_Order_Status_Consumer__c)) == &apos;order closed&apos; &amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;</errorConditionFormula>
+    <errorDisplayField>Refund_Amount__c</errorDisplayField>
+    <errorMessage>Refund Amount cannot be modified when Work Order(Consumer) Status is &apos;Order Closed&apos;</errorMessage>
+</ValidationRule>

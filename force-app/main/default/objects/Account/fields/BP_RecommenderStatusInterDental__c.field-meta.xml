@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_RecommenderStatusInterDental__c</fullName>
+    <label>Recommender Status Inter Dental</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Interdental brushes</fullName>
+                <default>false</default>
+                <label>Interdental brushes</label>
+            </value>
+            <value>
+                <fullName>No specific recommendation</fullName>
+                <default>false</default>
+                <label>No specific recommendation</label>
+            </value>
+            <value>
+                <fullName>Picks (plastic fins)</fullName>
+                <default>false</default>
+                <label>Picks (plastic fins)</label>
+            </value>
+            <value>
+                <fullName>PowerFlosser</fullName>
+                <default>false</default>
+                <label>PowerFlosser</label>
+            </value>
+            <value>
+                <fullName>Sticks (clamped dental floss)</fullName>
+                <default>false</default>
+                <label>Sticks (clamped dental floss)</label>
+            </value>
+            <value>
+                <fullName>Water Pik- Waterpik</fullName>
+                <default>false</default>
+                <label>Water Pik- Waterpik</label>
+            </value>
+            <value>
+                <fullName>Dental floss</fullName>
+                <default>false</default>
+                <label>Dental floss</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>3</visibleLines>
+</CustomField>

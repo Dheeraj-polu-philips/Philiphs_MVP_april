@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_EmailLanguage_RequiredForSubscription</fullName>
+    <active>true</active>
+    <description>Email field should not be blank if the subscription is requested.</description>
+    <errorConditionFormula>BP_SubscriptionRequested__c = true &amp;&amp; 
+BP_Is_OHC_Contact__c = TRUE &amp;&amp;
+WC_WCMS_Contact__c = false &amp;&amp; 
+OR(ISBLANK(Email), 
+   ISBLANK(TEXT(BP_Language__c)) )</errorConditionFormula>
+    <errorMessage>Email and Language field should not be blank if the subscription is requested.</errorMessage>
+</ValidationRule>

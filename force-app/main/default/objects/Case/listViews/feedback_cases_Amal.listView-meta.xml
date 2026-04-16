@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>feedback_cases_Amal</fullName>
+    <booleanFilter>(1 AND 2) AND (3 OR 4 OR 5)</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Product_CTN__c</columns>
+    <columns>Article_Owner__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.KM_Feedback</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notContain</operation>
+        <value>closed</value>
+    </filters>
+    <filters>
+        <field>Article_Owner__c</field>
+        <operation>equals</operation>
+        <value>Noortje Wester,Gerderike Leemburg,Judy Danoe,Aarti Bangalore</value>
+    </filters>
+    <filters>
+        <field>Article_Owner__c</field>
+        <operation>equals</operation>
+        <value>Rianne Bosch,Ashley Fung,Bart Sonntag,Willemien Schilstra</value>
+    </filters>
+    <filters>
+        <field>Article_Owner__c</field>
+        <operation>equals</operation>
+        <value>Corette Hoekstra-Hinnen</value>
+    </filters>
+    <label>Feedback cases Personal Care</label>
+    <language>en_GB</language>
+    <sharedTo>
+        <roleAndSubordinates>KM_Global</roleAndSubordinates>
+    </sharedTo>
+</ListView>

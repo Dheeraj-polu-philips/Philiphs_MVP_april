@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bp_RestrictParentIdForIberiaUsers</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISCHANGED(ParentId) &amp;&amp; ISPICKVAL( $User.BP_Market__c , &apos;Iberia&apos;)&amp;&amp;  NOT(ISNEW()) &amp;&amp;  ParentId   &lt;&gt; BP_IberiaParentAccount__c &amp;&amp; NOT($Setup.BP_OHC_ByPassSetting__c.BP_Account_ValidationByPass__c)</errorConditionFormula>
+    <errorMessage>Parent Account can be changed through Iberia Distributor Account Field.</errorMessage>
+</ValidationRule>

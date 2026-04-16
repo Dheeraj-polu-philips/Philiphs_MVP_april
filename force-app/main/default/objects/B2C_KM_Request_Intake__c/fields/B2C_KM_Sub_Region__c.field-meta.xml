@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_KM_Sub_Region__c</fullName>
+    <description>This is dependent on the region picklist field.</description>
+    <inlineHelpText>Select the Sub-Region(s) where the articles will be published.</inlineHelpText>
+    <label>Sub-Region</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>B2C_KM_Region__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>All</fullName>
+                <default>false</default>
+                <label>All</label>
+            </value>
+            <value>
+                <fullName>Latin America</fullName>
+                <default>false</default>
+                <label>Latin America</label>
+            </value>
+            <value>
+                <fullName>North America</fullName>
+                <default>false</default>
+                <label>North America</label>
+            </value>
+            <value>
+                <fullName>Eastern Asia</fullName>
+                <default>false</default>
+                <label>Eastern Asia</label>
+            </value>
+            <value>
+                <fullName>Oceania</fullName>
+                <default>false</default>
+                <label>Oceania</label>
+            </value>
+            <value>
+                <fullName>South Eastern Asia</fullName>
+                <default>false</default>
+                <label>South Eastern Asia</label>
+            </value>
+            <value>
+                <fullName>Southern Asia</fullName>
+                <default>false</default>
+                <label>Southern Asia</label>
+            </value>
+            <value>
+                <fullName>Western Asia</fullName>
+                <default>false</default>
+                <label>Western Asia</label>
+            </value>
+            <value>
+                <fullName>Eastern Europe</fullName>
+                <default>false</default>
+                <label>Eastern Europe</label>
+            </value>
+            <value>
+                <fullName>Northern Europe</fullName>
+                <default>false</default>
+                <label>Northern Europe</label>
+            </value>
+            <value>
+                <fullName>Southern Europe</fullName>
+                <default>false</default>
+                <label>Southern Europe</label>
+            </value>
+            <value>
+                <fullName>Western Europe</fullName>
+                <default>false</default>
+                <label>Western Europe</label>
+            </value>
+            <value>
+                <fullName>Middle East and Africa</fullName>
+                <default>false</default>
+                <label>Middle East and Africa</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Americas</controllingFieldValue>
+            <controllingFieldValue>Asia Pacific</controllingFieldValue>
+            <controllingFieldValue>Europe</controllingFieldValue>
+            <valueName>All</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Americas</controllingFieldValue>
+            <valueName>Latin America</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Americas</controllingFieldValue>
+            <valueName>North America</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Asia Pacific</controllingFieldValue>
+            <valueName>Eastern Asia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Asia Pacific</controllingFieldValue>
+            <valueName>Oceania</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Asia Pacific</controllingFieldValue>
+            <valueName>South Eastern Asia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Asia Pacific</controllingFieldValue>
+            <valueName>Southern Asia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Asia Pacific</controllingFieldValue>
+            <valueName>Western Asia</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Europe</controllingFieldValue>
+            <valueName>Eastern Europe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Europe</controllingFieldValue>
+            <valueName>Northern Europe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Europe</controllingFieldValue>
+            <valueName>Southern Europe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Europe</controllingFieldValue>
+            <valueName>Western Europe</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Middle East and Africa</controllingFieldValue>
+            <valueName>Middle East and Africa</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

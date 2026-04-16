@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Reporting_Organization</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+RecordType.DeveloperName =&quot;Claimer&quot;,
+ISBLANK (TEXT( WC_Reporting_Organization__c ))
+)</errorConditionFormula>
+    <errorDisplayField>WC_Reporting_Organization__c</errorDisplayField>
+    <errorMessage>Reporting Organization is required</errorMessage>
+</ValidationRule>

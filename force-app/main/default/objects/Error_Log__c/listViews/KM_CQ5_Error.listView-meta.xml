@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>KM_CQ5_Error</fullName>
+    <columns>NAME</columns>
+    <columns>Error_Status__c</columns>
+    <columns>Error_Qualification__c</columns>
+    <columns>Direction__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>External_System__c</field>
+        <operation>equals</operation>
+        <value>CQ5</value>
+    </filters>
+    <filters>
+        <field>Error_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <label>KM CQ5 Error</label>
+    <language>en_US</language>
+</ListView>

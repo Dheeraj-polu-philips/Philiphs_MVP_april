@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Country_Check2_for_SQ_flow__c</fullName>
+    <description>This field is used to hide and show &quot; Log Safety Quality Issue Request&quot; on Case lightning record page. Due to char limit needed to create this field</description>
+    <formula>OR(Country__c =&apos;NO&apos;,Country__c =&apos;IE&apos;,Country__c =&apos;UK&apos;,Country__c =&apos;FR&apos;,
+Country__c =&apos;IT&apos;,Country__c =&apos;IL&apos;,Country__c =&apos;GB&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>This field is used to hide and show &quot; Log Safety Quality Issue Request&quot; on Case lightning record page</inlineHelpText>
+    <label>Valid Country Check2 for SQ flow</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

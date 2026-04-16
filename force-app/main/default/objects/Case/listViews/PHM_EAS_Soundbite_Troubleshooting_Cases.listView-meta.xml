@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PHM_EAS_Soundbite_Troubleshooting_Cases</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND (4 or 5) And 6</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Service_Contract__c</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Device Initiated</value>
+    </filters>
+    <filters>
+        <field>Case_Domain__c</field>
+        <operation>equals</operation>
+        <value>Medical Alert Service</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New,In Progress,Escalated</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>,Button - Failed Supervision PHB,Unit - Missed ATC,Unit - No Power</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>,Button - Failed Supervision AAHB,Button - Failed Supervision AHB</value>
+    </filters>
+    <filters>
+        <field>Transaction_Type__c</field>
+        <operation>notEqual</operation>
+        <value>Request Replacement</value>
+    </filters>
+    <label>PHM-EAS-Soundbite Troubleshooting Cases</label>
+    <language>en_US</language>
+    <sharedTo>
+        <roleAndSubordinates>Philips_Framingham_Manager</roleAndSubordinates>
+    </sharedTo>
+</ListView>

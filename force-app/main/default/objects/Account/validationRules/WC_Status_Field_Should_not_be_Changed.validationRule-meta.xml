@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Status_Field_Should_not_be_Changed</fullName>
+    <active>true</active>
+    <description>Once Status is moved from Initial to &apos;Active/Inactive&apos;, User should not be able to change it back to initial</description>
+    <errorConditionFormula>AND(RecordType.Name = &apos;Claimer&apos; , ISPICKVAL( WC_Status__c , &apos;Initial&apos;),  NOT( ISNEW() ),  ISCHANGED( WC_Status__c )   )</errorConditionFormula>
+    <errorDisplayField>WC_Status__c</errorDisplayField>
+    <errorMessage>Claimer cannot be moved from Active/Inactive to Initial status</errorMessage>
+</ValidationRule>

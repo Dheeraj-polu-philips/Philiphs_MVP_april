@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_OHC_Market__c</fullName>
+    <defaultValue>IF(ISPICKVAL( $User.BP_Market__c ,&quot;NAM&quot;),&quot;NAM&quot;,IF(ISPICKVAL($User.BP_Market__c, &quot;UKI&quot;),&quot;UKI&quot;,IF(ISPICKVAL($User.BP_Market__c, &quot;BNL&quot;),&quot;BNL&quot;,
+IF(ISPICKVAL($User.BP_Market__c, &quot;DACH&quot;),&quot;DACH&quot;,
+IF(ISPICKVAL($User.BP_Market__c, &quot;Iberia&quot;),&quot;Iberia&quot;,null)))))</defaultValue>
+    <label>OHC Market</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>NAM</fullName>
+                <default>false</default>
+                <label>NAM</label>
+            </value>
+            <value>
+                <fullName>UKI</fullName>
+                <default>false</default>
+                <label>UKI</label>
+            </value>
+            <value>
+                <fullName>BNL</fullName>
+                <default>false</default>
+                <label>BNL</label>
+            </value>
+            <value>
+                <fullName>Iberia</fullName>
+                <default>false</default>
+                <label>Iberia</label>
+            </value>
+            <value>
+                <fullName>DACH</fullName>
+                <default>false</default>
+                <label>DACH</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

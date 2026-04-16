@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Visible_Accounts__c</fullName>
+    <formula>OR(
+IF($User.WC_Business_Admin_Country__c==&apos;All&apos;,True,False),
+IF(NOT(ISBLANK(TEXT(WC_Home_Address__CountryCode__s))), CONTAINS($User.WC_Business_Admin_Country__c, TEXT(WC_Home_Address__CountryCode__s)), FALSE)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Visible Accounts</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

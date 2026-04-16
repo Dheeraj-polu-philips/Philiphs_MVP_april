@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_In_Chair_Whitening_Status__c</fullName>
+    <label>In-Chair Whitening status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <controllingField>BP_OHC_Market__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Yes - Philips</fullName>
+                <default>false</default>
+                <label>Yes - Philips</label>
+            </value>
+            <value>
+                <fullName>Yes - Opalescence</fullName>
+                <default>false</default>
+                <label>Yes - Opalescence</label>
+            </value>
+            <value>
+                <fullName>Yes - Pola</fullName>
+                <default>false</default>
+                <label>Yes - Pola</label>
+            </value>
+            <value>
+                <fullName>Yes - Other</fullName>
+                <default>false</default>
+                <label>Yes - Other</label>
+            </value>
+            <value>
+                <fullName>Yes - Enlighten</fullName>
+                <default>false</default>
+                <label>Yes - Enlighten</label>
+            </value>
+            <value>
+                <fullName>Yes - Blanc One</fullName>
+                <default>false</default>
+                <label>Yes - Blanc One</label>
+            </value>
+            <value>
+                <fullName>Yes - WhiteWash</fullName>
+                <default>false</default>
+                <label>Yes - WhiteWash</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>No</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Yes - Philips</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Opalescence</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Pola</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <valueName>Yes - Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Yes - Enlighten</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Yes - Blanc One</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Yes - WhiteWash</valueName>
+        </valueSettings>
+    </valueSet>
+    <visibleLines>3</visibleLines>
+</CustomField>

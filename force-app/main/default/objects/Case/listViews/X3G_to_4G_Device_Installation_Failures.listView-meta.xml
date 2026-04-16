@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X3G_to_4G_Device_Installation_Failures</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7 AND 8</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>Case_Reason__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>State__c</columns>
+    <columns>Zip_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>3G/4G Outreach</value>
+    </filters>
+    <filters>
+        <field>Case_Domain__c</field>
+        <operation>equals</operation>
+        <value>Medical Alert Service</value>
+    </filters>
+    <filters>
+        <field>Case_Type__c</field>
+        <operation>equals</operation>
+        <value>Home Communicator</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Audio or Connectivity Problems</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>notEqual</operation>
+        <value>MA777,MA778</value>
+    </filters>
+    <filters>
+        <field>Case_Detail__c</field>
+        <operation>equals</operation>
+        <value>Poor Cellular Coverage</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Pending follow-up call</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <label>3G/4G Device Installation Failures</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>KM_Global</role>
+        <role>Philips_Global</role>
+        <roleAndSubordinatesInternal>Philips_Framingham_Agent</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>Philips_Framingham_Manager</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

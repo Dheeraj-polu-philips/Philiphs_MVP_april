@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NAM_Sampling</fullName>
+    <columns>NAME</columns>
+    <columns>BP_FirstName__c</columns>
+    <columns>BP_LastName__c</columns>
+    <columns>BP_SampleType__c</columns>
+    <columns>BP_Account_Powercerv_Id__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>BP_DentalProfessionalLicenseNumber__c</columns>
+    <columns>BP_RoleInPractice__c</columns>
+    <columns>BP_Status__c</columns>
+    <columns>BP_TypeOfPractice__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>BP_PrimaryPracticeAddress__CountryCode__s</field>
+        <operation>equals</operation>
+        <value>US</value>
+    </filters>
+    <label>NAM Sampling</label>
+</ListView>

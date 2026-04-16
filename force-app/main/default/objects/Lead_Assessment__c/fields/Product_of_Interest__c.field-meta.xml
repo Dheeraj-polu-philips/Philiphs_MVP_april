@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_of_Interest__c</fullName>
+    <label>Product of Interest</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>RDD</fullName>
+                <default>false</default>
+                <label>RDD</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Platinum</fullName>
+                <default>false</default>
+                <label>SimplyGo Platinum</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Gold</fullName>
+                <default>false</default>
+                <label>SimplyGo Gold</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Silver</fullName>
+                <default>false</default>
+                <label>SimplyGo Silver</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Mini Platinum</fullName>
+                <default>false</default>
+                <label>SimplyGo Mini Platinum</label>
+            </value>
+            <value>
+                <fullName>SimplyGo Mini Gold</fullName>
+                <default>false</default>
+                <label>SimplyGo Mini Gold</label>
+            </value>
+            <value>
+                <fullName>Simply Go Mini Silver</fullName>
+                <default>false</default>
+                <label>Simply Go Mini Silver</label>
+            </value>
+            <value>
+                <fullName>Warranty Only</fullName>
+                <default>false</default>
+                <label>Warranty Only</label>
+            </value>
+            <value>
+                <fullName>Accessory Only</fullName>
+                <default>false</default>
+                <label>Accessory Only</label>
+            </value>
+            <value>
+                <fullName>RDD - InnosSpire Go</fullName>
+                <default>false</default>
+                <label>RDD - InnosSpire Go</label>
+            </value>
+            <value>
+                <fullName>RDD - InnoSpire Elegance</fullName>
+                <default>false</default>
+                <label>RDD - InnoSpire Elegance</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

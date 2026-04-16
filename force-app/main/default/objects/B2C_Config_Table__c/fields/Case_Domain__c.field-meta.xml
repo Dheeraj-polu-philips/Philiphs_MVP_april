@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Domain__c</fullName>
+    <description>This field is used to capture the domain values that needs to be populated on Case for Maintenance Alarms.</description>
+    <label>Case Domain</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Device Initiated</fullName>
+                <default>false</default>
+                <label>Device Initiated</label>
+            </value>
+            <value>
+                <fullName>Medical Alert Service</fullName>
+                <default>false</default>
+                <label>Medical Alert Service</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

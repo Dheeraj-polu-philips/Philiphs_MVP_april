@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HM_GS_Financial_Terms</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Caller_Name__c</columns>
+    <columns>Program_Code__c</columns>
+    <columns>Case_Detail__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <filters>
+        <field>Program_Channel__c</field>
+        <operation>equals</operation>
+        <value>GSD</value>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>notEqual</operation>
+        <value>KY825,KY735,XL666</value>
+    </filters>
+    <filters>
+        <field>Case_Type__c</field>
+        <operation>equals</operation>
+        <value>Cancel Request</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Pending follow-up call</value>
+    </filters>
+    <filters>
+        <field>Case_Detail__c</field>
+        <operation>equals</operation>
+        <value>Customer Change of Status (Plan of Care)</value>
+    </filters>
+    <filters>
+        <field>Case_Reason__c</field>
+        <operation>equals</operation>
+        <value>Cancel - Medical Alert Service</value>
+    </filters>
+    <label>HM - GS - Financial Terms</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Framingham_Agent</role>
+        <role>Philips_Framingham_Manager</role>
+    </sharedTo>
+</ListView>

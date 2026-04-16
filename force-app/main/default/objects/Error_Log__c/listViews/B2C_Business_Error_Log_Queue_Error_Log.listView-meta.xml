@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Business_Error_Log_Queue_Error_Log</fullName>
+    <filterScope>Queue</filterScope>
+    <label>B2C Business Error Log Queue</label>
+    <language>en_US</language>
+    <queue>B2C_Business_Error_Log_Queue</queue>
+    <sharedTo>
+        <group>B2C_Business_Error_Log_Group</group>
+        <group>B2C_SFDC_Error_Log_Group</group>
+    </sharedTo>
+</ListView>

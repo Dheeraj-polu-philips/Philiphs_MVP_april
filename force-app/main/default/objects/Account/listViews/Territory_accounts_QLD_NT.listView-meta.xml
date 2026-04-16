@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Territory_accounts_QLD_NT</fullName>
+    <columns>BP_PowerCerv_Account_Id__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>BP_Customer_Type__c</columns>
+    <columns>ACCOUNT.PHONE1</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE_CODE</columns>
+    <columns>BP_Actual_Sale_Amount_Rollup__c</columns>
+    <columns>BP_OHC_Email__c</columns>
+    <columns>ACCOUNT.ADDRESS1_ZIP</columns>
+    <filterScope>MyTerritory</filterScope>
+    <filters>
+        <field>BP_is_OHC_Account__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>BP_Actual_Sale_Amount_Rollup__c</field>
+        <operation>greaterThan</operation>
+    </filters>
+    <filters>
+        <field>ACCOUNT.SALES</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Territory accounts QLD NT</label>
+</ListView>

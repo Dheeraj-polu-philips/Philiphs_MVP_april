@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inbound_Activity_Indicator__c</fullName>
+    <description>B2C R1 :US83071 :- This field indicates whether there is new activity on Case.</description>
+    <externalId>false</externalId>
+    <formula>if( Last_Inbound_Activity_Date__c &gt; Last_Outbound_Activity_Date__c , 
+ CASE(Last_Activity_Type__c, &apos;Call Inbound&apos;,  IMAGE(&apos;/resource/Call&apos;,&quot;Call Inbound&quot;, 25, 25) , 
+&apos;Email Inbound&apos;, IMAGE(&apos;/resource/Email&apos;,&quot;Email Inbound&quot;, 25, 30), 
+&apos;Social Inbound&apos;,IMAGE(&apos;/resource/Social&apos;,&quot;Social Inbound&quot;,30, 30) , 
+&apos;Chat Inbound&apos;, IMAGE(&apos;/resource/Chat&apos;,&quot;Chat Inbound&quot;, 28, 28),&apos;&apos;),&apos;&apos;)</formula>
+    <label>Inbound Activity Indicator</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

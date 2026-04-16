@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contains_Li_ion_Battery__c</fullName>
+    <description>Created as part of implementation of user story 2250117</description>
+    <formula>Asset.Product2.Li_ion_battery__c  &amp;&amp;  (DATEVALUE(CreatedDate) &gt;= DATEVALUE($Label.Safety_Start_Date))</formula>
+    <label>Contains Li-ion Battery</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

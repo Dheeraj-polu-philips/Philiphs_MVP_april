@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EscalationCaseClosureValidation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT($Permission.B2C_Agent_CloseEscalationCase), ISPICKVAL(Status__c ,&quot;Closed&quot;),
+
+OR(
+ISPICKVAL(Case_Type__c,&quot;Presidential Escalation&quot;),
+ISPICKVAL(Case_Type__c, &quot;Web Escalation&quot;),
+ISPICKVAL(Case_Type__c, &quot;Fresh Presidential Escalation&quot;),
+ISPICKVAL(Case_Type__c, &quot;Fresh Social Media Case&quot;),
+ISPICKVAL(Case_Type__c, &quot;NCH&quot;)
+))</errorConditionFormula>
+    <errorMessage>You cannot close the escalation case if case type is Presidential Escalation , Web Escalation,Fresh Presidential Case, Fresh Social Media Case,NCH</errorMessage>
+</ValidationRule>

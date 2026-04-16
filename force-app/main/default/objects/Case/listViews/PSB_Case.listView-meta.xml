@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PSB_Case</fullName>
+    <booleanFilter>1 OR 2</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>contains</operation>
+        <value>PSB,Austria_Web,Switzerland_Web,UnitedKingdom_Web,Sweden_Web,Spain_Web,Portugal_Web,Norway_Web,Netherlands_Web,Italy_Web,Ireland_Web,India_Web,Greece_Web,Germany_Web,France_Web,Finland_Web,Denmark_Web,Belgium_Web</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>contains</operation>
+        <value>PSB,Switzerland Web,UnitedKingdom Web,Sweden Web,Spain Web,Portugal Web,Norway Web,Netherlands Web,Italy Web,Ireland Web,India Web,Greece Web,Germany Web,France Web,Finland Web,Denmark Web,Belgium Web</value>
+    </filters>
+    <label>All PSB</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

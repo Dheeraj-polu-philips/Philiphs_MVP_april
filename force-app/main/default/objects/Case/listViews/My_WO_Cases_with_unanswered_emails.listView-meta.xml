@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_WO_Cases_with_unanswered_emails</fullName>
+    <columns>Case_Owner_Role__c</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Country__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CASES.LAST_UPDATE_DATE_ONLY</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Case_Type__c</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>CASES.REASON</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <columns>Inbound_Activity_Indicator__c</columns>
+    <columns>Work_Order_No__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>New,In Progress,Escalated,Waiting for consumer</value>
+    </filters>
+    <filters>
+        <field>Work_Order_No__c</field>
+        <operation>contains</operation>
+        <value>W</value>
+    </filters>
+    <filters>
+        <field>Inbound_Activity_Indicator__c</field>
+        <operation>contains</operation>
+        <value>Email Inbound</value>
+    </filters>
+    <filters>
+        <field>Case_Owner_Role__c</field>
+        <operation>contains</operation>
+        <value>Athens,Thessaloniki</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE_DATE_ONLY</field>
+        <operation>greaterThan</operation>
+        <value>1/1/2021 12:00 AM</value>
+    </filters>
+    <label>TP ATH-SKG WOs with unanswered emails</label>
+    <sharedTo>
+        <role>Teleperformance_Athens</role>
+        <role>Teleperformance_Athens_DACH_Manager</role>
+        <role>Teleperformance_Athens_DACH_Manager_DA</role>
+        <role>Teleperformance_Athens_UK_I_Manager</role>
+        <role>Teleperformance_Athens_UK_I_Manager_DA</role>
+        <role>Teleperformance_Global</role>
+        <role>Teleperformance_Thessaloniki_Manager_BNL</role>
+        <role>Teleperformance_Thessaloniki_Manager_BNL_DA</role>
+        <role>Teleperformance_Thessaloniki_Manager_IB</role>
+    </sharedTo>
+</ListView>

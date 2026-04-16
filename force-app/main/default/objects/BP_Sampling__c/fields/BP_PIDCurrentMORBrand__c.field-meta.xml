@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_PIDCurrentMORBrand__c</fullName>
+    <label>PID Current MOR Brand</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Sonicare</fullName>
+                <default>false</default>
+                <label>Sonicare</label>
+            </value>
+            <value>
+                <fullName>Oral-B</fullName>
+                <default>false</default>
+                <label>Oral-B</label>
+            </value>
+            <value>
+                <fullName>Waterpik</fullName>
+                <default>false</default>
+                <label>Waterpik</label>
+            </value>
+            <value>
+                <fullName>Quip</fullName>
+                <default>false</default>
+                <label>Quip</label>
+            </value>
+            <value>
+                <fullName>Burst</fullName>
+                <default>false</default>
+                <label>Burst</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mobile_Phone_Character_Validation</fullName>
+    <active>true</active>
+    <description>Allow only digits and + in mobile number.</description>
+    <errorConditionFormula>AND (RecordType.Name = &apos;Person Account&apos;, 
+(NOT($Profile.Name = &apos;Integration Agent&apos;)), 
+NOT(REGEX( PersonMobilePhone , &quot;[^A-Za-z]+&quot;)), NOT(PersonMobilePhone = &apos;&apos;))</errorConditionFormula>
+    <errorDisplayField>PersonMobilePhone</errorDisplayField>
+    <errorMessage>Characters can not be entered in Mobile field.</errorMessage>
+</ValidationRule>

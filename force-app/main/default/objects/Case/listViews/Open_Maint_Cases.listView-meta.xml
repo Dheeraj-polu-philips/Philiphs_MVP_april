@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Maint_Cases</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>Inbound_Activity_Indicator__c</columns>
+    <columns>Product_Sub_Category__c</columns>
+    <columns>Country__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Bounce_Indicator__c</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>Case_Domain__c</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Device Initiated</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <label>PRG - My Open Maintenance Cases</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>B2B2C_Portal_Users</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_MandateTopicsAndResultAct</fullName>
+    <active>true</active>
+    <errorConditionFormula>(ISBLANK(BP_TopicsDiscussed__c) || ISBLANK( BP_ResultsOfActivity__c) )  &amp;&amp;   ISPICKVAL( BP_Status__c ,&apos;Completed&apos;)</errorConditionFormula>
+    <errorMessage>Please update Topics and Result of Activity fields in order to complete the visit.</errorMessage>
+</ValidationRule>

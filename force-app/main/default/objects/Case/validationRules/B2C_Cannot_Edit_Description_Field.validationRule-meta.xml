@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Cannot_Edit_Description_Field</fullName>
+    <active>true</active>
+    <description>B2C R1: US53961
+Description field cannot be edited once filled.</description>
+    <errorConditionFormula>AND(
+NOT(ISBLANK(PRIORVALUE(Description))),
+ISCHANGED(Description)
+)
+&amp;&amp; TEXT(Case_Reason__c)&lt;&gt;&apos;Spam Case&apos;&amp;&amp; $RecordType.Name != &quot;Products&quot;</errorConditionFormula>
+    <errorDisplayField>Description</errorDisplayField>
+    <errorMessage>Please do not update the description field but create a case comment</errorMessage>
+</ValidationRule>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Primary_Interest__c</fullName>
+    <label>Product of Interest</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>All Products and Services</fullName>
+                <default>false</default>
+                <label>All Products and Services</label>
+            </value>
+            <value>
+                <fullName>Electric tooth brushes</fullName>
+                <default>false</default>
+                <label>Electric tooth brushes</label>
+            </value>
+            <value>
+                <fullName>Interdental</fullName>
+                <default>false</default>
+                <label>Interdental</label>
+            </value>
+            <value>
+                <fullName>Pastes and Rinses</fullName>
+                <default>false</default>
+                <label>Pastes and Rinses</label>
+            </value>
+            <value>
+                <fullName>Whitening</fullName>
+                <default>false</default>
+                <label>Whitening</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

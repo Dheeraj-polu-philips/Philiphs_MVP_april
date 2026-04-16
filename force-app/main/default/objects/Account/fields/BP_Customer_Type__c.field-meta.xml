@@ -1,0 +1,853 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Customer_Type__c</fullName>
+    <description>The field created for Customer type for OHC project</description>
+    <label>Industry code 1</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Academic Univ/Faculty Group</fullName>
+                <default>false</default>
+                <label>Academic Univ/Faculty Group</label>
+            </value>
+            <value>
+                <fullName>0203</fullName>
+                <default>false</default>
+                <label>Academic University</label>
+            </value>
+            <value>
+                <fullName>Advisory Council</fullName>
+                <default>false</default>
+                <label>Advisory Council</label>
+            </value>
+            <value>
+                <fullName>ALL&lt;6% Int Dealer-EU (DDE)</fullName>
+                <default>false</default>
+                <label>ALL&lt;6% Int Dealer-EU (DDE)</label>
+            </value>
+            <value>
+                <fullName>Belgium Dental Student (BV)</fullName>
+                <default>false</default>
+                <label>Belgium Dental Student (BV)</label>
+            </value>
+            <value>
+                <fullName>Belgium Dentist</fullName>
+                <default>false</default>
+                <label>Belgium Dentist</label>
+            </value>
+            <value>
+                <fullName>Belgium Dentist (BV)</fullName>
+                <default>false</default>
+                <label>Belgium Dentist (BV)</label>
+            </value>
+            <value>
+                <fullName>Belgium Pharmacy (BV)</fullName>
+                <default>false</default>
+                <label>Belgium Pharmacy (BV)</label>
+            </value>
+            <value>
+                <fullName>CA Hygienist Private Practice</fullName>
+                <default>false</default>
+                <label>CA Hygienist Private Practice</label>
+            </value>
+            <value>
+                <fullName>Canada Office Staff</fullName>
+                <default>false</default>
+                <label>Canada Office Staff</label>
+            </value>
+            <value>
+                <fullName>Canadian Academic Univ</fullName>
+                <default>false</default>
+                <label>Canadian Academic Univ</label>
+            </value>
+            <value>
+                <fullName>Canadian Dental Lab</fullName>
+                <default>false</default>
+                <label>Canadian Dental Lab</label>
+            </value>
+            <value>
+                <fullName>Canadian Dentist</fullName>
+                <default>false</default>
+                <label>Canadian Dentist</label>
+            </value>
+            <value>
+                <fullName>Canadian Denturist</fullName>
+                <default>false</default>
+                <label>Canadian Denturist</label>
+            </value>
+            <value>
+                <fullName>Canadian Endodontist</fullName>
+                <default>false</default>
+                <label>Canadian Endodontist</label>
+            </value>
+            <value>
+                <fullName>Canadian Government</fullName>
+                <default>false</default>
+                <label>Canadian Government</label>
+            </value>
+            <value>
+                <fullName>Canadian Group Practice</fullName>
+                <default>false</default>
+                <label>Canadian Group Practice</label>
+            </value>
+            <value>
+                <fullName>Canadian Hygienist</fullName>
+                <default>false</default>
+                <label>Canadian Hygienist</label>
+            </value>
+            <value>
+                <fullName>Canadian Lecturer</fullName>
+                <default>false</default>
+                <label>Canadian Lecturer</label>
+            </value>
+            <value>
+                <fullName>Canadian Outside Sales Rep</fullName>
+                <default>false</default>
+                <label>Canadian Outside Sales Rep</label>
+            </value>
+            <value>
+                <fullName>Canadian Veterinarian</fullName>
+                <default>false</default>
+                <label>Canadian Veterinarian</label>
+            </value>
+            <value>
+                <fullName>Charity</fullName>
+                <default>false</default>
+                <label>Charity</label>
+            </value>
+            <value>
+                <fullName>Co-Promo Partner</fullName>
+                <default>false</default>
+                <label>Co-Promo Partner</label>
+            </value>
+            <value>
+                <fullName>0210</fullName>
+                <default>false</default>
+                <label>Dental Asst. Student</label>
+            </value>
+            <value>
+                <fullName>0199</fullName>
+                <default>false</default>
+                <label>Dental DSO/Corp</label>
+            </value>
+            <value>
+                <fullName>0198</fullName>
+                <default>false</default>
+                <label>Dental Faculty</label>
+            </value>
+            <value>
+                <fullName>0196</fullName>
+                <default>false</default>
+                <label>Dental Gov/Mil.</label>
+            </value>
+            <value>
+                <fullName>0189</fullName>
+                <default>false</default>
+                <label>Dental Professional</label>
+            </value>
+            <value>
+                <fullName>Dental School Students</fullName>
+                <default>false</default>
+                <label>Dental School Students</label>
+            </value>
+            <value>
+                <fullName>0195</fullName>
+                <default>false</default>
+                <label>Dental Staff</label>
+            </value>
+            <value>
+                <fullName>0197</fullName>
+                <default>false</default>
+                <label>Dental Student</label>
+            </value>
+            <value>
+                <fullName>Discus Corporate</fullName>
+                <default>false</default>
+                <label>Discus Corporate</label>
+            </value>
+            <value>
+                <fullName>Domestic Dentist</fullName>
+                <default>false</default>
+                <label>Domestic Dentist</label>
+            </value>
+            <value>
+                <fullName>DSO</fullName>
+                <default>false</default>
+                <label>DSO</label>
+            </value>
+            <value>
+                <fullName>Duplicate</fullName>
+                <default>false</default>
+                <label>Duplicate</label>
+            </value>
+            <value>
+                <fullName>Educational University</fullName>
+                <default>false</default>
+                <label>Educational University</label>
+            </value>
+            <value>
+                <fullName>Enterprise</fullName>
+                <default>false</default>
+                <label>Enterprise</label>
+            </value>
+            <value>
+                <fullName>Enterprise Hygienist</fullName>
+                <default>false</default>
+                <label>Enterprise Hygienist</label>
+            </value>
+            <value>
+                <fullName>Enterprise Office Staff</fullName>
+                <default>false</default>
+                <label>Enterprise Office Staff</label>
+            </value>
+            <value>
+                <fullName>Enterprise-WS</fullName>
+                <default>false</default>
+                <label>Enterprise-WS</label>
+            </value>
+            <value>
+                <fullName>European Company Transfer</fullName>
+                <default>false</default>
+                <label>European Company Transfer</label>
+            </value>
+            <value>
+                <fullName>0204</fullName>
+                <default>false</default>
+                <label>Faculty Practice</label>
+            </value>
+            <value>
+                <fullName>Faculty Private Practice</fullName>
+                <default>false</default>
+                <label>Faculty Private Practice</label>
+            </value>
+            <value>
+                <fullName>Government</fullName>
+                <default>false</default>
+                <label>Government</label>
+            </value>
+            <value>
+                <fullName>Government/Military</fullName>
+                <default>false</default>
+                <label>Government/Military</label>
+            </value>
+            <value>
+                <fullName>Group practice</fullName>
+                <default>false</default>
+                <label>Group practice</label>
+            </value>
+            <value>
+                <fullName>0211</fullName>
+                <default>false</default>
+                <label>Hybrid Web Account</label>
+            </value>
+            <value>
+                <fullName>0200</fullName>
+                <default>false</default>
+                <label>Hyg Private Practice</label>
+            </value>
+            <value>
+                <fullName>Iberia Distributor</fullName>
+                <default>false</default>
+                <label>Iberia Distributor</label>
+            </value>
+            <value>
+                <fullName>Individual practice</fullName>
+                <default>false</default>
+                <label>Individual practice</label>
+            </value>
+            <value>
+                <fullName>Insurer</fullName>
+                <default>false</default>
+                <label>Insurer</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dealer-Asia Pac</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dealer-Asia Pac</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dealer-EastEurope</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dealer-EastEurope</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dealer-Latin Am</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dealer-Latin Am</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dealer-ME/Africa</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dealer-ME/Africa</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dealer-W Europe</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dealer-W Europe</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dentist-Asia Pac</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dentist-Asia Pac</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dentist-Latin Am</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dentist-Latin Am</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dentist-ME/Africa</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dentist-ME/Africa</label>
+            </value>
+            <value>
+                <fullName>Int Britesmile Dentist-W Europe</fullName>
+                <default>false</default>
+                <label>Int Britesmile Dentist-W Europe</label>
+            </value>
+            <value>
+                <fullName>Int Dealer-Europe (DDE) Euro</fullName>
+                <default>false</default>
+                <label>Int Dealer-Europe (DDE) Euro</label>
+            </value>
+            <value>
+                <fullName>Int Dealer-Russian Province</fullName>
+                <default>false</default>
+                <label>Int Dealer-Russian Province</label>
+            </value>
+            <value>
+                <fullName>Int Dealer-W Europe (DDE)</fullName>
+                <default>false</default>
+                <label>Int Dealer-W Europe (DDE)</label>
+            </value>
+            <value>
+                <fullName>International Britesmile Dealer</fullName>
+                <default>false</default>
+                <label>International Britesmile Dealer</label>
+            </value>
+            <value>
+                <fullName>International Britesmile Dentist</fullName>
+                <default>false</default>
+                <label>International Britesmile Dentist</label>
+            </value>
+            <value>
+                <fullName>International Dealer</fullName>
+                <default>false</default>
+                <label>International Dealer</label>
+            </value>
+            <value>
+                <fullName>International Dealer-Asia Pac</fullName>
+                <default>false</default>
+                <label>International Dealer-Asia Pac</label>
+            </value>
+            <value>
+                <fullName>International Dealer Brazil</fullName>
+                <default>false</default>
+                <label>International Dealer Brazil</label>
+            </value>
+            <value>
+                <fullName>International Dealer-East Europe</fullName>
+                <default>false</default>
+                <label>International Dealer-East Europe</label>
+            </value>
+            <value>
+                <fullName>International Dealer-Latin Am</fullName>
+                <default>false</default>
+                <label>International Dealer-Latin Am</label>
+            </value>
+            <value>
+                <fullName>International Dealer-ME/Africa</fullName>
+                <default>false</default>
+                <label>International Dealer-ME/Africa</label>
+            </value>
+            <value>
+                <fullName>International Dealer-W Europe</fullName>
+                <default>false</default>
+                <label>International Dealer-W Europe</label>
+            </value>
+            <value>
+                <fullName>International Dentist</fullName>
+                <default>false</default>
+                <label>International Dentist</label>
+            </value>
+            <value>
+                <fullName>International Endo/DV</fullName>
+                <default>false</default>
+                <label>International Endo/DV</label>
+            </value>
+            <value>
+                <fullName>International Endo-Asia Pac</fullName>
+                <default>false</default>
+                <label>International Endo-Asia Pac</label>
+            </value>
+            <value>
+                <fullName>International Endo-East Europe</fullName>
+                <default>false</default>
+                <label>International Endo-East Europe</label>
+            </value>
+            <value>
+                <fullName>International Endo-Latin Am</fullName>
+                <default>false</default>
+                <label>International Endo-Latin Am</label>
+            </value>
+            <value>
+                <fullName>International Endo-ME/Africa</fullName>
+                <default>false</default>
+                <label>International Endo-ME/Africa</label>
+            </value>
+            <value>
+                <fullName>International Endo-W Europe</fullName>
+                <default>false</default>
+                <label>International Endo-W Europe</label>
+            </value>
+            <value>
+                <fullName>International Special</fullName>
+                <default>false</default>
+                <label>International Special</label>
+            </value>
+            <value>
+                <fullName>International Special-Asia Pac</fullName>
+                <default>false</default>
+                <label>International Special-Asia Pac</label>
+            </value>
+            <value>
+                <fullName>International Special-Latin Am</fullName>
+                <default>false</default>
+                <label>International Special-Latin Am</label>
+            </value>
+            <value>
+                <fullName>International Special-ME/Africa</fullName>
+                <default>false</default>
+                <label>International Special-ME/Africa</label>
+            </value>
+            <value>
+                <fullName>International Special-W Europe</fullName>
+                <default>false</default>
+                <label>International Special-W Europe</label>
+            </value>
+            <value>
+                <fullName>Ireland Academic</fullName>
+                <default>false</default>
+                <label>Ireland Academic</label>
+            </value>
+            <value>
+                <fullName>Ireland Corporate</fullName>
+                <default>false</default>
+                <label>Ireland Corporate</label>
+            </value>
+            <value>
+                <fullName>Ireland Dentist</fullName>
+                <default>false</default>
+                <label>Ireland Dentist</label>
+            </value>
+            <value>
+                <fullName>Ireland Dentist (BV)</fullName>
+                <default>false</default>
+                <label>Ireland Dentist (BV)</label>
+            </value>
+            <value>
+                <fullName>Ireland Distributor</fullName>
+                <default>false</default>
+                <label>Ireland Distributor</label>
+            </value>
+            <value>
+                <fullName>0202</fullName>
+                <default>false</default>
+                <label>Key Opinion Leader</label>
+            </value>
+            <value>
+                <fullName>Laboratory</fullName>
+                <default>false</default>
+                <label>Laboratory</label>
+            </value>
+            <value>
+                <fullName>Lead</fullName>
+                <default>false</default>
+                <label>Lead</label>
+            </value>
+            <value>
+                <fullName>Lecturer</fullName>
+                <default>false</default>
+                <label>Lecturer</label>
+            </value>
+            <value>
+                <fullName>Luxembourg Dentist</fullName>
+                <default>false</default>
+                <label>Luxembourg Dentist</label>
+            </value>
+            <value>
+                <fullName>Luxembourg Pharmacy</fullName>
+                <default>false</default>
+                <label>Luxembourg Pharmacy</label>
+            </value>
+            <value>
+                <fullName>MVZ Clinic</fullName>
+                <default>false</default>
+                <label>MVZ Clinic</label>
+            </value>
+            <value>
+                <fullName>Netherlands Dental Student</fullName>
+                <default>false</default>
+                <label>Netherlands Dental Student</label>
+            </value>
+            <value>
+                <fullName>Netherlands Dentist</fullName>
+                <default>false</default>
+                <label>Netherlands Dentist</label>
+            </value>
+            <value>
+                <fullName>Netherlands OfficeOSR</fullName>
+                <default>false</default>
+                <label>Netherlands OfficeOSR</label>
+            </value>
+            <value>
+                <fullName>0039</fullName>
+                <default>false</default>
+                <label>Online &amp; Mail Order</label>
+            </value>
+            <value>
+                <fullName>Online Account</fullName>
+                <default>false</default>
+                <label>Online Account</label>
+            </value>
+            <value>
+                <fullName>0205</fullName>
+                <default>false</default>
+                <label>Oral Surgery</label>
+            </value>
+            <value>
+                <fullName>Outside Sales Rep</fullName>
+                <default>false</default>
+                <label>Outside Sales Rep</label>
+            </value>
+            <value>
+                <fullName>0206</fullName>
+                <default>false</default>
+                <label>Pediatric Dentistry</label>
+            </value>
+            <value>
+                <fullName>0207</fullName>
+                <default>false</default>
+                <label>Periodontics</label>
+            </value>
+            <value>
+                <fullName>Philips Brazil Inter Company</fullName>
+                <default>false</default>
+                <label>Philips Brazil Inter Company</label>
+            </value>
+            <value>
+                <fullName>Philips Europe Inter Company</fullName>
+                <default>false</default>
+                <label>Philips Europe Inter Company</label>
+            </value>
+            <value>
+                <fullName>0148</fullName>
+                <default>false</default>
+                <label>Philips Internal Sales</label>
+            </value>
+            <value>
+                <fullName>Philips NL Inter Company</fullName>
+                <default>false</default>
+                <label>Philips NL Inter Company</label>
+            </value>
+            <value>
+                <fullName>Philips Singapore Inter Company</fullName>
+                <default>false</default>
+                <label>Philips Singapore Inter Company</label>
+            </value>
+            <value>
+                <fullName>Philips USA Inter Company</fullName>
+                <default>false</default>
+                <label>Philips USA Inter Company</label>
+            </value>
+            <value>
+                <fullName>Practice community</fullName>
+                <default>false</default>
+                <label>Practice community</label>
+            </value>
+            <value>
+                <fullName>Practice Managers</fullName>
+                <default>false</default>
+                <label>Practice Managers</label>
+            </value>
+            <value>
+                <fullName>Private Label</fullName>
+                <default>false</default>
+                <label>Private Label</label>
+            </value>
+            <value>
+                <fullName>Prophylaxis shop</fullName>
+                <default>false</default>
+                <label>Prophylaxis shop</label>
+            </value>
+            <value>
+                <fullName>0208</fullName>
+                <default>false</default>
+                <label>Prosthodontist</label>
+            </value>
+            <value>
+                <fullName>Resident</fullName>
+                <default>false</default>
+                <label>Resident</label>
+            </value>
+            <value>
+                <fullName>Retail DP</fullName>
+                <default>false</default>
+                <label>Retail DP</label>
+            </value>
+            <value>
+                <fullName>Sonicare Alumni</fullName>
+                <default>false</default>
+                <label>Sonicare Alumni</label>
+            </value>
+            <value>
+                <fullName>Sonicare CN Alumni</fullName>
+                <default>false</default>
+                <label>Sonicare CN Alumni</label>
+            </value>
+            <value>
+                <fullName>Sonicare CN Dental Student</fullName>
+                <default>false</default>
+                <label>Sonicare CN Dental Student</label>
+            </value>
+            <value>
+                <fullName>Sonicare CN Faculty</fullName>
+                <default>false</default>
+                <label>Sonicare CN Faculty</label>
+            </value>
+            <value>
+                <fullName>Sonicare CN Outside Sales Rep</fullName>
+                <default>false</default>
+                <label>Sonicare CN Outside Sales Rep</label>
+            </value>
+            <value>
+                <fullName>Sonicare Dental Student</fullName>
+                <default>false</default>
+                <label>Sonicare Dental Student</label>
+            </value>
+            <value>
+                <fullName>Sonicare Faculty</fullName>
+                <default>false</default>
+                <label>Sonicare Faculty</label>
+            </value>
+            <value>
+                <fullName>Sonicare US Outside Sales Rep</fullName>
+                <default>false</default>
+                <label>Sonicare US Outside Sales Rep</label>
+            </value>
+            <value>
+                <fullName>Spain Dealer</fullName>
+                <default>false</default>
+                <label>Spain Dealer</label>
+            </value>
+            <value>
+                <fullName>Spain Dentist</fullName>
+                <default>false</default>
+                <label>Spain Dentist</label>
+            </value>
+            <value>
+                <fullName>Spain Dentist Intra-Community</fullName>
+                <default>false</default>
+                <label>Spain Dentist Intra-Community</label>
+            </value>
+            <value>
+                <fullName>Spain OfficeOSR</fullName>
+                <default>false</default>
+                <label>Spain OfficeOSR</label>
+            </value>
+            <value>
+                <fullName>Spectrum  Intl_W Europe</fullName>
+                <default>false</default>
+                <label>Spectrum  Intl_W Europe</label>
+            </value>
+            <value>
+                <fullName>Spectrum North America</fullName>
+                <default>false</default>
+                <label>Spectrum North America</label>
+            </value>
+            <value>
+                <fullName>Transition Enterprise</fullName>
+                <default>false</default>
+                <label>Transition Enterprise</label>
+            </value>
+            <value>
+                <fullName>ÜBAG</fullName>
+                <default>false</default>
+                <label>ÜBAG</label>
+            </value>
+            <value>
+                <fullName>UK Academic</fullName>
+                <default>false</default>
+                <label>UK Academic</label>
+            </value>
+            <value>
+                <fullName>UK Corporate</fullName>
+                <default>false</default>
+                <label>UK Corporate</label>
+            </value>
+            <value>
+                <fullName>UK Distributor</fullName>
+                <default>false</default>
+                <label>UK Distributor</label>
+            </value>
+            <value>
+                <fullName>UK Group James Hull</fullName>
+                <default>false</default>
+                <label>UK Group James Hull</label>
+            </value>
+            <value>
+                <fullName>UK Philips Employee</fullName>
+                <default>false</default>
+                <label>UK Philips Employee</label>
+            </value>
+            <value>
+                <fullName>United Kingdom {my}dentist</fullName>
+                <default>false</default>
+                <label>United Kingdom {my}dentist</label>
+            </value>
+            <value>
+                <fullName>United Kingdom Dentist</fullName>
+                <default>false</default>
+                <label>United Kingdom Dentist</label>
+            </value>
+            <value>
+                <fullName>United Kingdom Isle Dentist</fullName>
+                <default>false</default>
+                <label>United Kingdom Isle Dentist</label>
+            </value>
+            <value>
+                <fullName>US Hygienist Private Practice</fullName>
+                <default>false</default>
+                <label>US Hygienist Private Practice</label>
+            </value>
+            <value>
+                <fullName>US Office Staff</fullName>
+                <default>false</default>
+                <label>US Office Staff</label>
+            </value>
+            <value>
+                <fullName>US Web Accounts</fullName>
+                <default>false</default>
+                <label>US Web Accounts</label>
+            </value>
+            <value>
+                <fullName>Veterinarian</fullName>
+                <default>false</default>
+                <label>Veterinarian</label>
+            </value>
+            <value>
+                <fullName>Westside</fullName>
+                <default>false</default>
+                <label>Westside</label>
+            </value>
+            <value>
+                <fullName>0209</fullName>
+                <default>false</default>
+                <label>Hygiene Student</label>
+            </value>
+            <value>
+                <fullName>0191</fullName>
+                <default>false</default>
+                <label>Dental Lab</label>
+            </value>
+            <value>
+                <fullName>0193</fullName>
+                <default>false</default>
+                <label>Endodontist</label>
+            </value>
+            <value>
+                <fullName>0201</fullName>
+                <default>false</default>
+                <label>Hygienist</label>
+            </value>
+            <value>
+                <fullName>0194</fullName>
+                <default>false</default>
+                <label>Orthodontist</label>
+            </value>
+            <value>
+                <fullName>Belgium</fullName>
+                <default>false</default>
+                <label>Belgium</label>
+            </value>
+            <value>
+                <fullName>DACH</fullName>
+                <default>false</default>
+                <label>DACH</label>
+            </value>
+            <value>
+                <fullName>0222</fullName>
+                <default>false</default>
+                <label>Denturist</label>
+            </value>
+            <value>
+                <fullName>Great Britain</fullName>
+                <default>false</default>
+                <label>Great Britain</label>
+            </value>
+            <value>
+                <fullName>Luxembourg</fullName>
+                <default>false</default>
+                <label>Luxembourg</label>
+            </value>
+            <value>
+                <fullName>Netherlands</fullName>
+                <default>false</default>
+                <label>Netherlands</label>
+            </value>
+            <value>
+                <fullName>Spain</fullName>
+                <default>false</default>
+                <label>Spain</label>
+            </value>
+            <value>
+                <fullName>Hygienists</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Hygienists</label>
+            </value>
+            <value>
+                <fullName>New Zealand Distributors</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>New Zealand Distributors</label>
+            </value>
+            <value>
+                <fullName>Dental Lab</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Old Dental Lab</label>
+            </value>
+            <value>
+                <fullName>Endodontist</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Old Endodontist</label>
+            </value>
+            <value>
+                <fullName>Hygiene Student</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Old Hygiene Student</label>
+            </value>
+            <value>
+                <fullName>Orthodontists</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Old Orthodontists</label>
+            </value>
+            <value>
+                <fullName>UK Dental Practice</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>UK Dental Practice</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

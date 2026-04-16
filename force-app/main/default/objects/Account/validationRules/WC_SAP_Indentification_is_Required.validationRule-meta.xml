@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_SAP_Indentification_is_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+OR(RecordType.DeveloperName =&quot;Vendor&quot;, RecordType.DeveloperName =&quot;Customer&quot;, RecordType.DeveloperName = &quot;Partner&quot;),
+ISBLANK( WC_SAP_Identification__c  )
+)</errorConditionFormula>
+    <errorDisplayField>WC_SAP_Identification__c</errorDisplayField>
+    <errorMessage>SAP Identification is required</errorMessage>
+</ValidationRule>

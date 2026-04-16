@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_KM_Request_Intake_Lock_AfterSubmit</fullName>
+    <active>true</active>
+    <description>Content requestor should not able to edit the Form once submitted</description>
+    <errorConditionFormula>AND(
+$Profile.Name &lt;&gt; &apos;System Administrator&apos;, 
+NOT (ISPICKVAL( B2C_KM_Status__c ,&apos;Draft&apos;)), 
+TEXT(PRIORVALUE( B2C_KM_Status__c )) &lt;&gt; &apos;Draft&apos;,
+NOT (ISPICKVAL( B2C_KM_Status__c ,&apos;Rejected&apos;)),
+NOT (ISPICKVAL( B2C_KM_Status__c ,&apos;Closed&apos;)), 
+OR ( 
+ISCHANGED( Title_of_Content__c ), 
+ISCHANGED( B2C_KM_Medical_Product__c), 
+ISCHANGED( B2C_KM_Due_Date__c ), 
+ISCHANGED( B2C_KM_Number_of_Articles_Requested__c ), 
+ISCHANGED( B2C_KM_Description_of_Content__c ), 
+ISCHANGED( B2C_KM_Youtube_Videos_Needed__c ), 
+ISCHANGED( B2C_KM_URLs__c ), 
+ISCHANGED( B2C_KM_Controlled_Content_Ref_No__c ), 
+ISCHANGED( B2C_KM_Region__c ), 
+ISCHANGED( B2C_KM_Sub_Region__c ), 
+ISCHANGED( B2C_KM_Countries_Applicable__c ), 
+ISCHANGED( B2C_KM_Translations_Needed__c ), 
+ISCHANGED( B2C_KM_Select_the_Languages__c ), 
+ISCHANGED( Assigned_Products__c )
+)
+)</errorConditionFormula>
+    <errorMessage>Once the Record is submitted you are not allowed to edit the Record.</errorMessage>
+</ValidationRule>

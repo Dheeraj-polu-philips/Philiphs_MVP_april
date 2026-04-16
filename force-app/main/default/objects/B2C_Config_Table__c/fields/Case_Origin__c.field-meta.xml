@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Origin__c</fullName>
+    <description>This field is used to capture Origin value on Case that will populated for Maintenance Alarms.</description>
+    <label>Case Origin</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Device Initiated</fullName>
+                <default>false</default>
+                <label>Device Initiated</label>
+            </value>
+            <value>
+                <fullName>Email</fullName>
+                <default>false</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>Fax</fullName>
+                <default>false</default>
+                <label>Fax</label>
+            </value>
+            <value>
+                <fullName>Inbound call</fullName>
+                <default>false</default>
+                <label>Inbound call</label>
+            </value>
+            <value>
+                <fullName>Internal Department</fullName>
+                <default>false</default>
+                <label>Internal Department</label>
+            </value>
+            <value>
+                <fullName>Order Intake</fullName>
+                <default>false</default>
+                <label>Order Intake</label>
+            </value>
+            <value>
+                <fullName>Outbound call</fullName>
+                <default>false</default>
+                <label>Outbound call</label>
+            </value>
+            <value>
+                <fullName>Phone</fullName>
+                <default>false</default>
+                <label>Phone</label>
+            </value>
+            <value>
+                <fullName>White Mail</fullName>
+                <default>false</default>
+                <label>White Mail</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

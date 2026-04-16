@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Scenario__c</fullName>
+    <description>B2C R3: US120030
+This field is used to describes the type of Service Scenario for a  work order on a case.</description>
+    <label>Service Scenario</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Home Pickup</fullName>
+                <default>false</default>
+                <label>Home Pickup</label>
+            </value>
+            <value>
+                <fullName>Home Service</fullName>
+                <default>false</default>
+                <label>Home Service</label>
+            </value>
+            <value>
+                <fullName>Carry In</fullName>
+                <default>false</default>
+                <label>Carry In</label>
+            </value>
+            <value>
+                <fullName>Exchange</fullName>
+                <default>false</default>
+                <label>Exchange</label>
+            </value>
+            <value>
+                <fullName>Commercial</fullName>
+                <default>false</default>
+                <label>Commercial</label>
+            </value>
+            <value>
+                <fullName>Pre-Exchange</fullName>
+                <default>false</default>
+                <label>Pre-Exchange</label>
+            </value>
+            <value>
+                <fullName>Refund</fullName>
+                <default>false</default>
+                <label>Refund</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

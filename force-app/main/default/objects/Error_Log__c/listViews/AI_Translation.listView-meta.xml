@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Translation</fullName>
+    <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Error_Description__c</columns>
+    <columns>External_System__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>External_System__c</field>
+        <operation>contains</operation>
+        <value>Consumer Request Summerization</value>
+    </filters>
+    <filters>
+        <field>External_System__c</field>
+        <operation>contains</operation>
+        <value>UC3-Case Summerization</value>
+    </filters>
+    <filters>
+        <field>External_System__c</field>
+        <operation>equals</operation>
+        <value>UC1-AI Translation</value>
+    </filters>
+    <filters>
+        <field>External_System__c</field>
+        <operation>equals</operation>
+        <value>UC5-AI-Suggestions</value>
+    </filters>
+    <label>AI Translation</label>
+</ListView>

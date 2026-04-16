@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Is_SingleOptIn__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This setting will be used to find whether Market is Single Opt In or Double Opt In. If value is false, market will be considered as Double Opt In.</description>
+    <label>Is Single Opt In</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

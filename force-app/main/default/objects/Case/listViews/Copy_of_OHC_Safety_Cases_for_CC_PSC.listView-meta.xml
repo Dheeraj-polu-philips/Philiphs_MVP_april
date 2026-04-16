@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_OHC_Safety_Cases_for_CC_PSC</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Country__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>US,CA</value>
+    </filters>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>notEqual</operation>
+        <value>Workshop/Interface</value>
+    </filters>
+    <filters>
+        <field>Product_Sub_Category__c</field>
+        <operation>contains</operation>
+        <value>4000 Series,E-series,3000 Series,3 Series gum health,2000 Series,1000 Series,2100 Series,Prestige,Airfloss,Whitening,Plaque,Clean,Lumea</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed-max attempts,Closed - Feedback to agent,Closed - Published</value>
+    </filters>
+    <filters>
+        <field>Escalation_Type__c</field>
+        <operation>equals</operation>
+        <value>Safety Escalation</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE_DATE_ONLY</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/20/2025 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>Product_Sub_Category__c</field>
+        <operation>contains</operation>
+        <value>Flosser,Elite,Essence,Expert,Flex,Gum,White,Sonicare,PowerUp,ProResults,Sensitive,Tongue,Toothbrush,Variety Packs,Xtreme</value>
+    </filters>
+    <label>OHC Safety Cases for CC PSC</label>
+</ListView>

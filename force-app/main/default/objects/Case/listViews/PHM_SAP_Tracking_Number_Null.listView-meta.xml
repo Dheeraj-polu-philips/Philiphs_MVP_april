@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PHM_SAP_Tracking_Number_Null</fullName>
+    <booleanFilter>(1 OR 9) AND 2 AND 3 AND 4 AND 5 AND 6 AND 7 AND 8 AND 10</booleanFilter>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CaseID18__c</columns>
+    <columns>NAME</columns>
+    <columns>Program_Code__c</columns>
+    <columns>Program_Channel__c</columns>
+    <columns>Case_Action_Resolution__c</columns>
+    <columns>Shipping_Method__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>High_Level_BOM_No__c</columns>
+    <columns>Requested_Product_1__c</columns>
+    <columns>Requested_Product_2__c</columns>
+    <columns>Street_Address__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Ordered Equipment / Accessory</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Closed-resolved,Closed-max attempts</value>
+    </filters>
+    <filters>
+        <field>Tracking_Number__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>7/28/2016 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>Case_Age__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>9</value>
+    </filters>
+    <filters>
+        <field>High_Level_BOM_No__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>Program_Code__c</field>
+        <operation>notEqual</operation>
+        <value>XL777,XL800,XL950,XL951,XL955,MA777,XL666</value>
+    </filters>
+    <filters>
+        <field>Suppress__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Case_Action_Resolution__c</field>
+        <operation>equals</operation>
+        <value>Sent Letter / Label</value>
+    </filters>
+    <filters>
+        <field>Program_Channel__c</field>
+        <operation>equals</operation>
+        <value>GSD</value>
+    </filters>
+    <label>HM - OM - Tracking Number Missing - GSD</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>Philips_Framingham_Agent</role>
+        <role>Philips_Framingham_Manager</role>
+    </sharedTo>
+</ListView>
