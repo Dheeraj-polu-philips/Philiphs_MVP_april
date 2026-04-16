@@ -1,0 +1,136 @@
+<!--
+ User Story : US266241
+ Decription: Custom Header Component 
+ Component Name : B2B2C_HeaderComponent
+ Created By :Raju / Riddhi
+ Created Date : 1-Dec-2017
+-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" controller="B2B2C_ServiceClass" >
+    <ltng:require styles="{!$Resource.B2B2C_Resources + '/styleCSSFile.css'}"/>
+    
+    <aura:attribute name="Top10Notification" type="Object"/>
+    <aura:attribute name="showAllLink" type="Boolean"/>
+    <aura:attribute name="adminUser" type="Boolean"/>
+    <aura:attribute name="notifCheck" type="Boolean" default="false"/>
+    <aura:attribute name="allNotifRedirect" type="string"/>
+    <aura:attribute name="NotifyCount" type="Integer"/>    
+    <aura:attribute name="CaseRedirectLink" type="String"/>
+    <aura:attribute name="caseUrl" type="String"/>
+    <aura:attribute name="enrollmentUrl" type="String"/>
+    <aura:attribute name="globalSearchUrl" type="String"/>
+    <aura:attribute name="subscriberUrl" type="String"/>
+    <aura:attribute name="myProgramUrl" type="String"/>
+    <aura:attribute name="myProfileUrl" type="String"/>
+    <aura:attribute name="mySettingsUrl" type="String"/>
+    <aura:attribute name="standardUser" type="boolean"/>
+    <aura:attribute name="orderUrl" type="String"/>
+    <aura:attribute name="reportUrl" type="String"/>
+    <aura:attribute name="referralUrl" type="String"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" /> 
+    
+    <div class="headerSection headerBgImage" aura:id="headerId">
+        <div class="">
+            <div class="headerBlueBg"></div>
+            <div class="headerContSection floatContainer">
+                <div class="navLayoutMob" aura:id="navLayOutId" onclick="{!c.navClose}"></div> <!-- display:block for mobile when nav will open-->
+                <div class="floatLeft logoSection">
+                    <a href="{!$Label.c.B2B2C_CommunityURL}"><img src="{!$Resource.B2B2C_Resources + '/images/B2B2c_PhilipsLoginLogo.png'}" alt="B2B2C Philips"/></a>
+                </div>
+                <div class="floatLeft navSection" aura:id="navSectionId"> <!-- NavOpenMob -->
+                    <ul class="navigationUl floatContainer">
+                        <li class="navigationUlLi justMob closeNavMob"><a onclick="{!c.navClose}" href="javascript:void(0);" title="" class=""><img src="{!$Resource.B2B2C_Resources + '/images/closeNav.png'}" alt=""/></a></li>
+                        <li class="navigationUlLi"><a href="{!$Label.c.B2B2C_CommunityURL}" aura:id="homeid" title="Home" class="">Home</a></li>
+                        <li class="navigationUlLi posRela drpMenu"><a href="javascript:void(0);" title="Manage My Customers">Manage My Customers</a>
+                            <ul class="posAbso navL2Item">
+                                <li><a href="{!v.subscriberUrl}" aura:id="subscriberid"  title="Subscriber">Subscriber</a></li>
+                                <li><a href="{!v.enrollmentUrl}" aura:id="enrollmentid" title="Enrollment">Enrollment</a></li>
+                                <li><a href="{!v.caseUrl}" aura:id="caseid" title="Cases">Cases</a></li>
+                            </ul>
+                        </li>
+                        <li class="navigationUlLi posRela drpMenu"><a href="javascript:void(0);" title="Manage My Business">Manage My Business</a>
+                            <ul class="posAbso navL2Item">
+                                <li><a href="{!v.myProgramUrl}" aura:id="myProgramid" title="My Programs">My Programs</a></li>
+                                <li><a href="{!v.orderUrl}" aura:id="deviceFulfilmentid" title="Device Fulfilment">Device Fulfilment</a></li>
+                                <li><a href="{!v.reportUrl}" aura:id="reportid" title="Reports" class="">Reports</a></li>    
+                                <!--Commented/Removed Referral Tab as it is not being used anymore-->
+                                <!--BUG 1203515 - March UAT Sanity - Portal - CSS - Address validation section on enrollment/subscriber tab is hidden and when clicked on referrals link invalid page error is displayed-->
+                                
+                                <!--<li><a href="{!v.referralUrl}" aura:id="referralid" title="Referrals" class="">Referrals</a></li>-->
+                            </ul>
+                        </li>
+                        <!--START:US278400 Added below code to include external links tab -->
+                        <li class="navigationUlLiClick">
+                            <a href="javascript:void(0);" aura:id="externalLinks" title="External links" onclick="{!c.showPopup}">External Links</a>
+                            <div aura:id = "extLink" class="externallink-popup"> <!-- popup-show -->
+                                <div class="navL2Item-click">
+                                    <div class="close-popup"><img src="{!$Resource.B2B2C_Resources + '/images/closeNav.png'}" alt="X" onclick="{!c.closePopup}"/></div>
+                                    <c:B2B2C_PortalExternalLinks />
+                                </div>
+                            </div>  
+                        </li>
+                        <!--END:US278400 code to include external links tab -->
+                        <!--
+                        <li class="navigationUlLi"><a href="{!v.subscriberUrl}" aura:id="subscriberid"  title="Subscriber">Subscriber</a></li>
+                        <li class="navigationUlLi"><a href="{!v.caseUrl}" aura:id="caseid" title="Cases">Cases</a></li>
+                        <li class="navigationUlLi"><a href="{!v.enrollmentUrl}" aura:id="enrollmentid" title="Enrollment">Enrollment</a></li>
+                        <li class="navigationUlLi"><a href="{!v.myProgramUrl}" aura:id="myProgramid" title="My Programs">My Programs</a></li>
+                        <li class="navigationUlLi"><a href="{!v.orderUrl}" aura:id="deviceFulfilmentid" title="Device Fulfilment">Device Fulfilment</a></li>
+      -->
+                        
+                    </ul>
+                </div>
+                <div class="floatRight floatContainer userProSection">
+                    <div class="floatRight justMob">
+                        <a href="javascript:void(0);" onclick="{!c.navOpen}"><img src="{!$Resource.B2B2C_Resources + '/images/menuMob.png'}" alt="" /></a>
+                    </div>
+                    <div class="floatRight userProfile userProSectionIcon">
+                        <a href="javascript:void(0);">
+                            <img src="{!$Resource.B2B2C_Resources + '/images/profileIco.png'}" alt=""/>
+                        </a>
+                        <ul class="userProfileList floatContainer userProSectionUl">                            
+                            <li class="userProfileListLi userProSectionUlLi"><a href="{!v.myProfileUrl}"  title="" class="">My Profile</a></li>
+                            <li class="userProfileListLi userProSectionUlLi"><a href="{!v.mySettingsUrl}" title="" class="">My Settings</a></li>
+                            <aura:If isTrue="{!v.standardUser}">                          
+                                <li class="userProfileListLi userProSectionUlLi"><a href="{!$Label.c.B2B2C_CommunityWorkspaces}" title="" class="">Community Workspaces</a></li>
+                                <li class="userProfileListLi userProSectionUlLi"><a href="{!$Label.c.B2B2C_CommunityBuilder}" title="" class="">Community Builder</a></li>
+                                <li class="userProfileListLi userProSectionUlLi"><a href="{!$Label.c.B2B2C_CommunitySetup}" title="" class="">Community Setup</a></li>
+                            </aura:If>                          
+                            <li class="userProfileListLi userProSectionUlLi"><a href="" onclick="{!c.LogoutPortal}" title="" class="">Logout</a></li>
+                            
+                        </ul>
+                    </div>
+                    <aura:if isTrue="{!v.adminUser}">
+                        <div class="floatRight notification userProSectionIcon" onclick="{!c.refreshNotif}">
+                            <a href="javascript:void(0);" onmouseover="{!c.refreshNotif}">
+                                <img src="{!$Resource.B2B2C_Resources + '/images/messageIco.png'}" alt=""/>
+                                <aura:if isTrue="{!v.NotifyCount > '0'}">                                    
+                                    <span class="notificationPop">{!v.NotifyCount}</span>                                    
+                                </aura:if>
+                            </a>
+                            <ul class="noficationList floatContainer userProSectionUl">
+                                <aura:iteration items="{!v.Top10Notification}" var="Notify">
+                                    <li class="noficationListLi userProSectionUlLi"><a href="{!v.CaseRedirectLink + Notify.Id}" title="" class="">{!Notify.CaseNumber}</a></li>                            
+                                </aura:iteration>
+                                <aura:if isTrue="{!v.showAllLink}">
+                                    <center> <li class="noficationListLi userProSectionUlLi"> <a href="{!v.allNotifRedirect}" title="" class="">Show All</a></li></center>                          
+                                </aura:if>
+                            </ul>
+                        </div>
+                    </aura:if>
+                    <div class="floatRight search" aura:id="searchId"> <!-- searchOpen -->
+                        <a href="javascript:void(0);" onclick="{!c.searchOpen}"><img src="{!$Resource.B2B2C_Resources + '/images/searchIco.png'}" alt=""/></a>
+                        <div class="searchOpenSec">
+                            <div class="searchInput"><ui:inputText placeholder="What are you looking for?" aura:id="search-text"  updateOn="change;keyup"  keyup="{!c.openGlobalSearch}"/></div>
+                            <a class="searchBtn" href="{!v.globalSearchUrl}" aura:id="searchBtnId"><img src="{!$Resource.B2B2C_Resources + '/images/searchInputIco.png'}" alt="Search" onclick="{!c.openGlobalSearch}"/></a>
+                        </div>
+                        <div class="searchLayout" onclick="{!c.searchClose}"></div>
+                    </div>
+                </div>
+            </div>
+          <!--  <div class="headerWelcomeTxt">
+                <h2>{!$Label.c.B2B2C_WelcomeContent}</h2>
+                <p>{!$Label.c.B2B2C_HeaderContent}</p>
+            </div> -->
+        </div>
+    </div>
+</aura:component>

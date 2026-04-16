@@ -1,0 +1,114 @@
+<!--***************************************************************************************************************************
+Name: B2cMyPhilipsAssetSimplification
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display JainRain Accounts and thier products
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       25/02/2024          Initial Creation 
+ 
+***************************************************************************************************************************-->
+
+<template>
+    <template if:true={searchPhilipsTab}>
+        <template if:true={showSpinner}>
+            <div class="exampleHolder">
+                <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+            </div>
+        </template>
+
+        <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open>
+            <lightning-accordion-section name="Search" label="Search">
+                <template if:true={showSelectOne}>
+                    <br/>
+                    <div class="slds-text-color_error"> Enter Email to search MyPhilips Assets </div>
+                </template>
+                <div class="slds-grid slds-grid_gutter slds-p-around_medium lgc-bg">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input type="email" label="Email" value={email} onchange={handleEmailChange} placeholder="Enter Email..."></lightning-input>
+                    </div>
+                </div>
+                <lightning-button variant="brand" label="Search" onclick={handleSearch} class="slds-m-left_x-small"></lightning-button>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="SearchResults" label="Search Result">
+                <template if:true={noProductsError}>
+                    <div class="slds-text-color_error slds-p-around_medium"> <b> No Products Found</b> </div>
+                </template>
+                <template if:true={showProdDataTable}>
+                    <div>
+                        <lightning-datatable key-field="id" max-row-selection="1" data={janData} onrowselection={handleProductRowSelection} columns={columns}>
+                        </lightning-datatable>
+                    </div>
+                    <br/>
+                    <template if:true={showJanAccButton}>
+                        <lightning-button variant="brand" onclick={handleAssetAssociate} label="Create Case & Associate Product" class="slds-p-around_medium"></lightning-button>
+                        
+                    </template>
+                    <template if:true={showError}>
+                        <div>
+                            </br>
+                            <img src="/resource/B2C_Warning" height="20" width="20" />
+                            <lightning-formatted-text value={erroMessage}></lightning-formatted-text>
+                        </div>
+                    </template>
+                </template>
+            </lightning-accordion-section>
+        </lightning-accordion>
+        
+    </template>
+    <!-- Model Popup -->
+    <template if:true={searchPhilipsModel}>                                    
+        <template if:false={showCreateNewAsset}>
+            <br/>
+            <lightning-button variant="Neutral" onclick={handleCreateAsset} label="New Asset" class="slds-float_right slds-m-bottom_medium">                                    
+            </lightning-button>
+            <br/>
+            <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open>
+                <template if:true={showSpinner}>
+                    <div class="exampleHolder">
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <lightning-accordion-section name="SearchResults" label="Search Result">
+                    <template if:true={showProdDataTable}>
+                        <template if:true={showSpinner}>
+                            <div class="exampleHolder">
+                                <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                            </div>
+                        </template>
+                        <template if:true={noProductsError}>
+                            <div class="slds-text-color_error slds-p-around_medium"> <b> No Products Found</b> </div>
+                        </template>
+                        <template if:true={data}>
+                            <div>
+                                <lightning-datatable key-field="id" max-row-selection="1" data={janData} onrowselection={handleProductRowSelection} columns={columns}>
+                                </lightning-datatable>
+                            </div>
+                            <br/>
+                            <template if:true={showJanAccButton}>
+                                <br/>
+                                <lightning-button variant="brand" onclick={handleAssociate} label="Attach To Case"></lightning-button>                                                    
+                            </template>
+                            <template if:true={showError}>
+                                <div>
+                                    </br>
+                                    <img src="/resource/B2C_Warning" height="20" width="20" />
+                                    <lightning-formatted-text value={erroMessage}></lightning-formatted-text>
+                                </div>
+                            </template>
+                        </template>
+                    </template>
+                </lightning-accordion-section>
+            </lightning-accordion>
+        </template>
+    <template if:true={showCreateNewAsset}>
+        <c-b2c-create-asset record-id={recordId} object-api-name={objectApiName} oncloseassetwindow={closeModal}> </c-b2c-create-asset>
+    </template>    
+    </template>
+    <!-- for scorll -->
+    <div data-id="redDiv" class="container_1"> </div>
+</template>

@@ -1,0 +1,43 @@
+<template>
+    <div class="slds-p-around_small slds-box" style="width:100%; align-self:center;">
+        <br>
+        <!-- Table -->
+		<div class="Header">
+			<h1>
+				<lightning-icon icon-name="custom:custom22" title="custom88" style="margin-left: 12px;"></lightning-icon>
+				<b style="margin-left: 12px;">Claim History ({historyCount})</b>
+			</h1>
+		</div>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered" role="grid">
+            <thead>
+                <tr>
+                    <th scope="col" class="headerClass">Date</th>
+                    <th scope="col" class="headerClass">Field</th>
+                    <!-- <th scope="col" class="headerClass">User</th> -->
+                    <!-- <th scope="col" class="headerClass">User</th> -->
+                    <th scope="col" class="headerClass">Original Value</th>
+                    <th scope="col" class="headerClass">New Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={historyData} for:item="rec" for:index="index">
+                    <tr key={rec.index} class="slds-hint-parent">
+                        <td>{rec.CreatedDate}</td>
+                        <td>{rec.Field}</td>
+                        <!-- <td>{rec.CreatedBy}</td> -->
+                        <!-- <td>
+							<lightning-formatted-url 
+								value={rec.CreatedByUrl} 
+								label={rec.CreatedBy} 
+								target="_blank">
+							</lightning-formatted-url>
+						</td> -->
+                        <td>{rec.OldValue}</td>
+                        <td>{rec.NewValue}</td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+
+</template>

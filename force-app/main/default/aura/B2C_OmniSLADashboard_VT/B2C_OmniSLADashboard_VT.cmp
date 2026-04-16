@@ -1,0 +1,71 @@
+<aura:component implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes,force:appHostable" access="global" controller = "B2C_OmniSLADashboardServer_VT" >
+    <lightning:empApi aura:id="empApi"/>
+    <aura:attribute name="countryCode"  type="String"  />
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    <aura:attribute name="CountryButtonValues"  type="B2C_Country_Buttons_Mapping__mdt" />
+     <aura:attribute name="wrapOnline" type="Object"/>
+      <aura:attribute name="wrapCare" type="Object"/>
+     <aura:attribute name="wrapProactive" type="Object"/>
+    <aura:attribute name="countryList" type="List"/>
+    <aura:attribute name="defaultCountry" type="String" default="GB"/>
+    <aura:attribute name="channel" type="String" default="/event/VT_LCTRecordChange__e"/>
+    <!--
+    Hello wrapCare {!v.wrapCare}! <br/>
+    Hello wrapProactive {!v.wrapProactive}!<br/>
+    Hello wrapOnline {!v.wrapOnline}!<br/>
+    Hello CountryButtonValues.MasterLabel: {!v.CountryButtonValues.MasterLabel}<br/>
+    Hello CountryButtonValues.Care_Button__c: {!v.CountryButtonValues.Care_Button__c}<br/>
+    Hello CountryButtonValues.Online_Button__c: {!v.CountryButtonValues.Online_Button__c}<br/>
+    Hello CountryButtonValues.Proactive_button__c: {!v.CountryButtonValues.Proactive_button__c}<br/>
+    Hello CountryButtonValues.SLA_Threshold__c: {!v.CountryButtonValues.SLA_Threshold__c}<br/>
+    Browser Country: {!$Locale.country}<br/>
+    User locale Country: {!$Locale.userLocaleCountry}<br/>
+	-->
+    <lightning:button label="Subscribe" onclick="{! c.subscribe }" disabled="{!not(empty(v.subscription))}" />
+    <lightning:button label="Unsubscribe" onclick="{! c.unsubscribe }" disabled="{!empty(v.subscription)}"/>
+    <!--<lightning:combobox dropdownAlignment="auto" aura:id="comboCountry1" name="general" label="Country" value="GB" placeholder="Select a Country" options="{!v.countryList}" /> -->
+	<lightning:select aura:id="comboCountry" name="comboCountry" label="Select a Country" required="true" value="{!v.defaultCountry}" onchange="{!c.handleCountryChange}">
+        <aura:iteration items="{!v.countryList}" var="country">
+                <option text="{!country.label}" value="{!country.value}" selected="{!country.value==v.defaultCountry}"></option>
+            </aura:iteration>
+    </lightning:select>
+    <!-- Holds the streaming event subscription -->
+    <aura:attribute name="subscription" type="Map" />
+    <div style="width:100%; border:1px; margin:0px;" class="slds-grid slds-scrollable slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+        <aura:if isTrue="{!not(empty(v.CountryButtonValues.Care_Button__c))}">
+        <div style="  border:1px; margin:0px;" class="slds-grid slds-nowrap    slds-gutters slds-wrap slds-align--absolute-center">
+            
+            <c:B2C_OmniSALCountryWise_VT countryCode="{!v.CountryButtonValues.MasterLabel}" 
+                                      buttonName="{!v.CountryButtonValues.Care_Button__c}"
+                                      slaThreshold = "{!v.CountryButtonValues.SLA_Threshold__c}"
+                                      proActiveButton = "{!v.CountryButtonValues.Proactive_button__c}"
+                                      wrapperList = "{!v.wrapCare}"
+                                      aura:id="careComponent"/>
+        </div>
+        </aura:if>
+        <aura:if isTrue="{!not(empty(v.CountryButtonValues.Online_Button__c))}">
+        <div style="   border:1px; margin:0px;" class="slds-grid slds-nowrap   slds-gutters slds-wrap slds-align--absolute-center">
+            <c:B2C_OmniSALCountryWise_VT countryCode="{!v.CountryButtonValues.MasterLabel}" 
+                                      buttonName="{!v.CountryButtonValues.Online_Button__c}"
+                                      slaThreshold = "{!v.CountryButtonValues.SLA_Threshold__c}"
+                                      proActiveButton = "{!v.CountryButtonValues.Proactive_button__c}"
+                                       wrapperList = "{!v.wrapOnline}"
+                                      aura:id="onlineComponent"/>
+        </div>
+        </aura:if>
+         <aura:if isTrue="{!not(empty(v.CountryButtonValues.Proactive_button__c))}">
+        <div style=" border:1px; margin:0px;" class="slds-grid slds-nowrap  slds-gutters slds-wrap slds-align--absolute-center">
+            <c:B2C_OmniSALCountryWise_VT countryCode="{!v.CountryButtonValues.MasterLabel}" 
+                                      buttonName="{!v.CountryButtonValues.Proactive_button__c}"
+                                      slaThreshold = "{!v.CountryButtonValues.SLA_Threshold__c}"
+                                      proActiveButton = "{!v.CountryButtonValues.Proactive_button__c}"
+                                       wrapperList = "{!v.wrapProactive}"
+                                      aura:id="proactiveComponent"/>
+        </div>
+        </aura:if>
+            
+            
+        
+    </div>
+    
+</aura:component>

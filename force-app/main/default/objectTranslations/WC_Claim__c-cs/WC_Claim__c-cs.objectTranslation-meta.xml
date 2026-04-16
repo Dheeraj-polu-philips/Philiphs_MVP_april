@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Locative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Locative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Business Rule Field Set --></label>
+        <name>WC_BR_Field_Set</name>
+    </fieldSets>
+    <gender>Neuter</gender>
+    <layouts>
+        <layout>Claim Information</layout>
+        <sections>
+            <label>Obchodní partner</label>
+            <section>Business Partner</section>
+        </sections>
+        <sections>
+            <label>Identifikace nároku</label>
+            <section>Claim Identification</section>
+        </sections>
+        <sections>
+            <label>Reklamovaný produkt</label>
+            <section>Claimed Product</section>
+        </sections>
+        <sections>
+            <label>Spotřebitel</label>
+            <section>Consumer</section>
+        </sections>
+        <sections>
+            <label>Vlastní odkazy</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Zpětná zásilka</label>
+            <section>Return Shipment</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Claim Layout</layout>
+        <sections>
+            <label><!-- Claim Error Information --></label>
+            <section>Claim Error Information</section>
+        </sections>
+        <sections>
+            <label>Vlastní odkazy</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Systémové informace</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>External user Claim Layout</layout>
+        <sections>
+            <label>Obchodní partner</label>
+            <section>Business Partner</section>
+        </sections>
+        <sections>
+            <label>Identifikace nároku</label>
+            <section>Claim Identification</section>
+        </sections>
+        <sections>
+            <label>Reklamovaný produkt</label>
+            <section>Claimed Product</section>
+        </sections>
+        <sections>
+            <label>Nárokovatel</label>
+            <section>Claimer</section>
+        </sections>
+        <sections>
+            <label>Spotřebitel</label>
+            <section>Consumer</section>
+        </sections>
+        <sections>
+            <label>Vlastní odkazy</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Prodejce</label>
+            <section>Selling Dealer</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sales Order Layout</layout>
+        <sections>
+            <label>Informace o kreditní objednávce</label>
+            <section>Credit Order Information</section>
+        </sections>
+        <sections>
+            <label>Vlastní odkazy</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informace o objednávce FOC</label>
+            <section>FOC Order Information</section>
+        </sections>
+        <sections>
+            <label>Pole</label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label>Informace</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Informace o objednávce RIW</label>
+            <section>RIW Order Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Číslo nároku</nameFieldLabel>
+</CustomObjectTranslation>

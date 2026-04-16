@@ -1,0 +1,220 @@
+<template>    
+    <template if:false={isLoaded}>
+        <div class="slds-size_12-of-12" style="background-color: white;">
+            <lightning-spinner alternative-text="Loading" variant="base"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:true={error}>        
+        <div class="slds-media slds-listbox__option slds-listbox__option_entity"
+            role="option" style="align-items: center;">
+            <span style="pointer-events: none;" class="slds-media__body">
+                <span class="slds-listbox__option-text_entity">Error in Loading. Please contact administrator</span>
+            </span>
+        </div>        
+    </template>
+
+    <div>
+        <article class="slds-card slds-card_boundary container LARGE forceBaseCard runtime_sales_mergeMergeCandidatesPreviewCard" data-aura-rendered-by="1645:0" data-aura-class="forceBaseCard runtime_sales_mergeMergeCandidatesPreviewCard">
+            <div class="slds-card__header slds-grid" data-aura-rendered-by="1647:0">
+                <header class="slds-media slds-media--center slds-has-flexi-truncate" data-aura-rendered-by="1649:0">
+                    <div class="slds-media__figure" data-aura-rendered-by="1652:0">
+                        <lightning-icon icon-name="standard:merge" class="slds-icon-standard-merge slds-icon_container" data-data-rendering-service-uid="491" data-aura-rendered-by="3:1542;a">
+                            <span style="--sds-c-icon-color-background: var(--slds-c-icon-color-background, rgb(255, 93, 45))" part="boundary">
+                                <lightning-primitive-icon size="small" variant="inverse">
+                                    <svg class="slds-icon slds-icon_small" focusable="false" data-key="merge" aria-hidden="true" viewBox="0 0 100 100" part="icon">                                        
+                                    </svg>
+                                </lightning-primitive-icon>
+                                <span class="slds-assistive-text">Merge record</span>
+                            </span>
+                        </lightning-icon>
+                    </div>
+                    <div class="slds-media__body" data-aura-rendered-by="4:1542;a">
+                        <h2 id="header_1638:0" class="header-title-container" data-aura-rendered-by="5:1542;a">
+                            <span title={dupAccMessage} class="slds-card__header-title slds-truncate" data-aura-rendered-by="6:1542;a">{dupAccMessage}</span>
+                        </h2>
+                    </div>
+                </header>
+                <div class="slds-no-flex" data-aura-rendered-by="1657:0">
+                    <a onclick={showModalBox} if:false={noRecordsFound} data-aura-rendered-by="1:1542;a">View Duplicates</a>                                          
+                </div>
+            </div>
+            <div class="slds-card__body slds-card__body--inner" data-aura-rendered-by="1659:0">                    
+            </div>
+            <div class="slds-card__footer" data-aura-rendered-by="1661:0"></div>
+        </article>
+    </div>
+    
+    <!-- modal start -->      
+    <template if:true={isShowModal}>        
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-02" class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideModalBox}>
+                        <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" >
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Potential Duplicate Accounts</h2>
+                </header>      
+                <!-- modal body start -->       
+                <template if:false={isLoaded}>
+                    <lightning-spinner alternative-text="Loading" size="medium" class="spinnerClass"></lightning-spinner>
+                </template>
+                <template if:false={openMergeAccountModal}>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                        <div class="slds-p-horizontal_small">                                    
+                            <div class="tableHeight slds-scrollable_y">
+                                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate"></div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Name">Account Name</div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Customer Number">Customer Number</div>
+                                            </th>
+                                            <th class="" scope="col">
+                                                <div class="slds-truncate" title="Created Date">Created Date</div>
+                                            </th>                                    
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={accountList} for:item="obj">
+                                            <tr key={obj.Id}>
+                                                <th scope="col">
+                                                    <div>                                                    
+                                                        <lightning-input type="radio" value={obj.Id} data-id={obj.Id} name="radio" data-name="radio" data-check={obj.Id} onchange={handleRadioSelect}>                                                            
+                                                        </lightning-input>
+                                                    </div>
+                                                </th>
+                                                <th scope="col">
+                                                    <div>{obj.Name}</div>
+                                                </th>
+                                                <th scope="col">
+                                                    <div>{obj.BP_PowerCerv_Account_Id__c}</div>
+                                                </th>
+                                                <th scope="col">                                                    
+                                                    <div><lightning-formatted-date-time
+                                                        value={obj.CreatedDate}
+                                                        year="numeric"
+                                                        month="numeric"
+                                                        day="numeric"
+                                                        hour="2-digit"
+                                                        minute="2-digit"    
+                                                        time-zone="GMT"                                
+                                                    >
+                                                    </lightning-formatted-date-time></div>
+                                                </th>                                            
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </template>         
+                
+                <template if:true={openMergeAccountModal}>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div class="slds-p-horizontal_small">                                    
+                            <div class="tableHeight slds-scrollable_y">
+                                <template if:false={userHasAccess}>                                                 
+                                        <p><lightning-formatted-text style="font-size:16px;" value={errorMessage} ></lightning-formatted-text></p>                                             
+                                </template>   
+                                
+                                <template if:true={userHasAccess}>      
+                                    <template if:false={openconfirmationModal}>                
+                                        <template if:true={secAccId}>
+                                            <lightning-record-view-form record-id={secAccId} object-api-name={objectApiName}>
+                                                <div>
+                                                    <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open>
+                                                        <lightning-accordion-section name="SecondaryAccountDetails" label="Secondary Account">
+                                                            <div class="slds-grid">
+                                                                <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                                                    <lightning-output-field field-name="Name"></lightning-output-field>
+                                                                </div>
+                                                                <div class="slds-col slds-size_1-of-12"></div>
+                                                                <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                                                    <lightning-output-field field-name="BP_PowerCerv_Account_Id__c"></lightning-output-field>
+                                                                </div>
+                                                                <div class="slds-col slds-size_1-of-12"></div>
+                                                            </div>                                
+                                                        </lightning-accordion-section>                
+                                                    </lightning-accordion>
+                                                </div>
+                                            </lightning-record-view-form>
+                                        </template>        
+                                
+                                        <template if:true={priAccId}>
+                                            <lightning-record-view-form record-id={priAccId} object-api-name={objectApiName}>
+                                                <div>
+                                                    <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open>
+                                                        <lightning-accordion-section name="PrimaryAccountDetails" label="Primary Account">
+                                                            <div class="slds-grid">
+                                                                <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                                                    <lightning-output-field field-name="Name"></lightning-output-field>
+                                                                </div>
+                                                                <div class="slds-col slds-size_1-of-12"></div>
+                                                                <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                                                    <lightning-output-field field-name="BP_PowerCerv_Account_Id__c"></lightning-output-field>
+                                                                </div>
+                                                                <div class="slds-col slds-size_1-of-12"></div>
+                                                            </div>                                
+                                                        </lightning-accordion-section>                
+                                                    </lightning-accordion>
+                                                </div>
+                                            </lightning-record-view-form>
+                                        </template>
+                                
+                                        <div class="slds-p-bottom_large slds-p-left_large" style="width:500px">
+                                            <lightning-record-edit-form object-api-name="Account" record-id={secAccId}>                                                                   
+                                                <div class="slds-grid"></div>                                                                    
+                                                <br/>
+                                                <lightning-input data-id="toggle1" type="toggle" label="Override the Customer Number" checked={istooglechecked} onchange={changeToggle} message-toggle-active="" message-toggle-inactive="" >                            
+                                                </lightning-input> 
+                                                <br/>                                                 
+                                            </lightning-record-edit-form>                                            
+                                        </div>                                       
+                                    </template>                             
+                                    <template if:true={openconfirmationModal}>                                                           
+                                            <div class="slds-modal__content slds-p-around_large">
+                                                <p> <b>{secaccountName}  ({secaccountPowerCervId})</b> and <b>{priaccountName} ({priaccountPowerCervId})</b>will merge.</p>
+                                                <br>
+                                                <p>all of <b>{secaccountName}  ({secaccountPowerCervId})</b> associated data will be linked to <b>{priaccountName} ({priaccountPowerCervId}).</b></p>    
+                                                <br>                                     
+                                                <p><b>Customer Number </b>for the account <b>{priaccountName}</b> will be <b>{updatePowercervid}.</b></p>
+                                                <br>
+                                                <p>Change done cannot be reverted. If you want make to any changes click '<b>Previous</b>' button. Click on '<b>Merge Accounts</b>' button only if all the information is correct. </p>
+                                                <br>
+                                                <lightning-input data-id="toggle2" type="toggle" checked={isMergeAggred} label="Agree" onchange={changeAggredToggle} message-toggle-active="" message-toggle-inactive="" >                            
+                                                </lightning-input>                         
+                                            </div>                                            
+                                    </template>  
+                                </template>                                 
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <footer class="slds-modal__footer">
+                    <lightning-button class="slds-m-top_small" variant="brand" label="Merge" if:true={showMergeButton} onclick={handleAccountMerge}></lightning-button>	
+                    <lightning-button class="slds-m-left_x-small" variant="Neutral" label="Cancel" if:false={openMergeAccountModal}  onclick={hideModalBox}> </lightning-button>	    
+                    <lightning-button class="slds-m-left_x-small" variant="Neutral" label="Previous" if:true={showMergeAccountButtons} onclick={gotoList}></lightning-button>                  
+                    <lightning-button class="slds-m-left_x-small" variant="brand" label="Next" if:true={showMergeAccountButtons} onclick={handlemergeValidation}></lightning-button>	                              
+                    <lightning-button class="slds-m-left_x-small" variant="Neutral" label="Previous" if:true={openconfirmationModalButtons} onclick={boBack}> </lightning-button>	                    
+                    <lightning-button class="slds-m-top_small" variant="brand" label="Merge Accounts" if:true={isMergeAggred} onclick={handlemergeUpdate}></lightning-button>	
+                </footer>                   
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>        
+    </template>                
+
+    <!-- modal end -->    
+</template>

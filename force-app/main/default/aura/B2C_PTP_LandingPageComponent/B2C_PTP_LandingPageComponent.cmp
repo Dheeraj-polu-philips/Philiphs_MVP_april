@@ -1,0 +1,63 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <div id="main" aura:id="test1" >
+        <div class="page page--home" data-controller="HomeController">
+            <div class="image-header image-header--big">
+                <div class="image-header__image" style="background-image: url(&#39;../resource/B2C_PTP/Images/B2C_PTP_Home.jpg&#39;)"/>
+        
+                <div class="container container--inner image-header__content">
+                    <h1 class="image-header__title"><ui:outputRichText value="{!$Label.c.B2C_PTP_LandingPage}"/></h1>
+                    <p class="image-header__description"> <ui:outputRichText value="{!$Label.c.B2C_PTP_HomePage_OverView}"/></p>
+                    <a class="button image-header__button" href="" onclick="{!c.gotoURL}">{!$Label.c.B2C_PTP_BecomeaTester}</a>
+                    <a class="button button--white" href="">{!$Label.c.B2C_PTP_FindHowitWorks}</a>
+                </div>
+            </div>
+            <div class="container clearfix page__content">
+                <a class="image-link" href="">
+                    <span class="image-link__gutter new-tests">
+                    <h3 class="image-link__title">{!$Label.c.B2C_PTP_NewTestBtn}</h3>
+                    <span class="image-link__image" style="background-image: url(&#39;../resource/B2C_PTP/Images/B2C_PTP_NewTest.jpg&#39;);">
+                    </span>
+                    </span>
+                </a>
+                <a class="image-link" href="">
+                    <span class="image-link__gutter test-archive">
+                    <h3 class="image-link__title">{!$Label.c.B2C_PTP_TestArchive}</h3>
+                     
+                    <span class="image-link__image" style="background-image: url(&#39;../resource/B2C_PTP/Images/B2C_PTP_TestArchive.jpg&#39;);">
+                    </span>
+                    </span>
+                    
+                </a>
+            </div>
+            <div class="container container--inner">
+                <div class="page__v-space clearfix">
+                    <h2 class="article__title article__title--bold">{!$Label.c.B2C_PTP_AboutPTP}</h2>
+                    <p class="article__description">{!$Label.c.B2C_PTP_AboutPTPDetails}</p>
+                </div>
+            </div>
+            <div class="bottom-module">
+                <div class="container clearfix">
+                    <div class="column column--half bottom-module__column" data-controller="BottomModuleController">
+                        <div class="article__content-holder">
+                            <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_Become_a_Philips_tester}</h2>
+                            <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_BecomeaTesterDetails}</p>
+                            <a id="login-or-register" class="button article__button" href="https://www.producttesterprogram.philips.com/us/registration">{!$Label.c.B2C_PTP_Button_LogInOrRegister}</a>
+                            
+                            <img class="article__image" src="../resource/B2C_PTP/Images/airfryer-small.png" alt="airfryer"/>
+                        </div>
+                    </div>
+                    <div class="column column--half bottom-module__column" data-controller="BottomModuleController">
+                        <div class="article__content-holder">
+                            <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_RulesofEngagement}</h2>
+                            <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_RulesofEngagementDetails}</p>
+                            <a id="read-more" class="button article__button" href="https://www.producttesterprogram.philips.com/us/about">{!$Label.c.B2C_PTP_ReadMore}</a>
+                            <img class="article__image" src="../resource/B2C_PTP/Images/shaver-small.png" alt="shaver"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+    
+</aura:component>

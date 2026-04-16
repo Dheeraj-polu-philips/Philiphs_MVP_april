@@ -1,0 +1,70 @@
+<aura:component controller="B2B2C_ServiceClass" implements="forceCommunity:availableForAllPageTypes" access="global">
+    <ltng:require styles="{!$Resource.B2B2C_Resources + '/styleCSSFile.css?b2b2c11123'}"/>
+    <!-- Aura Attribute -->
+    <aura:attribute name="generalterms" type="Locale__c" />
+    <aura:attribute name="currentYear" type="String" />
+    <!-- Aura Handler -->
+    
+    <aura:handler name="init" value="{!this}" action="{!c.onloadcomponent}"/>
+    <div class="footerMainCls inverted"><!--inverted : use this class for blue background.-->
+        <div class="footerContCls">
+            <div class="footerLogo">
+                <!--
+				<img class="whiteBg" src="{!$Resource.B2B2C_Resources + '/images/footer-logo1.png'}" />
+                <img class="blueBg" src="{!$Resource.B2B2C_Resources + '/images/footer-logo-white1.png'}" />
+    			-->
+            </div>
+            <div class="footerConnectDiv">
+                <p class="footerPStyle1">{!$Label.c.B2C_PTP_ConnectWithPhilips}</p>
+                <ul class="footerConnectUl">
+                    <aura:if isTrue="{!v.generalterms.Twitter_Link__c}">
+                        <li class="footerConnectLi footerConnectLi1">
+                            <a class="" href="{!v.generalterms.Twitter_Link__c}" data-service="twitter" target="_blank">Twitter</a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.generalterms.Facebook_Link__c}">
+                        <li class="footerConnectLi footerConnectLi2">    
+                            <a class="" href="{!v.generalterms.Facebook_Link__c}" data-service="facebook" target="_blank">Facebook</a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.generalterms.Youtube_Link__c}">
+                        <li class="footerConnectLi footerConnectLi3">
+                            <a class="" href="{!v.generalterms.Youtube_Link__c}" data-service="youtube" target="_blank">YouTube</a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.generalterms.Google_Link__c}">
+                        <li class="footerConnectLi footerConnectLi4">
+                            <a class="" href="{!v.generalterms.Google_Link__c}" data-service="googleplus" target="_blank">Google+</a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.generalterms.Pinterest_Link__c}">
+                        <li class="footerConnectLi footerConnectLi5">
+                            <a class="" href="{!v.generalterms.Pinterest_Link__c}" data-service="pinterest" target="_blank">Pinterest</a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.generalterms.Instagram_Link__c}">
+                        <li class="footerConnectLi footerConnectLi6">
+                            <a class="" href="{!v.generalterms.Instagram_Link__c}" data-service="instagram" target="_blank">Instagram</a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.generalterms.Linkedin_Link__c}">
+                        <li class="footerConnectLi footerConnectLi7">
+                            <a class="" href="{!v.generalterms.Linkedin_Link__c}" data-service="linkedin" target="_blank">LinkedIn</a>
+                        </li>
+                    </aura:if>
+                </ul>
+            </div>
+            <div class="footerlinkDiv">
+                <p class="footerPStyle2 txtAlCenter">
+                    <a href="{!v.generalterms.Terms_of_use_Link__c}" target="_blank">{!$Label.c.B2C_PTP_TermsofUse}</a>
+                    <span> | </span>
+                    <a href="{!v.generalterms.Privacy_Notice_Link__c}" target="_blank">{!$Label.c.B2C_PTP_Title_PrivacyNotice}</a>
+                    <span> | </span>
+                    <a href="{!v.generalterms.About_Philips_Link__c}" target="_blank">{!$Label.c.B2C_PTP_AboutPhilips}</a>
+                </p>
+                <p class="footerPStyle2 txtAlCenter">&copy; Koninklijke Philips N.V. 2004 - {!v.currentYear}.{!' '+$Label.c.B2C_PTP_All_rights_reserved}</p>
+                
+            </div>
+        </div>
+    </div>
+</aura:component>

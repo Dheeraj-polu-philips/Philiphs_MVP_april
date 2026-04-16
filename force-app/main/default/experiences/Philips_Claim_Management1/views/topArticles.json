@@ -1,0 +1,51 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "fd7ee208-c658-4e4b-9bdb-f5ed3754543c",
+  "label" : "Top Articles",
+  "regions" : [ {
+    "id" : "8f436a4b-9eb2-4749-b249-3f9c344124cb",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "numberOfArticles" : 5,
+        "showTitle" : true,
+        "title" : "Top Articles",
+        "topicList" : [ ]
+      },
+      "componentName" : "forceCommunity:topArticleList",
+      "id" : "f9e07d0b-e463-4288-8478-8aa8a2ea7d9c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "c1bc5852-b997-49cf-964b-9e3ccc79ed52",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "db57649e-e12b-4eaf-be50-f8553116bd0d",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Top Articles"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "33188c6c-57dd-409f-bfc5-b906f6161abf",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "13b06f53-9069-49ee-8610-b947b61ad8b6",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "top-articles"
+}

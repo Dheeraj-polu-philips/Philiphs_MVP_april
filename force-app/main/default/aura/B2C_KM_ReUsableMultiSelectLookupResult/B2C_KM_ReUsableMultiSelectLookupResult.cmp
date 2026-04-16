@@ -1,0 +1,35 @@
+<aura:component access="global">
+    <!--aura attributes-->
+    <aura:attribute name="oRecord" type="sObject" />
+    <aura:attribute name="IconName" type="string" />
+    <aura:attribute name="rowNumber" type="Integer" />
+    <aura:attribute name="ArticleNumber" type="String" />
+    
+    <!--Register the component level event-->
+    <aura:registerEvent name="oSelectedRecordEvent" type="c:B2C_KM_SelectedsObjectRecordEvent" />
+
+    <li role="presentation" class="slds-listbox__item" onclick="{!c.selectRecord}">
+        <span id="listbox-option-unique-id-01"
+            class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+            role="option">
+            <span class="slds-media__figure">
+                <span class="slds-icon_container" title="Description of icon when needed">
+                    <lightning:icon iconName="{!v.IconName}" class="slds-icon slds-icon_small" size="small"
+                        alternativeText="icon" />
+                </span>
+            </span>
+            <span class="slds-media__body">
+                <div class="slds-listbox__option-text slds-listbox__option-text_entity">
+                    <b>{!v.oRecord.ArticleNumber}</b> - 
+                    <aura:if isTrue="{!v.oRecord.PublishStatus == 'Online'}">
+                        Published
+                        <aura:set attribute="else">
+                            {!v.oRecord.PublishStatus}
+                        </aura:set>
+                    </aura:if>
+                </div>
+                <div class="slds-listbox__option-text slds-listbox__option-text_entity">{!v.oRecord.Title}</div>
+            </span>
+        </span>
+    </li>
+</aura:component>

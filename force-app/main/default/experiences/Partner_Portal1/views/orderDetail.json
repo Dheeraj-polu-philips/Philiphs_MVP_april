@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "9abf1e48-0a83-4246-8ab8-0289269239da",
+  "label" : "Order Detail",
+  "regions" : [ {
+    "id" : "a59b2fdc-f4cd-432c-b702-4cfa6a9b5944",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "ca4c5542-6458-4c9e-98db-b047de63c420",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "f33a8f93-3fad-4f78-ba08-e21a17e794bc",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "32677acd-7d70-4a11-ab7c-2a9cf70ca995",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "691da4c9-f4f3-40f6-aedc-98776ee595ad",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail-801"
+}

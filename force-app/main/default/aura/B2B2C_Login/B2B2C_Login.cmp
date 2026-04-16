@@ -1,0 +1,80 @@
+<!-- add implements="forceCommunity:availableForAllPageTypes" to surface the component in community builder -->
+<aura:component controller="B2B2C_LightningLoginFormController" implements="forceCommunity:availableForAllPageTypes">
+    <ltng:require styles="{!$Resource.B2B2C_Resources + '/styleCSSFile.css?123'}"/>
+    <!--<ltng:require styles="../../resource/B2B2C_Resources/styleCSSFile.css?456"/> -->
+    <aura:attribute name="showError" type="Boolean" required="true" description="" default="false" access="private"/>
+    <aura:attribute name="errorMessage" type="String" required="false" description="" access="private"/>
+    <aura:attribute name="startUrl" type="String" required="false" description="The url you go to after a successful login" />
+    <aura:attribute name="usernameLabel" type="String" required="false" default="Username"/>
+    <aura:attribute name="passwordLabel" type="String" required="false" default="Password"/>
+    <aura:attribute name="loginButtonLabel" type="String" required="false" default="Log in"/>
+    
+    <aura:attribute name="forgotPasswordLabel" type="String" required="false" default="Forgot your password?"/>
+    <aura:attribute name="selfRegisterLabel" type="String" required="false" default="Not a member?"/>
+    <aura:attribute name="forgotPasswordUrl" type="String" required="false" default="/ForgotPassword"/>
+    <aura:attribute name="selfRegisterUrl" type="String" required="false" default="/SelfRegister"/>
+    
+    <aura:attribute name="isUsernamePasswordEnabled" type="Boolean" access="private"/>
+    <aura:attribute name="isSelfRegistrationEnabled" type="Boolean" access="private"/>
+    <aura:attribute name="communityForgotPasswordUrl" type="String" access="private"/>
+    <aura:attribute name="communitySelfRegisterUrl" type="String" access="private"/>
+    
+    <!--
+ <aura:attribute name="LanguageCodeCheck" type="Boolean" default="true"/>
+ -->
+    
+    <aura:registerevent name="sitePropagatedStartUrl" type="c:setStartUrl"/>
+    <aura:handler name="init" value="{!this}" action="{!c.initialize}"/>
+    <aura:dependency resource="c:setStartUrl" type="EVENT"/>
+    <aura:dependency resource="siteforce:registerQueryEventMap" type="EVENT"/>
+    <aura:handler event="c:setStartUrl" action="{!c.setStartUrl}"/>
+    
+    <div class="LoginFormDetails LoginFormDetailsNew" id="loginpage" style="">
+        <div class="loginFormBoxBody"> 
+            <div class="loginFormBox">
+                <div class="LoginFormBoxDetails">
+                    <div class="loginBanerLogo">
+                        <img src="{!$Resource.B2B2C_Resources + '/images/B2B2c_PhilipsLoginLogo.png'}" />
+                        <!--<img src="../../resource/B2B2C_Resources/B2B2C_Resources/images/B2B2c_PhilipsLoginLogo.png" />-->
+                    </div>
+                    <div id="header">Please Login</div>
+                    <div class="loginFormValue">
+                        <aura:renderIf isTrue="{!v.isUsernamePasswordEnabled}">
+                            <div class="form-block firstBlock">
+                                <span>
+                                    <aura:renderIf isTrue="{!v.showError}">
+                                        <div id="error">
+                                            <ui:outputRichText value="{!v.errorMessage}"/>
+                                        </div>
+                                    </aura:renderIf>
+                                </span> 
+                                <label class="form-element-label form-required">User Name </label>            
+                                <div id="sfdc_username_container" class="sfdc">
+                                    <ui:inputText value="" aura:id="username" placeholder="{!v.usernameLabel}" updateOn="keyup" keyup="{!c.onKeyUp}" class="input sfdc_usernameinput sfdc" label="{!v.usernameLabel}" labelClass="assistiveText"/>
+                                </div>
+                            </div>
+                            <div class="form-block">
+                                <label class="form-element-label form-required">Password </label>
+                                <div id="sfdc_password_container" class="sfdc">
+                                    <span id="sfdc_lock" class="login-icon sfdc" data-icon="c"></span>
+                                    <ui:inputSecret value="" aura:id="password" placeholder="{!v.passwordLabel}" updateOn="keyup" keyup="{!c.onKeyUp}" class="input sfdc_passwordinput sfdc" label="{!v.passwordLabel}" labelClass="assistiveText"/>
+                                </div>
+                            </div>
+                            <div class="loginBtn">
+                                <ui:button aura:id="submitButton" label="{!v.loginButtonLabel}" press="{!c.handleLogin}" class="sfdc_button"/>
+                            </div>
+                            
+                            <div id="sfdc_forgot" class="sfdc">
+                                <span><a href="{!if(v.communityForgotPasswordUrl == null, v.forgotPasswordUrl, v.communityForgotPasswordUrl)}">{!v.forgotPasswordLabel}</a></span>
+                                <aura:renderIf isTrue="{!v.isSelfRegistrationEnabled}">
+                                    <span style="float:right" ><a href="{!if(v.communitySelfRegisterUrl == null, v.selfRegisterUrl, v.communitySelfRegisterUrl)}">{!v.selfRegisterLabel}</a></span>
+                                </aura:renderIf>                            
+                            </div> 
+                        </aura:renderIf>
+                    </div>
+                </div>
+            </div>
+            <div class="clear"></div>
+        </div>
+    </div>
+</aura:component>

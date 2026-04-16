@@ -1,0 +1,38 @@
+<!--
+@Componentname :   MultiSelectRecords
+@Author:           Rohit Saraogi
+* Modification Log =======================================
+Ver      Date         Author             Modification description 
+-     08/02/2022  Rohit Saraogi        MultiSelectRecords Aura Component Design  
+-->
+<design:component>
+    <design:attribute name="titleForComponent" label="Title for Component:" 
+                      description="The label displayed for the component" />
+    
+    <design:attribute name="buttonName" label="Button Name:"
+                      description="The label displayed on the button" />
+    
+    <design:attribute name="object" label="Object API Name" 
+                      description="API Name of the Object" />
+    
+    <design:attribute name="fields" label="Fields To Display (Max 3 recommended):" 
+                      description="Fields to be displayed (Please use the API Name and separate fields with a comma *NO SPACE* and Id is must)"/>
+    
+    <design:attribute name="mainColumn" label="The main field (api of the field):" 
+                      description="The main field used for various features other than the Salesforce Id"/>
+    
+    <design:attribute name="showRowNumberColumn" label="Show row number on the table?" 
+                      description="Whether the show row number column on table or not"/>
+    
+    <design:attribute name="recLimit" label="Number of Records to Display" 
+                      description="Limit value for SOQL"/>
+    
+    <design:attribute name="isSearchable" label="Can apply search on the records?" 
+                      description="Whether the search funtionality is needed or not"/>
+    
+    <design:attribute name="isPagination" label="Can apply pagination on the records?" 
+                      description="Whether the pagination funtionality is needed or not"/>
+    
+    <design:attribute name="isQuickAction" label="Used as Quick Action Component?" 
+                      description="Whether the cancel button is needed or not"/>
+</design:component>

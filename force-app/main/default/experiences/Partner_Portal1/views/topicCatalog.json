@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "889533af-b5ff-441f-9a7a-85318893452f",
+  "label" : "Topic Catalog",
+  "regions" : [ {
+    "id" : "8bcf0022-5db6-4a04-85fa-49d303d693f5",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "d5fa14b2-2b53-4794-8d49-ce63c516e5cc",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ef4a674f-ec5a-4e9d-a89b-80dc97e9fc21",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Topic Catalog"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "b06d77e6-f033-4d68-9033-ae31d8184cfb",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "681bde4a-e366-4361-978e-c57cd16cea05",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "topic-catalog"
+}

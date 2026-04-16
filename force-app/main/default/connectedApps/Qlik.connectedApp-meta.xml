@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnectedApp xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>partner.rakshit.sharma@philips.com</contactEmail>
+    <label>Qlik</label>
+    <samlConfig>
+        <acsUrl>https://www.insights.philips.com:443/sfdcb2b2chm/samlauthn/</acsUrl>
+        <encryptionType>AES_128</encryptionType>
+        <entityUrl>SFDC</entityUrl>
+        <issuer>https://philipsb2c.my.salesforce.com</issuer>
+        <samlIdpSLOBindingEnum>RedirectBinding</samlIdpSLOBindingEnum>
+        <samlNameIdFormat>Transient</samlNameIdFormat>
+        <samlSigningAlgoType>SHA1</samlSigningAlgoType>
+        <samlSloUrl>https://philips1.force.com/partnerportal/s</samlSloUrl>
+        <samlSubjectType>Username</samlSubjectType>
+    </samlConfig>
+    <startUrl>https://philips1.force.com/partnerportal/s</startUrl>
+</ConnectedApp>

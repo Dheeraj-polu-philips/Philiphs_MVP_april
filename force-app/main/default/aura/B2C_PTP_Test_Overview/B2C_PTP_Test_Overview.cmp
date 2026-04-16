@@ -1,0 +1,85 @@
+<aura:component controller="B2C_PTP_ProductTestController"  implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0"/>
+	<body aura:id="test2">
+    <header name="B2C_PTP_Test_Overview" class="header">
+    <header class="header">
+        <div class="container container--padding clearfix">
+            <div class="header__logo" style="background-image: url(&#39;../resource/B2C_PTP/Images/B2C_PTP_Images.png&#39;)">
+                <a class="header__logo-link" href=""></a>
+                <a class="header__pay-off header__pay-off--medium" href="">{!$Label.c.B2C_PTP_Product_Tester}</a>
+            </div>
+            <nav role="primary" class="main-menu" data-controller="MainMenuController" >
+                <div class="burger" style="right: 0px;">
+                    <a class="burger__handler" href="" style="margin-left: -56px;">
+                        <span class="burger__line"></span>
+                        <span class="burger__line"></span>
+                        <span class="burger__line"></span>
+                    </a>
+                </div>
+                <div class="main-menu__title">{!$Label.c.B2C_PTP_Philips_Product_Tester}</div>
+                <div class="main-menu__scroll-container clearfix">
+                    <ul class="main-menu__menu clearfix">
+                        <li class="main-menu__item">
+                            <a class="main-menu__link"  href="" onclick="{!c.onHomeClick}">{!$Label.c.B2C_PTP_Home}</a>
+                        </li>
+                        <li class="main-menu__item">
+                            <a class="main-menu__link" href="">{!$Label.c.B2C_PTP_Howitworks}</a>
+                        </li>
+                        <li class="main-menu__item main-menu__item--sub-menu">
+                            <a class="main-menu__link main-menu__link--active" href="" >{!$Label.c.B2C_PTP_Tests}</a>  
+                            <ul class="sub-menu">
+                                <li class="sub-menu__item">
+                                    <a class="sub-menu__link" href="javascript:void(0);" onclick="{!c.onTabClick}" >{!$Label.c.B2C_PTP_Tests}</a>
+                                </li>
+                                <li class="sub-menu__item">
+                                    <a class="sub-menu__link" href="">{!$Label.c.B2C_PTP_Full_tests_archive}</a>
+                                </li>
+                            </ul>                              
+                        </li>
+                        <li class="main-menu__item">
+                            <a class="main-menu__link" href="" target="_blank" id="test1">{!$Label.c.B2C_PTP_Contact}</a>
+                        </li>
+                    </ul>
+                    <ul class="main-menu__menu--right clearfix">
+                        <li class="main-menu__item">
+                            <a class="main-menu__link main-menu__link--login" href="">{!$Label.c.B2C_PTP_Login}</a>
+                            <div class="profile-box profile-box--login">
+                                <div class="janrain login" data-controller="LoginController">
+                                    <div style="display: block;" id="signIn" class="janrain-capture-ui capture-ui-content capture_screen_container" data-capturescreenname="signIn" data-captureventadded="true">
+                                        <div class="profile-box__form-holder">
+                                            <h2 class="profile-box__title">{!$Label.c.B2C_PTP_LoginTitle}</h2>
+                                            <form name="userInformationForm" class="capture_form capture_userInformationForm">
+                                                <div>
+                                                    <input type="email" class="capture_text_input" placeholder="{!$Label.c.B2C_PTP_EmailAddress}" name="traditionalSignIn_emailAddress"/>
+                                                </div>
+                                                <div>
+                                                    <input type="password" class="capture_text_input" placeholder="{!$Label.c.B2C_PTP_Password}" name="traditionalSignIn_password"/>
+                                                </div>
+                                                    <input value="Login" type="submit" class="capture_btn capture_primary" name="traditionalSignIn_signInButton"/>
+                                            </form>
+                                        </div>
+                                        <div class="profile-box__footer">
+                                            <a class="profile-box__link" href="" data-capturescreen="forgotPassword">{!$Label.c.B2C_PTP_Forgot_Password}</a>
+                                            <a class="profile-box__link" href="">{!$Label.c.B2C_PTP_Create_a_profile}</a>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </li>
+                        <li class="main-menu__item">
+                            <a class="main-menu__link" href="">{!$Label.c.B2C_PTP_Register}</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="main-menu__overlay"></div>
+        </div>
+        </header>
+    <c:B2C_PTP_ProductOverview_Middle />
+    <c:B2C_PTP_FooterComponent />
+    </header>
+    </body>
+</aura:component>

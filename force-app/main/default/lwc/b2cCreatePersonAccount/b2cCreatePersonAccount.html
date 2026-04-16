@@ -1,0 +1,36 @@
+<template>
+    <div if:true={showSpinner} class="slds-size_1-of-12" style="background-color: white;">
+        <lightning-spinner alternative-text="Loading" variant="base"></lightning-spinner>
+    </div>  
+
+  <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open>
+      <template if:false={showAddressInfo}>
+          <lightning-accordion-section name="customerDetails" label="Customer Details">
+              
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
+                    <lightning-combobox dropdown-alignment="auto" name="salutation"  label="Salutation" value={salutation} placeholder="Select" options={_salutationList}  onchange={handleSalutation} > </lightning-combobox>
+                    <lightning-input id="lastNameId" type="text"  value={lastName} label="Last Name" onchange={lastNameValueChange}  max-length="80" required></lightning-input>
+                    <lightning-input data-my-id="emailField1"  type="email" label="Email"  value={stremail} onchange={onUserEmailChange}></lightning-input>
+                    <lightning-input id="phoneFieldId"  type="tel" value={phone} onchange={phoneValueChange} label="Mobile" max-length="40" placeholder="+31XXXXXXXXX" ></lightning-input>
+                    <lightning-combobox dropdown-alignment="auto" name="permissionGrant"  label="Permission Granted" value={permGrant} placeholder="Select" options={_permGrantList} onchange={handlePermissionGrant} > </lightning-combobox> 
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-p-around_medium">
+                    <lightning-input id="firstNameId" type="text" value={firstName} label="First Name" onchange={firstNameValueChange}  max-length="40"></lightning-input>
+                    <lightning-combobox dropdown-alignment="auto" name="lang"  label="Language" value={lang} placeholder="Select" options={langList}  onchange={handlelanguage} > </lightning-combobox>
+                    <lightning-input data-my-id="otheremail"  type="email" label="Other Email"  value={otherEmail} onchange={onOtherEmailChange}></lightning-input>
+                    <lightning-input id="HomephoneFieldId"  type="tel" value={homePhone} onchange={homePhoneChange} label="Home Phone" max-length="40" placeholder="+31XXXXXXXXX" ></lightning-input>
+                </div>
+            </div>
+            
+        </lightning-accordion-section> 
+
+        </template> 
+    </lightning-accordion>
+       
+       <lightning-accordion active-section-name={actaddressSec} allow-multiple-sections-open>
+           <lightning-accordion-section name="addressInformation" label="Address Information">
+               <c-b2-c_-autocomplete-addresson-account fromcase='true' edit-account={editAccount}  record-id={accountId}  onsendcreateaccvalues={handleAddress}></c-b2-c_-autocomplete-addresson-account>
+               </lightning-accordion-section>
+             </lightning-accordion>  
+</template>

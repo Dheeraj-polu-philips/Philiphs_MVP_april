@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Compaint_Tracking_System_set</name>
+        <label>Compaint Tracking System set</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Replacement_Order_Number_update</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Cases_Requiring_Research_Cease_the_Case</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Added_to_Complaint_Tracking_System__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>B2C_QnR_Review_Completed_update</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>Cases Requiring Research Cease the Case</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Replacement_Order_Number_update</name>
+        <label>Replacement Order Number update</label>
+        <locationX>182</locationX>
+        <locationY>587</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Replacement_Order_Number</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>UpdateReplacementOrderNumber</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_RO_Creation_Date_and_RO_Number</targetReference>
+            </connector>
+            <label>Update Replacement Order Number</label>
+        </rules>
+    </decisions>
+    <description>Before Save WF rules migrated to Flows</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CopyProductCodeToSubjectLine</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Record.RecordType.Name} = &quot;Products&quot; &amp;&amp; {!$Record.Product__r.Model_Number__c} != Null &amp;&amp; ({!$Record__Prior.Product__c}==NULL || ISNEW())</expression>
+    </formulas>
+    <formulas>
+        <name>ProductNameAndSubject</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Product__r.Name}+&quot; &quot;+{!$Record.Subject}</expression>
+    </formulas>
+    <formulas>
+        <name>Update_Work_Order_No</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( NOT(ISPICKVAL( {!$Record.Work_Order_Type__c},&apos;&apos;)), NOT( ISBLANK( {!$Record.Workshop__c})), ISBLANK( {!$Record.Work_Order_No__c}) )</expression>
+    </formulas>
+    <formulas>
+        <name>UpdateReplacementOrderNumber</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(OR(ISNEW(),TEXT({!$Record.Replacement_Order_Status__c}) != TEXT({!$Record__Prior.Replacement_Order_Status__c})), ISPICKVAL( {!$Record.Replacement_Order_Status__c}, &apos;111 - Order Sent to Supplier&apos;))</expression>
+    </formulas>
+    <formulas>
+        <name>UpdateROCreationDate</name>
+        <dataType>DateTime</dataType>
+        <expression>IF(TEXT({!$Record__Prior.Replacement_Order_Status__c}) != TEXT({!$Record.Replacement_Order_Status__c}), NOW() , {!$Record.Replacement_Order_Creation_Date__c})</expression>
+    </formulas>
+    <formulas>
+        <name>UpdateRONumber</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!$Record.Replacement_Order_Number__c})), &apos;RO&apos;&amp;TEXT(VALUE(RIGHT(LEFT({!$Record.Replacement_Order_Number__c}, 3),1))+1)&amp;{!$Record.CaseNumber}, &apos;RO1&apos;&amp;{!$Record.CaseNumber})</expression>
+    </formulas>
+    <formulas>
+        <name>WO_Update</name>
+        <dataType>String</dataType>
+        <expression>&apos;WO1&apos;+{!$Record.CaseNumber}</expression>
+    </formulas>
+    <interviewLabel>Case_Beforesave_WF_flows {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case_Beforesave_WF_flows</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>B2C R2 US61169:Update the Field QnR Review Completed with current Date and Time Stamp</description>
+        <name>B2C_QnR_Review_Completed_update</name>
+        <label>B2C QnR Review Completed update</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>Replacement_Order_Number_update</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>QnR_Review_Completed__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_RO_Creation_Date_and_RO_Number</name>
+        <label>Update RO Creation Date and RO Number</label>
+        <locationX>50</locationX>
+        <locationY>695</locationY>
+        <inputAssignments>
+            <field>Replacement_Order_Creation_Date__c</field>
+            <value>
+                <elementReference>UpdateROCreationDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Replacement_Order_Number__c</field>
+            <value>
+                <elementReference>UpdateRONumber</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Compaint_Tracking_System_set</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

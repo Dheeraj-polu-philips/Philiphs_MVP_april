@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- B2C_SaveAsset --></label>
+        <name>B2C_SaveAsset</name>
+    </fieldSets>
+    <layouts>
+        <layout>Asset Layout</layout>
+        <sections>
+            <label><!-- Asset Support --></label>
+            <section>Asset Support</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>B2B2C_AssetLayout</layout>
+        <sections>
+            <label><!-- Asset Support --></label>
+            <section>Asset Support</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+</CustomObjectTranslation>

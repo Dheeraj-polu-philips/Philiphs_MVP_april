@@ -1,0 +1,20 @@
+<!--***************************************************************************************************************************
+Name: b2C_ShowTimerOnRecPage
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display timer on Case, Account and Messaging session objects
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       25/11/2024          Initial Creation (US-3488327)
+ 
+***************************************************************************************************************************-->
+
+<template>
+   <template if:true={showTimer}>
+      <lightning-card>
+         <div class="slds-align_absolute-center" style="color: black; font-size: 20px;"><b>{formattedTime}</b></div>
+      </lightning-card> 
+   </template>   
+</template>

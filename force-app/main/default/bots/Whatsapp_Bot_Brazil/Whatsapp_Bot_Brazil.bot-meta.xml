@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bot xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentDSLEnabled>false</agentDSLEnabled>
+    <botMlDomain>
+        <label>Whatsapp Bot - Brazil</label>
+        <mlIntents>
+            <developerName>Main_Menu</developerName>
+            <label>Main Menu</label>
+            <mlIntentUtterances>
+                <utterance>Main Menu</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Transfer_To_Agent</developerName>
+            <label>Transfer To Agent</label>
+            <mlIntentUtterances>
+                <utterance>Transfer to agent</utterance>
+            </mlIntentUtterances>
+        </mlIntents>
+        <mlIntents>
+            <developerName>Welcome</developerName>
+            <label>Welcome</label>
+        </mlIntents>
+        <mlSlotClasses>
+            <dataType>Text</dataType>
+            <developerName>chat</developerName>
+            <extractionType>Value</extractionType>
+            <label>chat</label>
+        </mlSlotClasses>
+        <mlSlotClasses>
+            <dataType>Text</dataType>
+            <description>This variable contains the answer from the consumer, that if he wants to continue with the waiting for the consumer case(old chat).</description>
+            <developerName>Continue_Existing_Chat</developerName>
+            <extractionType>Value</extractionType>
+            <label>Continue Existing Chat?</label>
+        </mlSlotClasses>
+        <mlSlotClasses>
+            <dataType>Text</dataType>
+            <developerName>modelNumber</developerName>
+            <extractionType>Value</extractionType>
+            <label>modelNumber</label>
+        </mlSlotClasses>
+        <mlSlotClasses>
+            <dataType>Text</dataType>
+            <developerName>OtherProduct</developerName>
+            <extractionType>Value</extractionType>
+            <label>OtherProduct</label>
+        </mlSlotClasses>
+        <mlSlotClasses>
+            <dataType>Text</dataType>
+            <developerName>product</developerName>
+            <extractionType>Value</extractionType>
+            <label>product</label>
+        </mlSlotClasses>
+        <mlSlotClasses>
+            <dataType>Text</dataType>
+            <developerName>productRange</developerName>
+            <extractionType>Value</extractionType>
+            <label>productRange</label>
+        </mlSlotClasses>
+        <mlSlotClasses>
+            <dataType>Text</dataType>
+            <description>Date Format : dd/mm/yyyy</description>
+            <developerName>purchaseDate</developerName>
+            <extractionRegex>^(0[1-9]|[12][0-9]|3[01])[- /.](0[1-9]|1[012])[- /.](19|20)\d\d$</extractionRegex>
+            <extractionType>Pattern</extractionType>
+            <label>purchaseDate</label>
+        </mlSlotClasses>
+        <name>Whatsapp_Bot_Brazil</name>
+    </botMlDomain>
+    <botSource>None</botSource>
+    <contextVariables>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.MessagingEndUserId</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <dataType>Id</dataType>
+        <developerName>EndUserId</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>End User Id</label>
+    </contextVariables>
+    <contextVariables>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.MessagingChannelId</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <dataType>Id</dataType>
+        <developerName>MessagingchannelID</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>MessagingchannelID</label>
+    </contextVariables>
+    <contextVariables>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.ChannelName</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <dataType>Text</dataType>
+        <developerName>MessagingChannelName</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>MessagingChannelName</label>
+    </contextVariables>
+    <contextVariables>
+        <contextVariableMappings>
+            <SObjectType>MessagingSession</SObjectType>
+            <fieldName>MessagingSession.Id</fieldName>
+            <messageType>WhatsApp</messageType>
+        </contextVariableMappings>
+        <dataType>Id</dataType>
+        <developerName>Messaging_ID</developerName>
+        <includeInPrompt>true</includeInPrompt>
+        <label>Messaging ID</label>
+    </contextVariables>
+    <contextVariables>
+        <dataType>Id</dataType>
+        <developerName>TheMessagingId</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>TheMessagingId</label>
+    </contextVariables>
+    <description>Automated chat response for WhatsApp Brazil</description>
+    <label>Whatsapp Bot - Brazil</label>
+    <logPrivateConversationData>true</logPrivateConversationData>
+    <richContentEnabled>false</richContentEnabled>
+    <sessionTimeout>0</sessionTimeout>
+    <type>Bot</type>
+</Bot>

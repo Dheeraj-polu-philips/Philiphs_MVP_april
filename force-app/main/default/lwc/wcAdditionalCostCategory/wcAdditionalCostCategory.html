@@ -1,0 +1,69 @@
+<template>
+    <template if:true={isCommunityUser}>
+        <template if:false={bothVendorCustomer}>
+            <template if:false={noRecords}>
+                <div class="slds-card">
+                    <header
+                        class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+                        aria-live="assertive">
+                        <div class="slds-media slds-media_center slds-no-space">
+                            <div class="slds-media__figure slds-m-right_x-small">
+                                <span class="slds-icon_container">
+                                    <lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+                                        size="x-small">
+                                    </lightning-icon>
+                                </span>
+                            </div>
+                            <div class="slds-media__body">
+                                <h2 class="slds-truncate" id="dialog-heading-id-1" title="Return Shipment">{additionalSection}
+                                </h2>
+                            </div>
+                        </div>
+                    </header>
+                    <table class="slds-table slds-no-row-hover slds-table_cell-buffer" role="grid">
+                        <thead>
+                            <tr>
+                                <th scope="col" class='headerClass'>{label.Type}</th>
+                                <th scope="col" class='headerClass'>{label.Quantity}</th>
+                                <th scope="col" class='headerClass'></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={additionalcostcategorylist} for:item="rec" for:index="index">
+                                <tr key={rec.index} class="slds-hint-parent">
+                                    <td>
+                                        <lightning-input type="text" data-id={rec.index} name="type" variant="label-hidden"
+                                            value={rec.WC_Additional_Cost_CategoryLabel} data-index={index} disabled>
+                                        </lightning-input>
+                                    </td>
+                                    <template if:true={rec.ShowDelete}>
+                                        <td>
+                                            <lightning-input type="number" min="0" data-id={rec.index} variant="label-hidden" disabled=true
+                                                name="Maxunits" onfocus={handleMouseout} data-index={index} max={rec.WC_Max_No_of_Units}
+                                                value={rec.WC_Quantity} onchange={handleInputChange}>
+                                            </lightning-input>
+                                        </td>
+                                    </template>
+                                    <template if:false={rec.ShowDelete}>
+                                        <td>
+                                            <lightning-input type="number" min="0" data-id={rec.index} variant="label-hidden" style="width:102%"
+                                                name="Maxunits" onfocus={handleMouseout} data-index={index} max={rec.WC_Max_No_of_Units}
+                                                value={rec.WC_Quantity} onchange={handleInputChange}>
+                                            </lightning-input>
+                                        </td>
+                                    </template>
+                                    <template if:true={rec.ShowDelete}>
+                                        <td class ='addButton headerClassButton'>
+                                            <lightning-button-icon icon-name="utility:delete" alternative-text="Remove" 
+                                                title="Remove" name={rec.Id} data-index ={index} onclick={deleterow}></lightning-button-icon>
+                                        </td>
+                                    </template>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </template>
+    </template>
+</template>

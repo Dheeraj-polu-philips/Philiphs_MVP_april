@@ -1,0 +1,50 @@
+.THIS .page--registration .capture_validated {padding-right: 35px;}
+.THIS input.disabledCls{background-color: rgb(233, 234, 236)!important;cursor: not-allowed;user-select: none;border-color: rgb(168, 183, 199)!important;}
+
+
+.THIS .newStylingCss .uiInput--default .form-element__label{color: #000;}
+
+
+.THIS .newStylingCss input[type="email"],
+.THIS .newStylingCss input[type="number"],
+.THIS .newStylingCss input[type="password"],
+.THIS .newStylingCss input[type="tel"],
+.THIS .newStylingCss input[type="text"],
+.THIS .newStylingCss select,
+.THIS .newStylingCss textarea{font-size: 1rem;font-family: centrale_sans,tahoma,arial,helvetica,sans-serif;width: 100%;color: #3c3c3c;font-weight: inherit;border-radius: 2px;background-color: #fff;margin-bottom: 0;border: 1px solid #b0b0b0;background-image:none;}
+
+.THIS .newStylingCss input[type="text"],
+.THIS .newStylingCss input[type="email"],
+.THIS .newStylingCss input[type="password"],
+.THIS .newStylingCss input[type="number"],
+.THIS .newStylingCss select{padding: 6px 13px;min-height: 56px;}
+
+/*
+.THIS .newStylingCss textarea::placeholder,
+.THIS .newStylingCss textarea::-ms-input-placeholder,
+.THIS .newStylingCss input::placeholder,
+.THIS .newStylingCss input::-ms-input-placeholder{color: #ccc!important;opacity: 1;}
+*/
+
+.THIS .newStylingCss .has-error textarea,
+.THIS .newStylingCss .has-error input[type="text"],
+.THIS .newStylingCss .has-error input[type="email"],
+.THIS .newStylingCss .has-error input[type="password"],
+.THIS .newStylingCss .has-error input[type="number"],
+.THIS .newStylingCss .has-error select{box-shadow:none;border: 1px solid #e65800;}
+.THIS .newStylingCss .has-error select{box-shadow:none;border: 1px solid #e65800;}
+.THIS ul.has-error li{color:#ffb640 !important;font-size: 13px !important;line-height: 15px !important;font-weight: normal !important;}
+.THIS ul.has-error li::before{content:"\2139 "!important;background-color: #ffb640;color: #fff;width: 15px;height: 15px;display: inline-block;padding: 1px;font-size: 11px;line-height: 13px;text-align: center;border-radius: 100%;margin: 0 5px;}
+.THIS.iOSDevice ul.has-error li::before{background:none!important;}
+.THIS .image-header__description2 {color: #0b5ed7;font-size: 13px; max-width: 500px; padding-bottom: 25px; padding-left: 5px;text-decoration: underline}
+.THIS .image-header__description1 {font-size: 13px; max-width: 500px; padding-bottom: 25px; padding-left: 5px}
+
+/*.THIS .newStylingCss1{text-align: justify;}*/
+.THIS .newStylingCss1 a.socialLink{color: #0b5ed7;text-decoration: underline;}
+.THIS .newStylingCss1 .footer__social-buttons.clearfix{border-top: 1px solid #ccc;padding-top: 12px;}
+.THIS .newStylingCss1 .footer__social-buttons.clearfix .footer__social-button{border-radius: 100%;width: 27px;height: 27px;background-position: center;transition: all 0.25s ease-out;}
+.THIS .newStylingCss1 .footer__social-button{}
+.THIS .newStylingCss1 .footer__social-button.footer__social-button--1{background-image: url(../resource/B2C_PTP/Images/ico-facebook-2.jpg);}
+.THIS .newStylingCss1 .footer__social-button.footer__social-button--0{background-image: url(../resource/B2C_PTP/Images/ico-twitter-2.jpg);}
+.THIS .newStylingCss1 .footer__social-button .footer__social-link{}
+.THIS .newStylingCss1 .footer__social-button:hover{box-shadow: 0px 0px 3px #000;}

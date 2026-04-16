@@ -1,0 +1,175 @@
+<!-- add implements="forceCommunity:availableForAllPageTypes" to surface the component in community builder -->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" controller="LightningLoginFormController">
+  <meta http-equiv="content-type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self' data: gap: *;
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+        style-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+        media-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+        img-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+        connect-srv 'self' 'unsafe-inline' 'unsafe-eval' * " />
+    <ltng:require scripts="../resource/B2C_PTP_Janrain/janrain-init.js" afterScriptsLoaded="{!c.scriptsLoaded}" beforeLoadingResources="{!c.setlocale}" />
+    <aura:attribute name="showError" type="Boolean" required="true" description="" default="false" access="private" />
+  <aura:attribute name="errorMessage" type="String" required="false" description="" access="private" />
+  <aura:attribute name="startUrl" type="String" required="false" description="The url you go to after a successful login" />
+  <aura:attribute name="usernameLabel" type="String" required="false" default="Username" />
+  <aura:attribute name="passwordLabel" type="String" required="false" default="Password" />
+  <aura:attribute name="emailAddressLabel" type="String" required="false" default="Email Address" />
+  <aura:attribute name="loginButtonLabel" type="String" required="false" default="Log in" />
+  <aura:attribute name="forgotPasswordLabel" type="String" required="false" default="Forgot your password?" />
+  <aura:attribute name="selfRegisterLabel" type="String" required="false" default="Not a member?" />
+  <aura:attribute name="forgotPasswordUrl" type="String" required="false" default="/ForgotPassword" />
+  <aura:attribute name="selfRegisterUrl" type="String" required="false" default="/SelfRegister" />
+  <aura:attribute name="isUsernamePasswordEnabled" type="Boolean" access="private" default="true" />
+  <aura:attribute name="isSelfRegistrationEnabled" type="Boolean" access="private" />
+  <aura:attribute name="communityForgotPasswordUrl" type="String" access="private" />
+  <aura:attribute name="communitySelfRegisterUrl" type="String" access="private" />
+  <aura:attribute name="localeString" type="String" default="" />
+ <!-- Login for Enlist attributes -->
+  <aura:attribute name="testId" type="String" />
+    <aura:attribute name="testnumber" type="String" /> 
+  <aura:attribute name="enlistOnly" type="Boolean" />
+  <aura:attribute name="language" type="String" />
+  <aura:attribute name="locale" type="String" />
+  <aura:attribute name="reviewOnly" type="Boolean" default="false"/>
+  <aura:attribute name="Imglocale" type="String" default=""/>
+  <aura:attribute name="loginForEnlistWrapper" type="object" />
+  <aura:attribute name="ForgotPasswordWrapper" type="object" />
+  <aura:attribute name="exceptionMessage" type="String[]" />
+  <aura:attribute name="oldLogin" type="Boolean"/>  
+  <aura:attribute name="exceptionMessageForgotPwd" type="String[]" />
+  <aura:registerEvent name="enlistFromLogin" type="c:B2C_PTP_EnlistFromLoginEvent" />
+  <aura:registerEvent name="homecomp" type="c:B2C_PTP_HomeComponentEvent" />
+  <!--aura:registerEvent name="profilecomp" type="c:B2C_PTP_UserProfileEvent" /-->
+  <!--<aura:registerevent name="sitePropagatedStartUrl" type="c:setStartUrl" />-->
+  <aura:handler name="init" value="{!this}" action="{!c.initialize}" />
+ <!-- <aura:dependency resource="c:setStartUrl" type="EVENT" />-->
+  <aura:dependency resource="siteforce:registerQueryEventMap" type="EVENT" />
+  <!--<aura:handler event="c:setStartUrl" action="{!c.setStartUrl}" />-->
+    <!-- Added page name for omniture tracking-->
+    <aura:attribute name="PageName" type="String" default="login_page"/>
+   <div class="page page--login">
+    <div class="image-header">
+      <div class="image-header__image" style="{!'background-image: url('+ '../resource/B2C_PTP_' + v.Imglocale + '/Images/profile-header.jpg' +')'}"></div>
+      <div class="container container--inner image-header__content">
+        <h1 class="image-header__title s-heading-01">{!$Label.c.B2C_PTP_LoginTitle}</h1>
+      </div>
+    </div>
+
+    <div aura:id="breadCrumbDiv"> </div>
+    <div class="container container--inner page__v-space">
+      <div class="clearfix janrain-capture-ui">
+        <div class="profile-box__form-holder">
+          <h2 class="profile-box__title">{!$Label.c.B2C_PTP_LoginTitle1}</h2>
+          <form action="" method="" class="capture_form">
+            <div>
+              <div>
+                <ui:inputDefaultError aura:id="number" value="{!v.exceptionMessage}" />
+              </div>
+              <aura:renderIf isTrue="{!v.isUsernamePasswordEnabled}">
+                <!--<aura:renderIf isTrue="{!v.showError}">-->
+                  <div id="error">
+                    <ui:outputRichText class="slds-text-color--error" value="{!v.errorMessage}" />
+                  </div>
+                <!--</aura:renderIf>-->
+                <div id="sfdc_username_container" class="sfdc">
+                  <span id="sfdc_user" class="login-icon" data-icon="a"></span>
+                  <ui:inputText value="" aura:id="username" placeholder="{!$Label.c.B2C_PTP_UserName}" keyup="{!c.onKeyUp}" class="field" label="{!v.usernameLabel}" labelClass="assistiveText" />
+                </div>
+                <div id="sfdc_password_container" class="sfdc">
+                  <span id="sfdc_lock" class="login-icon sfdc" data-icon="c"></span>
+                  <ui:inputSecret value="" aura:id="password" placeholder="{!$Label.c.B2C_PTP_Password}" keyup="{!c.onKeyUp}" class="field" label="{!v.passwordLabel}" labelClass="assistiveText" />
+                </div>
+                <div class="sfdc">
+                  <ui:button aura:id="submitButton" label="{!$Label.c.B2C_PTP_Login}" press="{!c.handleLogin}" class="capture_btn capture_primary" />
+                </div>
+              </aura:renderIf>
+            </div>
+          </form>
+        </div>
+      
+          <div class="profile-box__footer">
+             <a href="" class="profile-box__link" onclick="{!c.modelOpen}" data-capturescreen="forgotPassword">{!$Label.c.B2C_PTP_Forgot_Password}</a> 
+          <!--<a class="profile-box__link" href="" onclick="{!c.modelOpen}">{!$Label.c.B2C_PTP_Forgot_Password}</a> -->
+          <a class="profile-box__link" href="" onclick="{!c.openRegistrationComponent}">{!$Label.c.B2C_PTP_Create_a_profile}</a>
+        </div>
+        <div aura:id="modalContent" role="dialog" tabindex="-1" class="slds-modal slds-fade-in-close">
+          <div class="slds-modal__container">
+            <div class="slds-modal__header">
+              <h2 class="profile-box__big-title">{!$Label.c.B2C_PTP_CreateNewPassword}</h2>
+            </div>
+            <div class="slds-modal__content slds-p-around--medium">
+              <p class="profile-box__description">{!$Label.c.B2C_PTP_CreatePwdDescription}</p>
+              <div class="capture_form_item">
+                <div>
+                  <ui:inputDefaultError aura:id="exceptionMessageClass" value="{!v.exceptionMessageForgotPwd}" />
+                </div>
+                <label for="">{!$Label.c.B2C_PTP_EmailAddress}</label>
+                <br />
+              
+
+                <ui:inputText value="" aura:id="emailAddress" placeholder="{!v.emailAddressLabel}" class="field" label="{!v.emailAddressLabel}" labelClass="assistiveText" />
+                <!-- <ui:inputText value="{!v.emailAddressLabel}" aura:id="emailAddress" class="capture_text_input" label="" placeholder="Email Address"/> -->
+              </div>
+            </div>
+            <div class="slds-modal__footer">
+              <button class="capture_btn slds-button" onclick="{!c.modelClose}">{!$Label.c.B2C_PTP_BackButton}</button>
+              <button class="capture_btn slds-button" onclick="{!c.captureEmail}">{!$Label.c.B2C_PTP_SendButton}</button>
+          
+              </div>
+          </div>
+        </div>
+        <div aura:id="emailModalContent" role="dialog" tabindex="-1" class="slds-modal slds-fade-in-close">
+          <div class="slds-modal__container">
+            <div class="slds-modal__header">
+              <h2 class="profile-box__big-title">{!$Label.c.B2C_PTP_EmailSent}</h2>
+            </div>
+            <div class="slds-modal__content slds-p-around--medium">
+              <p class="profile-box__description">{!$Label.c.B2C_PTP_EmailSentDescription}</p>
+            </div>
+            <div class="slds-modal__footer">
+              <button class="capture_btn" onclick="{!c.EmailmodelClose}">{!$Label.c.B2C_PTP_CloseButton}</button>
+            </div>
+          </div>
+        </div>
+        <div aura:id="modalBg" class="slds-backdrop slds-backdrop--close"></div>
+      </div>
+    </div>
+  </div>
+    
+    <div style="display:none;" id="signIn">  </div>
+     <div  style="display:none;" id="forgotPassword" class="profile-box__popup">
+       <div class="capture_header">
+                     <h1>{!$Label.c.B2C_PTP_CreateNewPassword}</h1>
+                </div>
+                <h2>{!$Label.c.B2C_PTP_CreatePwdDescription}</h2>
+                {* #forgotPasswordForm *}
+                     {* forgotPassword_emailAddress *}
+                     <div class="capture_footer">
+                         <div>
+                                {* forgotPassword_sendButton *}
+                         <br></br><br></br>
+                           </div>
+                     </div>
+                {* /forgotPasswordForm *}
+          
+    </div>
+     <div style="display:none;" class="profile-box__popup" id="forgotPasswordSuccess">
+			<div class="slds-modal__header">
+				<h1>{!$Label.c.B2C_PTP_EmailSent}</h1>
+			</div>
+			<p>{!$Label.c.B2C_PTP_EmailSentDescription}</p>
+		</div>
+
+           <div style="display:none;" id="forgotPasswordSuccess">
+                <div class="capture_header">
+                     <h1>Create a new password</h1>
+                </div>
+                     <p>We've sent an email with instructions to create a new password. Your existing password has not been changed.</p>
+                <div class="capture_footer">
+                     <a href="" onclick="{!c.janrainModelClose}" class="capture_btn capture_secondary">Close</a>
+                </div>
+           </div>
+ 
+    <div id="RedirectSSO"></div>
+</aura:component>

@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "9f6f4666-c4ab-421e-8587-61f8d33354f0",
+  "label" : "Top Articles",
+  "regions" : [ {
+    "id" : "204688f6-e96f-4082-aeed-2a86c7daad40",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "bedf4278-e58b-49cf-97e1-da02de7732b3",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "b0c3263f-9a1e-4451-bde9-12000836f29c",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Top Articles"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "0848c59b-b538-4803-b4fb-b563588c87f0",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2ebdf4ec-58e1-4ada-9818-9a515107a9ce",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "top-articles"
+}

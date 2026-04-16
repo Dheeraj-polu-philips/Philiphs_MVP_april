@@ -1,0 +1,44 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.doinit}"/>
+    <aura:attribute name="testStatus" type="String"/>
+   
+    <div id="main">
+    <div class="page page--review">
+      <div class="image-header">
+        <div class="image-header__image"></div>
+        <div class="container container--inner image-header__content">
+          <h1 class="image-header__title">{!v.testStatus}</h1>
+          <p class="image-header__description"></p>
+        </div>
+      </div>
+      <div class="container page__top-space clearfix">
+        <ul class="status-bullets status-bullets--5 clearfix">
+          <li class="status-bullets__item status-bullets__item--past">
+            <div class="status-bullets__bullet"></div>
+            <div class="status-bullets__line"></div>
+            <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ProductSent}</h3>
+          </li>
+          <li class="status-bullets__item status-bullets__item--active">
+            <div class="status-bullets__bullet"></div>
+            <div class="status-bullets__line"></div>
+            <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ProductTesting}</h3>
+          </li>
+          <li class="status-bullets__item">
+            <div class="status-bullets__bullet"></div>
+            <div class="status-bullets__line"></div>
+            <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Review}</h3>
+          </li>
+          <li class="status-bullets__item">
+            <div class="status-bullets__bullet"></div>
+            <div class="status-bullets__line"></div>
+            <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_TestComplete}</h3>
+          </li>
+        </ul>
+      </div>
+      
+      
+      </div>
+    </div>
+
+    <div aura:id="modalBg" class="slds-backdrop slds-backdrop--close"></div>
+</aura:component>

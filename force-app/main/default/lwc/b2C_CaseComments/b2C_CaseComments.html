@@ -1,0 +1,176 @@
+<template>
+    <lightning-card title="Case Comments" icon-name="standard:case_comment">
+        <div slot="actions">
+            <lightning-button 
+                label="Add Comment" 
+                icon-name="utility:add"
+                onclick={handleAddComment}
+                disabled={isLoading}
+                variant="brand"
+                title={addCommentTitle}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-m-vertical_large">
+                    <lightning-spinner alternative-text="Loading comments..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+       <template if:true={visible}>
+        <div class={toastClass} role="alert">
+            <lightning-icon
+                icon-name={iconName}
+                alternative-text="status"
+                size="small"
+                class={iconClass}>
+            </lightning-icon>
+            <span class="message">{message}</span>
+            <button class="close-btn" onclick={hideToast}>×</button>
+        </div>
+       </template>
+            <!-- Error Message -->
+            <template if:true={error}>
+                <div class="slds-box slds-theme_error slds-m-bottom_small">
+                    <lightning-icon icon-name="utility:error" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    {error}
+                </div>
+            </template>
+
+            <!-- New Comment Form -->
+            <template if:true={showNewCommentForm}>
+                <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">Add New Comment</h3>
+                    
+                    <lightning-textarea
+                        label="Comment Body"
+                        value={newCommentBody}
+                        onchange={handleNewCommentBodyChange}
+                        required
+                        placeholder="Enter your comment here..."
+                        class="slds-m-bottom_small">
+                    </lightning-textarea>
+                    
+            
+                    
+                    <div class="slds-button-group">
+                        <lightning-button 
+                            label="Save Comment"
+                            variant="brand"
+                            onclick={handleSaveNew}
+                            disabled={isCreating}>
+                        </lightning-button>
+                        <lightning-button 
+                            label="Cancel"
+                            onclick={handleCancelNew}
+                            disabled={isCreating}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Comments List -->
+            <template if:false={isLoading}>
+                <template if:true={hasComments}>
+                    <div class="comments-container">
+                        <template for:each={commentsWithEditFlag} for:item="comment">
+                            <div key={comment.Id} class="slds-box slds-m-bottom_small comment-card">
+                                
+                                <!-- Edit Mode -->
+                                <template if:true={comment.isEditing}>
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col slds-size_1-of-1">
+                                            <lightning-textarea
+                                                label="Edit Comment"
+                                                value={editCommentBody}
+                                                onchange={handleEditCommentBodyChange}
+                                                required>
+                                            </lightning-textarea>
+                                            
+                                            <div class="slds-button-group slds-m-top_small">
+                                                <lightning-button 
+                                                    label="Save"
+                                                    variant="brand"
+                                                    onclick={handleSaveEdit}>
+                                                </lightning-button>
+                                                <lightning-button 
+                                                    label="Cancel"
+                                                    onclick={handleCancelEdit}>
+                                                </lightning-button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- View Mode -->
+                                <template if:false={comment.isEditing}>
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col slds-size_10-of-12">
+                                            <div class="comment-body">
+                                                <lightning-formatted-text value={comment.CommentBody}></lightning-formatted-text>
+                                            </div>
+                                            
+                                            <div class="comment-meta slds-text-color_weak slds-text-body_small slds-m-top_x-small">
+                                                <lightning-icon 
+                                                    icon-name="utility:user" 
+                                                    size="x-small" 
+                                                    class="slds-m-right_xx-small">
+                                                </lightning-icon>
+                                                <span class="slds-m-right_small">{comment.CreatedBy.Name}</span>
+                                                
+                                                <lightning-icon 
+                                                    icon-name="utility:clock" 
+                                                    size="x-small" 
+                                                    class="slds-m-right_xx-small">
+                                                </lightning-icon>
+                                                <lightning-formatted-date-time 
+                                                    value={comment.CreatedDate}
+                                                    year="numeric" 
+                                                    month="short" 
+                                                    day="2-digit"
+                                                    hour="2-digit" 
+                                                    minute="2-digit">
+                                                </lightning-formatted-date-time>
+                                                
+                                                <template if:true={comment.IsPublished}>
+                                                    <lightning-badge label="Public" variant="success" class="slds-m-left_small"></lightning-badge>
+                                                </template>
+                                                <template if:false={comment.IsPublished}>
+                                                    <lightning-badge label="Internal" variant="lightest" class="slds-m-left_small"></lightning-badge>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="slds-col slds-size_2-of-12 slds-text-align_right">
+                                            <lightning-button-menu 
+                                                alternative-text="Comment Actions"
+                                                icon-size="x-small">
+                                                <lightning-menu-item 
+                                                    value="edit"
+                                                    label="Edit"
+                                                    data-id={comment.Id}
+                                                    onclick={handleEditComment}>
+                                                </lightning-menu-item>
+                                            </lightning-button-menu>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- No Comments Message -->
+                <template if:false={hasComments}>
+                    <div class="slds-align_absolute-center slds-m-vertical_large">
+                        <lightning-icon icon-name="utility:comments" size="large" class="slds-m-bottom_small"></lightning-icon>
+                        <p class="slds-text-heading_small nocomment" >No comments available</p>
+                        <br />
+                        <p class="slds-text-color_weak slds-m-top_medium notext" >Add a comment to start the conversation</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,38 @@
+{
+  "appPageId" : "d3e77f19-4085-4a16-a978-7129e35fc31e",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "153e4736-d36b-4f63-8058-b51cb893612c",
+  "label" : "Login Error",
+  "regions" : [ {
+    "id" : "7cb15d55-8bac-42aa-9cf1-b92f533fa792",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "6d19106d-70c0-4167-8aff-4d4bd53c6200",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "09630d2a-285f-4325-9be2-3869bfa8d471",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Login Error"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "b32a843e-4aad-410a-8440-8de4dcaa53a5",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "da0078db-a84c-4afb-bff5-c33f6d3c03b5",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "login-error"
+}

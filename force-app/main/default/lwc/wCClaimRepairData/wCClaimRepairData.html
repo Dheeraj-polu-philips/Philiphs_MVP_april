@@ -1,0 +1,28 @@
+<template>
+    <lightning-accordion allow-multiple-sections-open active-section-name ="A">
+        <lightning-accordion-section name="A" label="IRIS Codes">
+            <table class="slds-table slds-no-row-hover slds-table_cell-buffer" role="grid">
+                <tr>
+                    <td scope="col">
+                        <lightning-input type="text" label="Section Code" value={section} readonly></lightning-input>
+                        <span class='line'></span>
+                    </td>
+                    <td scope="col">
+                        <lightning-input type="text" label="Section Comment" value={sectionComment} readonly ></lightning-input>
+                        <span class='line'></span>
+                    </td>
+                    
+                </tr>
+                <tr>
+                    <td scope="col"><lightning-input type="text" label="Defect Code" value={defect} readonly></lightning-input><span class='line'></span></td>
+                    <td scope="col"><lightning-input type="text" label="Defect Comment" value={defectComment} readonly ></lightning-input><span class='line'></span></td>
+                </tr>
+                <tr>
+                    <td scope="col"><lightning-input type="text" label="Repair Code" value={repair} readonly></lightning-input><span class='line'></span></td>
+                    <td scope="col"><lightning-input type="text" label="Repair Comment" value={repairComment} readonly ></lightning-input><span class='line'></span></td>
+                </tr>
+            </table>
+        </lightning-accordion-section>
+    </lightning-accordion>
+    
+</template>

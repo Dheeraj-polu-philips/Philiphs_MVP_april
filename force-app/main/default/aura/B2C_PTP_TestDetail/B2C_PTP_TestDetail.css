@@ -1,0 +1,61 @@
+/*added by Raju*/
+.THIS .mycarosel{width:100%; height:300px;position:relative;direction:ltr;}
+.THIS .mycarosel .slds-carousel__panel{max-width: 90%;margin: 0 5%;min-height: 240px;}
+.THIS .videoCont{text-align: center;}
+.THIS .videoCont video{width:98%;height:auto;min-width:200px;max-width:580px;max-height:240px;}
+.THIS .slds-carousel__image{text-align:center;}
+.THIS .slds-carousel__image img{width:auto;max-height:240px;margin: 0 auto;max-width:99%;}
+.THIS .expandImage{position: absolute;left: 0;top: 0;}
+/*.THIS .navigatorRight a{position: absolute;top: 50%;left: 0;transform: translateY(-50%);}
+.THIS .navigatorLeft a{position: absolute;top: 50%;right: 0;transform: translateY(-50%);}*/
+.THIS .navigatorRight a{position: absolute;top: unset;left: 3px;bottom:7px;}
+.THIS .navigatorLeft a{position: absolute;top: unset;right: 3px;bottom:7px;}
+
+.THIS .image-header ul{list-style-type: disc;list-style-position: inside;}
+.THIS .image-header ol{list-style-type: decimal;list-style-position: inside;}
+.THIS .image-header__content p.image-header__description a{text-decoration: underline;color:#fff;}
+.THIS .article__description a{text-decoration: underline;color:#0b5ed7;}
+.THIS .article__description a.button{text-decoration: none;color:#fff;}
+.THIS .clear{clear: both;}
+.THIS .parentCarouse{position: relative;width: 100%;margin: 0 auto;padding: 0 60px;}
+.THIS .P_right_navigation, .THIS .P_left_navigation{position:absolute;opacity: 1;width: 51px;}
+.THIS .P_right_navigation:hover, .THIS .P_left_navigation:hover{opacity: 0.9;background-color: #0089c4;border-radius: 8px;}
+.THIS .P_right_navigation:hover lightning-icon svg, .THIS .P_left_navigation:hover lightning-icon svg{fill: #fff;}
+.THIS .P_right_navigation{top: 0;height: 100%;left: 10px;}/*background-image:linear-gradient(to right,#0089c4 0,rgba(0,0,0,.0001) 100%);*/
+.THIS .P_left_navigation{top: 0;height: 100%;right: 10px;}/*background-image:linear-gradient(to right,rgba(0,0,0,.0001) 0,#0089c4 100%);*/
+.THIS .P_right_navigation lightning-icon, .THIS .P_left_navigation lightning-icon{position: absolute;top: 50%;transform: translateY(-50%);}
+.THIS .P_right_navigation lightning-icon svg, .THIS .P_left_navigation lightning-icon svg{fill: #0089c4;}/*#fff*/
+.THIS .noCarouselCls .slds-carousel__indicators,.THIS .noCarouselCls .navigatorCls{display:none;}
+.THIS .parentCarouselNav{display:block;}
+.THIS .overlayCarouse.slds-hidden .slds-spinner_container{display:none;}
+.THIS .overlayCarouse  .slds-spinner_container{background-color: rgba(255, 255, 255, 0.5);}
+.THIS .slds-spinner:before, 
+.THIS .slds-spinner:after, 
+.THIS .slds-spinner__dot-a:before, 
+.THIS .slds-spinner__dot-b:before, 
+.THIS .slds-spinner__dot-a:after, 
+.THIS .slds-spinner__dot-b:after {background: #0089c4;}
+.THIS .parentCarouseSec{min-height: 310px;}
+.THIS .redactor .image-header__button--block{display: inline-block;min-width: 115px;margin: 10px 0;font-size: 16px !important;line-height: 16px !important;}
+
+.THIS .Terms-conditions{padding: 0 10px;}
+.THIS .Terms-conditions .article__description{max-width: none;margin-bottom: 8px;}
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    .THIS .mycarosel{height:200px;}
+    .THIS .mycarosel .videoCont video{min-width:200px;max-width:300px;max-height:155px;}
+    .THIS .mycarosel .slds-carousel__image img{max-height:155px;}  
+    .THIS .P_right_navigation, .THIS .P_left_navigation{width: 30px;}
+    .THIS .P_right_navigation lightning-icon svg, .THIS .P_left_navigation lightning-icon svg{width:30px;}
+    .THIS .mycarosel .slds-carousel__panel{min-height: 155px;}
+    .THIS .parentCarouseSec{min-height: 290px;}
+    
+}
+
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+    .THIS .mycarosel{height:210px;}
+    .THIS .mycarosel .videoCont video{max-height:200px;}
+    .THIS .mycarosel .slds-carousel__image img{max-height:200px;}  
+    .THIS .parentCarouseSec{min-height: 290px;}    
+}

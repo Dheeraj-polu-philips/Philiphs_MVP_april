@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This flow in incorporated to have an automation when the FOC (YF8) Invoice is inserted or updated in salesforce then Invoice Net Amount sets to Zero value.</description>
+    <environments>Default</environments>
+    <interviewLabel>BP {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP_Blank out FOC Invoice Price</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>This  node is to update the FOC (YF8) Invoice Net Amount as Zero in alignment with Qlik.</description>
+        <name>Update_Invoice_Line</name>
+        <label>Update Invoice Line</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>BP_Net_Ext__c</field>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Invoice_Line</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND(
+{!$Record.Order.RecordType.DeveloperName}=&quot;BP_Sales_Order&quot;,
+NOT(ISBLANK({!$Record.OrderId})),
+{!$Record.BP_Net_Ext__c}&lt;&gt;0,
+ISPICKVAL({!$Record.BP_Invoice_Type__c}, &quot;YF8&quot;)
+)</filterFormula>
+        <object>OrderItem</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

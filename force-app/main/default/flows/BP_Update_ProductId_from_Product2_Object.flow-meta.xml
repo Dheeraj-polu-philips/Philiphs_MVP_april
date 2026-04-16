@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This flow is incorporated to have the Product2 Id populated on the Order Item object matching with Material Number from Order Item to Name on Product2 Object so that AU/BU/BG/MAG fields will get populated automatically and can be reported by the business.</description>
+    <environments>Default</environments>
+    <interviewLabel>BP Update ProductId from Product2 Object {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP Update ProductId from Product2 Object</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>This node is to retrieve Product2 record based on the match of Material Number of an Order item object to Name on Product2 record.</description>
+        <name>Get_Product2_Record</name>
+        <label>Get Product2 Record</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Order_Item</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>Contains</operator>
+            <value>
+                <elementReference>$Record.BP_Product_Number__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EndsWith</operator>
+            <value>
+                <elementReference>$Record.BP_Product_Number__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Product2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>This node is to update ProductId on the Order Item Object retrieving it from standard Product2 Object.</description>
+        <name>Update_Order_Item</name>
+        <label>Update Order Item</label>
+        <locationX>176</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>BP_Product__c</field>
+            <value>
+                <elementReference>Get_Product2_Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Product2_Record</targetReference>
+        </connector>
+        <filterFormula>AND(
+{!$Record.BP_Order__r.RecordType.DeveloperName} =&apos;BP_Sales_Order&apos; ,
+NOT(ISBLANK({!$Record.BP_Product_Number__c}))
+)</filterFormula>
+        <object>BP_Order_Item__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

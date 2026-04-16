@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Re Triggering the Claim Process which are in failed status (Wait) and SO Paused Claims</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>InternalStatusFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    AND(ISPICKVAL({!$Record.WC_Interim_Status__c}, &quot;SO Paused&quot;), {!$Record.wc_With_Return__c} = TRUE),
+    &quot;Shipment Completed&quot;,
+    IF(
+        AND(ISPICKVAL({!$Record.WC_Interim_Status__c}, &quot;SO Paused&quot;), {!$Record.wc_With_Return__c} = FALSE),
+        &quot;Valorization Completed&quot;,
+		IF(
+        AND(OR(ISPICKVAL({!$Record.WC_Interim_Status__c}, &apos;Pre-Screening Completed&apos;), ISPICKVAL({!$Record.WC_Interim_Status__c}, &apos;MSP Completed&apos;)), OR(ISPICKVAL({!$Record.WC_Claim_Origin__c}, &apos;EACEM&apos;),ISPICKVAL({!$Record.WC_Claim_Origin__c}, &apos;EXCEL&apos;))),
+        &quot;&quot;,
+        TEXT({!$Record.WC_Interim_Status__c})
+	)
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>RetriggringFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK(TEXT({!$Record.WC_Interim_Status__c})),&apos;Submitted&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;Pre-Screening Completed&apos;),&apos;Submitted&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;MSP Completed&apos;),&apos;Submitted&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;Janrain Completed&apos;),&apos;Submitted&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;Business Rules Completed&apos;) &amp;&amp; ISBLANK({!$Record.WC_Claim_Rejection_reason__c}),&apos;Approved&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;Business Rules Completed&apos;) &amp;&amp; NOT(ISBLANK({!$Record.WC_Claim_Rejection_reason__c})),&apos;Rejected&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;Case Created&apos;) &amp;&amp; ISBLANK({!$Record.WC_Claim_Rejection_reason__c}),&apos;Approved&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;Case Created&apos;) &amp;&amp; NOT(ISBLANK({!$Record.WC_Claim_Rejection_reason__c})),&apos;Rejected&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;Valorization Completed&apos;),&apos;Valorised&apos;,
+IF(ISPICKVAL({!$Record.WC_Interim_Status__c},&apos;Shipment Completed&apos;),&apos;Valorised&apos;,Null))))))))))</expression>
+    </formulas>
+    <interviewLabel>Run Re Triggering {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Run Re Triggering</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Run_Re_Triggering</name>
+        <label>Run Re Triggering</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>WC_CalloutError__c</field>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WC_Interim_Status__c</field>
+            <value>
+                <elementReference>InternalStatusFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WC_Re_Triggering_Claim__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WC_Status__c</field>
+            <value>
+                <elementReference>RetriggringFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Run_Re_Triggering</targetReference>
+        </connector>
+        <filterLogic>(1 OR 5) AND 2 AND 3 AND 4</filterLogic>
+        <filters>
+            <field>WC_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Wait</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WC_Re_Triggering_Claim__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WC_Re_Triggering_Claim__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>wc_Is_Deleted__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WC_Interim_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SO Paused</stringValue>
+            </value>
+        </filters>
+        <object>WC_Claim__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,235 @@
+<aura:component controller="B2C_KM_ArticleAndMediaSections"
+    implements="force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global">
+    <aura:html tag="style">
+        .slds-modal__container {
+            max-width: 85rem !important;
+            width:75% !important;
+        }
+    </aura:html>
+    <aura:attribute name="articleDetail" type="Knowledge_Article__kav" />
+    <aura:attribute name="sectionValue" type="Integer" default="" />
+    <aura:attribute name="sectionImageValue" type="String" default="" />
+    <aura:attribute name="sections" type="String[]" />
+    <aura:attribute name="imageSections" type="String[]" />
+    <lightning:spinner variant="brand" size="large" aura:id="spinnerMedia" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="altTagImg" type="String" default="" />
+    <aura:attribute name="altTagAttachment" type="String" default="" />
+    <aura:attribute name="sectionLabel" type="String" default="" />
+    <!-- Upload Files -->
+    <aura:attribute name="filetype" type="List" default="['.png', '.jpg', '.jpeg', '.gif', '.mp4', '.pdf']" />
+    <aura:attribute name="filetypeImage" type="List" default="['.png', '.jpg', '.jpeg', '.gif']" />
+    <aura:attribute name="filetypePdf" type="List" default="['.pdf']" />
+    <aura:attribute name="filetypeVideo" type="List" default="['.mp4']" />
+    <aura:attribute name="errorMsg" type="String" default="" />
+    <aura:attribute name="fileName" type="String" default="No File Selected.." />
+    <aura:attribute name="isMainSection" type="Boolean" default="false" />
+    <aura:attribute name="showSelectSections" type="Boolean" default="true" />
+    <aura:attribute name="isDisableImageOptions" type="Boolean" default="true" />
+    <aura:attribute name="imageName" type="String" default="" />
+    <aura:attribute name="videoName" type="String" default="" />
+    <aura:attribute name="attchName" type="String" default="" />
+    <aura:attribute name="errorMessage" type="String" default="" />
+    <aura:attribute name="isArticlePublished" type="Boolean" default="false" />
+    <aura:attribute name="isError" type="Boolean" default="false" />
+    <aura:attribute name="isSuccess" type="Boolean" default="false" />
+    <aura:attribute name="isDisableImage" type="Boolean" default="false" />
+    <aura:attribute name="isDisableVideo" type="Boolean" default="false" />
+    <aura:attribute name="isDisableAttach" type="Boolean" default="false" />
+    <aura:attribute name="isDisableGenerateAssets" type="Boolean" default="true" />
+    
+   <div class="displayNone slds-scrollable" id="draft">
+       <aura:if isTrue="{!!v.isSuccess}">
+           <div class="slds-text-heading_medium slds-align_absolute-center slds-p-vertical_small"> Media Wizard - {!v.articleDetail.Title} </div>
+           
+           <aura:if isTrue="{!v.showSelectSections}">
+               <lightning:select aura:id="selectSection" name="selectSection" label="Choose Section" required="true"
+                                 onchange="{!c.selectSection}" value="{!v.sectionValue}">
+                   <option value="-1" label="Choose section..."></option>
+                   <aura:iteration items="{!v.sections}" var="section">
+                       <option value="{!section.value}" label="{!section.label}"></option>
+                   </aura:iteration>
+               </lightning:select>
+               
+               <lightning:select aura:id="selectImageSection" name="selectImageSection" label="Choose Image Section" disabled="{!v.isDisableImageOptions}"
+                                 onchange="{!c.selectImageSection}" value="{!v.sectionImageValue}">
+                   <option value="-1" label="Choose Image section..."></option>
+                   <aura:iteration items="{!v.imageSections}" var="section">
+                       <option value="{!section.value}" label="{!section.label}"></option>
+                   </aura:iteration>
+               </lightning:select>
+           </aura:if>
+           
+           <aura:if isTrue="{!and(!v.showSelectSections, v.isMainSection)}">
+               <div class="slds-clearfix">
+                   <div class="slds-float_left slds-text-heading_small slds-p-vertical_small">
+                       {!v.sectionLabel}
+                   </div>
+                   <div class="slds-float_right slds-p-vertical_small">
+                       <lightning:icon iconName="utility:info_alt" size="small" alternativeText="File size 150 MB alert" title="Less than 150 MB files are allowed" />
+                       Note:- Each of the attachments' size can be up to 150 MB.
+                   </div>
+               </div>
+               <div class="slds-grid slds-wrap">
+                   <aura:if isTrue="{!v.imageName != ''}">
+                       <div class="slds-col slds-size_1-of-1 slds-align_left">
+                           <a class="slds-p-right_xx-small" onclick='{!c.handleRemoveImage}'>Remove Image</a>
+                           <span class="slds-p-right_xx-small"> : </span>
+                           <lightning:formattedUrl value="{!v.imageName}" target="_blank" />
+                       </div>
+                   </aura:if>
+                   <aura:if isTrue="{!v.attchName != ''}">
+                       <div class="slds-col slds-size_1-of-1 slds-align_left">
+                           <a class="slds-p-right_xx-small" onclick='{!c.handleRemoveAttachment}'>Remove Attachment </a>
+                           <span class="slds-p-right_xx-small"> : </span>
+                           <lightning:formattedUrl value="{!v.attchName}" target="_blank" />
+                       </div>
+                   </aura:if>
+                   <aura:if isTrue="{!v.videoName != ''}">
+                       <div class="slds-col slds-size_1-of-1 slds-align_left">
+                           <a class="slds-p-right_xx-small" onclick='{!c.handleRemoveVideo}'>Remove Video</a>
+                           <span class="slds-p-right_xx-small"> : </span>
+                           <lightning:formattedUrl value="{!v.videoName}" target="_blank" />
+                       </div>
+                   </aura:if>
+                   
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <br/>
+                       <lightning:icon iconName="doctype:image" alternativeText="Image file" title="Image (.jpeg/.png/.gif)" />
+                       Image (.jpeg/.png/.gif)
+                   </div>
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <lightning:fileUpload label=""
+                                             name="fileUploader"
+                                             multiple="false"
+                                             disabled="{!v.isDisableImage}"
+                                             accept="{!v.filetypeImage}"
+                                             recordId="{!v.recordId}"
+                                             onuploadfinished="{!c.handleUploadImageFinished}" />
+                   </div>
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <lightning:input name="altTagImageInput" label="" placeholder="Alt tag Image" value="{!v.altTagImg}" />
+                   </div>
+                   
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <br/>
+                       <lightning:icon iconName="doctype:pdf" alternativeText="PDF file" title="Attachment (.pdf)" />
+                       Attachment (.pdf)
+                   </div>
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <lightning:fileUpload label=""
+                                             name="fileUploader"
+                                             multiple="false"
+                                             disabled="{!v.isDisableAttach}"
+                                             accept="{!v.filetypePdf}"
+                                             recordId="{!v.recordId}"
+                                             onuploadfinished="{!c.handleUploadPdfFinished}" />
+                   </div>
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <lightning:input name="altTagAttachmentInput" label="" placeholder="Alt tag Attachment" value="{!v.altTagAttachment}" />
+                   </div>
+                   
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <br/>
+                       <lightning:icon iconName="doctype:mp4" alternativeText="MP4 file" title="Video (.mp4)" />
+                       Video (.mp4)
+                   </div>
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <lightning:fileUpload label=""
+                                             name="fileUploader"
+                                             multiple="false"
+                                             disabled="{!v.isDisableVideo}"
+                                             accept="{!v.filetypeVideo}"
+                                             recordId="{!v.recordId}"
+                                             onuploadfinished="{!c.handleUploadVideoFinished}" />
+                   </div>
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       
+                   </div>
+                   
+               </div>
+           </aura:if>
+           
+           <aura:if isTrue="{!and(!v.showSelectSections, !v.isMainSection)}">
+               <div class="slds-clearfix">
+                   <div class="slds-float_left slds-text-heading_small slds-p-vertical_small">
+                       {!v.sectionLabel}
+                   </div>
+                   <div class="slds-float_right slds-p-vertical_small">
+                       <lightning:icon iconName="utility:info_alt" size="small" alternativeText="File size 150 GB alert" title="Less than 150GB files are allowed" />
+                       Note:- Each of the attachments' size can be up to 150MB.
+                   </div>
+               </div>
+               <div class="slds-grid slds-wrap">
+                   <aura:if isTrue="{!v.imageName != ''}">
+                       <div class="slds-col slds-size_1-of-1 slds-align_left">
+                           <a class="slds-p-right_xx-small" onclick='{!c.handleRemoveImage}'>Remove Image</a>
+                           <span class="slds-p-right_xx-small"> : </span>
+                           <lightning:formattedUrl value="{!v.imageName}" target="_blank" />
+                       </div>
+                   </aura:if>
+                   
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <br/>
+                       <lightning:icon iconName="doctype:image" alternativeText="Image file" title="Image (.jpeg/.png/.gif)" />
+                       Image (.jpeg/.png/.gif)
+                   </div>
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <lightning:fileUpload label=""
+                                             name="fileUploader"
+                                             multiple="false"
+                                             disabled="{!v.isDisableImage}"
+                                             accept="{!v.filetypeImage}"
+                                             recordId="{!v.recordId}"
+                                             onuploadfinished="{!c.handleUploadImageFinished}" />
+                   </div>
+                   <div class="slds-col slds-size_1-of-3 slds-align_left">
+                       <lightning:input name="altTagImageInput" label="" placeholder="Alt tag Image" value="{!v.altTagImg}" />
+                   </div>
+               </div>
+           </aura:if>
+       </aura:if>
+       
+       <aura:if isTrue="{!v.isSuccess}">
+            <div class="slds-grid slds-grid_align-center">
+                <div class="slds-col slds-text-color_success slds-text-heading_medium">
+                    <p>The asset was uploaded successfully!</p>
+                    <p>When complete with all actions needed in the wizard, close it and remember to refresh your console tab.</p>
+                    <p>Tip: to easily refresh your tab, you can use the keyboard shortcut Shift+R.</p>
+                </div>
+            </div>
+        </aura:if>
+       
+       
+       <aura:if isTrue="{!!v.isDisableGenerateAssets}">
+           <div class="slds-grid slds-wrap slds-p-around_xx-small">
+               <div class="slds-col slds-size_1-of-1 slds-align_absolute-center">
+                   <button class="slds-button slds-button_success" onclick="{!c.generateDigitalAssets}">
+                       <lightning:icon iconName="utility:asset_audit" size="small" alternativeText="left" />
+                       <span class="slds-p-around_xx-small">Generate Digital Assets</span>
+                   </button>
+               </div>
+           </div>
+       </aura:if>
+    </div>
+    
+    <aura:if isTrue="{!!v.showSelectSections}">
+        <div class="slds-clearfix">
+            <div class="slds-float_right slds-p-vertical_small">
+                <button class="slds-button slds-button_outline-brand" onclick="{!c.goBack}"> 
+                    <span class="slds-p-around_xx-small">Back</span>
+                </button>
+            </div>
+        </div>
+    </aura:if>
+    
+    <div class="displayNone" id="published">
+        <aura:if isTrue="{!v.isArticlePublished}">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-align_absolute-center slds-p-vertical_small slds-text-color_error slds-text-heading_medium">
+                    <p>Media Wizard can be used to draft versions of Knowledge Articles only.</p>
+                </div>
+            </div>
+        </aura:if>
+    </div>
+</aura:component>

@@ -1,0 +1,102 @@
+<template>
+     <lightning-card>
+      <div class="slds-grid slds-grid_vertical-align-center slds-p-around_xx-small slds-grid_align-spread" style="background-color: white;">
+        <div class="slds-media slds-media_center">
+        <div class="slds-media__figure slds-m-left_small">
+            <lightning-icon icon-name="custom:custom14" size="small"></lightning-icon>
+          </div>
+          <div class="slds-media__body">
+            <strong style="font-size:15px;">Request Case Details</strong>
+          </div>
+        </div>
+        <div class="slds-button-group slds-m-right_small">
+          <lightning-button label={requestLabel} variant="neutral" onclick={handleRequest} disabled={disableRequest}></lightning-button>
+          <lightning-button-icon icon-name="utility:down" onclick={togglePanel} size="x-small" class="slds-m-left_x-small"></lightning-button-icon>
+        </div>
+      </div>
+<template if:true={isLoading}>
+          <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+</template>
+<div class={detailsClass}>
+<lightning-accordion>
+        <lightning-record-edit-form  object-api-name="Case">
+    <template if:true={visible}>
+        <div class={toastClass} role="alert">
+            <lightning-icon
+                icon-name={iconName}
+                alternative-text="status"
+                size="small"
+                class={iconClass}>
+            </lightning-icon>
+            <span class="message">{message}</span>
+            <button class="close-btn" onclick={hideToast}>×</button>
+        </div>
+    </template>
+<template if:true={showError}>
+      <div class="system">
+      <template for:each={errorDesc} for:item="err">
+         <p key={err.id}>{err.text}</p>
+      </template>
+      </div>
+</template>
+ <hr class="hr">
+        <div class={summaryClass} >
+             <label class="slds-form-element__label" for="customTextarea" style="padding-left:10px;">Cumulative Case Summary</label>
+             <div class="slds-form-element__control slds-p-left_small slds-p-right_small">
+                 <textarea id="customTextarea" class="custom-textarea"  data-field="B2C_Case_Summary__c" onchange={onSummaryChange}></textarea>
+             </div>
+        </div>
+        <div class="slds-grid slds-wrap slds-m-top_xs-small">
+        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+       <div class={domainClass}>
+        <lightning-input-field field-name="Case_Domain__c" data-field="Case_Domain__c" onchange={onDomainChange}>
+        </lightning-input-field>
+        </div>
+        </div>
+        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+       <div class={typeClass}> 
+       <lightning-input-field field-name="Case_Type__c" data-field="Case_Type__c" onchange={onTypeChange}>
+        </lightning-input-field>
+        </div>
+        </div>
+        <div class="slds-col slds-size_1-of-2 slds-p-left_small ">
+        <div class={issueClass}> 
+        <lightning-input-field field-name="B2C_Case_Issue__c" data-field="B2C_Case_Issue__c" onchange={onIssueChange}>
+        </lightning-input-field>
+        </div>
+        </div>
+        <div class="slds-col slds-size_1-of-2 slds-p-right_small ">
+       <div class={reasonClass}>  
+       <lightning-input-field field-name="Case_Reason__c" data-field="Case_Reason__c" onchange={onReasonChange}>
+        </lightning-input-field>
+        </div>
+        </div>
+        <div class="slds-col slds-size_1-of-2 slds-p-left_small ">
+       <div class={actionClass}>  
+       <lightning-input-field field-name="Case_Action_Resolution__c" data-field="Case_Action_Resolution__c" onchange={onActionChange}>
+        </lightning-input-field>
+      </div>
+      </div>
+       <div class="slds-col slds-size_1-of-2 slds-p-right_small ">
+         <div class={productClass}> 
+       <lightning-input-field field-name="B2C_Product_Category__c" data-field="B2C_Product_Category__c" onchange={onProductChange}>
+        </lightning-input-field>
+      </div>
+      </div>
+
+       <div class="slds-col slds-size_1-of-2 slds-p-left_small ">
+         <div class={productReasonClass}> 
+       <lightning-input-field field-name="B2C_Product_Case_Reason__c" data-field="B2C_Product_Case_Reason__c" onchange={onProductReasonChange}>
+        </lightning-input-field>
+      </div>
+      </div>
+      </div>
+        <div class="slds-m-top_medium slds-align_absolute-center">
+          <lightning-button type="update" label={updateLabel} variant="brand" onclick={handleUpdate} disabled={DisableSave}></lightning-button>
+        </div>
+     </lightning-record-edit-form>
+</lightning-accordion>
+</div>
+<!--</template>-->
+ </lightning-card>
+</template>

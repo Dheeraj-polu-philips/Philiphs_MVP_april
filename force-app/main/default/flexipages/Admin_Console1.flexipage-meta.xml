@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>decorate</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>richTextValue</name>
+                    <value>&lt;p&gt;&lt;a href=&quot;https://philipsb2c.lightning.force.com/lightning/setup/CustomMetadata/page?address=%2Fm0d%3Fsetupid%3DCustomMetadata&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;background-color: rgb(255, 255, 255); font-size: 20px;&quot;&gt;Country Configuration&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://philipsb2c.lightning.force.com/lightning/setup/CustomMetadata/page?address=%2Fm0e%3Fsetupid%3DCustomMetadata&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;background-color: rgb(255, 255, 255); font-size: 20px;&quot;&gt;Currency Conversion Rate&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://philipsb2c.lightning.force.com/lightning/setup/CustomMetadata/page?address=%2Fm0f%3Fsetupid%3DCustomMetadata&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;background-color: rgb(255, 255, 255); font-size: 20px;&quot;&gt;Customer Classification Code&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://philipsb2c.lightning.force.com/lightning/setup/CustomMetadata/page?address=%2Fm0g%3Fsetupid%3DCustomMetadata&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;background-color: rgb(255, 255, 255); font-size: 20px;&quot;&gt;Discount Matrix&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://philipsb2c.lightning.force.com/lightning/setup/CustomMetadata/page?address=%2Fm0h%3Fsetupid%3DCustomMetadata&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 20px;&quot;&gt;Domain Classification&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://philipsb2c.lightning.force.com/lightning/setup/CustomMetadata/page?address=%2Fm0k%3Fsetupid%3DCustomMetadata&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 20px;&quot;&gt;Purchase Sales Organization Plant&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://philipsb2c.lightning.force.com/lightning/setup/CustomMetadata/page?address=%2Fm10%3Fsetupid%3DCustomMetadata&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-size: 20px;&quot;&gt;Contact Us&lt;/a&gt;&lt;/p&gt;</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:richText</componentName>
+                <identifier>flexipage_richText</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-0dfc6403-2b90-46b2-bcc0-1d8eeefd2638</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>active</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-0dfc6403-2b90-46b2-bcc0-1d8eeefd2638</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Quick Links</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-288be18e-875b-4a59-8760-d1f16886c06c</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>label</name>
+                    <value>Tabs</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>tabs</name>
+                    <value>Facet-288be18e-875b-4a59-8760-d1f16886c06c</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tabset</componentName>
+                <identifier>flexipage_tabset</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Admin Console</masterLabel>
+    <template>
+        <name>flexipage:defaultAppHomeTemplate</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>

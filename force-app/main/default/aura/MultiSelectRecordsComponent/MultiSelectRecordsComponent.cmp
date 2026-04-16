@@ -1,0 +1,158 @@
+<!--
+@Componentname :   MultiSelectRecords
+@Author:           Rohit Saraogi
+* Modification Log =======================================
+Ver      Date         Author             Modification description 
+-     08/02/2022  Rohit Saraogi        MultiSelectRecords Aura Component  
+-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickActionWithoutHeader" controller="RecordsWithMultiSelectController">
+    
+    <!--aura init handler , call js "fetchData" function on component load, and display record data on table-->   
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <!-- aura handlers to show and hide the spinner -->
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/> 
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/> 
+    
+    <!--Declare Attributes-->  
+    <aura:attribute name="Spinner" type="boolean" default="false"/>
+    <aura:attribute name="listOfRecords" type="Object" description="The list of records been passed to datatable"/>
+    <aura:attribute name="CountOfAllRecords" type="Integer" description="The Count of All records been passed to datatable"/>
+    <aura:attribute name="emailSentToday" type="Integer" description="The Count of Emails sent Today"/>
+    <aura:attribute name="PageCount" type="Integer" description="The Total Count of pages"/>
+    <aura:attribute name="intialListOfRecords" type="Object" description="The first load of records fetch from apex"/>
+    <aura:attribute name="columns" type="Object" description="The columns displayed on the table"/>
+    <aura:attribute name="selectedRowsCount" type="Integer" default="0" description="The number of records that are selected"/>
+    <aura:attribute name="numberOfRecords" type="Integer" description="Total number of records"/>
+    <aura:attribute name="selectedIds" type="String[]" default="" description="The ids passed to apex method for automation"/>
+    <aura:attribute name="selectedRows" type="List" description="Attribute to hold selected all rows"/>
+    <aura:attribute name="hasPageChanged" type="Boolean" description="To check if the page has changed or not"/>
+    <aura:attribute name="initialLoad" type="Boolean" default="true" description="To check if it is initial load of data"/>
+    <aura:attribute name="pageNumber" type="Integer" default="1"/>
+    <aura:attribute name="isLastPage" type="Boolean" default="false"/>
+    <aura:attribute name="deleteAll" type="Boolean" default="false"/>
+    <aura:attribute name="sendAll" type="Boolean" default="false"/>
+    
+    <!--Designing Attributes-->
+    <aura:attribute name="titleForComponent" type="String"/>
+    <aura:attribute name="buttonName" type="String" default="Send Email"/>
+    <aura:attribute name="object" type="String" default="Consumer__c"/>
+    <aura:attribute name="fields" type="String" default="Name,Scenario_Name1__c,Email_ID__c,CreatedDate"/> 
+    <aura:attribute name="mainColumn" type="String" default="Scenario_Name1__c" />
+    <aura:attribute name="mainColumn1" type="String" default="Scenario_Name__c" />
+    <aura:attribute name="showRowNumberColumn"  type="boolean"/>
+    <aura:attribute name="recLimit" type="Integer" default="50" /> 
+    <aura:attribute name="isSearchable" type="boolean" default="true" />
+    <aura:attribute name="isPagination" type="boolean" default="true" />
+    <aura:attribute name="isQuickAction" type="Boolean" default="true" />
+    
+    <!--Cystom CSS Styles-->
+    <aura:html tag="style">
+        .cuf-content {
+        padding: 0rem !important;
+        }
+        .slds-p-around--medium {
+        padding: 0rem !important;
+        }  
+        .slds-modal__content{
+        overflow-y:auto !important;
+        height:unset !important;
+        max-height:unset !important;
+        }
+    </aura:html>
+    
+    <aura:html tag="style">.toastMessage.forceActionsText{
+        white-space : pre-line !important;
+        }</aura:html>
+    
+    <!--Spinner part-->
+    <aura:if isTrue="{! v.Spinner }">
+        <div class="demo-only" style="height: 25rem;">
+            <div role="status" class="slds-spinner slds-spinner_medium">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    
+    <aura:if isTrue="{!! v.Spinner }">
+        
+        <!--Button functionality part : Top--> 
+        <div class="slds-modal__footer slds-align_absolute-center">
+            <lightning:button label="Email Selected" aura:id="sendBtn" variant="brand" onclick="{! c.onSend}" disabled="{! v.emailSentToday >= $Label.c.PS_Email_Counter}" />
+            <lightning:button label="Email First 500" aura:id="sendAllBtn" variant="brand" onclick="{! c.onSendAll}" disabled="{! v.emailSentToday >= $Label.c.PS_Email_Half_Counter}"/>
+            <lightning:button label="Delete Selected" aura:id="deleteBtn" variant="destructive" onclick="{! c.onDelete}"/>
+            <lightning:button label="Delete All" aura:id="deleteAllBtn" variant="destructive" onclick="{! c.onDeleteAll}"/>
+            <lightning:button label="Refresh" aura:id="cancelBtn" variant="brand" onclick="{! c.onRefresh}"/>       
+        </div>
+        <div class="slds-modal__footer slds-align_absolute-center">
+            <b> Emails Sent today : {!v.emailSentToday}/{!$Label.c.PS_Email_Counter} </b>
+        </div>
+        <aura:if isTrue="{! v.emailSentToday >= $Label.c.PS_Email_Half_Counter}">
+            <aura:if isTrue="{! lessthan(v.emailSentToday,$Label.c.PS_Email_Counter)}">
+                <div class="slds-modal__footer slds-align_absolute-center slds-text-color_destructive"><b> Alert: You have crossed half of the daily limit. Please prioritize the emails. </b></div>
+            </aura:if>
+        </aura:if>
+        <aura:if isTrue="{! v.emailSentToday >= $Label.c.PS_Email_Counter}">
+            <div class="slds-modal__footer slds-align_absolute-center slds-text-color_destructive"><b>Alert: Maximum Send Capacity reached. </b> </div>
+        </aura:if>
+        <!--Records table part--> 
+        <div class="slds-page-header">
+            <div class="slds-modal__content slds-p-around--x-small slds-align_absolute-center">
+                <div class="slds-form--stacked">
+                    <div class="slds-grid slds-grid_vertical">
+                        <aura:if isTrue="{! v.isPagination }">
+                            <div class="slds-col slds-align_absolute-center slds-m-bottom_x-small">
+                                <lightning:button label="First Page" iconPosition="left" onclick="{!c.onFirst}"
+                                                  disabled="{! v.pageNumber == 1}"/>
+                                <lightning:button label="Prev" iconName="utility:chevronleft" iconPosition="left"
+                                                  onclick="{!c.onPrev}" disabled="{! v.pageNumber == 1}"/>
+                                <span class="slds-p-horizontal_small">
+                                    Page {!v.pageNumber}/{!v.PageCount} | Showing records from {! (((v.pageNumber-1)*v.recLimit)+1)+' to '+((v.pageNumber-1)*v.recLimit+v.numberOfRecords)+' of '+v.CountOfAllRecords }
+                                </span>
+                                <lightning:button label="Next" iconName="utility:chevronright" iconPosition="right" 
+                                                  disabled="{! v.isLastPage}" onclick="{!c.onNext}"/>
+                                <lightning:button label="Last Page" iconPosition="right" onclick="{!c.onLast}" 
+                                                  disabled="{! v.isLastPage}"/>
+                            </div>
+                        </aura:if>                 
+                        <div class="slds-col">
+                            <lightning:datatable columns="{! v.columns }"
+                                                 data="{! v.listOfRecords }"
+                                                 keyField="Id"
+                                                 showRowNumberColumn="{! v.showRowNumberColumn }"
+                                                 selectedRows="{! v.selectedRows }"
+                                                 onrowselection="{! c.updateSelectedRows }" />
+                        </div>
+                        <aura:if isTrue="{! v.isPagination }">
+                            <div class="slds-col slds-align_absolute-center slds-m-top_x-small">
+                                <lightning:button label="First Page" iconPosition="left" onclick="{!c.onFirst}"
+                                                  disabled="{! v.pageNumber == 1}"/>
+                                <lightning:button label="Prev" iconName="utility:chevronleft" iconPosition="left"
+                                                  onclick="{!c.onPrev}" disabled="{! v.pageNumber == 1}"/>
+                                <span class="slds-p-horizontal_small">
+                                    Page {!v.pageNumber}/{!v.PageCount} | Showing records from {! (((v.pageNumber-1)*v.recLimit)+1)+' to '+((v.pageNumber-1)*v.recLimit+v.numberOfRecords)+' of '+v.CountOfAllRecords }
+                                </span>
+                                <lightning:button label="Next" iconName="utility:chevronright" iconPosition="right" 
+                                                  disabled="{! v.isLastPage}" onclick="{!c.onNext}"/>
+                                <lightning:button label="Last Page" iconPosition="right" onclick="{!c.onLast}" 
+                                                  disabled="{! v.isLastPage}"/>
+                            </div>
+                        </aura:if>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!--Button functionality part : Bottom--> 
+        <div class="slds-modal__footer slds-align_absolute-center">
+            <lightning:button label="Email Selected" aura:id="sendBtn" variant="brand" onclick="{! c.onSend}" disabled="{! v.emailSentToday >= $Label.c.PS_Email_Counter}" />
+            <lightning:button label="Email First 500" aura:id="sendAllBtn" variant="brand" onclick="{! c.onSendAll}" disabled="{! v.emailSentToday >= $Label.c.PS_Email_Half_Counter}"/>
+            <lightning:button label="Delete Selected" aura:id="deleteBtn" variant="destructive" onclick="{! c.onDelete}"/>
+            <lightning:button label="Delete All" aura:id="deleteAllBtn" variant="destructive" onclick="{! c.onDeleteAll}"/>
+            <lightning:button label="Refresh" aura:id="cancelBtn" variant="brand" onclick="{! c.onRefresh}"/>       
+        </div>
+        
+    </aura:if>
+</aura:component>

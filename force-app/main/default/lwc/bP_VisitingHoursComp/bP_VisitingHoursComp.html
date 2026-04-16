@@ -1,0 +1,51 @@
+<!--
+/*****************************************************************************************
+Name: bP_VisitingHoursComp
+Copyright © Philips
+==========================================================================================
+Purpose: This lightning component is used to show Visiting Hours details under Account
+==========================================================================================
+History
+
+VERSION        AUTHOR                  DATE             DETAIL 
+1.0 		Naresh Chenikkayala		   04-Sep-2023    Related to 2786032
+******************************************************************************************/ 
+-->
+<template>
+	<template if:true={isLoaded}>
+		<div class="slds-size_12-of-12" style="background-color: white;">
+		<lightning-spinner alternative-text="Loading" variant="base"></lightning-spinner>
+		</div>
+	</template>
+	<template if:true={showVisitingHours}>
+	<table class="slds-table slds-table_cell-buffer slds-table_fixed-layout slds-table_bordered slds-table_col-bordered">
+		<thead>
+			<tr class="slds-line-height_reset"> 
+				<template for:each={weekLabels} for:item="week">
+					<th class="slds-text-title_caps" scope="col" key={week.dayname}>{week.dayname}
+						<lightning-input id={week.dayid} data-msg={week.dayid} type="checkbox" name={week.dayid}
+							checked={week.isDaySelected} onchange={handleDaySelectChange} if:true={week.dayid} disabled={isReadOnlyuser}>
+						</lightning-input>
+						</th>		
+				</template>
+			</tr>
+		</thead>
+		<tbody>
+			<template for:each={mapDaysHours} for:item="dayHour">
+				<tr class="slds-line-height_reset" key={dayHour.label}>
+					<td class="slds-text-title_caps" scope="col">{dayHour.label}</td>
+					<template for:each={dayHour.selectedValues} for:item="hour" for:index="index">
+						<td class="slds-text-title_caps" scope="col" key={hour}>
+							<lightning-input id={hour.timing} data-msg={hour.timing} type="checkbox" name={hour.timing}
+								checked={hour.isSelected} value={hour.isSelected} onchange={handleChange} disabled={isReadOnlyuser}>
+							</lightning-input>
+						</td>
+					</template>
+				</tr>
+			</template>
+		</tbody>
+	</table>
+	<br>
+	<lightning-button class="slds-m-top_small" variant="brand" label={visitingHoursButtonName} if:false={isReadOnlyuser} onclick={handleHoursUpdate}></lightning-button>	
+	</template>
+</template>

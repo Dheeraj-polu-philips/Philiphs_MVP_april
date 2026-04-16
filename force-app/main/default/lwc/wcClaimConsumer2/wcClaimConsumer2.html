@@ -1,0 +1,135 @@
+<template>
+	<template if:true={isLoading}>
+		<div class="full-screen-spinner">
+			<lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+		</div>
+	</template>
+	<div class="slds-card">
+		<!-- Header -->
+		<header
+			class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+			aria-live="assertive">
+			<div class="slds-media slds-media_center slds-no-space">
+				<div class="slds-media__figure slds-m-right_x-small">
+					<span class="slds-icon_container">
+					<lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+						size="x-small">
+					</lightning-icon>
+				</span>
+				</div>
+				<div class="slds-media__body">
+					<h2 class="slds-truncate" id="dialog-heading-id-1" title="Consumer">{consumerSection}</h2>
+				</div>
+			</div>
+
+		</header>
+		<div class="slds-docked-composer__body slds-docked-composer__body_form" id="dialog-content-id-Consumer"
+			style = "overflow:inital;" >
+			<fieldset class="slds-form-element slds-form_compound">
+				<legend class="slds-assistive-text">{consumerSection}</legend>
+				<div class="slds-form-element__control">
+					<div class="slds-form-element__group">
+						<!-- <template if:true={isCommunityUser}> -->
+								<div class="slds-form-element__row ">
+									<!-- <div class="slds-size_1-of-2"> 
+										<lightning-input type="text" name="ConsumerType" value={consumer.ConsumerType} onchange={handleFieldChange} label="Consumer Type"></lightning-input>
+									</div> -->
+									<div class="slds-size_1-of-2">
+										<lightning-input type="text" name="ConName" value={consumer.ConName} onchange={handleFieldChange} label={label.Name} required={isRefund}>{consumer.ConName} </lightning-input>
+									</div>
+									<div class="slds-size_1-of-2">
+										<lightning-input type="Phone" name="ConPhone" value={consumer.ConPhone} onchange={handleFieldChange} label={label.PhoneNumber} required={isRefund}></lightning-input>
+									</div>
+								</div>
+								<div class="slds-form-element__row ">
+									<div class="slds-size_1-of-2">
+										<lightning-input type="text" name="ConAddress" value={consumer.ConAddress} onchange={handleFieldChange} label={label.Address} required={isRefund}></lightning-input>
+									</div>
+									<div class="slds-size_1-of-2">
+										<lightning-input type="text" name="ConCity" value={consumer.ConCity} onchange={handleFieldChange} label={label.City} required={isRefund}></lightning-input>
+									</div>
+								</div>
+								<div class="slds-form-element__row ">
+									<div class="slds-size_1-of-2">
+										<lightning-combobox 
+											name="ConCountry" 
+											label={label.Country}
+											value={consumer.ConCountry} 
+											options={countryOptions}
+											required={isCountryMand} 
+											onchange={handleFieldChange}>
+										</lightning-combobox>
+										<!-- <lightning-input type="text" name="ConCountry" value={consumer.ConCountry} onchange={handleFieldChange} label="Country"></lightning-input> -->
+									</div>
+									<div class="slds-size_1-of-2">
+										<lightning-input type="text" name="ConPincode" value={consumer.ConPincode} onchange={handleFieldChange} label={label.ZipCode} required={isRefund}></lightning-input>
+									</div>
+								</div>	
+								
+									
+							<!-- </template> -->
+						<div class="slds-form-element__row">
+							
+							<template lwc:if={consumerEmailAddress}>
+								<div class="slds-form-element slds-size_1-of-4">
+									<lightning-input type="email" id="txtEmailAddress" label={label.EmailAddress}
+										value={consumer.emailadd} onchange={handleEmailChange}>
+									</lightning-input>
+								</div>
+							</template>
+							<template if:false={isCommunityUser}>
+								<template lwc:if={CheckWarrantyButton}>
+									<div class="slds-form-element slds-size_1-of-4">
+										<div class="Checkbutton">
+											<lightning-button variant="brand" label={checkwarranty}
+												title="Check Warranty Status" disabled={isWarranty} onclick={handleButtomClick}
+												class="slds-m-left_x-small"></lightning-button>
+										</div>
+									</div>
+								</template>
+							</template>
+
+							<template lwc:if={hasExtendedWarranty}>
+								<div class="slds-form-element slds-size_1-of-4">
+									<lightning-combobox id="comExchangeProductToConsumer" label={label.HasExtendedWarranty}
+										value={extendedWarrantyValue} data-field="ExtendWarranty"
+										options={exeProdToConsumerOptions} disabled onchange={handleChange}>
+									</lightning-combobox>
+								</div>
+							</template>
+							<template if:false={isCommunityUser}>
+								<template lwc:if={reqSympCoding}>
+									<div class="slds-form-element slds-size_1-of-4">
+										<div class="inline-elements">
+											<p>Symptom Coding Required</p>
+											<lightning-input class="checkBox" type="checkbox" name="Symptom Coding Required"
+												onchange={handleFieldChange} disabled checked={RequiredsymtomCoding}>
+											</lightning-input>
+										</div>
+									</div>
+								</template>
+							</template>
+						</div>
+						<div class="slds-form-element__row ">
+							<div class="slds-size_1-of-2">
+								<lightning-input type="text" name="ConExtended" value={consumer.ConExtended} onchange={handleFieldChange} label={label.ExtendedWarrantyCode}></lightning-input>
+							</div>
+						</div>
+						<template lwc:if={consumerComplaint}>
+							<div class=" slds-size_1-of-1 slds-container_fluid">
+								<lightning-textarea name="ConsumerComplaint" class="custom-textarea"
+									label={label.ConsumerComplaint} variant="inline" required="true" style="min-height: 150px"
+									onchange={handleConsumerComplaint} placeholder={maxCh}
+									maxlength="2000" value={summarydetails}>
+								</lightning-textarea>
+							</div>
+						</template>
+						
+						
+					</div>
+				</div>
+			</fieldset>
+		</div>		
+	</div>
+
+</template>

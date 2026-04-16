@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Message to Send from UC5 to UC1</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>Message Content from UC5 to UC1</description>
+        <fieldName>content</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Record ID from UC5 to UC1</description>
+        <fieldName>recordId</fieldName>
+    </lightningMessageFields>
+    <masterLabel>AI Chat Event Listener</masterLabel>
+</LightningMessageChannel>

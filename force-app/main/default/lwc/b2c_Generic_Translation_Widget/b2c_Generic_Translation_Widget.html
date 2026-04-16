@@ -1,0 +1,111 @@
+<template>
+     <template if:false={hasPermission}>
+    <!-- Custom error message -->
+    <p class="safety-alert-box">
+      {showMessage}
+    </p>
+  </template>
+  <template if:true={hasPermission}>
+      <lightning-card>
+             <div class="slds-grid  slds-grid_vertical-align-center slds-p-around_xx-small">
+                <!-- Text Area -->
+                <div class="slds-col slds-size_11-of-12 slds-p-left_large">
+                <h3>
+                <lightning-icon icon-name='standard:person_language'  size="small" style="margin-right:10px"></lightning-icon>
+                     {Name}
+                </h3>
+               </div>
+            </div>
+        <hr class="line" style="margin:0">
+       <template if:true={issourceError}>
+             <div class="slds-text-color_error slds-m-top_xx-small " style="font-size:13px;font-weight:bold;text-align:center;">{sourceError}</div>
+        </template>
+        <template if:true={issafetyError}>
+             <div class="slds-text-color_error slds-m-top_xx-small " style="font-size:13px;font-weight:bold;text-align:center;">{safetyError}</div>
+        </template>
+      <template if:true={issourceSuccess}>
+           <div class="slds-text-color_success slds-m-top_xx-small" style="font-size: 13px; font-weight: bold; text-align: center;">{sourceSuccess} </div>
+       </template>
+
+
+        <div class="slds-p-around_medium">
+                <div class="slds-grid slds-gutters slds-align-top">
+                    <!-- Source Panel -->
+                    <div class="slds-col slds-size_1-of-2">
+                       <div class="slds-grid slds-grid_vertical-align-center">
+                    <lightning-combobox
+                        class="slds-col slds-size_11-of-12"
+                        name="sourceLanguage"
+                        label={sourceLang}
+                        value={sourceLanguage}
+                        placeholder={selectlang}
+                        options={optionsNew}
+                        onchange={handleSourceChange} style="font-size: medium;padding-left:1%">
+                    </lightning-combobox>
+                    
+                    <lightning-button-icon
+                        class="slds-col slds-size_1-of-12 slds-m-left_small" style=" margin-top: 25px;" 
+                        icon-name="utility:send"
+                        variant="brand"
+                        disabled={sendButtonDisabled}
+                        onclick={translateText}
+                        size="medium">
+                    </lightning-button-icon>
+                    
+                </div>
+                
+         <template if:true={isLoading}>
+                  <lightning-spinner alternative-text="Translating..." size="medium"></lightning-spinner>
+         </template>
+                         
+                         <textarea 
+                           id="sourceText"
+                           name="Text to Translate" 
+                            class="slds-textarea slds-m-top_medium" 
+                            placeholder={messageText}
+                             onkeyup={handleInputChange}
+                             maxlength={maxLength}
+                             style="height: 200px; width: 100%;resize: none;font-size: medium;">{inputText}
+                        </textarea>
+                    
+                    </div>
+                    <!-- Destination Panel -->
+                    <div class="slds-col slds-size_1-of-2">
+                        <div class="slds-grid slds-grid_vertical-align-center" style="padding-right: 7%;">
+                            
+                            <lightning-combobox
+                            name="destLanguage"
+                            class="slds-col slds-size_11-of-12"
+                            value={destLanguage}
+                            label={destLang}
+                            placeholder={selectlang}
+                            options={optionsNew}
+                            onchange={handleDestChange} style="font-size: medium;padding-left:1%">
+                            </lightning-combobox>
+                        
+                      <lightning-button-icon
+                        class="slds-col slds-size_1-of-12 slds-m-left_small" style=" margin-top: 25px;"
+                        icon-name="utility:copy"
+                        variant="brand"
+                        onclick={copyToClipboard}
+                        disabled={CopyDisabled}
+                        size="medium">
+                        </lightning-button-icon>
+                    </div>
+                       
+                        <textarea 
+                         readonly
+                          id="destinationText"
+                           name="Translated Text" 
+                            class="slds-textarea slds-m-top_medium" 
+                             style="height: 200px; width: 100%;resize: none; overflow: auto;color:grey;font-size: medium; ">{outputText}
+                        </textarea>
+                 </div>  
+            </div>
+        </div>
+        <div class="slds-box" style="background-color:lightblue">
+           <p>{note}</p>
+       </div>
+    </lightning-card>
+    </template>
+</template>

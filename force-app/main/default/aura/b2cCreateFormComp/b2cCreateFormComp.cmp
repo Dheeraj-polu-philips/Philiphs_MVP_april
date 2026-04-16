@@ -1,0 +1,10 @@
+<aura:component implements="lightning:availableForFlowScreens,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:isUrlAddressable" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.doInit}"/>
+    <aura:attribute name="pageRefRecId" type="String" />
+    <aura:attribute name="pageRefPhoneNo" type="String" />
+    <aura:attribute name="domainVal" type="String" />
+    <div class="caseForm">
+        <c:b2cCreateForm pageRefId="{!v.pageRefRecId}" pageRefPhone = "{!v.pageRefPhoneNo}" pageRefDomain="{!v.domainVal}"></c:b2cCreateForm>
+    </div>
+</aura:component>

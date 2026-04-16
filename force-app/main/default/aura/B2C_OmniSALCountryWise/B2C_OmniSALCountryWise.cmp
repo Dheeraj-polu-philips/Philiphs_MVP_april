@@ -1,0 +1,180 @@
+<!--* Create By       :   	Rohit Middha  
+    * User Story     :   	28-May-2018
+    * Description     :   	Omni Channel Custom Dahboard that refreshes every second and 
+                            display data as per the current Date
+    * Modification Log:
+    *   ************************************************************************
+    *   * Developer             Date                Description
+    *   ************************************************************************
+    *   * Middha Rohit          7-Dec-2018           Initial Version. -->
+
+<aura:component implements="forceCommunity:availableForAllPageTypes,force:appHostable" access="global" controller="B2C_OmniSLADashboardServer">
+    
+     <aura:handler name="init"  action="{!c.doInit}" value="{!this}" />
+    <aura:attribute name="countryCode" type="String" />
+    <aura:attribute name="buttonName" type="String[]" />
+    <aura:attribute name="slaThreshold" type="Integer" />
+    <aura:attribute name="wrapperList" type="object"/>
+    <aura:attribute name="wrapperList2" type="object"/>
+     <aura:attribute name="proActiveButton" type="String" />
+          <aura:if isTrue="{!not(empty(v.proActiveButton))}">
+    
+    <div   class="slds-grid slds-grid--vertical slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+        <div style="width:400px; border:1px solid white; " class="slds-col slds-size_6-of-2  slds-text-color_inverse slds-text-heading_large">
+            
+            <h1><b> <span> <center> {!v.countryCode} {!v.wrapperList2.ButtonType} Omni</center> </span></b></h1> 
+        </div>
+        <div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+            <h2><b>   <span> <center>Service Level</center> </span></b></h2>
+        </div>
+        <div style=" width:400px; height:100px; border:1px solid white; " class="slds-col slds-text-heading_large slds-size_6-of-2 ">
+            <aura:if isTrue="{!lessthanorequal(v.wrapperList.SLAPercent,90.0)}">
+                <h1 style="color:red;"><b> <span> <center> {!v.wrapperList.SLAPercent}%</center> </span> </b> </h1>
+            </aura:if>
+            <aura:if isTrue="{!greaterthan(v.wrapperList.SLAPercent,90.0)}">
+                <h1 style="color:lime;"><b> <span> <center> {!v.wrapperList.SLAPercent}%</center> </span> </b> </h1>
+            </aura:if>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style="width:200px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b> <span> <center>Waiting</center> </span></b></h3>
+            </div>
+            <div style="width:200px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b> <span> <center>Longest Waiting</center> </span></b></h3>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style=" width:200px; height:100px; border:0px solid black; " class="slds-col slds-text-heading_large slds-size_6-of-2 slds-text-heading_large slds-text-color_inverse">
+                <aura:if isTrue="{!v.wrapperList.WaitingCount != 0}">
+                    <h1 style="color:red;"><b> <span> <center>  {!v.wrapperList.WaitingCount}</center> </span> </b> </h1>
+                </aura:if>
+                <aura:if isTrue="{!v.wrapperList.WaitingCount == 0}">
+                    <h1 style="color:lime;"><b> <span> <center>  {!v.wrapperList.WaitingCount}</center> </span> </b> </h1>
+                </aura:if>
+            </div>
+            <div style=" width:200px; height:100px; border:0px solid black; " class="slds-col  slds-text-heading_large slds-size_6-of-2 slds-text-color_inverse">
+                <h1 style="color:lime;"><b>  <span> <center> {!v.wrapperList2.LongestWaiting}</center> </span></b></h1>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style="width:200px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b> <span> <center>Available</center> </span> </b></h3>
+            </div>
+            <div style="width:200px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b><span> <center>Longest Available</center> </span></b></h3>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style=" width:200px; height:100px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-heading_large slds-text-color_inverse">
+                <h1 style="color:lime;"><b> <span> <center>{!v.wrapperList2.AvailableUsersCount}</center> </span></b></h1>
+            </div>
+            <div style=" width:200px; height:100px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-heading_large slds-text-color_inverse">
+                <h1 style="color:lime;"><b> <span> <center>{!v.wrapperList2.LongestAvailable}</center> </span></b></h1>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style="width:200px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b><span> <center>Received</center> </span></b></h3>
+            </div>
+            <div style="width:200px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b> <span> <center>Abandoned%</center> </span></b></h3>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style=" width:200px; height:100px; border:0px solid black; " class="slds-text-color_inverse slds-text-heading_large slds-col slds-size_6-of-2">
+                <h1 style="color:lime;"><b> <span> <center>{!v.wrapperList.CountOfReceivedChats}</center> </span></b></h1>
+            </div>
+            <div style=" width:200px; height:100px; border:0px solid black; " class="slds-text-color_inverse slds-text-heading_large slds-col slds-size_6-of-2">
+                <aura:if isTrue="{!lessthanorequal(v.wrapperList.AbandonedPercent,3.0)}">
+                    <h1 style="color:lime;"><b> <span> <center>  {!v.wrapperList.AbandonedPercent}%</center> </span> </b> </h1>
+                </aura:if>
+                <aura:if isTrue="{!greaterthan(v.wrapperList.AbandonedPercent,3.0)}">
+                    <h1 style="color:red;"><b> <span> <center>  {!v.wrapperList.AbandonedPercent}%</center> </span> </b> </h1>
+                </aura:if>
+                
+            </div>
+        </div>
+    </div>
+    </aura:if>
+    <aura:if isTrue="{! empty(v.proActiveButton)}">
+    
+    <div   class="slds-grid slds-grid--vertical slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+        <div style="width:600px; border:1px solid white; " class="slds-col slds-size_6-of-2  slds-text-color_inverse slds-text-heading_large">
+            
+            <h1><b> <span> <center> {!v.countryCode} {!v.wrapperList2.ButtonType} Omni</center> </span></b></h1> 
+        </div>
+        <div style="width:600px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+            <h2><b>   <span> <center>Service Level</center> </span></b></h2>
+        </div>
+        <div style=" width:600px; height:100px; border:1px solid white; " class="slds-col slds-text-heading_large slds-size_6-of-2 ">
+            <aura:if isTrue="{!lessthanorequal(v.wrapperList.SLAPercent,90.0)}">
+                <h1 style="color:red;"><b> <span> <center> {!v.wrapperList.SLAPercent}%</center> </span> </b> </h1>
+            </aura:if>
+            <aura:if isTrue="{!greaterthan(v.wrapperList.SLAPercent,90.0)}">
+                <h1 style="color:lime;"><b> <span> <center> {!v.wrapperList.SLAPercent}%</center> </span> </b> </h1>
+            </aura:if>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style="width:300px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b> <span> <center>Waiting</center> </span></b></h3>
+            </div>
+            <div style="width:300px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b> <span> <center>Longest Waiting</center> </span></b></h3>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style=" width:300px; height:100px; border:0px solid black; " class="slds-col slds-text-heading_large slds-size_6-of-2 slds-text-heading_large slds-text-color_inverse">
+                <aura:if isTrue="{!v.wrapperList.WaitingCount != 0}">
+                    <h1 style="color:red;"><b> <span> <center>  {!v.wrapperList.WaitingCount}</center> </span> </b> </h1>
+                </aura:if>
+                <aura:if isTrue="{!v.wrapperList.WaitingCount == 0}">
+                    <h1 style="color:lime;"><b> <span> <center>  {!v.wrapperList.WaitingCount}</center> </span> </b> </h1>
+                </aura:if>
+            </div>
+            <div style=" width:300px; height:100px; border:0px solid black; " class="slds-col  slds-text-heading_large slds-size_6-of-2 slds-text-color_inverse">
+                <h1 style="color:lime;"><b>  <span> <center> {!v.wrapperList2.LongestWaiting}</center> </span></b></h1>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style="width:300px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b> <span> <center>Available</center> </span> </b></h3>
+            </div>
+            <div style="width:300px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b><span> <center>Longest Available</center> </span></b></h3>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style=" width:300px; height:100px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-heading_large slds-text-color_inverse">
+                <h1 style="color:lime;"><b> <span> <center>{!v.wrapperList2.AvailableUsersCount}</center> </span></b></h1>
+            </div>
+            <div style=" width:300px; height:100px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-heading_large slds-text-color_inverse">
+                <h1 style="color:lime;"><b> <span> <center>{!v.wrapperList2.LongestAvailable}</center> </span></b></h1>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style="width:300px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b><span> <center>Received</center> </span></b></h3>
+            </div>
+            <div style="width:300px; border:0px solid black; " class="slds-col slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                <h3><b> <span> <center>Abandoned%</center> </span></b></h3>
+            </div>
+        </div>
+        <div   class="slds-grid slds-grid--horizontal slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+            <div style=" width:300px; height:100px; border:0px solid black; " class="slds-text-color_inverse slds-text-heading_large slds-col slds-size_6-of-2">
+                <h1 style="color:lime;"><b> <span> <center>{!v.wrapperList.CountOfReceivedChats}</center> </span></b></h1>
+            </div>
+            <div style=" width:300px; height:100px; border:0px solid black; " class="slds-text-color_inverse slds-text-heading_large slds-col slds-size_6-of-2">
+                <aura:if isTrue="{!lessthanorequal(v.wrapperList.AbandonedPercent,3.0)}">
+                    <h1 style="color:lime;"><b> <span> <center>  {!v.wrapperList.AbandonedPercent}%</center> </span> </b> </h1>
+                </aura:if>
+                <aura:if isTrue="{!greaterthan(v.wrapperList.AbandonedPercent,3.0)}">
+                    <h1 style="color:red;"><b> <span> <center>  {!v.wrapperList.AbandonedPercent}%</center> </span> </b> </h1>
+                </aura:if>
+                
+            </div>
+        </div>
+    </div>
+    </aura:if>
+    
+    
+</aura:component>

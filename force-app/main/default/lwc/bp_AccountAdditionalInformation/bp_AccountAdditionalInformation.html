@@ -1,0 +1,55 @@
+<!--
+/*****************************************************************************************
+Name: bp_AccountAdditionalInformation
+Copyright © Philips
+==========================================================================================
+Purpose: This lightning component is used to show Addional Information under Account details
+==========================================================================================
+History
+
+VERSION        AUTHOR                  DATE             DETAIL 
+1.0 		Hrishikesh Upadhye		   12-Feb-2025    Related to US3543291
+******************************************************************************************/ 
+-->
+<template>
+    <div class={sectionClass}>
+        <h3 class="slds-section__title  slds-truncate slds-p-around_xx-small slds-theme_shade">
+            <button class="slds-button slds-section__title-action" onclick={handleClick}>
+                <lightning-icon icon-name="utility:switch"
+                    class="slds-button__icon slds-button__icon_left slds-section__title-action-icon"
+                    size="x-small"></lightning-icon>
+                <span class="slds-truncate" title="Additional Information">Additional Information</span>
+            </button>
+        </h3>
+        <div class="slds-section__content">
+            <!-- Content Start -->
+             
+            <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+                <template if:true={showMarketingAttribute}>
+                <lightning-accordion-section name="section1" label="Marketing Attribute">
+                    <c-b-p_-account-marketing-attribute-tab 
+                            record-id={recordId}
+                            show-edit={showEdit}
+                            is-read-only-access ={isReadOnlyAccess}
+                            object-api-name={objectApiName} >
+                        </c-b-p_-account-marketing-attribute-tab>
+                </lightning-accordion-section>
+                </template>
+                <template if:true={showVisitingHours}>    
+            <lightning-accordion-section name="section2" label="Visiting Hours">
+                    <c-b-p_-visiting-hours-comp 
+                            record-id={recordId}
+                            object-api-name="Account">
+                        </c-b-p_-visiting-hours-comp>
+                </lightning-accordion-section>
+            </template>
+            <template if:true={errorErrorContent}> 
+                <p style="color: red;text-align: left;margin-left: 10px;">
+                    Your market does not have the permission to use this functionality.</p>
+            </template>
+            </lightning-accordion>
+            
+            <!--Content End  -->
+        </div>
+    </div>
+</template>

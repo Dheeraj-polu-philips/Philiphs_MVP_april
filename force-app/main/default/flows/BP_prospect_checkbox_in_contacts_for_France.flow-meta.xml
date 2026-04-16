@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This flow in-corporated to have the automated process as When the France User&apos;s check the prospect checkbox, the date field is auto generated for that day and When the France User&apos; uncheck Prospect checkbox, the date and time will keep the previous date and time set, this only change when User&apos;s check the prospect again.</description>
+    <environments>Default</environments>
+    <interviewLabel>BP_ {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP prospect checkbox in contacts for France</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>This update node is to update the triggering contact by assigning the current Date/time to the Prospected On field on contact.</description>
+        <name>Update_Contact_related_to_France</name>
+        <label>Update Contact related to France</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>BP_Prospected_on__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Contact_related_to_France</targetReference>
+        </connector>
+        <filterFormula>{!$Record.BP_Prospect__c} = TRUE &amp;&amp; {!$Record.WC_WCMS_Contact__c} = FALSE &amp;&amp;
+TEXT({!$Record.BP_Market__c}) = &apos;France&apos; &amp;&amp;
+(
+   ISNEW() || (NOT({!$Record__Prior.BP_Prospect__c}) &amp;&amp;{!$Record.BP_Prospect__c})
+)</filterFormula>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,158 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    
+    <aura:registerEvent name="productTestEvt" type="c:B2C_PTP_ProductTestCompEvent"/> 
+    <aura:registerEvent name="testDetailClickEvent" type="c:B2C_PTP_TestDetailClickEvent"/>
+    <aura:registerEvent name="testEnlistEvent" type="c:B2C_PTP_EnlistTestEvent"/>
+    <aura:registerEvent name="loginForEnlistEvent" type="c:B2C_PTP_LoginForEnlistEvent"/>
+    <aura:handler name="productTestEvt" event="c:B2C_PTP_ProductTestCompEvent" action="{!c.handleRefreshListEvent}"/> 
+    <aura:attribute name="ProductTests" type="Object"/>
+    <aura:attribute name="latestProduct" type="Object"/>
+    <!-- Changing default value of limitvar attribute -->
+    <aura:attribute name="limitVar" type="Integer" default="{!v.localeObj.Test_Visible_On_Portal__c}"/>
+    <aura:attribute name="newLimitVar" type="Integer" default=""/>
+    <aura:attribute name="totalProductTests" type="Integer"/>
+    <aura:attribute name="loadedProductTests" type="Integer"/>
+    <aura:attribute name="disabledLoadMore" type="Boolean" default="false"/>
+    <aura:attribute name="lang" type="String" />
+    <aura:attribute name="loc" type="String" />
+    <aura:attribute name="previewMode" type="String" />
+    <aura:attribute name="userObj" type="User" />
+    <aura:attribute name="loginForEnlistWrap" type="Object" />
+    <aura:attribute name="isLoggedIn" type="Boolean" default="false"/>
+    <aura:attribute name="userUUID" type="String"/>
+    <aura:attribute name="oldLogin" type="Boolean"/>
+    <aura:attribute name="url" type="String"/>
+    <aura:attribute name="Regurl" type="String"/>
+    <!-- Including localeobj to get limit on how many test visible on site --> 
+    <aura:attribute name="localeObj" type="Locale__c" />
+    <aura:handler name="init" value="{!this}" action="{!c.handleRefreshListEvent}"/>
+    <aura:attribute name="PageName" type="String" default="testOverview_page"/>
+    <aura:renderIf isTrue="{!v.totalProductTests > 0}">
+        <div class="container page__v-space">           
+            <div class="enlist-intro clearfix">                
+                <div class="column column--half">
+                    <h2 class="enlist-intro__title">{!v.latestProduct.productTestObj.Name} </h2>
+                    <p class="enlist-intro__description"><ui:outputRichText value="{!v.latestProduct.productTestObj.Test_Description__c}"/></p>
+                    <a class="button button--white enlist-block__button" onclick="{!c.openTestDetailComponent}" data-testid="{!v.latestProduct.productTestObj.Id}" data-testname="{!v.latestProduct.productTestObj.Name}"> {!$Label.c.B2C_PTP_Button_SeeMore}</a>
+                    
+                    <aura:If isTrue="{!v.isLoggedIn == true}">
+                        <aura:If isTrue="{!v.latestProduct.isEnlisted == true}">
+                            <a disabled="true" class="button enlist-block__button" href="" >{!$Label.c.B2C_PTP_EnlistedBtn}</a>
+                            <aura:set attribute="else">
+                                
+                                <aura:If isTrue="{!v.oldLogin}">
+                                    <a class="button enlist-block__button" href="" data-testid="{!v.latestProduct.productTestObj.Id}" data-testname="{!v.latestProduct.productTestObj.Name}" onclick="{!c.openTestEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>
+                                    <aura:set attribute="else">   
+                                       
+                                        <a class="button enlist-block__button" href="" data-testid="{!v.latestProduct.productTestObj.Id}" data-testname="{!v.latestProduct.productTestObj.Name}" onclick="{!c.openTestEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>   
+                                    </aura:set>
+                                    
+                                </aura:If>
+                                
+                            </aura:set>
+                        </aura:If>
+                        <aura:set attribute="else">
+                            
+                            <aura:If isTrue="{!v.previewMode!= Null}">
+                                <a class="button enlist-block__button" href="" data-testid="{!v.latestProduct.productTestObj.Id}" data-testname="{!v.latestProduct.productTestObj.Name}" onclick="{!c.openTestEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>
+                                <aura:set attribute="else">
+                                    <aura:If isTrue="{!v.oldLogin}">
+                                        <a class="button enlist-block__button" href="" data-testid="{!v.latestProduct.productTestObj.Id}" data-testname="{!v.latestProduct.productTestObj.Name}" onclick="{!c.openLoginForEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>
+                                        <aura:set attribute="else">   
+                                            <a class="button enlist-block__button"  data-compid="c:B2C_PTP_LoginForm" href="" data-testid="{!v.latestProduct.productTestObj.Id}" data-testname="{!v.latestProduct.productTestObj.Name}" onclick="{!c.handleLogin}">{!$Label.c.B2C_PTP_Enlist}</a>   
+                                        </aura:set>
+                                        
+                                    </aura:If> 
+                                </aura:set>
+                            </aura:If>
+                        </aura:set>
+                    </aura:If>
+                </div>
+                <div class="column column--half">
+                    <img class="enlist-intro__image" src="{!v.latestProduct.productTestObj.Product_Imge_URL__c}" />
+                </div>
+            </div>
+            
+            
+            <div class="test-overview__container">
+                <div class="test-overview__tests clearfix">
+                    <aura:iteration var="ProdTest" items="{!v.ProductTests}">
+                        <div class="column column--third enlist-block testCard">
+                            <div class="enlist-block__image-container" onclick="{!c.openTestDetailComponent}" data-testid="{!ProdTest.productTestObj.Id}" data-testname= "{!ProdTest.productTestObj.Name}">
+                                <!--<a class="enlist-block__image-link" href="">-->
+                                <img onclick="{!c.openTestDetailComponent}" data-testid="{!ProdTest.productTestObj.Id}" data-testname= "{!ProdTest.productTestObj.Name}" class="enlist-block__image" src="{!ProdTest.productTestObj.Product_Imge_URL__c}"/> 
+                                <!--</a>-->
+                            </div>
+                            <div class="column__holder enlist-block__content" onclick="{!c.openTestDetailComponent}" data-testid="{!ProdTest.productTestObj.Id}" data-testname= "{!ProdTest.productTestObj.Name}">
+                                <h3 onclick="{!c.openTestDetailComponent}" data-testid="{!ProdTest.productTestObj.Id}" data-testname= "{!ProdTest.productTestObj.Name}" class="enlist-block__title">{!ProdTest.productTestObj.Name} </h3>
+                                <p class="enlist-block__description"><ui:outputRichText value="{!ProdTest.productTestObj.Test_Description__c}"/></p>
+                            </div>
+                           
+                            <div class="enlist-block__buttons-holder testCardBtn">
+                                <a class="button enlist-block__button seeMoreBtn" href="" onclick="{!c.openTestDetailComponent}" data-testid="{!ProdTest.productTestObj.Id}" data-testname= "{!ProdTest.productTestObj.Name}">{!$Label.c.B2C_PTP_Button_SeeMore}</a>
+                                <aura:If isTrue="{!v.isLoggedIn == true}">
+                                    <aura:If isTrue="{!ProdTest.isEnlisted == true}">
+                                        <a disabled="true" class="button enlist-block__button" href="" >{!$Label.c.B2C_PTP_EnlistedBtn}</a>
+                                        <aura:set attribute="else">
+                                            <a class="button enlist-block__button" href="" data-testid="{!ProdTest.productTestObj.Id}" data-testname="{!ProdTest.productTestObj.Name}" onclick="{!c.openTestEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>
+                                        </aura:set>
+                                    </aura:If>
+                                    <aura:set attribute="else">
+                                        <aura:If isTrue="{!v.previewMode!= Null}">
+                                            <a class="button enlist-block__button" href="" data-testid="{!ProdTest.productTestObj.Id}" data-testname="{!ProdTest.productTestObj}" onclick="{!c.openTestEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>
+                                            <aura:set attribute="else">
+                                                <aura:If isTrue="{!v.oldLogin}">
+											<a class="button enlist-block__button" href="" data-testid="{!ProdTest.productTestObj.Id}" data-testname="{!ProdTest.productTestObj.Name}" onclick="{!c.openLoginForEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>
+                                        <aura:set attribute="else">   
+                                            <a class="button enlist-block__button"  data-compid="c:B2C_PTP_LoginForm" href="" data-testid="{!ProdTest.productTestObj.Id}" data-testname="{!ProdTest.productTestObj.Name}" onclick="{!c.handleLogin}">{!$Label.c.B2C_PTP_Enlist}</a>   
+                                        </aura:set>
+                                        
+                                    </aura:If> 
+                                            </aura:set>
+                                        </aura:If>
+                                    </aura:set>
+                                </aura:If>
+                            </div>
+                        </div>                    
+                    </aura:iteration>
+                </div>
+                
+                
+            </div>
+            <div class="test-overview__load-more-container">
+                <!-- <button disabled="{!v.disabledLoadMore}" class="button test-overview__load-more"  data-reactid=".0.2.0" onclick="{!c.loadMoreRecords}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button> -->  <!-- commented by Raju-->
+                <!-- if else added by Raju-->         
+                <aura:if isTrue="{!v.disabledLoadMore}">
+                    <button class="button test-overview__load-more disabled"  data-reactid=".0.2.0" onclick="{!c.loadMoreRecords}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button>
+                    <aura:set attribute="else">
+                        <button class="button test-overview__load-more"  data-reactid=".0.2.0" onclick="{!c.loadMoreRecords}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button>
+                    </aura:set>
+                </aura:if> 
+            </div>
+        </div>
+    </aura:renderIf>
+    <aura:renderIf isTrue="{!v.totalProductTests == 0}">
+        <div class="container page__v-space">
+            <div class="test-overview__container">
+                <div class="test-overview__tests clearfix" data-reactid=".0.1">
+                    <div class="container container--padding page__v-space">
+                        <h2 class="article__title">{!$Label.c.B2C_PTP_NoTestAvailable}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:renderIf>
+    <center>
+        <div aura:id="waitingPanel" class="slds-spinner--small">
+            <div role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <div>
+                        <img src="{!$Resource.LDS +  '/assets/images/spinners/slds_spinner_brand.gif'}" alt="Loading..." />
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>
+        </div>
+    </center>
+    
+</aura:component>

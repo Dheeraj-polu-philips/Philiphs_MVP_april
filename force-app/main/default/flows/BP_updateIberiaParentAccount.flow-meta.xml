@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Update_parent_account</name>
+        <label>Update parent account</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ParentId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.BP_IberiaParentAccount__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <formulas>
+        <name>ConcatenatedAccountName</name>
+        <dataType>String</dataType>
+        <expression>IF(ISNEW(),  {!$Record.Name}&amp;&apos; ~ &apos;&amp;{!$Record.BP_IberiaParentAccount__r.Name}, LEFT({!$Record.Name}, FIND(&apos;~&apos;, {!$Record.Name})) &amp; {!$Record.BP_IberiaParentAccount__r.Name})</expression>
+    </formulas>
+    <interviewLabel>BP_updateIberiaParentAccount {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP_updateIberiaParentAccount</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_parent_account</targetReference>
+        </connector>
+        <filterFormula>((ISNEW() &amp;&amp; NOT(ISBLANK({!$Record.BP_IberiaParentAccount__c}))) || 
+(NOT(ISNEW()) &amp;&amp; ISCHANGED({!$Record.BP_IberiaParentAccount__c})))
+&amp;&amp; ISPICKVAL({!$Record.BP_Market__c},&apos;Iberia&apos;)</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,26 @@
+<!--
+ Decription: A General reusable component. This is to be used by other components for Picklist type fields
+ Component Name : B2B2C_PicklistField
+-->
+<aura:component controller="B2B2C_Utility" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<aura:attribute name="fieldValue" type="String" />
+    <aura:attribute name="fieldLabel" type="String" />
+    <aura:attribute name="valueList" type="Object" />
+    <aura:attribute name="fieldAPIName" type="String" />
+    <aura:attribute name="objectAPIName" type="String" />
+    <aura:attribute name="isMultiSelect" type="Boolean" />
+    <aura:attribute name="required" type="Boolean" default="false" />  
+    <aura:attribute name="defaultValue" type="String" />
+    <aura:attribute name="isDisabled" type="Boolean" default="false"/>
+    <aura:attribute name="isEventRequired" type="Boolean" default="false"/>
+    <aura:attribute name="eventName" type="String"/>
+    <aura:attribute name="isPTP" type="Boolean" default="false"/>
+    <aura:method name="B2B2C_PicklistException" action="{!c.updateError}" access="public">
+            <aura:attribute name="addOrRemove" type="Booleean" /> 
+            <aura:attribute name="ptpCheck" type="Booleean" /> 
+    </aura:method>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <ui:inputSelect disabled="{!v.isDisabled}" aura:id="picklist" multiple="{!v.isMultiSelect}" label="{!v.fieldLabel}" value="{!v.fieldValue}" class="slds-select" required="{!v.required}"  change="{!c.onPicklistValueChange}">
+        
+    </ui:inputSelect>
+</aura:component>

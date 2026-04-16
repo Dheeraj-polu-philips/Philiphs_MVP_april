@@ -1,0 +1,49 @@
+<template>
+    <div class="slds-card">
+        <div class="slds-align_absolute-center">
+            <div>
+                <c-w-c_-community_-claim-search-button></c-w-c_-community_-claim-search-button>
+            </div>
+
+            <template if:true={isLabelLoaded}>
+                <div class="slds-p-around_small">
+                    <lightning-button variant="brand" label={createClaim} title={createClaim} onclick={handleClick}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <div>
+                <c-w-c_-community_-claim-upload></c-w-c_-community_-claim-upload>
+            </div>
+            
+            <div>
+                <c-w-c_-community_-excel-generation></c-w-c_-community_-excel-generation>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="full-screen-spinner"
+                style="position: fixed;left: -20px;width: 100%;z-index: 1000;top: -100px;height: 140vh;display: flex;justify-content: center; align-items: center;">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template if:true={action2}>
+            <template if:true={isModalOpenAction}>
+                <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open"
+                    style="transition: opacity var(--lwc-durationQuickly, 0.2s)linear;background-color: rgb(67 67 67 / 76%);">
+                    <div class="slds-modal__container" style="width: 95%;bottom: 5%;min-width: 95%; margin: 0 auto">
+                        <!-- <header class="slds-modal__header"> -->
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeActionModal}>
+                                <lightning-icon icon-name="utility:close" size="small" alternative-text="close" class="slds-button__icon slds-button__icon_large"></lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                        <!-- </header> -->
+                        <div class="slds-modal__content slds-p-around_medium" style="border-radius: 5px;">
+                            <c-wc-claim-action-2 acct-id={wrapper} oncancel={handleCancel} ></c-wc-claim-action-2>
+                        </div>
+                    </div>
+                </section>
+            </template>
+        </template>
+    </div>
+</template>

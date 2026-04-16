@@ -1,0 +1,41 @@
+{
+  "appPageId" : "d3e77f19-4085-4a16-a978-7129e35fc31e",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "9ce8091d-6069-4a5d-8a48-5aeb99965dda",
+  "label" : "Register",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "headerText" : "",
+        "showHeader" : false
+      },
+      "componentName" : "salesforceIdentity:socialLogin2",
+      "id" : "8fabcb25-9b85-47a2-b471-3bbd68553554",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a745eaa2-d20b-47a4-b205-03ad8c4f8ea3",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Register"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1e2c80ea-2d2e-44c5-aece-a5687929d1f0",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "7be33ed4-a8e3-4310-adf5-c1203a8cc657",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "self-register"
+}

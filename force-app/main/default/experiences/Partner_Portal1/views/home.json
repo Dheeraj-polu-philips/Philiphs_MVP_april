@@ -1,0 +1,58 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsTwoCol66Layout",
+  "dataProviders" : [ ],
+  "id" : "589dfc7f-3fb4-4414-b41d-98735c924584",
+  "label" : "Home",
+  "regions" : [ {
+    "id" : "ad01739d-58fc-4763-ab3b-c6b95aa4386f",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "label" : "Ask a Question",
+        "showDetails" : false,
+        "showTopics" : true
+      },
+      "componentName" : "forceCommunity:askCommunity",
+      "id" : "e399f0c3-858d-4206-b4cb-b3d839838749",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "27eea96b-11a8-4406-bda3-394d2ba2679c",
+    "regionName" : "featured",
+    "type" : "region"
+  }, {
+    "id" : "10f18880-81e5-4100-ab01-a021244821e1",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "3798bf51-27b0-45ab-b4f8-91fde7ab9f1a",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "8c33ee62-24c8-4a97-ad12-334500c626c7",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "62f671e7-a40d-43b9-bd0a-4b0968e881ca",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "aab9394e-a01a-456e-9814-b040a4760b5f",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

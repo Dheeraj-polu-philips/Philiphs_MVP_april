@@ -1,0 +1,24 @@
+.THIS{}
+/*css move to static resource'B2B2C_Resources'*/
+.THIS .fontBold{font-weight:bold;}
+.THIS .blueBtnStyle{border: 0;border-radius: 2px;font-size: 16px;line-height: 16px;color: #fff!important;padding: 11px 18px;vertical-align: baseline;min-height: 35px;background-color: #0089c4;text-decoration:none!important;}
+.THIS .blueBtnStyle span{color:#fff !important;}
+.THIS .blueBtnStyle:hover{background-color: #0073b4;color: #fff!important;}
+
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    .THIS .videoParant video,.THIS .videoParant iframe.videos{width:100%;max-width:300px;} 
+    .THIS .videoParant video{background-color:#000;}
+}
+
+
+/*Mobile media block for landscape onlye*/
+@media only screen and (min-width : 320px) and (max-width : 767px) and (orientation : landscape){
+    .THIS .videoParant video,.THIS .videoParant iframe.videos{width:100%;max-width:450px;}
+}
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+    .THIS .videoParant video,.THIS .videoParant iframe.videos{width:100%;max-width:340px;}
+    .THIS .videoParant video{background-color:#000;}
+}

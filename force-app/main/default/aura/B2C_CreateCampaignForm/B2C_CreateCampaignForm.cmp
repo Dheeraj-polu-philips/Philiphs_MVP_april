@@ -1,0 +1,304 @@
+<aura:component implements="lightning:availableForFlowScreens,flexipage:availableForAllPageTypes,force:lightningQuickAction" access="global" controller="B2C_CreateNBACampaign">
+    <!-- Lookup for Product CTN-->
+    <aura:attribute name="objectName" type="String" default="Product2"/>
+    <aura:attribute name="fieldName" type="String" default="Name"/>
+    <aura:attribute name="selectRecordId" type="String"/>
+    <aura:attribute name="selectRecordName" type="String"/>
+    <aura:attribute name="Label" type="String"/>
+    <aura:attribute name="searchRecords" type="List"/>
+    <aura:attribute name="required" type="Boolean" default="false"/>
+    <aura:attribute name="iconName" type="String" />
+    <aura:attribute name="LoadingText" type="Boolean" default="false"/>
+    <!-- Look up Ends -->
+    
+    <!-- Lookup for Product SubCategory-->
+    <aura:attribute name="objectNameSubCat" type="String" default="Product2"/>
+    <aura:attribute name="fieldNameSubCat" type="String" default="SubCategory__c"/>
+    <aura:attribute name="selectRecordIdSubCat" type="String"/>
+    <aura:attribute name="selectRecordNameSubCat" type="String"/>
+    <aura:attribute name="LabelSubCat" type="String"/>
+    <aura:attribute name="searchRecordsSubCat" type="List"/>
+    <aura:attribute name="requiredSubCat" type="Boolean" default="false"/>
+    <aura:attribute name="iconNameSubCat" type="String" />
+    <aura:attribute name="LoadingTexSubtCat" type="Boolean" default="false"/>
+    <!-- Look up Ends -->	
+    <aura:attribute name="validfrom" type="date"/>
+    <aura:attribute name="validtill" type="date"/>
+    <aura:attribute name="campaignName" type="string"/>
+    <aura:attribute name="voucherDisabled" type="boolean" default="true"/>
+    <aura:attribute name="voucherMsg" type="string"/>
+    
+    <aura:attribute name="subCatDisabled" type="boolean" default="true"/>
+    <aura:attribute name="setFieldsRequired" type="boolean" default="true"/>
+    <aura:attribute name="remainingChrName" type="Integer" default="255"></aura:attribute>
+    <aura:attribute name="remainingChrDescription" type="Integer" default="255"></aura:attribute>
+    
+    <aura:attribute name="industryMap" type="Map"/>
+    <aura:attribute name="campaignCategoryOption" type="Map"/>
+    <aura:attribute name="voucherList" type="List"/>
+    <aura:attribute name="description" type="String"/>
+    <aura:attribute name ="hasCategory" type="boolean" default="false"/>
+    <aura:attribute name="status" type="string"/>
+    <aura:attribute name="SuccessMsg" type="string" default=""/>
+    <aura:attribute name="ctnCategory" type="String"></aura:attribute>
+    <aura:attribute name="ctnSubCategory" type="String"></aura:attribute>
+    <aura:attribute name="acc" type="Account" default="{'sobjectType':'Account', 
+                                                        'BillingCountryCode': ''}"/>
+    
+    <aura:attribute name="voucher" type="Voucher__c" default="{'sobjectType':'Voucher__c', 
+                                                              'Country_Code__c': ''}"/>
+    
+    <aura:attribute name="campCat" type="Recommendation" default="{'sobjectType':'Recommendation', 
+                                                                  'Campaign_Category__c': 'Percentage Voucher'}" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="dateValidation" type="String" default=""/>
+    
+    <h1 class="slds-align_absolute-center headerCampaign">Create Campaign</h1>
+    <div class="row">
+        <ui:outputText value="{!v.status}" class="slds-has-error"/>
+        <ui:outputText value="{!v.SuccessMsg}" class="slds-align_absolute-center SuccessMsg"/>
+    </div>
+    
+    <div class="slds-grid slds-grid--pull-padded">
+        <div class="slds-col--padded slds-size_1-of-1">
+            <lightning:input name="Campaign Name" label="{!'Campaign Name ('+(v.remainingChrName)+') chars'}" value="{!v.campaignName}" required="true"  maxlength="255" onchange="{!c.calculateRemainingLenName}" aura:id="campName"/>
+        </div> 
+    </div>
+    
+    <div class="slds-grid slds-grid--pull-padded">
+        <div class="slds-col--padded slds-size_1-of-1">   
+            <lightning:input label="{!'Description ('+(v.remainingChrDescription)+') chars'}" value="{!v.description}" required="true" maxlength="255" onchange="{!c.calculateRemainingLenDescription}" aura:id="campDescription"/>
+        </div> 
+    </div> 
+    
+    <div class="slds-grid slds-grid--pull-padded">    
+        <div class="slds-col--padded slds-size_1-of-1">
+            <lightning:select  label="{!$Label.c.B2C_Campaign_Category}" required="true" value="{!v.campCat.Campaign_Category__c}" onchange="{!c.campaignCategoryChange}">
+                <option value="">--None--</option>
+                <aura:iteration items="{!v.campaignCategoryOption}" var="category" indexVar="key">
+                    <option text="{!category.value}" value="{!category.key}" selected="{!category.key==v.campCat.Campaign_Category__c}" />
+                </aura:iteration>      
+            </lightning:select>
+        </div> 
+    </div> 
+    
+    
+    <div class="slds-grid slds-grid--pull-padded"> 
+        <div class="slds-col--padded slds-size_1-of-2">
+            <div class="d-show" aura:id="validFrom">    
+                <lightning:input type="date" name="validfrom" label="{!$Label.c.B2C_Voucher_Valid_From}" value="{!v.validfrom}" required="{!v.setFieldsRequired}" onchange="{!c.voucherDateChange}"/>
+            </div>
+        </div>
+        <div class="slds-col--padded slds-size_1-of-2">
+            <div class="d-show" aura:id="validTill">  
+                <lightning:input type="date" name="validtill" label="{!$Label.c.B2C_Voucher_Valid_To}" value="{!v.validtill}" required="{!v.setFieldsRequired}" onchange="{!c.voucherDateChange}"/>
+            </div>
+             <ui:outputText value="{!v.dateValidation}" class="slds-has-error" />
+        </div>
+    </div>   
+    
+    
+    
+    <div class="slds-grid slds-grid--pull-padded"> 
+        <div class="slds-col--padded slds-size_1-of-2" aura:id="CountryOption"> 
+            <lightning:select aura:id="industryPicklist" value="{!v.acc.BillingCountryCode}" onchange="{!c.handleCountryOnChange}" name="countryPicklist" label="{!$Label.c.B2C_Country_Code}" required="true">
+                <option value="">--None--</option>
+                <aura:iteration items="{!v.industryMap}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.key==v.acc.BillingCountryCode}" />
+                </aura:iteration>
+            </lightning:select>
+        </div> 
+        
+        <div class="slds-col--padded slds-size_1-of-2">
+            <div class="d-show" aura:id="voucherOptions"> 
+                <lightning:select aura:id="voucherPicklist" value="{!v.voucher.Country_Code__c}" name="voucherPicklist" label="{!$Label.c.B2C_Voucher_Percent}" disabled="{!v.voucherDisabled}" required="{!v.setFieldsRequired}">
+                    <option value="">--None--</option>
+                    <aura:iteration items="{!v.voucherList}" var="ind" indexVar="key">
+                        <option text="{!ind}" value="{!ind}" selected="{!ind==v.voucher.Country_Code__c}" />
+                    </aura:iteration>
+                </lightning:select>
+                <ui:outputText value="{!v.voucherMsg}" class="slds-has-error" />
+            </div>
+        </div>    
+    </div>
+    
+    
+    
+  <!-- Lookup Product SubCategory -->
+    <div class="slds-grid slds-grid--pull-padded"> 
+        <div class="slds-col--padded slds-size_1-of-2">
+             <div class="slds-form-element">
+            
+            <div class="slds-form-element__control">
+                <div class="slds-combobox_container">
+                    
+                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click" aura:id="resultBoxSubCat" aria-expanded="false" aria-haspopup="listbox" role="combobox">
+                        <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon slds-input-has-icon_left-right" role="none">
+                            
+                            <aura:if isTrue="{!!empty(v.selectRecordNameSubCat)}">
+                                <span class="slds-icon_container slds-icon-utility-search slds-input__icon iconheight">
+                                    <lightning:icon class="slds-icon slds-icon slds-icon_small slds-icon-text-default" iconName="{!v.iconName}" size="x-small" alternativeText="icon" />
+                                </span> 
+                            </aura:if>
+                            <lightning:input aura:id="userinputSubCat" label="Product Sub Category" name="searchText" onchange="{!c.searchFieldSubCat}" value="{!v.selectRecordNameSubCat}"  disabled="{!v.subCatDisabled}" readonly="{!v.subCatDisabled}"/> 
+                            <aura:if isTrue="{!empty(v.selectRecordNameSubCat)}">
+                                <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right iconheight">
+                                    <lightning:icon class="slds-icon slds-icon slds-icon_small slds-icon-text-default" iconName="utility:search" size="x-small" alternativeText="icon" />
+                                </span> 
+                                <aura:set attribute="else">
+                                    <button class="slds-input__icon slds-input__icon_right slds-button slds-button_icon iconheight" onclick="{!c.resetDataSubCat}">
+                                        <lightning:icon class="slds-icon slds-icon slds-icon_small slds-icon-text-default" iconName="utility:clear" size="x-small" alternativeText="icon" />
+                                        <span class="slds-assistive-text">Clear</span></button>
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                        
+                        <!-- Second part display result -->
+                        <div id="listbox-id-1" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <aura:iteration items="{!v.searchRecordsSubCat}" var="serecord" indexVar="hdtv">
+                                    <li role="presentation" class="slds-listbox__item">
+                                        
+                                        <div id="{!serecord.recId}" data-name="{!serecord.recName}" onclick="{!c.setSelectedRecordSubCat}" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                            <span class="slds-media__figure">
+                                                <span class="slds-icon_container slds-icon-standard-account">
+                                                    <lightning:icon iconName="{!v.iconNameSubCat}" class="slds-icon slds-icon slds-icon_small slds-icon-text-default" size="x-small"/>
+                                                </span>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity">{!serecord.recName}</span>
+                                                <span class="slds-listbox__option-meta slds-listbox__option-meta_entity">{!v.objectNameSubCat} • {!serecord.recName}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </aura:iteration>
+                                <aura:if isTrue="{!and(v.searchRecordsSubCat.length == 0 , !v.LoadingTexSubtCat)}">
+                                    No result found.
+                                </aura:if>
+                                <aura:if isTrue="{!v.LoadingTexSubtCat}">
+                                    Loading...
+                                </aura:if>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        
+        
+        <!-- Subcategory Lookup ends here -->
+        
+        
+        <!-- Lookup Code for Product CTN -->
+        <div class="slds-col--padded slds-size_1-of-2">
+            <div class="slds-form-element">
+                
+                <div class="slds-form-element__control">
+                    <div class="slds-combobox_container">
+                        
+                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click" aura:id="resultBox" aria-expanded="false" aria-haspopup="listbox" role="combobox">
+                            <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon slds-input-has-icon_left-right" role="none">
+                                
+                                <aura:if isTrue="{!!empty(v.selectRecordId)}">
+                                    <span class="slds-icon_container slds-icon-utility-search slds-input__icon iconheight">
+                                        <lightning:icon class="slds-icon slds-icon slds-icon_small slds-icon-text-default" iconName="{!v.iconName}" size="x-small" alternativeText="icon" />
+                                    </span> 
+                                </aura:if>
+                                <div style="slds-input-has-icon slds-input-has-icon_left-right">
+                                    {!$Label.c.B2C_Product_CTN} <input type="text" class="slds-input slds-combobox__input" id="{!globalId + '_myctninput'}" 
+                                                       aria-activedescendant="listbox-option-unique-id-01" aria-autocomplete="list" 
+                                                       aria-controls="listbox-unique-id" autocomplete="off" role="combobox" 
+                                                       placeholder="{!$Label.c.B2C_Serach_Product_CTN}" 
+                                                       value="{!v.selectRecordName}"
+                                                       disabled="{!v.voucherDisabled}"/>
+                                    
+                                    <lightning:icon aura:id="ctnLookupIcon" class="lookupIcon" iconName="utility:search" size="x-small" alternativeText="icon" onclick="{!c.searchField}"/>
+                                </div>
+                                <aura:if isTrue="{!empty(v.selectRecordId)}">	
+                                    <aura:set attribute="else">
+                                        <button class="slds-input__icon slds-input__icon_right slds-button slds-button_icon iconheight" onclick="{!c.resetData}">
+                                            <lightning:icon class="slds-icon slds-icon slds-icon_small slds-icon-text-default" iconName="utility:clear" size="x-small" alternativeText="icon" />
+                                            <span class="slds-assistive-text">{!$Label.c.B2C_Clear}</span></button>
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                            
+                            <!-- Second part display result -->
+                            <div id="listbox-id-1" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox">
+                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                    <aura:iteration items="{!v.searchRecords}" var="serecord" indexVar="hdtv">
+                                        <li role="presentation" class="slds-listbox__item">
+                                            
+                                            <div id="{!serecord.recId}" data-cat="{!serecord.ctnCategory}" data-subcat="{!serecord.ctnSubCategory}" data-name="{!serecord.recName}" onclick="{!c.setSelectedRecord}" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                                <span class="slds-media__figure">
+                                                    <span class="slds-icon_container slds-icon-standard-account">
+                                                        <lightning:icon iconName="{!v.iconName}" class="slds-icon slds-icon slds-icon_small slds-icon-text-default" size="x-small"/>
+                                                    </span>
+                                                </span>
+                                                <span class="slds-media__body">
+                                                    <span class="slds-listbox__option-text slds-listbox__option-text_entity">{!serecord.recName}</span>
+                                                    <span class="slds-listbox__option-meta slds-listbox__option-meta_entity">{!v.objectName} • {!serecord.recName}</span>
+                                                </span>
+                                            </div>
+                                        </li>
+                                    </aura:iteration>
+                                    <aura:if isTrue="{!and(v.searchRecords.length == 0 , !v.LoadingText)}">
+                                       {!$Label.c.B2C_No_Result}
+                                    </aura:if>
+                                    <aura:if isTrue="{!v.LoadingText}">
+                                       {!$Label.c.B2C_Loading}
+                                    </aura:if>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Lookup Code Ends -->
+    
+    <!-- Display this div to show Category and SubCategory when Product CTN is selected -->
+    <aura:if isTrue="{!v.hasCategory}">
+        <div class="slds-form-element">
+            <div class="slds-grid">
+                <div class="slds-col">
+                    <label class="slds-form-element__label" for="form-element-01">{!$Label.c.B2C_Product_SubCategory}</label>
+                    <div class="slds-form-element__control">
+                        <ui:outputText value="{!v.ctnSubCategory}" class="slds-output"/>
+                    </div>
+                </div>
+                <div class="slds-col">
+                    <label class="slds-form-element__label" for="form-element-01">{!$Label.c.B2C_Product_Category}</label>
+                    <div class="slds-form-element__control">
+                        <ui:outputText value="{!v.ctnCategory}" class="slds-output"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:if>   
+    
+    <!-- Div Ends -->
+    
+    <div class="slds-m-top--medium">
+        <div class="slds-grid my-slds-grid my-btn-slds-grid">
+            <div class="slds-col txtAlCenter">
+                <div class="twoContDivCls saveBtnDivCls">
+                    <div class="spinner-cont spinner-btn"  >
+                        <lightning:button variant="brand" label="Submit" title="Submit" onclick="{!c.handleClick}" />
+                        <div class="d-none" aura:id="submitBtnSpinner">
+                            <div role="status" class="slds-spinner slds-spinner_large slds-spinner_brand" style="top:50%;left:50%;right:50%;">
+                                <span class="slds-assistive-text">{!$Label.c.B2B2C_Loading}</span>
+                                <div class="slds-spinner__dot-a"></div>
+                                <div class="slds-spinner__dot-b"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>            
+            <div class="clear"></div>
+        </div>
+    </div>
+</aura:component>

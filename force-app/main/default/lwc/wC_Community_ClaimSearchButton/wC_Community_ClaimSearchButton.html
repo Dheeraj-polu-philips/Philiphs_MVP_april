@@ -1,0 +1,203 @@
+<!--===================================================================================
+* LWC :           wC_Community_ClaimSearchButton
+* Author :        LTIMindtree
+* Version :       1.0
+* Description :   US : To provide search filter and datatable to show searched claims
+* Created Date :  03/24/2025
+* Iteration :     1
+/* ************************************************************************************************************************* -->
+<template>
+    <div>
+        <template if:true={srchLabelDefined}>
+            <lightning-button variant="brand" label={searchClaimsLabel} title={searchClaimsLabel} onclick={handleSearchClick}>
+            </lightning-button>
+        </template>
+    </div>
+
+    <template if:true={isOpenSearchModal}>
+        <!-- <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open modal"> -->
+        <div class="slds-modal slds-fade-in-open slds-modal_large">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header slds-p-vertical_x-small">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleCancelSearch}>
+                        <lightning-icon icon-name="utility:close" size="small" alternative-text="close" class="slds-button__icon slds-button__icon_large"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">{searchClaimsLabel}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-horizontal_small">
+                    <lightning-accordion class="search-accordion" active-section-name="search">
+                        <lightning-accordion-section name="search" label={searchFilterLabel}>
+                            <div class="slds-grid slds-gutters fixed-grid">
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{reportingOrgLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small">
+                                    <span><lightning-input type="text" value={stringReportingOrg} read-only=true></lightning-input></lightning-input></span>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters fixed-grid">
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{claimedProductLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small" onclick={handleProductFocus}>
+                                    <!-- <span><lightning-input type="text" onchange={handleClaimedProduct}></lightning-input></lightning-input></span> -->
+                                    <span><lightning-input class="search-input" type="text" label="" onchange={handleFilterProducts} onfocus={handleProductFocus}></lightning-input>
+                                            <template if:true={isShowDropdown}>
+                                                        <ul class="slds-dropdown slds-scrollable slds-is-relative slds-size_1-of-1 ulHeight" role="listbox">
+                                                        <template for:each={productsInDropdown} for:item="record">
+                                                            <li class="slds-m-left_xx-small slds-listbox__item slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" key={record.Id} data-id={record.Id} role="presentation" onclick={handleClaimedProduct}>
+                                                                {record.Name}
+                                                            </li>
+                                                        </template>
+                                                    </ul>
+                                            </template>
+                                    </span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{typeOfClaimLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small">
+                                    <span><lightning-combobox
+                                        name={typeOfClaimLabel}
+                                        label=""
+                                        value={stringTypeOfClaim}
+                                        placeholder={selectOptionLabel}
+                                        options={claimTypeOptions}
+                                        onchange={handleTypeOfClaim}>
+                                    </lightning-combobox></span>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters fixed-grid">
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{claimerClaimIdLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small">
+                                    <span><lightning-input type="text" onchange={handleClaimerClaimId}></lightning-input></span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{claimerBatchIdLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small">
+                                    <span><lightning-input type="text" onchange={handleClaimerBatchId}></lightning-input></lightning-input></span>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters fixed-grid">
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{claimerRefIdLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small">
+                                    <span><lightning-input type="text" value={stringClaimerRefId} onchange={handleClaimerRefId}></lightning-input></lightning-input></span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{statusLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small">
+                                    <span><lightning-combobox
+                                        name={statusLabel}
+                                        label=""
+                                        value={stringStatus}
+                                        placeholder={selectOptionLabel}
+                                        options={statusOptions}
+                                        onchange={handleStatus}>
+                                    </lightning-combobox></span>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-gutters fixed-grid">
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{startDateLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small">
+                                    <span><lightning-input type="date" value={defStartDate} min={minDate} max={maxDate} onchange={handleStartDate}></lightning-input></span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-p-left_small slds-m-top_large">
+                                    <span>{endDateLabel}:</span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 gridMarginLeft">
+                                    <span><lightning-input type="date" value={defEndDate} min={minDate} max={maxDate} onchange={handleEndDate}></lightning-input></span>
+                                </div>
+                            </div>
+                            <div class="slds-clearfix">
+                                <div class="slds-float_right slds-p-vertical_small slds-m-top_small">
+                                    <lightning-button label={searchButtonLabel} onclick={handleSearch} variant="brand"></lightning-button>
+                                </div>
+                            </div>
+                        </lightning-accordion-section>
+                        <lightning-accordion-section name="dataTable" label={searchResultsLabel}>
+                            <template if:true={isShowDataTable}>
+                                <div>
+                                    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-border_right slds-border_left slds-table_col-bordered slds-theme_shade" role="grid">
+                                        <!--Column Header start-->
+                                        <thead>
+                                            <tr class="slds-line-height_reset slds-theme_shade">
+                                                <th scope="col" class="backColor">
+                                                    <div class="slds-truncate" title="Claim Number">{claimNumber}</div>
+                                                </th>
+                                                <th scope="col" class="backColor">
+                                                    <div class="slds-truncate" title="Claimer Claim Identification">{claimerClaimIdLabel}</div>
+                                                </th>
+                                                <th scope="col" class="backColor">
+                                                    <div class="slds-truncate" title="Claimer Batch Identification">{claimerBatchIdLabel}</div>
+                                                </th>
+                                                <th scope="col" class="backColor">
+                                                    <div class="slds-truncate" title="Type of Claim">{typeOfClaimLabel}</div>
+                                                </th>
+                                                <th scope="col" class="backColor">
+                                                    <div class="slds-truncate" title="Claimed Product">{claimedProductLabel}</div>
+                                                </th>
+                                                <th scope="col" class="backColor">
+                                                    <div class="slds-truncate" title="Status">{statusLabel}</div>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!--data is an array of record which is set in .js file-->
+                                            <template for:each={visibleRecords} for:item="clm">
+                                                <tr key={clm.Id}>
+                                                    <th scope="col">
+                                                        <a href={clm.tablelink} target="_blank">{clm.tableClaimNumber}</a>
+                                                    </th>
+                                                    <th scope="col">
+                                                        <div class="">{clm.tableClaimerClaimId}</div>
+                                                    </th>
+                                                    <th scope="col">
+                                                        <div class="">{clm.tableClaimerBatchId}</div>
+                                                    </th>
+                                                    <th scope="col">
+                                                        <div class="">{clm.tableTypeOfClaim}</div>
+                                                    </th>
+                                                    <th scope="col">
+                                                        <div class="">{clm.tableClaimedProduct}</div>
+                                                    </th>
+                                                    <th scope="col">
+                                                        <div class="">{clm.tableStatus}</div>
+                                                    </th>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                    <lightning-layout size="4">
+                                        <lightning-layout-item class="slds-size_1-of-4" flexibilty="auto" padding="around-small">
+                                            <lightning-button class="slds-float_left" icon-name ="utility:chevronleft" onclick={previousHandler} disabled={disablePrevious}></lightning-button>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item class="slds-size_2-of-4">
+                                        </lightning-layout-item>
+                                        <lightning-layout-item class="slds-size_1-of-4" flexibilty="auto" padding="around-small">
+                                            <lightning-button class="slds-float_right" icon-name ="utility:chevronright" icon-position="right" onclick={nextHandler} disabled={disableNext}></lightning-button>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                </div>
+                            </template>
+                        </lightning-accordion-section>
+                    </lightning-accordion>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label={cancelButtonLabel} title={cancelButtonLabel} onclick={handleCancelSearch} ></lightning-button>
+                    &nbsp;
+                </footer>
+            </div>
+        </div>
+        <!-- </section> -->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

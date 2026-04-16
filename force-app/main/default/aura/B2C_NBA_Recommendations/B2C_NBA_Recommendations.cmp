@@ -1,0 +1,30 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction,force:appHostable,lightning:availableForFlowScreens,flexipage:availableForAllPageTypes,lightning:isUrlAddressable" access="global" >
+    <aura:attribute name="caseId" type="String" default="{!v.caseId}"/>
+    <aura:attribute name="flowName" type="String" default="{!v.flowName}"/>
+    <aura:attribute name="flowHeader" type="String" default="{!v.flowHeader}"/>
+    <aura:attribute name="voucherSubType" type="String" default="{!v.voucherSubType}"/>
+    <aura:attribute name="subtabId" type="String"/>   
+    <lightning:workspaceAPI aura:id="workspace" />
+    
+    <aura:handler event="lightning:tabClosed" action="{! c.onTabClosed }"/>
+    
+    <lightning:messageChannel type="NbaUpdateMessageChannel__c" aura:id="messageChannel" scope="APPLICATION"/>
+    <lightning:messageService aura:id="messageService" />         
+    <div>
+        <div>
+            <div class="slds-text-heading_small headline">Next Best Action</div>
+        </div>
+        
+        <div class="borderall">
+            <div class="titleline">
+                {!v.flowHeader}
+            </div>
+            
+            <div class="btnline">
+                <lightning:button variant="neutral" label="Accept" onclick="{!c.onClickAccept}"/>
+            </div>
+        </div>
+    </div>
+    
+    
+</aura:component>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>StartDate_and_EndDate_should_same</name>
+        <label>StartDate and EndDate should same</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Label.BP_StartDate_EndDate_Check_Label}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <customErrors>
+        <name>StartDate_within_72_hours</name>
+        <label>StartDate within 72 hours</label>
+        <locationX>314</locationX>
+        <locationY>611</locationY>
+        <customErrorMessages>
+            <errorMessage>{!$Label.BP_StartDate_Within72Hours_Label}</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_Condition</name>
+        <label>Check_Condition</label>
+        <locationX>446</locationX>
+        <locationY>503</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>not_Less_than_72_hour</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CheckStartDate_72hours</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>StartDate_within_72_hours</targetReference>
+            </connector>
+            <label>not Less than 72 hour</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_for_StartDate_and_EndDate</name>
+        <label>Check for StartDate and EndDate</label>
+        <locationX>248</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Check_Condition</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Not_Same</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Check_For_Date</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>StartDate_and_EndDate_should_same</targetReference>
+            </connector>
+            <label>Is Not Same</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Merge_Account_ID_Assigned</name>
+        <label>Is Merge Account ID Assigned</label>
+        <locationX>545</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Not_Assigned</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.BP_Account__r.BP_Account_Winning_ID__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_for_StartDate_and_EndDate</targetReference>
+            </connector>
+            <label>Not Assigned</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Check_For_Date</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(DATEVALUE({!$Record.BP_Start__c}) = DATEVALUE({!$Record.BP_End__c}) , true, false)</expression>
+    </formulas>
+    <formulas>
+        <name>CheckStartDate_72hours</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( ( {!$Record.BP_Start__c} &lt; ( NOW()- 3) ) , true, false)</expression>
+    </formulas>
+    <interviewLabel>BP_CheckForVisitDate_BeforeInsert_or_Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP_CheckForVisitDate_BeforeInsert_or_Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>419</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Merge_Account_ID_Assigned</targetReference>
+        </connector>
+        <object>BP_Visit__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>5</triggerOrder>
+</Flow>

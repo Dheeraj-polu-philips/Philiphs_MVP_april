@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Accusative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Genitive</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Instrumental</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Locative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <caseType>Locative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Business Rule Field Set --></label>
+        <name>WC_BR_Field_Set</name>
+    </fieldSets>
+    <gender>Neuter</gender>
+    <layouts>
+        <layout>Claim Information</layout>
+        <sections>
+            <label>Бізнес-партнер</label>
+            <section>Business Partner</section>
+        </sections>
+        <sections>
+            <label>Ідентифікація претензії</label>
+            <section>Claim Identification</section>
+        </sections>
+        <sections>
+            <label>Заявлений продукт</label>
+            <section>Claimed Product</section>
+        </sections>
+        <sections>
+            <label>Споживач</label>
+            <section>Consumer</section>
+        </sections>
+        <sections>
+            <label>Спеціальні посилання</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Повернення відправлення</label>
+            <section>Return Shipment</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Claim Layout</layout>
+        <sections>
+            <label><!-- Claim Error Information --></label>
+            <section>Claim Error Information</section>
+        </sections>
+        <sections>
+            <label>Спеціальні посилання</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Інформація про систему</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>External user Claim Layout</layout>
+        <sections>
+            <label><!-- Business Partner --></label>
+            <section>Business Partner</section>
+        </sections>
+        <sections>
+            <label>Ідентифікація претензії</label>
+            <section>Claim Identification</section>
+        </sections>
+        <sections>
+            <label>Заявлений продукт</label>
+            <section>Claimed Product</section>
+        </sections>
+        <sections>
+            <label>Заявник</label>
+            <section>Claimer</section>
+        </sections>
+        <sections>
+            <label>Споживач</label>
+            <section>Consumer</section>
+        </sections>
+        <sections>
+            <label>Спеціальні посилання</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Продаж дилера</label>
+            <section>Selling Dealer</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sales Order Layout</layout>
+        <sections>
+            <label>Інформація про кредитне замовлення</label>
+            <section>Credit Order Information</section>
+        </sections>
+        <sections>
+            <label>Спеціальні посилання</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Інформація про замовлення FOC</label>
+            <section>FOC Order Information</section>
+        </sections>
+        <sections>
+            <label>поля</label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label>Інформація</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Інформація про замовлення RIW</label>
+            <section>RIW Order Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Номер заяви</nameFieldLabel>
+</CustomObjectTranslation>

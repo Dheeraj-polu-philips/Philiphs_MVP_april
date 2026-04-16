@@ -1,0 +1,344 @@
+<!--* Create By       :   	Pavan ME  
+    * Create Date     :   	28-May-2018
+    * Description     :   	is to show trouble shooting tree values based on the
+       selected country, Product Category and Complaint
+    * Modification Log:
+    *   ************************************************************************
+    *   * Developer             Date                Description
+    *   ************************************************************************
+    *   * Pavan ME          28-May-2018           Initial Version. -->
+
+<aura:component implements="force:appHostable,force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,force:hasRecordId"
+                access="global" 
+                controller="B2C_Troubleshooting_Tree_Controller_XC">
+    
+    <lightning:workspaceAPI aura:id="workspace"/>
+    <aura:attribute name="CaseId" type="string" default="{!v.CaseId}" description="Field to store Case ID"/>
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="Countries" type="List" description="Field to store Country codes"/>
+    <aura:attribute name="CaseCountry" type="String" description="Field to Story Case Country"/>
+    <aura:attribute name="CaseProdCat" type="String" description="Field to Story Case Product Category"/>
+    <aura:attribute name="Complaints" type="List" description="Field to store unique list of Complaints"/>
+    <aura:attribute name="ProdCategories" type="List" description="Field to store list of prod categories"/>
+    <aura:attribute name="Questions" type="Trouble_shooting_Tree_XC__c[]" description="Field to store list of questions"/>
+    <aura:attribute name="isOpen" type="boolean" default="false" description="Field used to store bollean value"/>
+    <aura:attribute name="isOpenlast" type="boolean" default="false" description="Field used to store bollean value"/>
+    <aura:attribute name="isOpenfeedback" type="boolean" default="false" description="Field used to store bollean value"/>  
+    <aura:attribute name="CommentFld" type="String" default="" description="Comments Field"/>
+    <aura:attribute name="FinalAnswer" type="Trouble_shooting_Tree_XC__c[]" default="" description="Field to store final answer when User selectes the Answer as Yes"/>
+    <aura:attribute name="isOpenFinal" type="boolean" default="false" description="Field used to store bollean value"/>
+    <aura:attribute name="LegalPolicy" type="String" description="Field to store Legal Policy value"/>
+    <aura:attribute name="FinRootCause" type="String" description="Field to store final Root Cause value"/>
+    <aura:attribute name="FinalSoln" type="String" description="Field to store final Solution value"/>
+    <aura:attribute name="NoError" type="String" default="Yes" description="Field to store final Solution value"/>
+    <aura:attribute name="lastSelectedOption" type="String" default="" description="Field to store final selected option"/>
+    <aura:attribute name="AccountEmail" type="String" default="" description="Field to store AccountEmail"/>
+    <aura:attribute name="dateOfPurchase" type="Date" default="" description="Field to store Proff of purchase date"/>
+    <aura:attribute name="childAttr" type="name" />
+    <aura:attribute name="childAttr1" type="name" default="" />
+    <aura:attribute name="selectedRecord" type="String" default=""/>
+    <aura:attribute name="SObjectName" type="String" default="Asset"/>
+    <aura:attribute name="Ques1" type="String" description="Field to store question1"/>    
+    <aura:attribute name="TTQuestionAnswersList" type="Object[]" default="[]"/>
+    <aura:attribute name="TTQuestionAnswer" type="B2C_Troubleshooting_Tree_Controller_XC.TTQuestionAnswersWrapper"
+        default="{'questionText': '', 'answerText': '', 'questionNumber': '0'}"/>
+    
+    <!-- Troubleshoot Enhancement Newly Added-->
+    <aura:attribute name="dateValidationMsg" type="string" default=""/>
+    <aura:attribute name="retailValidationMsg" type="string" default=""/>
+    <aura:attribute name="purchaseDate" type="Date" />
+    <aura:attribute name="todayDate" type="Date"/>
+    <!-- Troubleshoot Enhancement Ends-->
+    
+    <!--Constructor to load data on loading-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <!--<aura:dependency resource="markup://force:navigateToURL" type="EVENT"/>
+    <aura:registerEvent name="navigateToURL" type="force:navigateToObjectHome" />-->
+    
+    <aura:registerEvent name="myevent" type="c:B2C_Troubleshooting_event_XC" />
+    <aura:handler name="oSelectedAccountEvent" event="c:SelectedAssetEvent" action="{!c.handleComponentEvent}"/>
+   
+    <div class="slds-box slds-theme_shade">
+        <div class="slds-scrollable" style="height: 100%; width: 100%;">  
+            <!--Div to display Country data-->
+            <!--<div class=" dvContent">
+                <div class="slds-align_absolute-center" >
+                    <lightning:layout horizontalAlign="spread" verticalAlign="center" multipleRows="true" >
+                        <lightning:layoutItem size="6" padding="around-small">
+                            <div class="slds-text-heading_medium">{!$Label.c.Trouble_Shoot_Country}</div>
+                            
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="6" padding="around-small">-->
+                            <lightning:select class="select-auto-width" label="Country:" 
+                                              name="a_opt" aura:id="a_opt" onchange="{!c.change}">
+                                <aura:iteration items="{!v.Countries}" var="Country">
+                                    <option value="{!Country}" selected="{!Country==v.CaseCountry}">{!Country}</option>
+                                </aura:iteration>
+                            </lightning:select> 
+                        <!--</lightning:layoutItem>
+                    </lightning:layout>
+                </div>
+            </div>-->
+            <div class="slds-p-bottom_medium"></div>
+            <!--Div to display Product category data-->
+            <!--<div class=" dvContent">
+                <div class="slds-align_absolute-center" >
+                    <lightning:layout horizontalAlign="spread" verticalAlign="center" multipleRows="true" >
+                        <lightning:layoutItem size="6" padding="around-small">
+                            <div class="slds-text-heading_medium">{!$Label.c.Trouble_Shoot_Prod_Cat}</div>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="6" padding="around-small">-->
+                            <lightning:select class="select-auto-width" label="Product Category:" name="prodCat" 
+                                              aura:id="prodCat" onchange="{!c.getComplaints}">
+                                <option value="">Please select Product Category</option>
+                                <aura:iteration items="{!v.ProdCategories}" var="prodcate">
+                                    <option value="{!prodcate}">{!prodcate}</option>
+                                </aura:iteration>
+                            </lightning:select>    
+                       <!-- </lightning:layoutItem>
+                    </lightning:layout>
+                </div>
+             
+            </div>-->
+            <div class="slds-p-bottom_medium"></div>
+            <!--<div class=" dvContent">
+                <div class="slds-align_absolute-center" >
+                    <lightning:layout horizontalAlign="spread" verticalAlign="center" multipleRows="true" >
+                        <lightning:layoutItem size="3" padding="around-small">
+                            <div class="slds-text-heading_medium">Asset:</div>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="8" padding="around-small">
+                            --> 
+            <div><label class="slds-form-element__label" for="lookup-348">Asset : </label></div>
+            <c:Assetlookupcmp aura:id="searchText" SearchKeyWord="{!v.childAttr}" CaseId="{!v.recordId}" Sobjname="{!v.SObjectName}"/>
+                        <!--</lightning:layoutItem>
+                    </lightning:layout>
+                </div>
+            </div>-->
+            <div class="slds-p-bottom_medium"></div>
+            <!--Div to display Complaint data-->
+            <!--<div class=" dvContent">
+                <div class="slds-align_absolute-center" >
+                    <lightning:layout horizontalAlign="spread" verticalAlign="center" multipleRows="true" >
+                        <lightning:layoutItem size="6" padding="around-small">
+                            <div class="slds-text-heading_medium">{!$Label.c.Trouble_Shoot_Complaint}</div>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="6" padding="around-small">-->
+                            <lightning:select class="select-auto-width" label="Complaint:" name="prodCat" 
+                                              aura:id="Complaint" onchange="{!c.getQuestions}">
+                                <option value="">Please select Complaint</option>
+                                <aura:iteration items="{!v.Complaints}" var="Complaint">
+                                    <option value="{!Complaint}">{!Complaint}</option>
+                                </aura:iteration>
+                            </lightning:select>    
+                       <!-- </lightning:layoutItem>
+                    </lightning:layout>
+                </div>
+            </div>-->
+            
+            
+            <div class="slds-p-bottom_medium"></div>
+            <aura:if isTrue="{!v.isOpen}">
+                <!--Div to display Trouble shooting table data-->
+                <div class="slds-scrollable" style="height: 100%; width: 100%;">
+                    <table class="slds-table slds-table_bordered slds-table_col-bordered " role="grid">
+                        <thead>
+                            <tr class="slds-text-title_caps">
+                                <th scope="col">
+                                    <div class="slds-text-align_center" title="Diagnostic Question">{!$Label.c.Trouble_Shoot_Diagnostic_Question}</div>
+                                </th> 
+                                <th scope="col">
+                                    <div class="slds-text-align_center" title="Answer">{!$Label.c.Trouble_Shoot_Answer}</div>                                
+                                </th> 
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <aura:iteration items="{!v.Questions}" var="Que">
+                                <tr>
+                                    <td >
+                                        <ui:outputTextArea value="{!Que.Diagnostic_Question_XC__c}"/></td>
+                                    <td >
+                                        <td >
+                                            <ui:inputCheckbox text="{!Que.Concat_Ques_Num_and_Resolution_Ans_XC__c}" aura:id="satis" 
+                                                              name="{!Que.Diagnostic_Question_XC__c}" value="false" change="{!c.feedBackSec}"/> {!$Label.c.Trouble_Shoot_Yes} &nbsp;
+                                        </td>
+                                        <td >
+                                            <ui:inputCheckbox text="{!Que.Concat_Ques_Num_and_Resolution_Ans_XC__c}" aura:id="notsatis" 
+                                                              name="{!Que.Diagnostic_Question_XC__c}" value="false" change="{!c.getaddQuestions}"/> {!$Label.c.Trouble_Shoot_No}
+                                        </td>
+                                    </td>
+                                </tr>
+                            </aura:iteration>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="slds-p-bottom_small"></div>
+                <!--<div class="row">
+                    <div class="slds-align_absolute-center" style="height: 5rem;">
+                        
+                        <p><b>{!$Label.c.Trouble_Shoot_Retailer}:</b></p>
+                        &nbsp;&nbsp;&nbsp;-->
+                        <ui:inputText value="" aura:id="retailer" label="Retailer:" updateOn="keyup"   keyup="{!c.retailChanged}"/>
+                		<ui:outputText value="{!v.retailValidationMsg}" class="slds-has-error"/>
+                    <!--</div>
+                </div>-->
+                <div class="slds-p-bottom_small"></div>
+                <!--<div class="row">
+                    <div class="slds-align_absolute-center" style="height: 5rem;">
+                        <b>Proof Of Purchase:</b>
+                   &nbsp;&nbsp;&nbsp;-->
+                    <!--<ui:inputDate value="" aura:id="POP" label="Date Of Purchase:" displayDatePicker="true"/>-->
+                      <lightning:input type="date" name="Date Of Purchase:" label="Date Of Purchase:" value="{!v.purchaseDate}" messageWhenBadInput="Please choose datepicker calendar for correct date time format" max="{!v.todayDate}" onchange="{!c.dateChanged}"/>	
+                  <ui:outputText value="{!v.dateValidationMsg}" class="slds-has-error"/> 
+                <div class="slds-p-bottom_medium"></div>
+                <div class="slds-p-bottom_medium"></div>
+                
+                <!--Div to display Final Root cause and Solution data when user selects 
+    Last question-->
+                <aura:if isTrue="{!v.isOpenlast}">
+                    <div class="slds-grid">
+                        <table width="100%">
+                            <tbody>
+                                <br/>
+                                <tr>
+                                    <td width="130" align="center">
+                                        <b>{!$Label.c.Trouble_Shoot_Final_Solution}</b>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    </td>
+                                    <td >
+                                        <ui:inputTextArea aura:id="usrAns"
+                                                          class="textwrapper"
+                                                          required="false"
+                                                          label=""
+                                                          value="{!v.FinalSoln}"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="slds-p-bottom_medium"></div>
+                    
+                </aura:if>
+                
+                
+                <!--Div to display Root Cause and Solution data when user 
+    selects Answer as Yes-->
+                <aura:if isTrue="{!v.isOpenFinal}">
+                    <!--<div class="slds-size_2-of-2">-->
+                    <div class="slds-grid">
+                        <aura:iteration items="{!v.FinalAnswer}" var="ann">
+                            <table width="100%">
+                                <tbody>
+                                    <br/>
+                                    <tr>
+                                        <td width="90" align="center">
+                                            <b>{!$Label.c.Trouble_Shoot_Solution}</b>&nbsp;&nbsp;&nbsp;&nbsp;
+                                        </td>
+                                        <td >
+                                            <ui:inputTextArea aura:id="usrAns"
+                                                              class="textwrapper"
+                                                              required="false"
+                                                              label=""
+                                                              value="{!ann.Answer_XC__c}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </aura:iteration>
+                    </div> 
+                    <div class="slds-p-bottom_medium"></div>
+                </aura:if>
+                <div class="slds-p-bottom_small"></div>            
+                <!--Div to display Legal policy data-->
+                <strong>
+                    <table width="100%">
+                        <tbody>
+                            <tr>
+                                <td width="40" align="center">
+                                    <img class="image" src="/resource/B2C_Warn" />
+                                </td>
+                                <td width="90">
+                                    <p><div class="slds-text-color_error">{!$Label.c.Trouble_Shoot_Local_Policy}</div> </p> 
+                                </td>
+                                <td>
+                                    {!v.LegalPolicy}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </strong>
+                <div class="slds-p-bottom_medium"></div>
+                <br/>
+                
+                <!--Div to display Send Mail and FeedBack Section-->
+                <div class="slds-align_absolute-center">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <span>
+                                <label class="slds-checkbox">
+                                    <ui:inputCheckbox value="" aura:id="sendmail"/>
+                                    <span class="slds-checkbox--faux" />
+                                    <span class="slds-form-element__label" >
+                                        {!$Label.c.Trouble_Shoot_Send_Mail}</span>
+                                </label>
+                                
+                            </span>
+                            
+                        </div>
+                        <div class="slds-col">
+                            <span>
+                                <label class="slds-checkbox">
+                                    <ui:inputCheckbox value="" aura:id="feedbackchkbox" change="{!c.onCheck}"/>
+                                    <span class="slds-checkbox--faux" />
+                                    <span class="slds-form-element__label" >
+                                        {!$Label.c.Trouble_Shoot_Feedback}</span>
+                                </label>
+                                
+                            </span>
+                        </div>
+                    </div> 
+                </div>
+                
+                
+                <!--Div to display FeedBack Section-->
+                <aura:if isTrue="{!v.isOpenfeedback}">
+                    <div class="slds-p-bottom_medium"></div>
+                    <table width="100%">
+                        <tbody>
+                            <tr>
+                                <td width="220" align="center">
+                                    {!$Label.c.Trouble_Shoot_1_Was_the_trouble_shooting_useful}&nbsp;&nbsp;
+                                </td>
+                                <td >
+                                    <ui:inputRadio text="Yes" aura:id="feebYes" name="Yes" 
+                                                   label="" value="" change="{!c.changenofeed}"/> Yes &nbsp;&nbsp;
+                                    <ui:inputRadio text="No" aura:id="feebNo" name="Yes" 
+                                                   label="" value="" change="{!c.changeyesfeed}"/>No
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <br/>
+                    <table width="100%">
+                        <tbody>
+                            <tr>
+                                <td width="100" align="center">
+                                    {!$Label.c.Trouble_Shoot_2_Comments}&nbsp;&nbsp;&nbsp;&nbsp;
+                                </td>
+                                <td >
+                                    <ui:inputTextArea class="textwrapper1" value="{!v.CommentFld}" aura:id="Commen"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </aura:if>  
+                
+                <!--Div to display Submit button-->
+                <div class="slds-p-bottom_medium"></div>
+                <div align="center" draggable="false" >
+                    <lightning:button variant="brand" label="Submit" onclick="{! c.handleClick }" />
+                </div>
+                
+            </aura:if>
+        </div>
+    </div>
+</aura:component>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Auto_Email_Send</name>
+        <label>Auto Email Send</label>
+        <locationX>242</locationX>
+        <locationY>492</locationY>
+        <actionName>D2B_24HoursAutoEmailSend</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>IDList</name>
+            <value>
+                <elementReference>CaseId</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>D2B_24HoursAutoEmailSend</nameSegment>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>get case Ids records</description>
+        <name>getListIds</name>
+        <label>getListIds</label>
+        <locationX>242</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>CaseId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>caseIdsCollection</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>CaseId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Auto_Email_Send</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Account_D2B_type_is_false</name>
+        <label>Check Account D2B type is false</label>
+        <locationX>374</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Account_D2B_type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.D2B_type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getListIds</targetReference>
+            </connector>
+            <label>Account D2B type</label>
+        </rules>
+    </decisions>
+    <description>Migrated from D2B : 24-Hour Auto Email Notification PB to flow, for sendoing mail to Account owner after 24 hrs of case creation</description>
+    <environments>Default</environments>
+    <interviewLabel>B2C D2B : 24-Hour Auto Email Notification {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>B2C D2B : 24-Hour Auto Email Notification</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Case_Domain__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>B2B Online Shop</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <scheduledPaths>
+            <name>Auto_Send_Email</name>
+            <connector>
+                <targetReference>Check_Account_D2B_type_is_false</targetReference>
+            </connector>
+            <label>Auto Send Email</label>
+            <offsetNumber>24</offsetNumber>
+            <offsetUnit>Hours</offsetUnit>
+            <timeSource>RecordTriggerEvent</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>CaseId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>caseIdsCollection</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

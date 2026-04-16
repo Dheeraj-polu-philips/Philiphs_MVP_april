@@ -1,0 +1,46 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "5aba11a0-d161-45bb-a541-6cb1ae10a6a9",
+  "label" : "All Claims Report",
+  "regions" : [ {
+    "id" : "cc240fae-d84d-4720-9c12-b5572ea053e8",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:wC_All_Claims_Report",
+      "id" : "e6f84e40-af2b-4d5a-8678-eff33850023b",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f1e4f013-7f15-4655-b28e-6cdccd177268",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "e9bc02d5-abbe-45b1-8b01-932a26937819",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "All Claims Report"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "dc75d64e-181f-4917-b956-4dbb7a5f1d59",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a37911ae-b408-4d7c-bbf2-033d7bf68128",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-all-claims-report"
+}

@@ -1,0 +1,94 @@
+{
+  "appPageId" : "903b523e-8f67-4fcc-9ea2-561945f52ae9",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "233954ac-e51c-40f0-82eb-8f8e7a9b0ff6",
+  "label" : "Login",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "salesforceIdentity:communityLogo2",
+      "id" : "44e79586-416b-41b9-abc0-94471437390d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><span style=\"font-size: 20px; color: rgb(255, 255, 255);\">Welcome to Philips</span></p><p style=\"text-align: center;\"><span style=\"color: rgb(255, 255, 255); font-size: 20px;\">Warranty Claims Management System</span></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "f27e82b3-4699-4715-8883-eb0ef04d6c29",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "forgotPasswordLabel" : "Forgot password?",
+        "forgotPasswordUrl" : "/ForgotPassword",
+        "loginButtonLabel" : "Login",
+        "passwordLabel" : "Password",
+        "selfRegisterLabel" : "",
+        "selfRegisterUrl" : "/SelfRegister",
+        "startUrl" : "",
+        "usernameLabel" : "User name"
+      },
+      "componentName" : "salesforceIdentity:loginForm2",
+      "id" : "f538347b-a457-4211-a827-9c39e7883245",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><span style=\"color: rgb(255, 255, 255);\">This site is only accessible for authorized people. Follow the link </span><a href=\"SelfRegister\" rel=\"noopener noreferrer\" target=\"_self\" style=\"color: rgb(240, 102, 102);\"><strong><u>REGISTER</u></strong></a><a href=\"SelfRegister\" rel=\"noopener noreferrer\" target=\"_self\" style=\"color: rgb(255, 255, 255);\"> </a><span style=\"color: rgb(255, 255, 255);\">to get an account for informational purpose only. Please contact your local Philips contact person for more information.</span></p><p style=\"text-align: center;\"><br></p><p style=\"text-align: center;\"><br></p><p style=\"text-align: center;\"><br></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "7e894907-560c-41f9-af14-a7a78f7cace2",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "1dd73985-b3a7-4c0e-a973-3779fd40cf73",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Login"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "37cb77aa-1929-47cc-b606-2c91c6760da0",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "546e60c8-bb78-47d5-bdc3-010f840c3ec3",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "id" : "cc13aff2-c387-40ff-ac0d-fb894b906c66",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "5645effe-0d77-4a90-a063-e97ff8170da4",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"> <a href=\"http://www.philips.com/\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: rgb(255, 255, 255);\">Philips</a><span style=\"color: rgb(255, 255, 255);\"> | </span><a href=\"http://www.philips.com/privacypolicy\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: rgb(255, 255, 255);\">Privacy policy</a><span style=\"color: rgb(255, 255, 255);\"> | </span><a href=\"http://www.philips.com/terms\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: rgb(255, 255, 255);\">Terms of use</a></p><p style=\"text-align: center;\"><span style=\"color: rgb(255, 255, 255);\">©2000-2025&nbsp;Koninklijke Philips N.V. All rights reserved.&nbsp;</span></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "55df70f7-178a-41b6-a1da-cc63bc0995ff",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "bbb99ed4-729c-447c-8401-953788855cff",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "login-home"
+}

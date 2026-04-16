@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NavigationMenu xmlns="http://soap.sforce.com/2006/04/metadata">
+    <container>Philips Claim Management</container>
+    <containerType>Network</containerType>
+    <label>Default Navigation</label>
+    <navigationMenuItem>
+        <defaultListViewId>All</defaultListViewId>
+        <label>Claims</label>
+        <position>1</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>WC_Claim__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Register User Approval</label>
+        <position>2</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/contactus</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Reports</label>
+        <position>3</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <subMenu>
+            <navigationMenuItem>
+                <defaultListViewId>CreatedByMe</defaultListViewId>
+                <label>Exchange Report</label>
+                <position>0</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/wcexchangereport</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Claimed Product Report</label>
+                <position>1</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/claimable-product-report</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <label>Reimbursement Report</label>
+                <position>2</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>/reimbursement-report</target>
+                <type>InternalLink</type>
+            </navigationMenuItem>
+            <navigationMenuItem>
+                <defaultListViewId>PublicReports</defaultListViewId>
+                <label>Valorized Claim Report</label>
+                <position>3</position>
+                <publiclyAvailable>false</publiclyAvailable>
+                <target>Report</target>
+                <type>SalesforceObject</type>
+            </navigationMenuItem>
+        </subMenu>
+        <type>MenuLabel</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Service Network Support (P4S)</label>
+        <position>4</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/servicenetworksupport</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>360° search</label>
+        <position>5</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/360-degree-search</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Service Complaints</label>
+        <position>6</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>WC_Service_Complaint__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Files</label>
+        <position>7</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/files</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Local User Maintenance</label>
+        <position>8</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/local-user-maintenance</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Claim Review Screen</label>
+        <position>9</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/wc-claim-review</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <defaultListViewId>All</defaultListViewId>
+        <label>Safety Quality Information</label>
+        <position>10</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>WC_Safety_Quality_Information__c</target>
+        <type>SalesforceObject</type>
+    </navigationMenuItem>
+    <navigationMenuItem>
+        <label>Contact Us</label>
+        <position>11</position>
+        <publiclyAvailable>false</publiclyAvailable>
+        <target>/contactus</target>
+        <type>InternalLink</type>
+    </navigationMenuItem>
+</NavigationMenu>

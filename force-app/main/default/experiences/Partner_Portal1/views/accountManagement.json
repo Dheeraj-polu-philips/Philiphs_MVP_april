@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "772a5c04-e302-4e8a-a036-ae514a7bb87a",
+  "label" : "Account Management",
+  "regions" : [ {
+    "id" : "32958e32-386d-4c4e-ac94-7e9948192c09",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "14f830ef-a82b-40bf-a961-6d883cdfe428",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "41313416-a900-41ef-a6dc-5b3227b921dc",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Account Management"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1742349c-2b6e-4df3-8338-c81f883c97cb",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "040bb65e-56ba-4279-b7c9-34c0aa304178",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "account-management"
+}

@@ -1,0 +1,6 @@
+<aura:component controller="B2C_spamCases" implements="lightning:isUrlAddressable" access="global" >
+	<aura:attribute name="caseIds" type="String" />
+    <aura:attribute name="arrlis" type="String[]" />
+    <aura:handler name="init" value="{!this}" action="{!c.doinIt}"/>
+   
+</aura:component>

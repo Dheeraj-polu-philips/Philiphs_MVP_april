@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>This node is to check two decisions on the Account as follows:
+Path-1: If any Announcment has been made on the Account then updating a checkbox field to True and this checkbox field is used on the BP Account Record page.
+Path-2: If any claims attached to the OHC Account then updating a Boolean field to yes.</description>
+        <name>Check_Account_Details</name>
+        <label>Check Account Details</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_HasAnnouncements_Boolean_field</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Announcement Not Exists</defaultConnectorLabel>
+        <rules>
+            <name>Announcement_Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BP_Announcement__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_HasAnnouncements_Boolean</targetReference>
+            </connector>
+            <label>Announcement Exists</label>
+        </rules>
+    </decisions>
+    <description>US:4022816: This flow is incorporated to display the Initiatives section based on the one boolean field set to true.</description>
+    <environments>Default</environments>
+    <interviewLabel>BP Announcements on the Account {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP Announcements on the Account</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>This node is to update the boolean field to True when there is any Announcements has been made on the Account</description>
+        <name>Update_HasAnnouncements_Boolean</name>
+        <label>Update HasAnnouncements Boolean</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>BP_HasAnnouncements__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>This node is to update the boolean field to False when there is no any Announcements has been made on the Account</description>
+        <name>Update_HasAnnouncements_Boolean_field</name>
+        <label>Update HasAnnouncements Boolean field</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>BP_HasAnnouncements__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Account_Details</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BP_is_OHC_Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

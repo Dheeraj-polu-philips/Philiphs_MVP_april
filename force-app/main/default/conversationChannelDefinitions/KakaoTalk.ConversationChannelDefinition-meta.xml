@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConversationChannelDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <connectedAppType>Customer</connectedAppType>
+    <consentOwner>Salesforce</consentOwner>
+    <customEventPayloadField>OutboundPartnerMessage__e.Payload__c</customEventPayloadField>
+    <customEventTypeField>OutboundPartnerMessage__e.EventType__c</customEventTypeField>
+    <customPlatformEvent>OutboundPartnerMessage__e</customPlatformEvent>
+    <customerConnectedAppOauthLink>w0000000Cp29cm0000000MQL</customerConnectedAppOauthLink>
+    <developerName>KakaoTalk</developerName>
+    <isConferenceSupported>false</isConferenceSupported>
+    <isInboundAcknwOptionExposed>false</isInboundAcknwOptionExposed>
+    <isProgressIndicatorOptExposed>false</isProgressIndicatorOptExposed>
+    <isRoutingWorkResultSupported>false</isRoutingWorkResultSupported>
+    <isTypingIndicatorOptionHidden>false</isTypingIndicatorOptionHidden>
+    <masterLabel>KakaoTalk</masterLabel>
+    <routingOwner>Salesforce</routingOwner>
+    <supportsCustomChannelParameters>true</supportsCustomChannelParameters>
+    <supportsDoubleOptInConsent>false</supportsDoubleOptInConsent>
+    <supportsExplicitConsent>false</supportsExplicitConsent>
+    <supportsImplicitConsent>true</supportsImplicitConsent>
+    <supportsIsoCountryCode>true</supportsIsoCountryCode>
+    <supportsKeywords>true</supportsKeywords>
+</ConversationChannelDefinition>

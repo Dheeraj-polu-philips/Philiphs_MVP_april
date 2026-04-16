@@ -1,0 +1,79 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsTwoCol84Layout",
+  "dataProviders" : [ ],
+  "id" : "e7715bfd-1c90-4b5d-9636-3c1ab5c85639",
+  "label" : "Home",
+  "regions" : [ {
+    "id" : "49de83b5-4f52-40f5-ad4b-8b2cdb0d3d97",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:wcNewsCarouselParentCmp",
+      "id" : "63d6548b-257f-4e47-8907-7435884093aa",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fc482742-7780-4871-97c2-6ad0ab00d968",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:wc_SparePartFlextronics",
+      "id" : "bbb95e54-aa2d-4560-b9e5-305f8148c84d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:wc_SparePartISSA",
+      "id" : "6f889481-b306-4257-a95e-4a74213c985f",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:wcQuickLinks",
+      "id" : "efd12172-e1a4-43fd-b092-d2acd003c6f2",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:claimStatusTable",
+      "id" : "dbfacb7f-9826-44af-bbdc-ada28e9f26a6",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "73c4085d-2001-41fa-9f9f-c0ab56eb0a4f",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "7cb5f1f1-f0bd-44cf-9fc4-4b49342d7c00",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "5a6e21ad-7b1b-4d61-b212-94a57d7dddba",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f4de1b71-aa2a-4893-9698-5958be8fabd3",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "home"
+}

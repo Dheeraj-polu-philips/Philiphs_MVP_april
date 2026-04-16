@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LiveChatButton xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <animation>Slide</animation>
+    <autoGreeting>Welcome to Philips Consumer Care {!LiveAgent_VisitorName}, please give me a moment as I am reviewing your query.</autoGreeting>
+    <chasitorIdleTimeout>600</chasitorIdleTimeout>
+    <chasitorIdleTimeoutWarning>300</chasitorIdleTimeoutWarning>
+    <customAgentName>{!User_FirstName} {!User_LastName}</customAgentName>
+    <deployments>
+        <deployment>SnapIn_Deployment</deployment>
+    </deployments>
+    <enableQueue>true</enableQueue>
+    <inviteEndPosition>Center</inviteEndPosition>
+    <inviteImage>LandPhilips</inviteImage>
+    <inviteStartPosition>BottomRight</inviteStartPosition>
+    <isActive>true</isActive>
+    <label>SnapIN UK Invitation 45secs</label>
+    <optionsCustomRoutingIsEnabled>false</optionsCustomRoutingIsEnabled>
+    <optionsHasChasitorIdleTimeout>true</optionsHasChasitorIdleTimeout>
+    <optionsHasInviteAfterAccept>true</optionsHasInviteAfterAccept>
+    <optionsHasInviteAfterReject>true</optionsHasInviteAfterReject>
+    <optionsHasRerouteDeclinedRequest>false</optionsHasRerouteDeclinedRequest>
+    <optionsIsAutoAccept>false</optionsIsAutoAccept>
+    <optionsIsInviteAutoRemove>false</optionsIsInviteAutoRemove>
+    <perAgentQueueLength>30</perAgentQueueLength>
+    <routingType xsi:nil="true"/>
+    <site>SnapINchat</site>
+    <type>Invite</type>
+</LiveChatButton>

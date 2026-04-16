@@ -1,0 +1,57 @@
+<template>
+    <!--
+            <lightning-button class="slds-m-around_medium" label="Subscribe" onclick={handleSubscribe} disabled={isSubscribed}></lightning-button>
+            <lightning-button class="slds-m-around_medium" label="Unsubscribe" onclick={handleUnsubscribe} disabled={isSubscribed}></lightning-button>
+    -->
+        <div class="slds-m-around_medium">
+            <lightning-combobox
+                name="country"
+                label="Select a Country"
+                value={selectedCountry}
+                placeholder="Select a Country"
+                options={countryOptions}
+                onchange={handleCountryChange}>
+            </lightning-combobox>
+        </div>
+        
+        <!--1st Row -->
+        <template if:true={showFirstRow}>
+            <div class="slds-grid slds-wrap">
+                <template for:each={firstRowCollection} for:item="item">
+                    <div class="slds-col slds-m-around_small" key={item.id}>
+                        <c-b2c_-messaging-dashboard_-countrywise
+                                country-code = {selectedCountry}
+                                domain = {item.B2C_Domain__c}
+                                channel-name = {item.B2C_Channel_Name__c}
+                                channel-type = {item.Channel_Type__c}
+                                heading-text = {item.Banner_Name__c}
+                                show-miaw-hedding = {item.Active__c}
+                        >
+                        </c-b2c_-messaging-dashboard_-countrywise>
+                    </div>
+                </template>
+                
+            </div>
+        </template>
+
+        <!--2 nd Row-->
+
+        <template if:true={showSecondRow}>
+            <div class="slds-grid slds-wrap">
+                <template for:each={secondRowCollection} for:item="item">
+                    <div class="slds-col slds-m-around_small" key={item.id}>
+                        <c-b2c_-messaging-dashboard_-countrywise
+                                country-code = {selectedCountry}
+                                domain = {item.B2C_Domain__c}
+                                channel-name = {item.B2C_Channel_Name__c}
+                                channel-type = {item.Channel_Type__c}
+                                heading-text = {item.Banner_Name__c}
+                        >
+                        </c-b2c_-messaging-dashboard_-countrywise>
+                    </div>
+                </template>
+                
+            </div>
+        </template>
+
+</template>

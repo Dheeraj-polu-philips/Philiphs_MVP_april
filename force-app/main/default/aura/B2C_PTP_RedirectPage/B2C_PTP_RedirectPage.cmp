@@ -1,0 +1,27 @@
+<aura:component controller="B2C_PTP_ProductTestController"  implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,lightning:isUrlAddressable" access="global" >
+
+    <!-- Including external CSS file -->
+    <ltng:require styles="../resource/B2C_PTP/StyleCSSFile.css" /> <!-- <link href="../resource/B2C_PTP/StyleCSSFile.css" rel="stylesheet"/>-->
+    
+    <ltng:require styles="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" />
+
+    <!-- Existing meta tags -->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <!-- Aura Attributes -->
+    <aura:attribute name="generalterms" type="Locale__c" />
+    <aura:attribute name="lang" type="String" />
+    <aura:attribute name="loc" type="String" />
+	<aura:attribute name="currentYear" type="String" />
+    <aura:attribute name="Error" type="String"  />
+    <aura:attribute name="LoginDataWrapper" type="object"/>
+    
+    <!-- Aura Handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:registerEvent name="homecomp" type="c:B2C_PTP_HomeComponentEvent" />
+ 
+
+
+ 
+</aura:component>

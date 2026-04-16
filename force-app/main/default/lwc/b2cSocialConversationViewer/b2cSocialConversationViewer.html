@@ -1,0 +1,141 @@
+<template>
+    <template if:false={hasPermission}>
+        <!-- Custom error message -->
+        <p class="safety-alert-box">
+            {showMessage}
+        </p>
+    </template>
+    
+    <template if:true={hasPermission}>
+        <lightning-card>
+            <div class="slds-grid slds-grid_vertical-align-center slds-p-around_xx-small">
+                <!-- Header -->
+                <div class="slds-col slds-size_11-of-12 slds-p-left_large">
+                    <h3>
+                        <lightning-icon icon-name='standard:social' size="small" style="margin-right:10px"></lightning-icon>
+                        Social Conversation History
+                    </h3>
+                </div>
+                <!-- Refresh Button -->
+                <div class="slds-col slds-size_1-of-12">
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        variant="border"
+                        onclick={refreshConversation}
+                        size="medium"
+                        title="Refresh Conversation">
+                    </lightning-button-icon>
+                </div>
+            </div>
+            <hr class="line" style="margin:0">
+            
+            <!-- Error Messages -->
+            <template if:true={isError}>
+                <div class="slds-text-color_error slds-m-top_xx-small" style="font-size:13px;font-weight:bold;text-align:center;">
+                    {errorMessage}
+                </div>
+            </template>
+            
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-p-around_medium slds-text-align_center">
+                    <lightning-spinner alternative-text="Loading conversation..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+            
+            <!-- Conversation Container -->
+            <template if:false={isLoading}>
+                <div class="conversation-container slds-p-around_medium selectable-text" style="height:400px; max-height:400px; overflow-y:auto;" tabindex="0">
+                    
+                    <!-- No Messages State -->
+                    <template if:true={noMessages}>
+                        <div class="slds-text-align_center slds-p-around_large">
+                            <lightning-icon icon-name="standard:empty" size="large" class="slds-m-bottom_small"></lightning-icon>
+                            <p class="slds-text-heading_small">No social conversation found</p>
+                            <p class="slds-text-body_regular slds-text-color_weak">
+                                There are no social media posts associated with this case.
+                            </p>
+                        </div>
+                    </template>
+                    
+                    <!-- Messages List -->
+                    <template if:false={noMessages}>
+                        <div class="conversation-header slds-m-bottom_medium">
+                            <div class="slds-grid slds-grid_align-spread">
+                                <div class="slds-col">
+                                    <template if:true={messageCount}>
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            {messageCount} messages from {platformsUsed}
+                                        </p>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-text-align_trail">
+                                    <template if:true={lastUpdated}>
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            Last updated: {lastUpdated}
+                                        </p>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="messages-list">
+                            <!-- Load More Indicator (top of conversation) -->
+                            <template if:true={isLoadingMore}>
+                                <div class="slds-p-around_medium slds-text-align_center">
+                                    <lightning-spinner alternative-text="Loading more messages..." size="small"></lightning-spinner>
+                                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">Loading older messages...</p>
+                                </div>
+                            </template>
+                            
+                            <!-- Show "Load More" hint if there are more posts and not currently loading -->
+                            <template if:true={hasMorePosts}>
+                                <template if:false={isLoadingMore}>
+                                    <div class="slds-p-around_small slds-text-align_center">
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            Scroll to top to load older messages
+                                        </p>
+                                    </div>
+                                </template>
+                            </template>
+                            
+                            <template for:each={socialPosts} for:item="post">
+                                <div key={post.Id} class={post.messageClass}>
+                                    <div class="message-content-wrapper">
+                                        <!-- Message Header (if needed for persona) -->
+                                        <template if:true={post.personaName}>
+                                            <div class="message-header">
+                                                <span class="slds-text-body_small slds-text-color_weak">
+                                                    {post.personaName}
+                                                </span>
+                                            </div>
+                                        </template>
+                                        
+                                        <!-- Message Content -->
+                                        <div class="message-content">
+                                            <div class="message-bubble">
+                                                <p class="message-text">{post.content}</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Message Timestamp -->
+                                        <div class="message-timestamp">
+                                            <span class="message-time slds-text-body_small slds-text-color_weak">
+                                                {post.formattedTime}
+                                            </span>
+                                            <span class="post-type slds-text-body_small slds-text-color_weak slds-m-left_small">
+                                                {post.postType}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+            
+
+        </lightning-card>
+    </template>
+</template>

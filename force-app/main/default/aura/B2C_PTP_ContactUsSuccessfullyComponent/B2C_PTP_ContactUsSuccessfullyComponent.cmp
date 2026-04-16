@@ -1,0 +1,25 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.doinit}"/>
+    <aura:attribute name="generalterms" type="Locale__c" />
+    <aura:attribute name="loc" type="String" />
+    <aura:attribute name="isRejected" type="Boolean" />   
+    <aura:attribute name="locale" type="String" default=""/>
+    
+    <div id="main">
+        <div class="page page--home">
+            <div class="image-header">
+                <div class="image-header__image" style="{!'background-image: url('+ '../resource/B2C_PTP_' + v.locale + '/Images/thank-you-header.jpg' +')'}"></div>
+                <div class="container container--inner image-header__content">                    
+                    <aura:if isTrue="{!v.isRejected != true}">                        
+                        <h2 class="image-header__title"></h2>
+                        <p class="image-header__description">{!$Label.c.B2C_PTP_CaseSubmitConfirmation}</p>
+                        <div data-controller="GlobalShare">
+                            
+                        </div>                        
+                    </aura:if>                    
+                    
+                </div>
+            </div>
+        </div>
+    </div>    
+</aura:component>

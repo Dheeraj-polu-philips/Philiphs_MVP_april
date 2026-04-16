@@ -1,0 +1,74 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.handleTestDetailClickEvent}"/>
+    <aura:attribute name="testId" type="String"/>
+    <aura:attribute name="ProductTestRec"  type="Product_Test__c"/> 
+    <aura:attribute name="userObj" type="User" />
+    <aura:attribute name="isLoggedIn" type="Boolean" default="false"/>
+    <aura:attribute name="dummyUserName" type="String" />
+    <aura:attribute name="pageName" type="String" />
+    <aura:attribute name="ptRecordType" type="String"/> 
+    <!--<ltng:require scripts="../resource/BVJS_nl_NL/{URLFOR(!v.BVJSName)}" afterScriptsLoaded="{!c.afterScriptsLoaded}"/>-->
+    <!--<ltng:require scripts="{!v.BVJSName}" afterScriptsLoaded="{!c.afterScriptsLoaded}"/>-->
+
+    <ltng:require scripts="{!$Resource.B2C_PTP_JS + '/'+ v.BVJSName+ '.js'}" afterScriptsLoaded="{!c.afterScriptsLoaded}"/> 
+
+    <aura:attribute name="BVJSName" type="String"/>
+    <aura:attribute name="ProdCTN" type="String"/>
+
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self' data: gap: *;
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+        style-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+        media-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+        img-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+        connect-srv 'self' 'unsafe-inline' 'unsafe-eval' * " />
+    <div id="main">
+    <div class="page test-results">
+        <div class="image-header">
+            <div class="container container--inner image-header__content">
+                <h1 class="image-header__title "> {!v.ProductTestRec.Name}</h1>
+                <p class="image-header__description"><ui:outputRichText value="{!v.ProductTestRec.Test_Description__c}"/></p>
+            </div>
+        </div>
+        <div aura:id="breadCrumbDiv"> </div>
+        <div class="container page__top-space">
+            <div class="clearfix page__bottom-space">
+                <div class="column column--half">
+                    <h2 class="article__subtitle">{!$Label.c.B2C_PTP_About_the+' '} {!v.ProductTestRec.Name}</h2>
+                    <div class="article__description redactor">{!v.ProductTestRec.Test_Summary__c}</div>
+                </div>
+                <div class="column column--half">
+                    <img class="article__image" src="{!v.ProductTestRec.Product_Imge_URL__c}" />
+                </div>
+            </div>
+        </div>
+        <aura:if isTrue="{!v.ptRecordType != 'Unknown Products'}">
+        <div class="review-container">
+            <div class="container container--inner page__top-space">
+                <div id="BVRRContainer" class="BVBrowserWebkit"> </div>
+                
+                
+            </div>
+        </div>
+        </aura:if>
+        <div class="bottom-module">
+            <div class="container clearfix">
+                <div class="column column--half bottom-module__column">
+                    <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_Become_a_Philips_tester}</h2>
+                    <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_BecomeaTesterDetails}</p>
+                    <aura:If isTrue="{!v.isLoggedIn == false}">
+                    	<a class="button article__button" href="" onclick="{!c.openLoginComponent}">{!$Label.c.B2C_PTP_Button_LogInOrRegister}</a>
+                    </aura:If>
+                    </div>
+                <div class="column column--half bottom-module__column">
+                    <!-- TODO create partial for buying the product -->
+                    <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_ConnectWithUs}</h2>
+                    <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_ConnectWithUsDescription}</p>
+                    <a class="button article__button" onclick="{!c.openContactUsComponent}">{!$Label.c.B2C_PTP_Button_ContactUs}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</aura:component>

@@ -1,0 +1,77 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<aura:attribute name="pageName" type="String"/>
+    <aura:attribute name="productTestName" type="String"/>
+    <aura:attribute name="productTestId" type="String"/>
+    
+    <div class="container clearfix">
+   	<nav role="navigation" aria-label="Breadcrumbs" class="slds-p-top_small slds-p-left_small">
+  		<ol class="slds-breadcrumb slds-list_horizontal slds-wrap">
+            <li class="slds-breadcrumb__item">
+              <a href="" onclick="{!c.backToComponent}" data-compid="c:B2C_PTP_HomeComponent">{!$Label.c.B2C_PTP_Home}</a>
+            </li> 
+            <aura:If isTrue="{!v.pageName == 'TestPage'}">
+                <li class="slds-breadcrumb__item">
+                    <a href="" class="p-diactive-link">{!$Label.c.B2C_PTP_Tests}</a>
+                </li>                                               
+            </aura:If>
+            <aura:If isTrue="{!v.pageName == 'TestDetailPage'}">
+                <li class="slds-breadcrumb__item">
+                    <a href="" onclick="{!c.backToComponent}" data-compid="c:B2C_PTP_ProductOverview_Middle">{!$Label.c.B2C_PTP_Tests}</a>
+                </li> 
+                <li class="slds-breadcrumb__item">
+                    <a href="" class="p-diactive-link">{!v.productTestName}</a>
+                </li>
+            </aura:If>
+            <aura:If isTrue="{!v.pageName == 'EnlistPage'}">
+                <li class="slds-breadcrumb__item">
+                    <a href="" onclick="{!c.backToComponent}" data-compid="c:B2C_PTP_ProductOverview_Middle">{!$Label.c.B2C_PTP_Tests}</a>
+                </li> 
+                <li class="slds-breadcrumb__item">
+                    <a href="" onclick="{!c.openTestDetailComponent}" data-compid="c:B2C_PTP_TestDetail">{!v.productTestName}</a>
+                </li> 
+                <li class="slds-breadcrumb__item">
+                    <a href="" class="p-diactive-link">{!$Label.c.B2C_PTP_Enlist}</a>
+                </li> 
+            </aura:If>
+            <aura:If isTrue="{!v.pageName == 'ArchiveTestPage'}">
+                <li class="slds-breadcrumb__item">
+                    <a href="" class="p-diactive-link">{!$Label.c.B2C_PTP_Full_tests_archive}</a>
+                </li>                   
+            </aura:If>
+			<aura:If isTrue="{!v.pageName == 'ArchiveTestDetailPage'}">
+                <li class="slds-breadcrumb__item">
+                    <a href="" onclick="{!c.backToComponent}" data-compid="c:B2C_PTP_TestArchiveComponent">{!$Label.c.B2C_PTP_Full_tests_archive}</a>
+                </li>  
+                <li class="slds-breadcrumb__item">
+                    <a href="" class="p-diactive-link">{!v.productTestName}</a>
+                </li>
+            </aura:If> 
+            
+            <aura:If isTrue="{!v.pageName == 'MyTestPage'}">
+                <!--<li class="slds-breadcrumb__item">
+                    <a href="" onclick="{!c.backToComponent}" data-compid="c:B2C_PTP_MyTests_Component">{!$Label.c.B2C_PTP_MyTests}</a>
+                </li> -->
+                <li class="slds-breadcrumb__item">
+                    <a href="" class="p-diactive-link">{!$Label.c.B2C_PTP_MyTests}</a>
+                </li>
+            </aura:If>
+            <aura:If isTrue="{!v.pageName == 'MyTestDetailPage'}">
+                <li class="slds-breadcrumb__item">
+                    <a href="" onclick="{!c.backToComponent}" data-compid="c:B2C_PTP_MyTests_Component">{!$Label.c.B2C_PTP_MyTests}</a>
+                </li>
+                <li class="slds-breadcrumb__item">
+                    <a href="" class="p-diactive-link">{!v.productTestName}</a>
+                </li>
+            </aura:If>
+            <aura:If isTrue="{!v.pageName == 'LoginPage'}">
+                <li class="slds-breadcrumb__item">
+                    <a href="" onclick="{!c.backToComponent}" data-compid="c:B2C_PTP_ProductOverview_Middle">{!$Label.c.B2C_PTP_Tests}</a>
+                </li>
+                <li class="slds-breadcrumb__item">
+                	<a href="" class="p-diactive-link">{!$Label.c.B2C_PTP_Login}</a>
+                </li>
+            </aura:If>
+  		</ol>
+	</nav>
+    </div>
+</aura:component>

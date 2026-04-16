@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layouts>
+        <layout>BP OHC Lead Layout</layout>
+        <sections>
+            <label><!-- Address Details --></label>
+            <section>Address Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Email Communication --></label>
+            <section>Email Communication</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label><!-- Profiling --></label>
+            <section>Profiling</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>BP OHC Salesagent Lead Layout</layout>
+        <sections>
+            <label><!-- Address Details --></label>
+            <section>Address Details</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Email Communication --></label>
+            <section>Email Communication</section>
+        </sections>
+        <sections>
+            <label><!-- Fields --></label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label><!-- Profiling --></label>
+            <section>Profiling</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- This is a Ohc Lead Record Type used to capture the leads of the OHC Market --></description>
+        <label><!-- OHC --></label>
+        <name>BP_OHC</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This is a SRC Lead Record Type used to capture D2C leads for Oxygen Concentrator --></description>
+        <label><!-- SRC Lead --></label>
+        <name>SRC_Lead</name>
+    </recordTypes>
+</CustomObjectTranslation>

@@ -1,0 +1,98 @@
+<!--***************************************************************************************************************************
+Name: B2cJanrainAccounts
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display JainRain Accounts and thier products
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       25/02/2024          Initial Creation 
+ 
+***************************************************************************************************************************-->
+
+<template>     
+    <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open> 
+        <template if:true={showSpinner}>
+            <div class="exampleHolder">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+            </template> 
+        <lightning-accordion-section name="Search" label="Search">
+            <template if:true={showSelectOne}>
+            <br/>
+                <div class="slds-text-color_error"> {emailError}</div>
+            </template>
+            <template if:true={systemDown}>
+                <div class="slds-text-color_error slds-m-left_x-small"> 
+                    {SysDown}
+                </div>
+            </template>
+            
+            <div class="slds-grid slds-grid_gutter slds-p-around_medium lgc-bg">
+                <div class="slds-col">
+                    <lightning-input type="email" label="Email" onchange = {handleEmailChange} onkeypress={handleEnter} placeholder="youraddress@company.com"></lightning-input>
+                </div>
+                <div class="slds-col slds-align_absolute-center"><strong> OR </strong></div>
+                    <div class="slds-col">
+                        <lightning-input type="tel" onchange={handlePhoneChange} label="Phone Number" onkeypress={handleEnter} max-length="40" value={casePhone} placeholder="+31XXXXXXXXX" ></lightning-input>
+                    </div>
+                </div>
+            <lightning-button variant="brand" onclick = {handleSearch} label="Search" class="slds-p-left_medium"></lightning-button>
+        </lightning-accordion-section>
+    <template if:false={showAccountCreation}>
+        <lightning-accordion-section name="SearchResults" label="Account Results">
+            <template if:true={showAccDataTable}>
+                <template if:true={showSpinner}>
+                    <div class="exampleHolder">
+                        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                    </div>
+                </template>
+                
+                <template if:true={showAccountDataTable}>
+                    <div>
+                        <lightning-datatable
+                            key-field="Id"
+                            max-row-selection="1"
+                            data={salesforceAccount}
+                            selected-rows={preSelectedRows}
+                            columns={columns}
+                            >
+                        </lightning-datatable>
+                    </div>
+                    <br/>
+                    <div><lightning-button name = "attach SF Acc" variant="brand" onclick = {handleAssociate} label="Attach To Case" class="slds-m-left_x-small"></lightning-button></div>
+                </template> 
+                <template if:true={showjanAccDataTable}>
+                    <div> 
+                        <lightning-datatable
+                            key-field="uuid"
+                            hide-checkbox-column="true"
+                            data={consumerList}
+                            selected-rows={preSelectedRows}
+                            columns={consumerColumn}
+                            >
+                        </lightning-datatable>
+                    </div>
+                    <br/>
+                    <template if:true={showAccButton}>
+                        <div><lightning-button name = "attach SF Acc" variant="brand" onclick = {handleJanAccAssociateNew} label="Attach To Case" class="slds-m-left_x-small"></lightning-button></div>
+                    </template>
+                </template> 
+                
+            </template>  
+        </lightning-accordion-section>
+    </template> 
+</lightning-accordion>
+    <template if:true={showError}>
+                        <div>
+                            </br>
+                            <img src="/resource/B2C_Warning" height="20" width="20"/>
+                            <lightning-formatted-text value={errorMessage} ></lightning-formatted-text>
+                        </div>
+    </template>
+    <template if:true={showAccountCreation}>
+        <c-b2c-create-person-account phone = {phoneValue} record-id = {recordId} object-api-name = {objectApiName} show-create-account = 'true' stremail = {emailValue} onclosemodal={closeModal}> </c-b2c-create-person-account>
+    </template>     
+          
+</template>

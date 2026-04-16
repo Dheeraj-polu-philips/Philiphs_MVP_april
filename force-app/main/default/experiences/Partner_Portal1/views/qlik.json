@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "07ccdb63-c440-43ff-ab23-47f0019e1562",
+  "label" : "Qlik",
+  "regions" : [ {
+    "id" : "3714d6a8-0b57-4cd5-9eb1-ed3e09729b56",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "0547dcc7-dda1-4216-9b90-ff4d620238ef",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ef6fb04b-0717-44a9-ae25-6d8458879e07",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Qlik"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "344b6126-3f99-490f-96a8-ade30d232625",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "915cc021-cdc1-4423-8abe-88562397aceb",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-qlik"
+}

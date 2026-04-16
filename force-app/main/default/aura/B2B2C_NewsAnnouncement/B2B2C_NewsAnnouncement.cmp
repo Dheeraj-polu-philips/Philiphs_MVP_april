@@ -1,0 +1,53 @@
+<!-- User story: US252095 
+Author: Shwetha
+Description: Lightning component to display news and announcement on Home page-->
+
+<aura:component controller="B2B2C_ServiceClass" implements="force:appHostable,forceCommunity:availableForAllPageTypes">
+    <!--<ltng:require styles="/resource/B2B2C_Resources/B2B2C_Resources/styleCSSFile.css?temp123"/>-->
+    <!-- <ltng:require styles="{!$Resource.B2B2C_Resources + '/B2B2C_Resources/styleCSSFile.css'}"/> -->
+    <aura:attribute name="ShowNews" type="Boolean" default="true"/>
+    <aura:attribute name="B2BNews" type="Object"/>
+    <aura:attribute name="B2BNewsList" type="Object"/>   
+    <aura:attribute name="showButton" type="Boolean" default="false"/>    
+    <aura:attribute name="buttonLabel" type="string" default="{!$Label.c.B2B2C_ReadMoreButton}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <div class="NavigationBar navigationBarNew" style="" >
+        <div id="home_div" aura:id="home_div"  class="slds-tabs--scoped__content slds-show"  >
+            <div class="cCenterPanel p-section newsOnly" aura:id="News">
+                <div class="cCenterLine">
+                    <H2 class="whiteBgColorH2">{!$Label.c.B2B2C_NewsandAnnouncements}</H2>
+                    <div class="p-result-item p-result-item-o-scroll" id="scrollingSection"> 
+                        <!--<h4>This is a static video to showcase public videos can be shown in commuity</h4>
+                        <iframe class="videos" src="https://www.youtube.com/embed/KLAQHzzvuXs" frameborder="0" allowfullscreen="true"/>  <br/>-->                       
+                        <div id="newsSection">
+                            <aura:iteration items="{!v.B2BNews}" var="newsList">
+                                <div class="p-container slds-border_bottom">
+                                    <h4 class="fontBold"><ui:outputText value="{!newsList.Name}"/></h4><br/>                               
+                                    <aura:if isTrue="{!newsList.Video_Link__c !=null}">
+                                        <div class="slds-p-top--medium slds-p-bottom--medium">
+                                           
+                                            <aura:if isTrue="{!newsList.Youtube_Link__c}">
+                                                <div class="videoParant"><iframe class="videos" width="500" height="300" src="{!newsList.Video_Link__c}" frameborder="0" autostart="true"> </iframe></div>
+                                                
+                                            <aura:set attribute="else">
+                                                <div class="videoParant"><Video controls="true" width="500" height="300"><source src="{!newsList.Video_Link__c}" type="video/mp4"/></Video></div> 
+                                            </aura:set>
+                                                </aura:if>
+                                        </div>
+                                    </aura:if>
+                                    <ui:outputRichText value="{!newsList.Body__c}"/>
+                                    <br></br>                                
+                                </div>
+                                <br></br>
+                            </aura:iteration>
+                        </div>
+                        <aura:if isTrue="{!v.showButton}">
+                            <ui:button label="{!v.buttonLabel}" press="{!c.readMoreButtonClick}" class="slds-align--absolute-center slds-button_brand blueBtnStyle"/>
+                        </aura:if>
+                    </div>
+                    <!-- <ui:button label="test" press="{!c.scrollFun}"/>-->
+                </div>
+            </div>
+        </div>
+    </div>
+</aura:component>

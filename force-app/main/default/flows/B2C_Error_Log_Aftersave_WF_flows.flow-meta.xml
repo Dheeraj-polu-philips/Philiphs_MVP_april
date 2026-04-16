@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Auto_Email_to_Error_Log_Owner</name>
+        <label>Auto Email to Error Log Owner</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <actionName>Error_Log__c.Auto_Email_Notification</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Error_Log_Notification</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Error_Log__c.Auto_Email_Notification</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Error_Log_Notofication</name>
+        <label>Error Log Notofication</label>
+        <locationX>50</locationX>
+        <locationY>839</locationY>
+        <actionName>Error_Log__c.B2C_Error_Log_Notofication</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>SDL_system</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Error_Log__c.B2C_Error_Log_Notofication</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>SDL_Project_Error_Log_Notification</name>
+        <label>SDL Project Error Log Notification</label>
+        <locationX>50</locationX>
+        <locationY>1139</locationY>
+        <actionName>Error_Log__c.SDL_Project_Error_Log_Notification</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Error_Log__c.SDL_Project_Error_Log_Notification</nameSegment>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Auto_Email_Notification_for_Error_Logs</name>
+        <label>Auto Email Notification for Error Logs</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Error_Log_Notification</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Auto_Email_Notification</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AutoEmailNotificationForErrorLogs</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Auto_Email_to_Error_Log_Owner</targetReference>
+            </connector>
+            <label>Auto Email Notification</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Create_or_Update</name>
+        <label>Create or Update</label>
+        <locationX>380</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>Create</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Auto_Email_Notification_for_Error_Logs</targetReference>
+            </connector>
+            <label>Create</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Error_Log_Notification</name>
+        <label>Error Log Notification</label>
+        <locationX>182</locationX>
+        <locationY>731</locationY>
+        <defaultConnector>
+            <targetReference>SDL_system</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Send_Notification</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ErrorLogNotification</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Error_Log_Notofication</targetReference>
+            </connector>
+            <label>Send Notification</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SDL_system</name>
+        <label>SDL system</label>
+        <locationX>182</locationX>
+        <locationY>1031</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>SDL_Error</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.External_System__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SDL</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SDL_Project_Error_Log_Notification</targetReference>
+            </connector>
+            <label>SDL Error</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>AutoEmailNotificationForErrorLogs</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+OR(
+{!$Record.External_System__c}=&apos;Device Master&apos;,{!$Record.External_System__c}=&apos;SAP&apos;,{!$Record.External_System__c}=&apos;PSAP&apos;,{!$Record.External_System__c}=&apos;Event Publisher&apos;,{!$Record.External_System__c}=&apos;MSODB&apos;
+),NOT(ISPICKVAL({!$Record.Error_Status__c}, &apos;Closed&apos;))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ErrorLogNotification</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ISPICKVAL({!$Record.Direction__c}, &apos;Inbound&apos;),ISPICKVAL({!$Record.Error_Status__c}, &apos;New&apos;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Error_Log_Aftersave_WF_flows {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Error_Log_Aftersave_WF_flows</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Create_or_Update</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND(
+OR(
+{!$Record.External_System__c}=&apos;Device Master&apos;,{!$Record.External_System__c}=&apos;SAP&apos;,{!$Record.External_System__c}=&apos;PSAP&apos;,{!$Record.External_System__c}=&apos;Event Publisher&apos;,{!$Record.External_System__c}=&apos;MSODB&apos;
+),NOT(ISPICKVAL({!$Record.Error_Status__c}, &apos;Closed&apos;))
+),
+AND(
+ISPICKVAL({!$Record.Direction__c}, &apos;Inbound&apos;),ISPICKVAL({!$Record.Error_Status__c}, &apos;New&apos;)
+),
+{!$Record.External_System__c}=&apos;SDL&apos;
+)</filterFormula>
+        <object>Error_Log__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

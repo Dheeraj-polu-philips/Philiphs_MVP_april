@@ -1,0 +1,91 @@
+.containerArea {
+    justify-content: space-evenly;
+    height: 100px;
+}
+:host {
+    --toppadding : 0em;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    overflow: hidden;
+    background-color: #F5F2F2;
+    padding: var(--toppadding) 1.5em 1.5em 1.5em;
+    --slds-c-button-text-color : black;
+    overflow: scroll;
+}
+.start-btn {
+    padding-top: 2em;
+    text-align: center;
+}
+.arrow-btn {
+    padding-bottom: 1em;
+}
+.arrow-btn-bottom {
+    padding-top: 1em;
+}
+.arrow-next {
+    box-shadow: none;
+    float: right;
+    padding-top: 1%;
+}
+.btn-group {
+    float: left;
+    margin: 8%;
+}
+lightning-button {
+    color : var(--slds-c-button-text-color,black) ;
+}
+.btnClass {
+    padding-left: 4%;
+    text-decoration: none;
+}
+.outer-box1 {
+    padding: 0% 8% 0% 0% ;
+}
+.line1 {
+    padding-bottom: 6%;
+    font-weight: 550;
+    color: #1D1D1D;
+    letter-spacing: 0.5px;
+}
+.line2 {
+    font-weight: 700;
+    font-size: x-large;
+}
+.outer-box2 {
+    padding: 6% 8% 0% 4% ;
+}
+.nav-item {
+    background-color: white;
+    margin-bottom: 2%;
+    padding: 3%;
+    padding-left: 8%;
+    padding-right: 8%;
+    font-size: small;
+}
+.phlist {
+    background-color: #F5F2F2;
+    margin-bottom: 2%;
+    padding: 3%;
+    font-size: small;
+}
+.sub-text {
+    font-size: x-small;
+    letter-spacing: 0.5px;
+}
+.call-grid {
+    background-color: white;
+    height: 90%;
+    position: relative;
+}
+.bottom-div {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 6%;
+    font-size: small;
+    letter-spacing: 0.5px;
+}
+a {
+    color: black;
+}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Audience xmlns="http://soap.sforce.com/2006/04/metadata">
+    <audienceName>Non Technician Manager</audienceName>
+    <container>Philips Claim Management</container>
+    <criteria>
+        <criterion>
+            <criteriaNumber>1</criteriaNumber>
+            <criterionValue>
+                <entityField>Profile.Name</entityField>
+                <entityType>User</entityType>
+                <fieldValue>WC TechnicianDirectWorkshop</fieldValue>
+            </criterionValue>
+            <operator>NotEqual</operator>
+            <type>FieldBased</type>
+        </criterion>
+    </criteria>
+    <formulaFilterType>AllCriteriaMatch</formulaFilterType>
+    <isDefaultAudience>false</isDefaultAudience>
+    <targets>
+        <target>
+            <groupName>e7715bfd-1c90-4b5d-9636-3c1ab5c85639$#$dbfacb7f-9826-44af-bbdc-ada28e9f26a6</groupName>
+            <priority>1</priority>
+            <targetType>ExperienceVariation</targetType>
+            <targetValue>Home_claimStatusTable_Component</targetValue>
+        </target>
+        <target>
+            <groupName>e7715bfd-1c90-4b5d-9636-3c1ab5c85639$#$bbb95e54-aa2d-4560-b9e5-305f8148c84d</groupName>
+            <priority>1</priority>
+            <targetType>ExperienceVariation</targetType>
+            <targetValue>Home_wc_SparePartFlextronics_Component</targetValue>
+        </target>
+        <target>
+            <groupName>e7715bfd-1c90-4b5d-9636-3c1ab5c85639$#$6f889481-b306-4257-a95e-4a74213c985f</groupName>
+            <priority>1</priority>
+            <targetType>ExperienceVariation</targetType>
+            <targetValue>Home_wc_SparePartISSA_Component</targetValue>
+        </target>
+    </targets>
+</Audience>

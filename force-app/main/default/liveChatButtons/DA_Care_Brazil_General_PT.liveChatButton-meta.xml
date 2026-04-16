@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LiveChatButton xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <autoGreeting>Olá, Bem-vindo ao serviço de bate-papo on-line da Philips.</autoGreeting>
+    <chasitorIdleTimeout>600</chasitorIdleTimeout>
+    <chasitorIdleTimeoutWarning>300</chasitorIdleTimeoutWarning>
+    <chatPage>DA_B2C_CustomChatPage_Brazil_PT</chatPage>
+    <deployments/>
+    <enableQueue>true</enableQueue>
+    <isActive>true</isActive>
+    <label>DA_Care_Brazil_General_PT</label>
+    <onlineImage>OnlineImage</onlineImage>
+    <optionsCustomRoutingIsEnabled>false</optionsCustomRoutingIsEnabled>
+    <optionsHasChasitorIdleTimeout>true</optionsHasChasitorIdleTimeout>
+    <optionsHasInviteAfterAccept>false</optionsHasInviteAfterAccept>
+    <optionsHasInviteAfterReject>false</optionsHasInviteAfterReject>
+    <optionsHasRerouteDeclinedRequest>false</optionsHasRerouteDeclinedRequest>
+    <optionsIsAutoAccept>true</optionsIsAutoAccept>
+    <optionsIsInviteAutoRemove>false</optionsIsInviteAutoRemove>
+    <perAgentQueueLength>30</perAgentQueueLength>
+    <preChatFormPage>DA_B2C_CustomPreChat_Brazil_PT</preChatFormPage>
+    <routingType xsi:nil="true"/>
+    <site>ChatPhilips</site>
+    <type>Standard</type>
+</LiveChatButton>

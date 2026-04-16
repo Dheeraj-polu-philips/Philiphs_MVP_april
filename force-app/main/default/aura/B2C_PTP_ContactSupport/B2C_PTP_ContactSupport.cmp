@@ -1,0 +1,182 @@
+<aura:component controller="B2C_PTP_ContactSupportController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>    
+    <aura:attribute name="typeValues" type="object[]" />
+    <aura:attribute name="salutationValues" type="object[]" />
+    <aura:attribute name="locale" type="string" />
+    <aura:attribute name="productTestList" type="Product_Test__c[]" />
+    <aura:attribute name="cnfEmailAddress" type="string" />
+    <aura:attribute name="isCaseInputValid" type="Boolean"/>
+    <aura:attribute name="selectedType" type="string" default="--None--"/>
+    <aura:attribute name="selectedProductTest" type="string" />
+    <aura:attribute name="selectedSubject" type="string" />
+    <aura:attribute name="selectedComment" type="string" />
+    <aura:attribute name="selectedSalutation" type="string" />
+    <aura:attribute name="selectedFirstName" type="string" />
+    <aura:attribute name="selectedLastName" type="string" />
+    <aura:attribute name="selectedEmail" type="string" />
+    <aura:attribute name="accountObj" type="Account" />
+    <aura:attribute name="displayProductTest" type="Boolean" default="false"/>
+    <aura:attribute name="userObj" type="User" />
+    <aura:attribute name="loginForEnlistWrapperNew" type="object" />
+    <aura:attribute name="dummyUserName" type="String" />
+    <aura:attribute name="warnings" type="String[]" description="Warnings for input text"/>
+    <aura:attribute name="Responsemessage" type="String" default=""/>
+    <aura:attribute name="showContactActive" type="Boolean" default="false"/>
+    <aura:attribute name="socialURL1" type="String" />
+    <aura:attribute name="socialURL2" type="String" />
+    <!-- Added page name for omniture tracking-->
+    <aura:attribute name="PageName" type="String" default="contactSupport_page"/>    
+    <div id="main" aura:id="contactSupport">
+         <div class="page page--registration">
+            <aura:renderIf isTrue="{!v.showContactActive}">
+                <div class="image-header">
+                    <div class="image-header__image" style=""></div>
+                    <div class="container container--inner image-header__content">
+                        <h1 class="image-header__title s-heading-01">{!$Label.c.B2C_PTP_ContactPhilips}</h1>
+                    </div>
+                </div>
+                
+                <div class="container container--inner page__v-space">
+                    <div class="newStylingCss newStylingCss1">
+                        <div class="clearfix janrain-capture-ui">
+                            <p>{!$Label.c.B2C_PTP_Contact_Page_Para_1}&nbsp;<a class="socialLink" href="{!v.socialURL1}" target="_blank">{!$Label.c.B2C_PTP_Contact_Page_Para_2}</a>&nbsp;{!$Label.c.B2C_PTP_Contact_Page_Para_3}&nbsp;<a class="socialLink" href="{!v.socialURL2}" target="_blank">{!$Label.c.B2C_PTP_Contact_Page_Para_4}</a></p>
+                            <ul class="footer__social-buttons clearfix">
+                                <li class="footer__social-button footer__social-button--1">
+                                    <a class="footer__social-link" href="{!v.socialURL1}" data-service="facebook" target="_blank">Facebook</a>
+                                </li>
+                                <li class="footer__social-button footer__social-button--0">
+                                    <a class="footer__social-link" href="{!v.socialURL2}" data-service="twitter" target="_blank">Twitter</a>
+                                </li>
+                            </ul>
+                            
+                            <!--
+                            <span class="slds-text-heading_x_small slds-p-bottom_small">{!$Label.c.B2C_PTP_Contact_Page_Para_1}</span>
+                              <a class="image-header__description2" href="{!v.socialURL1}" target="_blank">{!$Label.c.B2C_PTP_Contact_Page_Para_2}</a>
+                            <span class="image-header__description1">{!$Label.c.B2C_PTP_Contact_Page_Para_3}</span>
+                              <a class="image-header__description2" href="{!v.socialURL2}" target="_blank">{!$Label.c.B2C_PTP_Contact_Page_Para_4}</a>
+                            <ul class="footer__social-buttons clearfix">
+                                <li class="footer__social-button footer__social-button-/-0">
+                                    <a class="footer__social-link" href="{!v.socialURL2}" data-service="twitter" target="_blank">Twitter</a>
+                                </li>
+                                <li class="footer__social-button footer__social-button-/-1">
+                                    <a class="footer__social-link" href="{!v.socialURL1}" data-service="facebook" target="_blank">Facebook</a>
+                                </li>
+                            </ul> -->
+                        </div>
+                    </div>
+                </div>
+                
+                <aura:set attribute="else">
+                    <div class="image-header">
+                        <div class="image-header__image" style=""></div>
+                        <div class="container container--inner image-header__content">
+                            <h1 class="image-header__title s-heading-01">{!$Label.c.B2C_PTP_ContactPhilips}</h1>
+                        </div>
+                    </div>
+                    <div class="container container--inner page__v-space">
+                        <div class="newStylingCss">
+                            <div class="clearfix janrain-capture-ui">
+                                <p class="slds-text-heading_x_small slds-p-bottom_small">{!$Label.c.B2C_PTP_Asterisk_Items_Are_Required}</p>
+                                <form action="" method="" class="capture_form">
+                                    <div aura:id="messageDiv"> </div>                            
+                                    <div class="column slds-m-bottom--medium">
+                                        <div class="column__holder column__holder clearfix">                                    
+                                            <ui:inputSelect aura:id="TypeList" label="{!$Label.c.B2C_PTP_TypeOfQuestions + '*'}" value="{!v.selectedType}" class="slds-select" blur="{!c.validateFields}" change="{!c.onTypeChange}" click="{!c.clearErrorMessages}">
+                                                <aura:iteration items="{!v.typeValues}" var="sValue">
+                                                    <ui:inputSelectOption text="{!sValue.pickVal}" label="{!sValue.picklable}" />                                            
+                                                </aura:iteration>
+                                            </ui:inputSelect>
+                                            <ui:inputDefaultError aura:id="number" value="{!v.warnings}" />
+                                        </div>
+                                    </div>
+                                    {!v.loginForEnlistWrapperNew.firstName}
+                                    <aura:if isTrue="{!v.displayProductTest == true}">
+                                        <div class="column slds-m-bottom--medium aa">
+                                            <div class="column__holder column__holder clearfix">
+                                                <ui:inputSelect label="{!$Label.c.B2C_PTP_ProductTests}" value="{!v.selectedProductTest}" class="slds-select" >
+                                                    <aura:iteration items="{!v.productTestList}" var="val">
+                                                        <ui:inputSelectOption text="{!val.Id}" label="{!val.Name}" />
+                                                    </aura:iteration>
+                                                </ui:inputSelect>
+                                            </div>
+                                        </div>
+                                    </aura:if>
+                                    <div class="column slds-m-bottom--medium">
+                                        <div class="column__holder column__holder clearfix">
+                                            <ui:inputText aura:id="subject" label="{!$Label.c.B2C_PTP_SubjectLine + '*'}" placeholder="{!$Label.c.B2C_PTP_SubjectLine}" class="field" value="{!v.selectedSubject}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" />
+                                        </div>
+                                    </div>  
+                                    <div class="column slds-m-bottom--medium">
+                                        <div class="column__holder column__holder clearfix">
+                                            <ui:inputTextArea aura:id="comments" placeholder="{!$Label.c.B2C_PTP_YourQues_Cmnt}" label="{!$Label.c.B2C_PTP_YourQues_Cmnt + '*'}" class="field" value="{!v.selectedComment}" rows="3" click="{!c.clearErrorMessages}" blur="{!c.validateFields}"/>
+                                        </div>
+                                    </div>
+                                    <aura:if isTrue="{!v.locale == 'ja_JP'}">
+                                        <div class="column slds-m-bottom--medium">
+                                            <div class="column__holder column__holder clearfix">
+                                                <ui:inputText aura:id="lastName" label="{!$Label.c.B2C_PTP_LastName + '*'}" placeholder="{!$Label.c.B2C_PTP_LastName}" class="field" value="{!v.selectedLastName}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}"/>
+                                            </div>
+                                        </div>  
+                                        <div class="column slds-m-bottom--medium">
+                                            <div class="column__holder column__holder clearfix">                                    
+                                                <ui:inputText aura:id="firstName" label="{!$Label.c.B2C_PTP_FirstName + '*'}" placeholder="{!$Label.c.B2C_PTP_FirstName}" class="field" value="{!v.selectedFirstName}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}"/>
+                                            </div>
+                                        </div>   
+                                        <aura:set attribute="else">
+                                            <div class="column slds-m-bottom--medium">
+                                                <div class="column__holder column__holder clearfix">                                    
+                                                    <ui:inputText aura:id="firstName" label="{!$Label.c.B2C_PTP_FirstName + '*'}" placeholder="{!$Label.c.B2C_PTP_FirstName}" class="field" value="{!v.selectedFirstName}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}"/>
+                                                </div>
+                                            </div>   
+                                            <div class="column slds-m-bottom--medium">
+                                                <div class="column__holder column__holder clearfix">
+                                                    <ui:inputText aura:id="lastName" label="{!$Label.c.B2C_PTP_LastName + '*'}" placeholder="{!$Label.c.B2C_PTP_LastName}" class="field" value="{!v.selectedLastName}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}"/>
+                                                </div>
+                                            </div>  
+                                        </aura:set>
+                                    </aura:if>  
+                                    
+                                    <div class="column slds-m-bottom--medium">
+                                        <div class="column__holder column__holder clearfix">
+                                            <ui:inputEMail aura:id="email" label="{!$Label.c.B2C_PTP_EmailAddress + '*'}" placeholder="{!$Label.c.B2C_PTP_EmailAddress}" class="field" value="{!v.selectedEmail}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}"/>
+                                        </div>
+                                    </div>
+                                    <div class="column slds-m-bottom--medium">
+                                        <div class="column__holder column__holder clearfix">
+                                            <ui:inputEMail aura:id="cnfemail" label="{!$Label.c.B2C_PTP_ConfirmEmailAdd + '*'}" placeholder="{!$Label.c.B2C_PTP_ConfirmEmailAdd}" class="field" value="{!v.cnfEmailAddress}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}"/>
+                                        </div>
+                                    </div>
+                                    <ui:button disabled="false" class="capture_btn capture_primary" press="{!c.createCaseRecord}">{!$Label.c.B2C_PTP_SubmitButton}</ui:button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </aura:set>
+            </aura:renderIf>      
+        </div>
+    </div>
+    <center>
+        <div aura:id="waitingPanel" class="slds-spinner--small slds-hide">
+            <div role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <div>
+                        <img src="{!$Resource.LDS +  '/assets/images/spinners/slds_spinner_brand.gif'}" alt="Loading..." />
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>
+        </div>
+    </center>
+    <div aura:id="modalContent" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-close">
+        <div class="slds-modal__container">
+            <div class="slds-modal__content slds-p-around--medium">
+                <center>
+                    <h3 class="review-popup__step1-title">{!v.Responsemessage}</h3>
+                    <br/>
+                    <input class="button" onclick="{!c.modelClose}" value="{!$Label.c.B2C_PTP_Cancel}" type="submit" />
+                </center>
+            </div>
+        </div>
+    </div>
+   <div aura:id="modalBg" class="slds-backdrop slds-backdrop--close"></div>
+</aura:component>

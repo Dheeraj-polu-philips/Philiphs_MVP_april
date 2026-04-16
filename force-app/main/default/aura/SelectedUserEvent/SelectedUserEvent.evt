@@ -1,0 +1,18 @@
+<!--****************************************************************************************
+* Create By     :   Cognizant
+* Create Date   :   19-Jul-2018
+* Description   :   Event for capturing data when it is fired.
+* Modification Log:
+*    
+*   Developer           Date          Description
+*    
+*    Vishal Kumar         19-Jul-2018       Created  
+*****************************************************************************************-->
+
+
+
+<aura:event type="APPLICATION" description="by this event we are pass the selected Users in the parent component">
+    <aura:attribute name="accountByEvent" type="account"/>
+    <aura:attribute name="queueByEvent" type="group"/>
+    
+</aura:event>

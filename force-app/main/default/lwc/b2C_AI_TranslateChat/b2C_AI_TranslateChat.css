@@ -1,0 +1,110 @@
+.slds-chat-list {
+    padding: 0;
+    list-style: none;
+}
+.send-button{
+      border-radius: .25rem;
+    
+  }
+     
+ 
+.slds-chat-message__meta {
+    font-size: 0.8rem;
+    color: #6b6c6f;
+    margin-bottom: 4px;
+}
+ 
+.slds-chat-message__body {
+    background-color: #f3f2f2;
+}
+
+.chat-pill {
+    max-width: 70%;
+    word-wrap: break-word;
+    margin: 4px 0;
+}
+.recieved-message {
+    background-color: #e0f7fa;
+    color: #006064;
+    background-color: #0070d2;
+    color: white;
+    border-radius: 16px;
+    padding: 8px 12px;
+    display: inline-block;
+    text-align: left;
+}
+.sent-message {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    background-color: #e3e3e3;
+    color: black;
+    border-radius: 16px;
+    padding: 8px 12px;
+    display: inline-block;
+    text-align: right;
+}
+ 
+.fixed-width-message {
+    max-width: 400px !important;
+    word-wrap: break-word !important;
+    white-space: pre-wrap !important;/* Ensures proper line breaks for long text */
+}
+ 
+.safety-alert-box {
+    background-color: #fdecea !important; /* Light red background */
+   /* border: 1px solid #f5c6cb !important; /* Red border */
+   /* color: #721c24 !important;  Dark red text */
+    padding: 10px !important;
+    border-radius: 5px !important;
+  /*  margin-top: 10px !important;*/
+    word-wrap: break-word !important;
+    white-space: pre-wrap !important;
+}
+.slds-chat-message__text_system{
+    background-color: #fdecea !important; /* Light red background */
+   /* border: 1px solid #f5c6cb !important; /* Red border */
+   /* color: #721c24 !important;  Dark red text */
+   
+}
+.outbound-color{
+    background-color: darkgreen;
+}
+.outbound-chat-bot{
+    background-color: rgb(116, 116, 116) !important;
+}
+
+.translating-message {
+    font-style: italic;
+    color: #888;
+    margin: 0.5rem 0;
+}
+ 
+.dots::after {
+    content: '.';
+    animation: dots 1.5s steps(3, end) infinite;
+}
+ 
+@keyframes dots {
+    0%   { content: ''; }
+    33%  { content: '.'; }
+    66%  { content: '..'; }
+    100% { content: '...'; }
+}
+.tooltip{
+    text-align: right;
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 4px;
+    padding-right: 40px;
+
+}
+.auto-expand {
+    overflow-y: hidden;
+    resize: none;
+    min-height: 37px;
+    max-height: 224px;
+}
+
+.auto-expand-textarea{
+    --sds-c-textarea-sizing-min-height:100px;
+}

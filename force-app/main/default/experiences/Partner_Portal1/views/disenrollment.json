@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "078d5fe6-d9f0-48e3-b93f-d34e8589fa99",
+  "label" : "Disenrollment",
+  "regions" : [ {
+    "id" : "80be05ae-250c-4fd8-a977-9906583fc3fb",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "4f11e8cf-f65f-4c3f-9728-e21e03ba4616",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "ae46ee16-d1d2-4ee8-9d5b-f6ffa213d266",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Disenrollment"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "71c4fc28-4df8-4016-b514-72ed4b55acfe",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6264cf51-0b20-4382-9b26-84000e0593c1",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-disenrollment"
+}

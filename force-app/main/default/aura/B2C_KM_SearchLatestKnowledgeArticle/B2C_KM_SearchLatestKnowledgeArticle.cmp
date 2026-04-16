@@ -1,0 +1,14 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,force:hasRecordId" access="global" >
+    <lightning:workspaceAPI aura:id="workspace" />
+    <aura:attribute name="articleNo" type="String" default="" />
+    <aura:attribute name="isError" type="Boolean" />
+    
+    <aura:attribute name="selectedLookUpRecords" type="sObject[]" default="[]"/>
+    
+    <div>
+        <c:B2C_KM_ReUsableMultiSelectLookup objectAPIName="Knowledge_Article__kav"
+                                            IconName="utility:knowledge_base"
+                                            lstSelectedRecords="{!v.selectedLookUpRecords}"
+                                            label="Article Number"/>
+    </div>
+</aura:component>

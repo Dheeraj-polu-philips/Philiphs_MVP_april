@@ -1,0 +1,12 @@
+<aura:component controller="B2C_KM_UpdateChangeOwnerController" implements="lightning:availableForFlowScreens"  access="global" >
+    <aura:attribute name="SearchKeyWord" type="string"/>
+    <aura:attribute name="SearchKeyWord1" type="string"/>
+    <aura:attribute name="selectedRecord" type="User" default="{}" description="Use,for store SELECTED sObject Record"/>
+    <aura:attribute name="selectedRecord1" type="User" default="{}" description="Use,for store SELECTED sObject Record"/>
+    
+    <c:B2C_KM_Userlookup label ="Current Creator Name" SearchKeyWord="{!v.SearchKeyWord}" selectedRecord="{!v.selectedRecord}"/>
+    <c:B2C_KM_Userlookup label ="New Creator Name" SearchKeyWord="{!v.SearchKeyWord1}" selectedRecord="{!v.selectedRecord1}"/>
+    
+    <lightning:button variant="brand" label="Update" title="Base action" onclick="{! c.handleUpdate}"/>
+    <lightning:button variant="brand" label="Cancel" onclick="{!c.refresh}" /> 
+</aura:component>

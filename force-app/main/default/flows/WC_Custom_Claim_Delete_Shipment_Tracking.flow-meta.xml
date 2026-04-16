@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>This will assign the Shipment Tracking record for deletion with below conditions:</description>
+        <name>AssignShipmentTrackingFOC</name>
+        <label>AssignShipmentTrackingFOC</label>
+        <locationX>572</locationX>
+        <locationY>803</locationY>
+        <assignmentItems>
+            <assignToReference>ShipmentTrackingRecordsDel</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>LoopOverShipmentTrackingRecords</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>DeleteShipmentTracking</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>This will identify the change in the below mentioned date fields and then delete the related shipment tracking record.</description>
+        <name>Identify_Date_Field</name>
+        <label>Identify Date Field</label>
+        <locationX>704</locationX>
+        <locationY>695</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>IdentifyShipmentTrackingRecord</name>
+            <conditionLogic>(1 AND 5) OR (2 AND 3 AND 5) OR (2 AND 4 AND 5)</conditionLogic>
+            <conditions>
+                <leftValueReference>LoopOverShipmentTrackingRecords.WC_Tracking_Number__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>LoopOverShipmentTrackingRecords.wc_Claims__r.WC_FOC_Track_Info__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>LoopOverShipmentTrackingRecords.WC_Tracking_Number__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>LoopOverShipmentTrackingRecords.wc_Claims__r.WC_Shipment_Label_Tracking__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>LoopOverShipmentTrackingRecords.WC_Tracking_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>D</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>LoopOverShipmentTrackingRecords.WC_Tracking_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>P</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>LoopOverShipmentTrackingRecords.WC_Field_API_Name__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>ShipmentFieldAPIName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AssignShipmentTrackingFOC</targetReference>
+            </connector>
+            <label>IdentifyShipmentTrackingRecord</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>A decision block to check the custom setting of BP_OHC_ByPassSetting__c switch to execute the record triggered flows. Next logic should work only if the output of decision block is true</description>
+        <name>Is_Flow_By_Pass_Disabled</name>
+        <label>Is Flow By Pass Disabled</label>
+        <locationX>616</locationX>
+        <locationY>371</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.BP_OHC_ByPassSetting__c.WC_Claim_FlowByPass__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GetRelatedShipmentTrackingRecords</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>ShipmentFieldAPIName</name>
+        <dataType>String</dataType>
+        <expression>IF(AND((!ISBLANK({!$Record.WC_FOC_Actual_Delivery_Date__c})),(ISBLANK({!$Record__Prior.WC_FOC_Actual_Delivery_Date__c}))), &apos;WC_FOC_Actual_Delivery_Date__c&apos;, IF(AND((!ISBLANK({!$Record.WC_Shipment_Actual_Delivery_Date__c})),(ISBLANK({!$Record__Prior.WC_Shipment_Actual_Delivery_Date__c}))), &apos;WC_Shipment_Actual_Delivery_Date__c&apos;, IF(AND((!ISBLANK({!$Record.WC_Ship_Received_Dt_DO__c})), (ISBLANK({!$Record__Prior.WC_Ship_Received_Dt_DO__c}))), &apos;WC_Ship_Received_Dt_DO__c&apos;, &apos;&apos;)))</expression>
+    </formulas>
+    <interviewLabel>WC Claim Delete Shipment Tracking {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>WC Claim Delete Shipment Tracking</label>
+    <loops>
+        <description>This is use to iterate over Shipment Tracking records to delete them</description>
+        <name>LoopOverShipmentTrackingRecords</name>
+        <label>LoopOverShipmentTrackingRecords</label>
+        <locationX>484</locationX>
+        <locationY>587</locationY>
+        <collectionReference>GetRelatedShipmentTrackingRecords</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Identify_Date_Field</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordDeletes>
+        <description>This will delete the Shipment Tracking records</description>
+        <name>DeleteShipmentTracking</name>
+        <label>DeleteShipmentTracking</label>
+        <locationX>572</locationX>
+        <locationY>911</locationY>
+        <inputReference>ShipmentTrackingRecordsDel</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <description>This is use to get the Shipment Tracking records related to Claim</description>
+        <name>GetRelatedShipmentTrackingRecords</name>
+        <label>GetRelatedShipmentTrackingRecords</label>
+        <locationX>484</locationX>
+        <locationY>479</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>LoopOverShipmentTrackingRecords</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>wc_Claims__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>WC_Field_API_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ShipmentFieldAPIName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>WC_Shipment_Tracking__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>490</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Is_Flow_By_Pass_Disabled</targetReference>
+        </connector>
+        <filterFormula>OR(
+	AND(
+		(!ISBLANK({!$Record.WC_FOC_Actual_Delivery_Date__c})),(ISBLANK({!$Record__Prior.WC_FOC_Actual_Delivery_Date__c}))
+	),
+	AND(
+		(!ISBLANK({!$Record.WC_Shipment_Actual_Delivery_Date__c})),(ISBLANK({!$Record__Prior.WC_Shipment_Actual_Delivery_Date__c}))
+	),
+       AND(
+		(!ISBLANK({!$Record.WC_Ship_Received_Dt_DO__c})), (ISBLANK({!$Record__Prior.WC_Ship_Received_Dt_DO__c}))
+	)
+)</filterFormula>
+        <object>WC_Claim__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>This is use to store Claim Records</description>
+        <name>ClaimRecords</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Claim__NotFound</objectType>
+    </variables>
+    <variables>
+        <description>This will store Shipment Tracking Record</description>
+        <name>ShipmentTracking</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WC_Shipment_Tracking__c</objectType>
+    </variables>
+    <variables>
+        <description>This is use to store the Shipment Tracking Records to be inserted</description>
+        <name>ShipmentTrackingRecords</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WC_Shipment_Tracking__c</objectType>
+    </variables>
+    <variables>
+        <description>This is use to store the Shipment Tracking Records to be deleted.</description>
+        <name>ShipmentTrackingRecordsDel</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WC_Shipment_Tracking__c</objectType>
+    </variables>
+</Flow>

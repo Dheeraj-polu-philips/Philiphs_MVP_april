@@ -1,0 +1,36 @@
+<!--***************************************************************************************************************************
+Name: AccountDetailsSimplification
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display workshop information on Case Page based on pincode & MAG code
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       19/02/2024      Initial Creation (US-3596849)
+ 
+***************************************************************************************************************************-->
+
+<template>
+    <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+        <lightning-accordion-section name="woInfo" label="Workshops Detail">    
+            <template if:true={showNoRecordsError}>
+                <div class="slds-text-color_error slds-p-around_small"> No Work Shop Found. </div>
+            </template>
+            <template if:true={showSelectOne}>
+                <div class="slds-p-around_small"> <strong>To view workshop information, please ensure you have selected or entered the account ZIP code, and product detail. </strong></div>
+            </template>
+           
+            <template if:true={showTable}>
+                <br/>
+                    <lightning-datatable
+                    hide-checkbox-column="true"
+                    key-field="id"
+                    data={data}
+                    columns={columns}>
+                    </lightning-datatable>
+               
+            </template>
+        </lightning-accordion-section>
+    </lightning-accordion>
+</template>

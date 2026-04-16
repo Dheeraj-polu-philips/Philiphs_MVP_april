@@ -1,0 +1,72 @@
+<!--****************************************************************************************
+* Create By     :   Cognizant
+* Create Date   :   19-Jul-2018
+* Description   :   Component to display autocomplete Asset name when user start typing character.
+* Modification Log:
+*    
+*   Developer           Date          Description
+*    
+*    Vishal Kumar         26-Oct-2018       Created  
+*****************************************************************************************-->
+
+
+<aura:component  implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" controller="AssetController" >
+   <!---Use Salesforce Lightning Design System CSS From Static resources-->   
+  <!-- <ltng:require styles="{!$Resource.SLDS24 + '/assets/styles/salesforce-lightning-design-system.css'}"/>
+-->   
+    <!--declare attributes--> 
+   <aura:attribute name="selectedRecord" type="object" default="{}" description="Use,for store SELECTED sObject Record"/>
+   <aura:attribute name="listOfSearchRecords" type="object[]" description="Use,for store the list of search records which returns from apex class"/>
+   <aura:attribute name="SearchKeyWord" type="string"/>
+   <aura:attribute name="Message" type="String" default="Search Result.."/>
+    <aura:attribute name="CaseId" type="String" />
+    <aura:attribute name="Sobjname" type="String" />
+    
+   <!--declare events hendlers-->  
+   <aura:handler name="oSelectedAccountEvent" event="c:SelectedAssetEvent" action="{!c.handleComponentEvent}"/>
+   <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+   <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+ 
+   <!-- https://www.lightningdesignsystem.com/components/lookups/ --> 
+   <div >
+      <div aura:id="searchRes" class="slds-form-element slds-lookup slds-is-close" data-select="single">
+        <label class="slds-form-element__label" for="lookup-348"> </label>
+        <!--This part is for display search bar for lookup-->  
+         <div class="slds-form-element__control">
+            <div class="slds-input-has-icon slds-input-has-icon--right">
+           <!--    <c:svg class="slds-input__icon slds-show" xlinkHref="{!$Resource.SLDS24 + '/assets/icons/utility-sprite/svg/symbols.svg#search'}" />
+           -->    <!-- This markup is for when an record is selected -->
+              
+                <div aura:id="lookup-pill" class="slds-pill_container slds-hide">
+                  <span class="slds-pill slds-pill_action" >
+                     <span class="slds-pill__label" >
+                       {!v.selectedRecord}  
+                     </span>
+                     <button class="slds-button slds-button--icon slds-pill__remove" onclick="{!c.clear}">
+                       <!-- <c:svg class="slds-button__icon" xlinkHref="{!$Resource.SLDS24 + '/assets/icons/utility-sprite/svg/symbols.svg#close'}" />
+                       --> 
+                         <lightning:icon class="slds-button__icon" iconName="utility:close" size="x-small" alternativeText="close"/>
+                         <span class="slds-assistive-text">Remove</span>
+                     </button>
+                  </span>
+               </div>
+              <div aura:id="lookupField" class="slds-show"  >
+                  <ui:inputText   updateOn="keyup" aura:id="prepopulaText" keyup="{!c.keyPressController}" class="slds-lookup__search-input slds-input " value="{!v.SearchKeyWord}" placeholder="search.."  />
+				<span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+            <!-- <lightning:icon class="slds-icon slds-icon slds-icon_small slds-icon-text-default" iconName="utility:search" size="x-small" alternativeText="icon"/> -->                  </span>
+                </div>   
+            </div>
+         </div>
+         <!--This part is for Display typehead lookup result List-->  
+         <div class="slds-lookup__menu" id="lookup-348" role="listbox">
+            <div class="slds-lookup__item--label slds-text-body--small">{!v.Message}</div>
+            <center> <ui:spinner aura:id="spinner"/> </center>
+            <ul class="slds-lookup__list" role="presentation" >
+               <aura:iteration items="{!v.listOfSearchRecords}" var="singleRec">
+                  <c:TTAssetlookupResultcmp oAccount="{!singleRec}" recordid = "{!v.CaseId}" />
+               </aura:iteration>
+            </ul>
+         </div>
+      </div>
+   </div>
+</aura:component>

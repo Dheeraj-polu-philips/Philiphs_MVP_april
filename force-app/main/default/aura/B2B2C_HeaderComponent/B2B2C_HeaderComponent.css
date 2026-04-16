@@ -1,0 +1,145 @@
+/*global*/
+.THIS .justDesktop {display: block;}
+.THIS .justIpad {display: none;}
+.THIS .justMob {display: none;}
+.THIS .floatRight {float: right;}
+.THIS .floatLeft {float: left; }
+.THIS .floatDeskRight {float: right;}
+.THIS .floatDeskLeft {float: left; }
+
+/*header start*/
+.THIS.headerBgImage{background-color: #003655;background-repeat: repeat-x;background: linear-gradient(to bottom right,#003655 0,#0066a1 50%,#0096ee 100%);padding-bottom: 25px;background-size: cover;background-repeat: no-repeat;/*background-image:url('/resource/B2B2C_Resources/images/Eataly---Dinner-table.jpg');*/}
+.THIS .floatContainer:after {content: " ";clear: both!important;display: block;}
+.THIS .headerBlueBg{width: 100%;height: 47px;background-color: rgba(20,116,164,1);box-shadow:0px 0 12px #000;top: 0;left: 0;position:absolute;z-index:0;}
+.THIS .headerContSection, .THIS .headerWelcomeTxt{max-width: 1060px;margin: 0 auto;position: relative;z-index: 0;}
+.THIS .headerContSection{z-index: 2;}
+.THIS .navigationUl li.navigationUlLi{float:left;}
+.THIS .navigationUl{}
+.THIS .navigationUl li.navigationUlLi a{color: #fff;padding: 12px 0px;display: block;border-bottom: 2px solid transparent;margin: 0 11px;font-size: 15px;line-height: 21px;transition:all .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);}
+.THIS .navigationUl li.navigationUlLi a.active,.THIS .navigationUl li.navigationUlLi a:hover{border-color:#fff;}
+.THIS .logoSection{width:10%;}
+.THIS .navSection{width:71%;padding-left: 2.5%;}
+.THIS .userProSection{width:18%;}
+.THIS .logoSection img{width:100%;max-width:105px;}
+.THIS .userProSection > div{margin: 10px;}
+.THIS .userProSection .search,.THIS .userProSection .notification,.THIS .userProSection .userProfile{position:relative;}
+.THIS .userProSection .notification .notificationPop{position: absolute;background-color: red;padding: 3px 0;border-radius: 11px;color: #fff;top: -7px;right: -10px;font-size: 12px;line-height: 17px;text-align: center;height: 21px;width: 21px;box-shadow: 1px 0px 6px 0px #ccc;}
+.THIS .userProSectionUl{display:none;position:absolute;background-color:#fff;border: 1px solid #ccc;top: 28px;min-width: 150px;width: 100%;right: 0;}
+.THIS .userProSectionUl .userProSectionUlLi{}
+.THIS .userProSectionUl .userProSectionUlLi a{color: #000;font-size: 13px;padding: 11px 8px;display: block;line-height: 15px;transition:all .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);text-overflow: ellipsis;overflow: hidden;white-space: nowrap;}
+.THIS .userProSectionUl .userProSectionUlLi a:hover{color: #fff;background-color:#0073b4;}
+.THIS .userProSectionIcon:hover .userProSectionUl{display:block;}
+.THIS .userProSectionIcon .userProSectionUl:before{content: " ";border-bottom: 9px solid #fff;width: 10px;height: 10px;display: block;position: absolute;right: 0px;border-left: 6px solid transparent;border-right: 6px solid transparent;top: -10px;z-index: 1;}
+.THIS .searchInput{position:absolute;top: 37px;right: -13px;z-index: 2;transition:all .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);}
+.THIS .searchInput input{width: 349px;padding: 9px 41px 9px 14px;border-radius: 25px;border: 1px solid #ccc;box-shadow: 0 0 4px #ccc;font-size: 14px;line-height: 16px;color: #000;}
+.THIS .searchInput input:focus{outline:none;}
+.THIS .searchOpenSec{display:none;}
+.THIS .searchOpen .searchOpenSec{display:block;}
+.THIS .searchBtn{position: absolute;font-size: 20px;font-weight: bold;top: 41px;right: -3px;z-index: 2;padding: 3px;width: 27px;}
+.THIS .headerWelcomeTxt{padding:10px 0;}
+.THIS .headerWelcomeTxt h2{color:#fff;font-size: 69px;line-height: 71px;padding: 15px 0px 9px;text-shadow: 0 0 7px #000;}
+.THIS .headerWelcomeTxt p{max-width: 600px;color:#fff;font-size: 16px;line-height: 18px;padding: 15px 0;text-shadow: 0 0 17px #000;}
+.THIS .searchLayout {display:none;position: fixed;min-width: 100%;min-height: 100%;background-color:transparent;top: 0;left: 0;margin: 0;}
+.THIS .searchOpen .searchLayout{display:block;}
+.THIS .notification .userProSectionUl {min-width: 220px;}
+
+.THIS .posRela{position:relative;}
+.THIS .posAbso{position:absolute;}
+.THIS .navigationUl .navigationUlLi .navL2Item li{background-color: rgba(231,235,238,1);transition: all 0.3s ease-in-out;list-style: none;border:0;}
+.THIS .navigationUl .navigationUlLi .navL2Item{display:none;margin-top: 0;width: 100%;min-width: 250px;top: 47px;left: 0;}
+.THIS .navigationUl .navigationUlLi.drpMenu:before{display:none;content: " ";border: 5px solid transparent;border-bottom-width: 5px;border-bottom-color: rgba(255, 255, 255, 0.7);width: 10px;height: 10px;position: absolute;left: 50%;transform: translateX(-50%);bottom: 0px;/*border-top: 9px solid #fff;border-left: 6px solid transparent;border-right: 6px solid transparent;transition: all 0.5s ease-in-out;*/}
+.THIS .navigationUl .drpMenu:hover .navL2Item{display:block;}
+.THIS .navigationUl .drpMenu:hover::before{display:block;/*bottom: -10px;border-bottom-color: transparent;border-top: 7px solid rgba(231,235,238,1);bottom: -7px;transform: rotateZ(180deg);*/}
+
+.THIS .navigationUl li.navigationUlLi .navL2Item li a{padding-left:10px;margin:0;color: #000;text-overflow: ellipsis;white-space: nowrap;overflow: hidden;}
+.THIS .navigationUl .navigationUlLi .navL2Item li a.active, .THIS .navigationUl .navigationUlLi .navL2Item li a:hover{background-color: #fff;}
+
+
+.THIS .navigationUl li.navigationUlLi .navL2Item:before{content: " ";padding-top: 0;display: block;}
+
+.THIS .navigationUl li.navigationUlLi.drpMenu a:hover{border-color: transparent;}
+
+.THIS .navigationUlLiClick a{color: #fff;padding: 12px 0;display: inline-block;border-bottom: 2px solid transparent;margin: 0 11px;font-size: 15px;line-height: 21px;}
+.THIS .navigationUlLiClick a:hover,.THIS .navigationUlLiClick a.active{border-color:#fff;}
+
+.THIS .externallink-popup{overflow: auto;position: fixed;z-index: -1;background-color: #337ab7;left: 0;top: auto;width:100%;height: 100%;display: none;-webkit-box-shadow: inset 0px 55px 9px -55px rgba(0,0,0,0.75);-moz-box-shadow: inset 0px 55px 9px -55px rgba(0,0,0,0.75);box-shadow: inset 0px 55px 9px -55px rgba(0,0,0,0.75);}
+.THIS .externallink-popup.popup-show{display: block;}
+.THIS .externallink-popup .navL2Item-click{max-width: 1060px;margin: 0 auto;padding: 44px 56px 10px;}
+.THIS .externallink-popup .navL2Item-click:before{display:none!important;}
+.THIS .close-popup{text-align: right;}
+.THIS .close-popup img{cursor: pointer;}
+.THIS.headerBgImage.open-ext-popup{position: fixed;width: 100%;height: 100%;z-index: 4;top: 0;}
+.THIS .navigationUlLiClick .navL2Item-click a{padding: 10px 0 4px;margin: 6px 0px 0;}
+
+
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    /*global*/
+    .THIS .justDesktop {display: none;}
+    .THIS .justIpad{display: none;}
+    .THIS .justMob{display: block;}
+    .THIS .floatDeskRight{float: none;}
+    .THIS .floatDeskLeft{float: none; }
+    
+	.THIS .userProSection {width: 55%;}
+	.THIS .navSection{display:none;position: fixed;background-color:rgba(20,116,164,1);top: 0;right: 0;width: 100%;min-height: 200%;max-width: 290px;z-index: 2;padding: 0;overflow-y: scroll;box-shadow: 0 0 5px #000;}
+	.THIS .navSection.NavOpenMob{display:block;animation-name:openMobNav;animation-duration: 0.5s;}
+    .THIS .navLayoutMob{display:none;position: fixed; min-width: 100%;min-height: 200%;background-color:rgba(0,0,0,0.7);z-index: 1;}
+    .THIS .navLayoutMob.showNavLayout{display:block;}
+    .THIS .navigationUl li.navigationUlLi {float: none;}
+	.THIS .navigationUl li.navigationUlLi a{border-bottom: none;border-left: 4px solid transparent;margin: 0;padding: 10px 11px;margin-left: 2px;}
+	.THIS .closeNavMob{text-align:right;}
+	.THIS .closeNavMob a{border:0 !important;display:inline-block!important;}
+	.THIS .logoSection {width: 17%;max-width: 70px;}
+	.THIS .userProSection .search{ position: static;}
+	.THIS .searchOpen .searchOpenSec {display: block;position: absolute;right: 11px;top: 9px;}
+	.THIS .searchOpen .searchOpenSec input{min-width: 100%;max-width: 360px;}
+    .THIS .headerWelcomeTxt {padding: 10px;}
+    .THIS .headerWelcomeTxt p {font-size: 13px;line-height: 15px;}
+    .THIS .headerWelcomeTxt h2 {font-size: 49px;line-height: 51px;}
+    .THIS .searchLayout {background-color:rgba(0,0,0,0.7);min-height: 200%;}
+
+    .THIS .navigationUl .navigationUlLi.drpMenu:before{top: 17px;left: unset;right: 17px;}
+	.THIS .navigationUl .navigationUlLi .navL2Item{position: static;}
+    
+    .THIS .searchInput {top: 0;right: 0;}
+    .THIS .searchBtn {top: 6px;right: 8px;}
+    .THIS .externallink-popup{top: 0;right:0;overflow: scroll;z-index: 99999999;position: fixed;}
+    .THIS .externallink-popup .navL2Item-click {padding: 10px 11px 10px;}
+    .THIS .navigationUlLiClick a{border-bottom: 0;border-left: 4px solid transparent;margin-left: 2px;padding-left: 11px;display: block;margin-right: 0;}
+    .THIS.open-ext-popup .navSection{max-width:none;}
+    
+    .THIS .navigationUlLiClick .externallink-popup a{padding: 10px 0 4px 14px;}
+}
+
+
+/*Mobile media block for landscape onlye*/
+@media only screen and (min-width : 320px) and (max-width : 767px) and (orientation : landscape){
+	/*.THIS .searchOpen .searchOpenSec {right: 138px;}*/
+}
+
+
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+    .THIS .navigationUl li.navigationUlLi a {margin: 0 6px;font-size: 14px;}
+}
+
+@media (min-width: 768px)  {
+    .cB2B2C_HeaderComponent.headerBgImage {
+     
+min-height: 450px;
+    background-position-y: 50px;
+    background-position-x: center;
+    }
+  }
+
+.THIS.openMobNav {
+    animation-name: openMobNav;
+}
+
+@keyframes openMobNav{
+        0%{transform: translateX(+120%);}
+        50%{transform: translateX(-8%);}
+        100%{transform: translateX(0px);}
+}

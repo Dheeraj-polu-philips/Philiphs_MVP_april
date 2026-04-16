@@ -1,0 +1,75 @@
+{
+  "appPageId" : "903b523e-8f67-4fcc-9ea2-561945f52ae9",
+  "componentName" : "siteforce:sldsThreeCol363Layout",
+  "dataProviders" : [ ],
+  "id" : "41bc5b49-ac54-4c63-9b58-5e80f1c5d585",
+  "label" : "Register",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><br></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "0dcce900-3494-4835-b259-673f6d4fb6a6",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "flowArguments" : "",
+        "flowName" : "WC_CreateUserRegistration"
+      },
+      "componentName" : "forceCommunity:flowCommunity",
+      "id" : "f91227f6-ca73-4dcc-8698-1d99051cd71a",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><br></p><p style=\"text-align: center;\"><a href=\".\" rel=\"noopener noreferrer\" target=\"_self\" style=\"color: rgb(255, 255, 255);\">Already have an account?</a></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "55ad3f6f-c5c6-4a7d-b262-e0484e863adc",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "780e64fc-843b-41d7-8345-746e5502133a",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Register"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "10df2d0e-a6ff-4f15-ae93-2230357df6aa",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6cce51e2-110c-401e-adb3-854f790232d1",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "id" : "126a9bb6-45cc-4aa2-8d0c-94b296f127f3",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "662b2b4c-8d23-4631-aa0c-6280e2012980",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "63de27de-6833-4a82-8639-fdb200b338eb",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  }, {
+    "id" : "8ac10411-3919-4a18-acd9-bc311d370016",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "91hlNWy7g9Riynm575QizZU4brt45T",
+  "type" : "view",
+  "viewType" : "self-register"
+}

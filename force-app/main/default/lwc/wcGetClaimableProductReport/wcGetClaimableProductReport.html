@@ -1,0 +1,67 @@
+<!--===================================================================================
+* LWC :           WcGetClaimableProductReport
+* Author :        Navdeep Pundeer
+* Version :       1.0
+* Description :   User Story 3032469: Claimable Product Report
+* Created Date :  03-Feb-2025
+* Iteration :     1
+/* ************************************************************************************************************************* -->
+
+<template>
+    <lightning-card title={claimPR} icon-name="standard:account">
+        <div class="slds-m-around_medium">
+            <template if:true={showCountry}>           
+            <lightning-combobox 
+            name="progress"
+            value={value}
+            placeholder={selectCnt}
+            options={options}
+            onchange={handleChange} 
+            style="width: 20%;">
+            </lightning-combobox>             
+            </template>
+            <template if:true={isLoaded}>
+                <lightning-spinner
+                     variant="brand" label={loadingData} size="medium">
+                </lightning-spinner>
+            </template>
+            <template if:true={claimableProduct}>
+                <lightning-layout size="12">
+                    <lightning-layout-item size="6">
+                    </lightning-layout-item>
+                <lightning-layout-item size="2" alignment-bump="top" class="SearchCls layoutItemCls">
+                        
+                </lightning-layout-item>
+                <lightning-layout-item size="4" alignment-bump="top" class="layoutItemCls searchField">
+                    <lightning-input type="search" onchange={handleSearch} placeholder={searchh}> </lightning-input>
+                </lightning-layout-item>
+                </lightning-layout> 
+                <br>
+                <lightning-datatable
+                    data={visibleRecords}
+                    columns={columns}
+                    key-field="id"
+                    hide-checkbox-column>
+                </lightning-datatable> 
+                <br/>
+                <lightning-layout>
+                    <lightning-layout-item>
+                        <lightning-button label={prev} icon-name ="utility:chevronleft" onclick={previousHandler} disabled={disablePrevious}></lightning-button>
+                    </lightning-layout-item>
+                    <lightning-button variant="brand" label={exp}  onclick={handleDownload}  disabled={isExportDisabled} class="slds-align_absolute-center"></lightning-button>
+                    <lightning-layout-item>
+                        <lightning-button label={nxt} icon-name ="utility:chevronright" icon-position="right" onclick={nextHandler} disabled={disableNext}></lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+            <template if:true={isDownloading}>
+                <lightning-spinner
+                     variant="brand" label={downData} size="medium">
+                </lightning-spinner>
+            </template>
+            <template if:true={error}>
+                {error}
+            </template>
+        </div>
+    </lightning-card>
+</template>

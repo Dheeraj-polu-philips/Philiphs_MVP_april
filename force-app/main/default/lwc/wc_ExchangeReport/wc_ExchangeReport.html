@@ -1,0 +1,287 @@
+<!--===================================================================================
+* LWC :           wc_ExchangeController 
+* Author :        LTI Mindtree
+* Version :       1.0
+* Description :   US3504858: To show Exchange Report to the External User
+* Created Date :  03/19/2025
+* Iteration :     1 
+/* ************************************************************************************************************************* -->
+<template>
+	<div class="slds-card">
+		<div class="slds-p-around_small">
+			<header
+				class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom borderClr"
+				aria-live="assertive">
+				<div class="slds-media slds-media_center slds-no-space">
+					<div class="slds-media__figure slds-m-right_x-small">
+						<span class="slds-icon_container">
+							<lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+								size="x-small">
+							</lightning-icon>
+						</span>
+					</div>
+					<div class="slds-media__body">
+						<h2 class="slds-truncate" id="dialog-heading-id-1" title={exchangeReportLabel}>{exchangeReportLabel}</h2>
+					</div>
+				</div>
+			</header>
+		</div>
+		<lightning-accordion class="search-accordion" active-section-name="search">
+			<lightning-accordion-section name="search" label={searchFilterLabel}>   
+				<template if:true={isAvailable}>                
+						<div class="slds-p-around_small">
+							<lightning-layout size="12">
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+									<span>{typeOfClaimLabel}:</span>
+								</lightning-layout-item>
+								<lightning-layout-item size="3">
+									<lightning-combobox 
+										name="TypeOfClaim"
+										value={stringSearchTypeOfClaim}
+										placeholder={typeOfClaim}
+										options={optionsTypeOfClaims}
+										onchange={handleSearchTypeOfClaim} >
+									</lightning-combobox>
+								</lightning-layout-item>
+								<lightning-layout-item size="6" ></lightning-layout-item>
+							</lightning-layout>
+
+							<lightning-layout size="12">
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+									<span>{reportingOrgLabel}:</span>
+								</lightning-layout-item>
+							<lightning-layout-item size="3">
+									<lightning-input type="text" value={stringSearchRO} read-only=true onchange={handleSearchRO}></lightning-input>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+									<span>{customerNumberLabel}:</span>
+								</lightning-layout-item>
+							<lightning-layout-item size="3">
+								<lightning-input type="text" onchange={handleSearchCustNumber}></lightning-input>
+								</lightning-layout-item>
+							</lightning-layout>
+
+							<lightning-layout size="12">
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+									<span>{batchNumberLabel}:</span>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" >
+									<lightning-input type="text"  onchange={handleSearchBN}></lightning-input>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+									<span>{claimNumberLabel}:</span>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" >
+									<lightning-input type="text" onchange={handleSearchClaimNumber}></lightning-input>
+								</lightning-layout-item>
+							</lightning-layout>   
+							
+							<lightning-layout size="12">
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+									<span>{yourRefeLabel}:</span>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" >
+									<lightning-input type="text"   onchange={handleSearchYR}></lightning-input>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+									<span>{POStartDteLabel}:</span>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" >
+									<lightning-input type="date" min={minDate} max={maxDate} value={poStartDate} onchange={handleSearchRSD}></lightning-input>
+								</lightning-layout-item>
+							</lightning-layout>
+
+							<lightning-layout size="12">
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+									<template if:true={iscreditExchange}><span>{sapCreditOrderNumberLabel}:</span></template>
+									<template if:true={isPhysicalExchange}><span>{sapFOCOrderNumberLabel}:</span></template>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" >
+									<lightning-input type="text" onchange={handleSearchOrderNumber}></lightning-input>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+									<span>{POEndDteLabel}:</span>
+								</lightning-layout-item>
+								<lightning-layout-item size="3">
+									<lightning-input type="date" min={minDate} max={maxDate}  value={poEndDate} onchange={handleSearchRED}></lightning-input>
+								</lightning-layout-item>
+							</lightning-layout>
+
+							<lightning-layout size="12">
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+									<template if:true={iscreditExchange}><span>{creditsapDocumentNumberLabel}:</span></template>
+									<template if:true={isPhysicalExchange}><span>{focsapDocumentNumberLabel}:</span></template>
+								</lightning-layout-item>
+								<lightning-layout-item size="3">
+									<lightning-input type="text"  onchange={handleSearchDocumentNumber}></lightning-input>
+								</lightning-layout-item>
+								<lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+									<span>{rejectedLabel}:</span>
+								</lightning-layout-item>
+								<lightning-layout-item size="3">
+									<lightning-combobox 
+										name="Rejected"
+										value={stringSearchRej}
+										placeholder={stringRejectPlaceHolder}
+										options={options}
+										onchange={handleSearchRej} >
+									</lightning-combobox>
+								</lightning-layout-item>
+							</lightning-layout>
+
+							<div class="slds-clearfix buttonCls">
+								<div class="slds-float_right">
+									<lightning-button label={searchLabel} onclick={handleSubmit} variant="brand"></lightning-button>
+								</div>
+							</div>
+						</div>
+					
+				</template>
+			</lightning-accordion-section>
+			<lightning-accordion-section name="dataTable" label={searchResultLabel}>
+			<template if:true={isShowDataTable}>
+				<lightning-card>
+					<div class="topmargin"><lightning-layout size="12">
+						<lightning-layout-item size="5">
+						</lightning-layout-item>
+						<lightning-layout-item size="4" alignment-bump="top" class=" SearchCls layoutItemCls">
+						</lightning-layout-item>
+						<lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls searchField">
+							<lightning-input type="search" onchange={handleSearch}> </lightning-input>
+						</lightning-layout-item>
+					<!--	<lightning-layout-item size="2" alignment-bump="top" class="layoutItemCls searchField">
+							<lightning-button variant="brand" label={exportLabel}  onclick={handleExport}  disabled={isExportDisabled}></lightning-button>
+						</lightning-layout-item>-->
+					</lightning-layout> </div>
+					<div class="table-container">        
+					<table class="slds-table slds-table_cell-buffer slds-table_bordered slds-border_right slds-border_left slds-table_col-bordered tablecss" role="grid">
+						<!--Column Header start-->
+						<thead>
+							<tr class="slds-line-height_reset">
+								<th class="mystyle" scope="col">
+									<div class="slds-truncate" title={salesfClaimNumber}>{salesfClaimNumber}</div>
+								</th>
+								<th class="mystyle" scope="col">
+									<div class="slds-truncate" title={customerNumberLabel}>{customerNumberLabel}</div>
+								</th>
+								<th class="mystyle" scope="col">
+									<div class="slds-truncate" title={batchNumberLabel}>{batchNumberLabel}</div>
+								</th>
+								<th class="mystyle" scope="col">
+									<div class="slds-truncate" title={claimNumberLabel}>{claimNumberLabel}</div>
+								</th>
+								<template if:true={isPhysicalExchange}> 
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={focCreateddateLabel}>{focCreateddateLabel}</div>
+									</th>
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={sapFOCOrderNumberLabel}>{sapFOCOrderNumberLabel}</div>
+									</th>
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={focsapDocumentNumberLabel}>{focsapDocumentNumberLabel}</div>
+									</th>
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={focreqDeliveryDateLabel}>{focreqDeliveryDateLabel}</div>
+									</th>
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={focactualDeliDateLabel}>{focactualDeliDateLabel}</div>
+									</th> 
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={trackingURLLabel}>{trackingURLLabel}</div>
+									</th>  
+								</template>
+								
+								<template if:true={iscreditExchange}>
+									<th class="mystyle" scope="col">
+											<div class="slds-truncate" title={ceCreatedDateLabel}>{ceCreatedDateLabel}</div>
+									</th>
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={sapCreditOrderNumberLabel}>{sapCreditOrderNumberLabel}</div>
+									</th>
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={creditsapDocumentNumberLabel}>{creditsapDocumentNumberLabel}</div>
+									</th>
+									<th class="mystyle" scope="col">
+										<div class="slds-truncate" title={creditOrderdateLabel}>{creditOrderdateLabel}</div>
+									</th>
+								</template>
+								
+							</tr>
+						</thead>
+						<tbody>
+							<!--data is an array of record which is set in .js file-->
+							<template for:each={visibleRecords} for:item="clm">
+								<tr key={clm.Id}>
+									<th scope="col">
+										<div  class="slds-truncate" title={clm.salesfClaimNumber}><a href={clm.tablelink} target="_blank">{clm.salesfClaimNumber}</a></div>
+									</th>
+									<th scope="col">
+										<div title ={clm.tableCustomerNumber} class="slds-truncate">{clm.tableCustomerNumber}</div>
+									</th>
+									<th scope="col">
+										<div title ={clm.tableBatchNumber} class="slds-truncate">{clm.tableBatchNumber}</div>
+									</th>
+									<th scope="col">
+										<div title ={clm.tableClaimNumber} class="slds-truncate">{clm.tableClaimNumber}</div>
+									</th>
+									<template if:true={isPhysicalExchange}>
+										<th scope="col">
+											<div title ={clm.tableFOCCreatedDate} class="slds-truncate">{clm.tableFOCCreatedDate}</div>
+										</th>
+										<th scope="col">
+											<div title ={clm.tablesapOrderNumberPhyEx} class="slds-truncate">{clm.tablesapOrderNumberPhyEx}</div>
+										</th> 
+										<th scope="col">
+											<div title ={clm.tablefocDocumentNumber} class="slds-truncate">{clm.tablefocDocumentNumber}</div>
+										</th>
+										<th scope="col">
+											<div title ={clm.tablefocReqDeliveryDate} class="slds-truncate">{clm.tablefocReqDeliveryDate}</div>
+										</th>
+										<th scope="col">
+											<div title ={clm.tablefocActReqDeliveryDate} class="slds-truncate">{clm.tablefocActReqDeliveryDate}</div>
+										</th>
+										<th scope="col">
+											<div title ={clm.tableFOCTrackingId} class="slds-truncate"><a href={clm.tableTrackingURL} target="_blank">{clm.tableFOCTrackingId}</a></div>
+										</th>
+									</template>
+
+									<template if:true={iscreditExchange}>
+										<th scope="col">
+											<div class="">{clm.tableCOCreatedDate}</div>
+										</th>
+										<th scope="col">
+											<div class="">{clm.tablesapOrderNumberCredit}</div>
+										</th>
+										<th scope="col">
+											<div class="">{clm.tablecreditDocumentNumber}</div>
+										</th>
+										<th scope="col">
+											<div class="">{clm.tablecredditOrderdate}</div>
+										</th>
+									</template>
+									
+								</tr>
+							</template>
+						</tbody>
+					</table>
+					</div>
+					<lightning-layout>
+						<lightning-layout-item class="slds-size_1-of-4" flexibilty="auto" padding="around-small">
+							<lightning-button class="slds-float_left" icon-name ="utility:chevronleft" onclick={previousHandler} disabled={disablePrevious}></lightning-button>
+						</lightning-layout-item>
+						<lightning-layout-item class="slds-size_2-of-4" flexibilty="auto" padding="around-small">
+						</lightning-layout-item>
+						<lightning-layout-item class="slds-size_1-of-4" flexibilty="auto" padding="around-small">
+							<lightning-button class="slds-float_right" icon-name ="utility:chevronright" icon-position="right" onclick={nextHandler} disabled={disableNext}></lightning-button>
+						</lightning-layout-item>
+					</lightning-layout>
+					<lightning-button variant="brand" label={exportLabel}  onclick={handleExport}  disabled={isExportDisabled} class="slds-align_absolute-center"></lightning-button>
+				</lightning-card>
+			</template>
+			</lightning-accordion-section>
+			</lightning-accordion>
+			<template if:true={error}>
+				{error}
+			</template>
+	</div>
+</template>

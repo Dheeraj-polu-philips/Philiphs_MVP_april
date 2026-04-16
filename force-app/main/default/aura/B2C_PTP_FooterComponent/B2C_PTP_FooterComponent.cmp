@@ -1,0 +1,62 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+ <footer class="footer" data-controller="FooterController">
+        <div class="footer__wrapper container clearfix" style="background-image: url(&#39;../resource/B2C_PTP/Images/footer-logo.png&#39;)">
+            <div class="footer__social-links">
+                <p class="footer__social-title">{!$Label.c.B2C_PTP_ConnectWithPhilips}</p>
+                <ul class="footer__social-buttons clearfix">
+                    <li class="footer__social-button footer__social-button--0"  style="background-image: url(&#39;../resource/B2C_PTP/Images/footer-social-icons.png&#39;); background-repeat: repeat-y;">  
+                        <a class="footer__social-link" href="http://twitter.com/Philips" data-service="twitter" target="_blank">Twitter</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--1"  style="background-image: url(&#39;../resource/B2C_PTP/Images/footer-social-icons.png&#39;); background-repeat: repeat-y;">  
+                        <a class="footer__social-link" href="http://www.facebook.com/Philips" data-service="facebook" target="_blank">Facebook</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--2" style="background-image: url(&#39;../resource/B2C_PTP/Images/footer-social-icons.png&#39;); background-repeat: repeat-y;">    
+                        <a class="footer__social-link" href="https://www.youtube.com/user/Philips" data-service="youtube" target="_blank">YouTube</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--3" style="background-image: url(&#39;../resource/B2C_PTP/Images/footer-social-icons.png&#39;); background-repeat: repeat-y;">  
+                        <a class="footer__social-link" href="https://plus.google.com/+philips" data-service="googleplus" target="_blank">Google +</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--4" style="background-image: url(&#39;../resource/B2C_PTP/Images/footer-social-icons.png&#39;); background-repeat: repeat-y;">  
+                        <a class="footer__social-link" href="http://www.pinterest.com/philipsglobal" data-service="pinterest" target="_blank">Pinterest</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--5" style="background-image: url(&#39;../resource/B2C_PTP/Images/footer-social-icons.png&#39;); background-repeat: repeat-y;">  
+                        <a class="footer__social-link" href="http://www.instagram.com/Philips" data-service="instagram" target="_blank">Instagram</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--6" style="background-image: url(&#39;../resource/B2C_PTP/Images/footer-social-icons.png&#39;); background-repeat: repeat-y;">  
+                        <a class="footer__social-link" href="http://www.linkedin.com/company/1090?trk=tyah" data-service="linkedin" target="_blank">LinkedIn</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer__selectors">
+                <div class="footer__row">
+                    <span class="country-select">
+                       <a data-aura-rendered-by="17:91;a" href="javascript:void(0);" class="languagePickerTrigger "><span data-aura-rendered-by="18:91;a" class="triggerLabel">Deutsch</span><span data-aura-rendered-by="20:91;a" class="triggerDownArrow"></span></a> 
+                    </span>
+                </div>
+                <div class="footer__row">
+                    <label class="footer__label">{!$Label.c.B2C_PTP_Select_site}</label>
+                    <select name="site" id="site" class="jcf-hidden">
+                        <option value="http://www.usa.philips.com/c-m/consumer-products">{!$Label.c.B2C_PTP_SelectSiteOpt1}</option>
+                        <option value="http://www.usa.philips.com/healthcare">{!$Label.c.B2C_PTP_SelectSiteOpt2}</option>
+                        <option value="http://www.usa.lighting.philips.com/home">{!$Label.c.B2C_PTP_SelectSiteOpt3}</option>
+                        <option value="http://www.usa.philips.com/about/company/index.page">{!$Label.c.B2C_PTP_AboutPhilips}</option>
+                    </select>                    
+                </div>
+            </div>
+            <div class="footer__links">
+                <p class="footer__links-holder">
+                    <a class="footer__link" href="http://www.usa.philips.com/terms" target="_blank">{!$Label.c.B2C_PTP_TermsofUse}</a>
+                    <span class="footer__divider"> | </span>
+                    <a class="footer__link" href="http://www.philips.com/about/investor/index.page" target="_blank">{!$Label.c.B2C_PTP_InvestorRelations}</a>
+                    <span class="footer__divider"> | </span>
+                    <a class="footer__link" href="http://www.philips.com/cookienotice/index.page" target="_blank">{!$Label.c.B2C_PTP_CookiePolicy}</a>
+                    <span class="footer__divider"> | </span>
+                    <a class="footer__link" href="https://www.producttesterprogram.philips.com/us/privacy-notice">{!$Label.c.B2C_PTP_PrivacyPolicy}</a>
+                    <span class="footer__divider"> | </span>
+                    <a class="footer__link" href="http://www.usa.philips.com/about/company/index.page" target="_blank">{!$Label.c.B2C_PTP_AboutPhilips}</a>
+                </p>
+                <p class="footer__copyright">© Koninklijke Philips N.V. 2004 - 2016. {!$Label.c.B2C_PTP_All_rights_reserved}</p>
+            </div>
+        </div>
+    </footer>
+</aura:component>

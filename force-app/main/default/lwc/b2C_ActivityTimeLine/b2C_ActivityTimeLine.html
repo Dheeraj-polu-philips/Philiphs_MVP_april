@@ -1,0 +1,118 @@
+<template>
+    <article class="slds-card">
+        <!-- Header section -->
+        <!-- Content section -->
+        
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <span class="slds-icon_container slds-icon-standard-account" title="account">
+                        <lightning-icon icon-name="standard:feed" alternative-text="feed" title="feed"></lightning-icon>
+                        <span class="slds-assistive-text">feed</span>
+                    </span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        
+                            <span>Activity TimeLine</span>
+                        
+                    </h2>
+                </div>
+                <div class="slds-no-flex">
+                     <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" onclick={refreshActivities} class="slds-m-left_x-small" ></lightning-button-icon>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body slds-card__body_inner slds-p-top_small">
+            <ul class="slds-timeline">
+                <template if:true={isLoading}>
+        <div class="slds-spinner_container">
+            <div role="status" class="slds-spinner slds-spinner_medium">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+        </template>
+    
+                <template for:each={activities} for:item="activity">
+                    <li key={activity.id}>
+                        <div class="slds-timeline__item_expandable slds-timeline__item_task c-custom">
+                            <!-- Icon and details section -->
+                            <span class="slds-assistive-text">task</span>
+                            <div class="slds-media">
+                                <div class="slds-media__figure">
+                                    <button class="slds-button slds-button_icon" aria-controls="task-item-base-281">
+                                        <svg class="slds-button__icon slds-timeline__details-action-icon" aria-hidden="true">
+                                            <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#switch"></use>
+                                        </svg>
+                                    </button>
+
+                                    <div class="slds-icon_container slds-timeline__icon" title={activity.TaskType}>
+                                        <!-- Update icon rendering -->
+                                        <template if:false={activity.isSR}>
+                                            <lightning-icon if:true={activity.isUtilityIcon} icon-name={activity.iconName} size="small" title={activity.TaskType} class="my-icon"></lightning-icon>
+                                            <lightning-icon if:false={activity.isUtilityIcon} icon-name={activity.iconName} size="small" title={activity.TaskType} class="my-sicon"></lightning-icon>
+                                        </template>
+                                        <img if:true={activity.isSR} src={activity.iconName} style="height:30px; width:30px;" class="my-image"/>
+                                    </div>
+                                </div>
+                                <div class="slds-media__body">
+                                    <!-- Activity details section -->
+                                    <div class="slds-grid slds-grid_align-spread slds-timeline__trigger">
+                                        <div class="slds-grid slds-grid_vertical-align-center slds-truncate_container_75 slds-no-space">
+                                            <h3 class="slds-truncate">
+                                                <div>
+                                                    <a data-id={activity.id} onclick={navigateToRecord}>
+                                                        <!-- Update subject rendering -->
+                                                        <strong>
+                                                            <template if:true={activity.AutomatedActivity}>
+                                                                <span class="slds-text-color_destructive" title={activity.SubjectOfTask}>{activity.SubjectOfTask}</span>
+                                                            </template>
+                                                            <template if:false={activity.AutomatedActivity}>
+                                                                {activity.SubjectOfTask}
+                                                            </template>
+                                                        </strong>
+                                                    </a>
+                                                </div>
+                                            </h3>
+                                        </div>
+                                        <!-- Action buttons section -->
+                                    </div>
+                                    <!-- Description and date section -->
+                                    <div class="slds-m-horizontal_xx-small">
+                                        <div>{activity.Comments}</div>
+                                        <div class="slds-timeline__date">{activity.ActivityCreatedDateTime}&nbsp; &nbsp;{activity.AmbassadorAgent}&nbsp; &nbsp;<a data-id={activity.caseId} onclick={navigateCaseToRecord}>{activity.caseNo}</a></div>                                                                                
+                                        <!-- Ambassador and Assigned To -->
+                                       
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </template>
+                
+                <!-- Display a message when there are no activities -->
+                <template if:true={noActivities}>
+                    <li>
+                        <div class="slds-text-align_center slds-p-around_medium slds-text-color_destructive">
+                          <b> No activities to display.</b>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+        </div>
+        
+        <!-- Footer section -->
+        <footer class="slds-card__footer">
+            <!-- View All button, hidden if there are no activities -->
+            <template if:false={noActivities}>
+                <template if:false={showAllActivities}>
+                    <a class="slds-card__footer-action" href="#" onclick={handleViewAllClick}>View All
+                        <span class="slds-assistive-text">feed</span>
+                    </a>
+                </template>
+            </template>
+        </footer>
+    </article>
+</template>

@@ -1,0 +1,71 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "efeedfa8-3baf-470e-9e4a-2a4d2657947b",
+  "label" : "Local User Maintenance",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "45c95ab1-0cbb-49a7-bfa3-1b7db54b1eab",
+          "columns" : [ {
+            "UUID" : "28725166-6029-4dfd-8ffe-a75f0218ae6a",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "45c95ab1-0cbb-49a7-bfa3-1b7db54b1eab",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "flowArguments" : "",
+            "flowName" : "WC_Local_User_Maintenance"
+          },
+          "componentName" : "forceCommunity:flowCommunity",
+          "id" : "472469d4-de1b-409b-9174-3b8ebaf93db2",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "28725166-6029-4dfd-8ffe-a75f0218ae6a",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "6e8b70e0-cebe-4fc3-83c2-a8acb08bafbc",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Local User Maintenance"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "dc0d33b4-2ab9-47a0-a589-b71582bae3e0",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4779866a-5f54-4ad6-b090-930eca1127e5",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-local-user-maintenance"
+}

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This flow is incorporated to update the default values to some medillia export fields when the Activity class is equals to &quot;Customer Service&quot; and OHC Market = &quot;NAM&quot;</description>
+    <environments>Default</environments>
+    <interviewLabel>BP Update Default Values to the Standard Activities {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP Update Default Values to the Standard Activities</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>This node is to update some few fields with defaut value when the Activity cLass is &quot;Customer Service&quot;</description>
+        <name>Update_Standard_Activities</name>
+        <label>Update Standard Activities</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>BP_CTN_Model_Number__c</field>
+            <value>
+                <stringValue>HX9984/08</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_Contact_Method__c</field>
+            <value>
+                <stringValue>Phone</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_Contact_Reason__c</field>
+            <value>
+                <stringValue>Campaign/PR feedback/Query</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_Domain__c</field>
+            <value>
+                <stringValue>Care</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_Resolution__c</field>
+            <value>
+                <stringValue>Info Provided</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_Type__c</field>
+            <value>
+                <stringValue>Blank</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Standard_Activities</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BP_Market__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>NAM</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>BP_Activity_Class__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Customer Service</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>BP_NPS_Email__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>BP_Activities__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

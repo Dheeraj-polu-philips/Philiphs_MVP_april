@@ -1,0 +1,23 @@
+.THIS #records-container{
+    min-height: 150px;
+}
+
+/*added by Raju*/
+.THIS .image-header ul{list-style-type: disc;list-style-position: inside;}
+.THIS .image-header ol{list-style-type: decimal;list-style-position: inside;}
+.THIS .image-header a{text-decoration: underline;color:#fff;}
+.THIS .article__description a{text-decoration: underline;color:#0b5ed7;}
+
+.THIS.ar_RW .cB2C_PTP_ProductTestRecords .enlist-intro .column--half,
+.THIS.ar_AE .cB2C_PTP_ProductTestRecords .enlist-intro .column--half,
+.THIS.ar_EG .cB2C_PTP_ProductTestRecords .enlist-intro .column--half,
+.THIS.ar_SA .cB2C_PTP_ProductTestRecords .enlist-intro .column--half{float:right}
+
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    .THIS.ar_RW .cB2C_PTP_ProductTestRecords .enlist-intro .column--half,
+    .THIS.ar_AE .cB2C_PTP_ProductTestRecords .enlist-intro .column--half,
+    .THIS.ar_EG .cB2C_PTP_ProductTestRecords .enlist-intro .column--half,
+    .THIS.ar_SA .cB2C_PTP_ProductTestRecords .enlist-intro .column--half{float:none;}
+}

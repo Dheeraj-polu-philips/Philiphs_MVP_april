@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Product Test</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Product Tests</value>
+    </caseValues>
+    <layouts>
+        <layout>Known Product Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Enlistment --></label>
+            <section>Enlistment</section>
+        </sections>
+        <sections>
+            <label><!-- General Information --></label>
+            <section>General Information</section>
+        </sections>
+        <sections>
+            <label><!-- Other Products --></label>
+            <section>Other Products</section>
+        </sections>
+        <sections>
+            <label><!-- Product --></label>
+            <section>Product</section>
+        </sections>
+        <sections>
+            <label><!-- Review --></label>
+            <section>Review</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Product Test Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Unknown Product Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Enlistment --></label>
+            <section>Enlistment</section>
+        </sections>
+        <sections>
+            <label><!-- General Information --></label>
+            <section>General Information</section>
+        </sections>
+        <sections>
+            <label><!-- Other Products --></label>
+            <section>Other Products</section>
+        </sections>
+        <sections>
+            <label><!-- Product --></label>
+            <section>Product</section>
+        </sections>
+        <sections>
+            <label><!-- Review --></label>
+            <section>Review</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Enable product for only private user --></description>
+        <label><!-- Campaign Product --></label>
+        <name>Campaign_Product</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Shows the existing Products --></description>
+        <label><!-- Known Products --></label>
+        <name>Known_Products</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- For New Products --></description>
+        <label><!-- Unknown Products --></label>
+        <name>Unknown_Products</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

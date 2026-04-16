@@ -1,0 +1,256 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global"> 
+    
+    <aura:attribute name="PTRStatus" type="String" />
+    <aura:attribute name="testId" type="String" />
+    <aura:attribute name="pTestIds" type="String" />  
+    <aura:attribute name="ProductTestRecord" type="Product_Test__c" />
+    <aura:attribute name="totalProductTests" type="String" />
+    <aura:attribute name="limitVar" type="Integer" default="3"/>
+    <aura:attribute name="StatusProductTesting" type="Boolean"/>
+    <aura:attribute name="StatusProductTestingTwo" type="Boolean" default="False"/>
+    <aura:attribute name="pagename" type="String" />
+    <aura:attribute name="StatusProductSent" type="Boolean"/>
+    <aura:attribute name="trackingNumberPresent" type="String" />
+    <!--<aura:attribute name="StatusPTRProductSent" type="Boolean"/>-->  
+    <aura:attribute name="StatusCompleted" type="Boolean"/>
+    <aura:attribute name="PTRTracking" type="Boolean"/>  
+    <aura:attribute name="TracknTraceButton" type="Boolean" default="False"/>
+    <aura:attribute name="StatusReturnProduct" type="Boolean"/>
+    <aura:attribute name="ptRecordType" type="String"/>
+    <aura:attribute name="isReturnProduct" type="Boolean"/>        
+    <aura:registerEvent name="ReviewStageClickEvent" type="c:B2C_PTP_ReviewStageClickEvent"/>
+    <aura:registerEvent name="testDetailClickEvent2" type="c:B2C_PTP_TestDetailClickEvent"/>
+    <!--<aura:attribute name="PtrTrackingNumber" type="String" />-->  
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.fetchProductTestdetails}" />
+    
+    <div id="main">
+        <div class="page page--review">
+            <div class="image-header">
+                <div class="image-header__image"></div>
+                <div class="container container--inner image-header__content">
+                    <h1 class="image-header__title">{!v.ProductTestRecord.Name}</h1>
+                    <p class="image-header__description"></p>
+                </div>
+            </div>
+            <div aura:id="breadCrumbDiv"> </div>
+        </div>
+    </div>
+    <aura:if isTrue="{!v.StatusProductSent}">       
+        <div class="container page__top-space clearfix">
+            <ul class="status-bullets status-bullets--5 clearfix">
+                <li class="status-bullets__item status-bullets__item--active">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ApplicationApproved}</h3>
+                </li>
+                <li class="status-bullets__item">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ProductTesting}</h3>
+                </li>
+                <li class="status-bullets__item">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Review}</h3>
+                </li>
+                <aura:if isTrue="{!v.isReturnProduct == true}">
+                    <li class="status-bullets__item">
+                        <div class="status-bullets__bullet"></div>
+                        <div class="status-bullets__line"></div>
+                        <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Return_Product}</h3>
+                    </li>  
+                </aura:if>
+                <aura:if isTrue="{!v.isReturnProduct == false}">
+                    <li class="status-bullets__item">
+                        <div class="status-bullets__bullet"></div>
+                        <div class="status-bullets__line"></div>
+                        <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_TestComplete}</h3>
+                    </li>
+                </aura:if>
+            </ul>
+            <div class="clearfix test-detail__row">
+                <div class="column column--half">
+                    <p class="article__description hello">
+                        {!$Label.c.B2C_PTP_Congratulations+' '}{!v.ProductTestRecord.Name}&nbsp;
+                        {!$Label.c.B2C_PTP_HasBeenApproved}<br/><br/>
+                        {!$Label.c.B2C_PTP_WithinaWeek+' '}{!v.ProductTestRecord.Name}&nbsp;
+                        {!$Label.c.B2C_PTP_WillBeSent+' '}{!v.ProductTestRecord.Name}&nbsp;
+                        {!$Label.c.B2C_PTP_TheTestingCan}<br/><br/>
+                        {!$Label.c.B2C_PTP_WeEncourageYou}<br/>
+                    </p>
+                    <aura:if isTrue="{!v.TracknTraceButton}">
+                        <p class="article__description">{!$Label.c.B2C_PTP_TrackYourPackage}
+                        </p> 
+                        <br/> 
+                        <a class="button article__button" href="{!v.trackingNumberPresent}" target="_blank">Track &amp; Trace</a>
+                        <br/><br/>
+                    </aura:if>
+                    <br/>  {!$Label.c.B2C_PTP_EnjoyTesting}
+                </div>
+                <div class="clearfix test-detail__row">    
+                    <div class="column column--half">   
+                        <aura:if isTrue="{!or(v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c != ' ' , v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c != null)}">    
+                            <img class="article__image" src="{!v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c }"/>
+                        </aura:if>
+                        <aura:if isTrue="{!or(v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c == ' ' , v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c == null)}">    
+                            <img class="article__image" src="{!v.ProductTestRecord.Product_Imge_URL__c }"/>
+                        </aura:if>    
+                        
+                    </div>
+                </div>    
+            </div></div></aura:if>
+    
+    <aura:if isTrue="{!v.StatusProductTesting}">      
+        <div class="container page__top-space clearfix">
+            <ul class="status-bullets status-bullets--5 clearfix">
+                <li class="status-bullets__item status-bullets__item--past">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ApplicationApproved}</h3>
+                </li>
+                <li class="status-bullets__item status-bullets__item--active">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ProductTesting}</h3>
+                </li>
+                <li class="status-bullets__item">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Review}</h3>
+                </li>
+                <aura:if isTrue="{!v.isReturnProduct == true}">
+                    <li class="status-bullets__item">
+                        <div class="status-bullets__bullet"></div>
+                        <div class="status-bullets__line"></div>
+                        <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Return_Product}</h3>
+                    </li>     
+                </aura:if>
+                <aura:if isTrue="{!v.isReturnProduct == false}">
+                    <li class="status-bullets__item">
+                        <div class="status-bullets__bullet"></div>
+                        <div class="status-bullets__line"></div>
+                        <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_TestComplete}</h3>
+                    </li>
+                </aura:if>
+            </ul>
+            <div class="clearfix test-detail__row">
+                <div class="column column--half" >
+                    <h2 class="article__subtitle">{!$Label.c.B2C_PTP_ProductTestInstructions}</h2>
+                    <p class="article__description">
+                        <ui:outputRichText value="{!v.ProductTestRecord.Instruction__c}"/>
+                    </p></div>
+                <div class="clearfix test-detail__row">    
+                    <div class="column column--half">    
+                        <aura:if isTrue="{!or(v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c != ' ' , v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c != null)}">    
+                            <img class="article__image" src="{!v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c }"/>
+                        </aura:if>
+                        <aura:if isTrue="{!or(v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c == ' ' , v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c == null)}">    
+                            <img class="article__image" src="{!v.ProductTestRecord.Product_Imge_URL__c }"/>
+                        </aura:if> 
+                    </div>
+                </div>
+            </div>
+        </div></aura:if>
+    
+    <aura:if isTrue="{!v.StatusReturnProduct}">      
+        <div class="container page__top-space clearfix">
+            <ul class="status-bullets status-bullets--5 clearfix">
+                <li class="status-bullets__item status-bullets__item--past">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ApplicationApproved}</h3>
+                </li>
+                <li class="status-bullets__item status-bullets__item--past">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ProductTesting}</h3>
+                </li>
+                <li class="status-bullets__item status-bullets__item--past">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Review}</h3>
+                </li>
+                <li class="status-bullets__item status-bullets__item--active">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Return_Product}</h3>
+                </li>  
+            </ul>
+            <div class="clearfix test-detail__row">
+                <div class="column column--half">
+                    <h2 class="article__subtitle">{!$Label.c.B2C_PTP_ThankYou}</h2>
+                    <p class="article__description">{!$Label.c.B2C_PTP_YouHaveFinishedThe+''}&nbsp;{!v.ProductTestRecord.Name}&nbsp;{!$Label.c.B2C_PTP_TestWeAre}</p>
+                    <div data-controller="GlobalShare">
+                        <a class="button button--facebook" href="https://www.facebook.com/dialog/feed?%20app_id=1634195700218920&amp;link=https://b2csit-product-tester-program.cs20.force.com/Philips/s/&amp;picture=https://www.producttesterprogram.philips.com/images/share.jpg&amp;name=Philips%20Product%20Tester&amp;caption=Philips%20Product%20Tester&amp;description=Word%20Philips-producttester%20en%20deel%20je%20mening%20over%20onze%20producten%20met%20ons%20en%20anderen.&amp;caption=https://b2csit-product-tester-program.cs20.force.com/Philips/s/&amp;description=Word%20Philips-producttester%20en%20deel%20je%20mening%20over%20onze%20producten%20met%20ons%20en%20anderen.&amp;domain=https://b2csit-product-tester-program.cs20.force.com/Philips/s/" target="_blank">
+                            <i class="button__icon"></i> {!$Label.c.B2C_PTP_ShareOnFacebook}
+                        </a>&nbsp;
+                        <a class="button button--twitter" href="https://twitter.com/share?url=https://b2csit-product-tester-program.cs20.force.com/Philips/s/;text=Become a Philips tester!" target="_blank">
+                            <i class="button__icon"></i> {!$Label.c.B2C_PTP_ShareOnTwitter}
+                        </a>
+                    </div>
+                </div>
+                <div class="clearfix test-detail__row">    
+                    <div class="column column--half">    
+                        <aura:if isTrue="{!or(v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c != ' ' , v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c != null)}">    
+                            <img class="article__image" src="{!v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c }"/>
+                        </aura:if>
+                        <aura:if isTrue="{!or(v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c == ' ' , v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c == null)}">    
+                            <img class="article__image" src="{!v.ProductTestRecord.Product_Imge_URL__c }"/>
+                        </aura:if> 
+                    </div>
+                </div></div>
+        </div></aura:if>  
+    <aura:if isTrue="{!v.StatusCompleted}"> 
+        <div class="container page__top-space clearfix">
+            <ul class="status-bullets status-bullets--5 clearfix">
+                <li class="status-bullets__item status-bullets__item--past">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ApplicationApproved}</h3>
+                </li>
+                <li class="status-bullets__item status-bullets__item--past">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ProductTesting}</h3>
+                </li>
+                <li class="status-bullets__item status-bullets__item--past">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Review}</h3>
+                </li>
+                <li class="status-bullets__item status-bullets__item--active">
+                    <div class="status-bullets__bullet"></div>
+                    <div class="status-bullets__line"></div>
+                    <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_TestComplete}</h3>
+                </li>
+            </ul> 
+            <div class="clearfix test-detail__row">
+                <div class="column column--half">
+                    <h2 class="article__subtitle">{!$Label.c.B2C_PTP_ThankYou}</h2>
+                    <p class="article__description">{!$Label.c.B2C_PTP_YouHaveFinishedThe+''}&nbsp;{!v.ProductTestRecord.Name}&nbsp;{!$Label.c.B2C_PTP_TestWeAre}</p>
+                    <div data-controller="GlobalShare">
+                        <a class="button button--facebook" href="https://www.facebook.com/dialog/feed?%20app_id=1634195700218920&amp;link=https://b2csit-product-tester-program.cs20.force.com/Philips/s/&amp;picture=https://www.producttesterprogram.philips.com/images/share.jpg&amp;name=Philips%20Product%20Tester&amp;caption=Philips%20Product%20Tester&amp;description=Word%20Philips-producttester%20en%20deel%20je%20mening%20over%20onze%20producten%20met%20ons%20en%20anderen.&amp;caption=https://b2csit-product-tester-program.cs20.force.com/Philips/s/&amp;description=Word%20Philips-producttester%20en%20deel%20je%20mening%20over%20onze%20producten%20met%20ons%20en%20anderen.&amp;domain=https://b2csit-product-tester-program.cs20.force.com/Philips/s/" target="_blank">
+                            <i class="button__icon"></i> {!$Label.c.B2C_PTP_ShareOnFacebook}
+                        </a>&nbsp;
+                        <a class="button button--twitter" href="https://twitter.com/share?url=https://b2csit-product-tester-program.cs20.force.com/Philips/s/;text=Become a Philips tester!" target="_blank">
+                            <i class="button__icon"></i> {!$Label.c.B2C_PTP_ShareOnTwitter}
+                        </a>
+                    </div>
+                </div>
+                <div class="clearfix test-detail__row">    
+                    <div class="column column--half">    
+                        <aura:if isTrue="{!or(v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c != ' ' , v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c != null)}">    
+                            <img class="article__image" src="{!v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c }"/>
+                        </aura:if>
+                        <aura:if isTrue="{!or(v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c == ' ' , v.ProductTestRecord.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c == null)}">    
+                            <img class="article__image" src="{!v.ProductTestRecord.Product_Imge_URL__c }"/>
+                        </aura:if> 
+                    </div>
+                </div></div>
+        </div></aura:if>
+    <br/>
+    <div class="PaddingBtmSeeMore slds-tabs--scoped container container--padding clearfix slds-p-bottom_medium"><a class="seemoreTest" href="javascript:void(0);" data-testid="{!v.ProductTestRecord.Id}" data-testname="{!v.ProductTestRecord.Name}" onclick="{!c.openTestDetailComponent}">{!$Label.c.B2C_PTP_SeeTestDetails}</a></div> <!--data-testid="{!v.ProductTestRecord.id}" data-testname="{!v.ProductTestRecord.Name}" -->
+    <c:B2C_PTP_BottomModule01 />
+</aura:component>

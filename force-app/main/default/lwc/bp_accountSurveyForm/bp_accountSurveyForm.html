@@ -1,0 +1,251 @@
+<!--
+*******************************************************************************************************
+*Name: bp_accountSurveyForm																	  		      *
+*Copyright © Philips																			      *
+*=====================================================================================================*
+*Purpose: This lightning web component is used to display the Survey from Customer Sure               *
+*=====================================================================================================*
+*=====================================================================================================*
+*History															    							  *
+*															    									  *
+*VERSION        AUTHOR                  DATE      		DESCRIPTION         						  *
+*1.0 		    Esoof Saheb, Shaik		4-Jun-2024	    US-3189881 Showcase Survey form related to Customer Sure   *
+*1.1            Hrishikesh Upadhye		23-Oct-2025	    US-3335964 L&L Experience 1st Survey changes  *                                                                                                    *
+*******************************************************************************************************
+-->
+<template>
+    <lightning-card>
+        <template if:true={showLoading}>
+            <div class="slds-var-p-around_x-large">
+                <lightning-spinner alternative-text="Loading" size="medium" class="spinnerClass"></lightning-spinner>
+            </div>
+        </template>
+        <div class="title">
+            <div class="m2 title1">
+                <template if:true={showSurvey1}>Philips Sonicare Toothbrush Survey 1</template>
+                <template if:true={showSurvey2}>Philips Sonicare Toothbrush Survey 2</template>
+                <template if:true={showLnLSurvey1}>{label.lnlSurvey1Label}</template>
+            </div>
+
+            <template if:true={survey}>
+                <template if:true={showLnLSurvey1}>
+                    <div class="m1 len1">
+                        <p><strong>Name: </strong>{survey.BP_ContactName__c}</p>
+                    </div>
+                </template>
+                <template if:true={showLnLSurvey1}>
+                    <div class="m1 len1">
+                        <p><strong>Email: </strong>{survey.BP_EmailAddress__c}</p>
+                    </div>
+                </template>
+                <template if:false={showSurvey2}>
+                    <div class="m1 len1">
+                        <p><strong>Q: </strong>Have you used the Philips Sonicare toothbrush?</p>
+                        <template if:false={survey.BP_HaveYouUsedPhilipsSonicare__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={survey.BP_HaveYouUsedPhilipsSonicare__c}>
+                            <p>{survey.BP_HaveYouUsedPhilipsSonicare__c}</p>
+                        </template>
+                    </div>
+                </template>
+                <template if:false={showSurvey2}>
+                    <div class="m1 len1">
+                        <p><strong>Q: </strong>Why did you not use it?</p>
+                        <template if:false={survey.BP_WhyNotUsed__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={survey.BP_WhyNotUsed__c}>
+                            <p>{survey.BP_WhyNotUsed__c}</p>
+                        </template>
+                    </div>
+                </template>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>How satisfied are you with using the Philips Sonicare toothbrush?</p>
+                    <template if:false={survey.BP_CSAT_Score__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_CSAT_Score__c}>
+                        <p>
+                            <span class="slds-pill" style={csat1}>
+                                <span class="slds-pill__label" title="Very dissatisfied">Very dissatisfied</span>
+                            </span>
+                            <span class="slds-pill" style={csat2}>
+                                <span class="slds-pill__label" title="Fairly dissatisfied">Fairly dissatisfied</span>
+                            </span>
+                            <span class="slds-pill" style={csat3}>
+                                <span class="slds-pill__label" title="Neither satisfied nor dissatisfied">Neither satisfied nor dissatisfied</span>
+                            </span>
+                            <span class="slds-pill" style={csat4}>
+                                <span class="slds-pill__label" title="Fairly satisfied">Fairly satisfied</span>
+                            </span>
+                            <span class="slds-pill" style={csat5}>
+                                <span class="slds-pill__label" title="Very satisfied">Very satisfied</span>
+                            </span>
+                        </p>
+                    </template>
+                </div>
+                <template if:false={showSurvey2}>
+                    <div class="m1 len1">
+                        <p><strong>Q: </strong>What did you like about the Philips Sonicare toothbrush?</p>
+                        <template if:false={survey.BP_LikedFeatures__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={survey.BP_LikedFeatures__c}>
+                            <p>{survey.BP_LikedFeatures__c}</p>
+                        </template>
+                    </div>
+                </template>
+                <template if:false={showSurvey2}>
+                    <div class="m1 len1">
+                        <p><strong>Q: </strong>What did you not like about the Philips Sonicare Toothbrush?</p>
+                        <template if:false={survey.BP_DislikedFeatures__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={survey.BP_DislikedFeatures__c}>
+                            <p>{survey.BP_DislikedFeatures__c}</p>
+                        </template>
+                    </div>
+                </template>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Do you still use the Philips Sonicare toothbrush?</p>
+                    <template if:false={survey.BP_StillUsingPhilipsSonicare__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_StillUsingPhilipsSonicare__c}>
+                        <p>{survey.BP_StillUsingPhilipsSonicare__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Do you also recommend Philips Sonicare toothbrush to your patients?</p>
+                    <template if:false={survey.BP_RecommendPhilipsSonicareToPatients__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_RecommendPhilipsSonicareToPatients__c}>
+                        <p>{survey.BP_RecommendPhilipsSonicareToPatients__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>How often in a typical week do you recommend Sonicare to your patients?</p>
+                    <template if:false={survey.BP_TypicalWeekRecommendSonicare__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_TypicalWeekRecommendSonicare__c}>
+                        <p>{survey.BP_TypicalWeekRecommendSonicare__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>What is the one thing we can improve that would make you recommend Sonicare?
+                    </p>
+                    <template if:false={survey.BP_ImprovementRecommendedInSonicare__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_ImprovementRecommendedInSonicare__c}>
+                        <p>{survey.BP_ImprovementRecommendedInSonicare__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Please tell us why you stopped using the Philips Sonicare toothbrush?</p>
+                    <template if:false={survey.BP_WhyStoppedUsingPhilipsSonicare__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_WhyStoppedUsingPhilipsSonicare__c}>
+                        <p>{survey.BP_WhyStoppedUsingPhilipsSonicare__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Which toothbrush(es) are you using at the moment?</p>
+                    <template if:false={survey.BP_WhichToothbrushUsing__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_WhichToothbrushUsing__c}>
+                        <p>{survey.BP_WhichToothbrushUsing__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Which toothbrush(es) are you recommending to your patients at the moment?</p>
+                    <template if:false={survey.BP_ToothbrushRecommendingToPatient__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_ToothbrushRecommendingToPatient__c}>
+                        <p>{survey.BP_ToothbrushRecommendingToPatient__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Which brand of power toothbrush do you recommend most often to your patients?
+                    </p>
+                    <template if:false={survey.BP_MOR_Brand__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_MOR_Brand__c}>
+                        <p>{survey.BP_MOR_Brand__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Why are you recommending this toothbrush to your patients?</p>
+                    <template if:false={survey.BP_NeedToRecommendingToothbrush__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_NeedToRecommendingToothbrush__c}>
+                        <p>{survey.BP_NeedToRecommendingToothbrush__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>How likely are you to recommend Philips Sonicare to a friend or colleague?
+                    </p>
+                    <template if:true={isNpsBlank}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:false={isNpsBlank}>
+                           <p>
+                                <span class="slds-pill" style={nps0}>
+                                    <span class="slds-pill__label" title="0">0</span>
+                                </span>
+                                <span class="slds-pill" style={nps1}>
+                                    <span class="slds-pill__label" title="1">1</span>
+                                </span>
+                                <span class="slds-pill" style={nps2}>
+                                    <span class="slds-pill__label" title="2">2</span>
+                                </span>
+                                <span class="slds-pill" style={nps3}>
+                                    <span class="slds-pill__label" title="3">3</span>
+                                </span>
+                                <span class="slds-pill" style={nps4}>
+                                    <span class="slds-pill__label" title="4">4</span>
+                                </span>
+                                <span class="slds-pill" style={nps5}>
+                                    <span class="slds-pill__label" title="5">5</span>
+                                </span>
+                                <span class="slds-pill" style={nps6}>
+                                    <span class="slds-pill__label" title="6">6</span>
+                                </span>
+                                <span class="slds-pill" style={nps7}>
+                                    <span class="slds-pill__label" title="7">7</span>
+                                </span>
+                                <span class="slds-pill" style={nps8}>
+                                    <span class="slds-pill__label" title="8">8</span>
+                                </span>
+                                <span class="slds-pill" style={nps9}>
+                                    <span class="slds-pill__label" title="9">9</span>
+                                </span>
+                                <span class="slds-pill" style={nps10}>
+                                    <span class="slds-pill__label" title="10">10</span>
+                                </span>
+                            </p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>What is the one thing that we can improve to make Philips Sonicare better?
+                    </p>
+                    <template if:false={survey.BP_ThingToMakePhilipsSonicareBetter__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={survey.BP_ThingToMakePhilipsSonicareBetter__c}>
+                        <p>{survey.BP_ThingToMakePhilipsSonicareBetter__c}</p>
+                    </template>
+                </div>
+            </template>
+        </div>
+
+    </lightning-card>
+</template>

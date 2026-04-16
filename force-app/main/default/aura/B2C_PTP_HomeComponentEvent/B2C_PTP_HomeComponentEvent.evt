@@ -1,0 +1,6 @@
+<aura:event type="APPLICATION" description="Event template">
+	<aura:attribute name="compid" type="String"/>
+    <aura:attribute name="userName" type="String"/>
+    <aura:attribute name="UUID" type="String"/>
+    <aura:attribute name="loginForEnlistWrapperObj" type="Object"/>
+</aura:event>

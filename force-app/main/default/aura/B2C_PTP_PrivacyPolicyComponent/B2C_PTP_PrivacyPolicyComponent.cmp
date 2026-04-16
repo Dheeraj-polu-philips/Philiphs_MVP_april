@@ -1,0 +1,113 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <div class="page page--privacy-notice">
+        <div class="image-header">
+            <div class="container container--inner image-header__content">
+                <h1 class="image-header__title s-heading-01">{!$Label.c.B2C_PTP_Title_PrivacyNotice}</h1>
+                <p class="image-header__description">
+                    {!$Label.c.B2C_PTP_Para_PrivacyNotice}
+                </p>
+            </div>
+        </div>
+        <div class="container page__v-space clearfix">
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_WhatPersonalData}</h2>
+                <div class="article__description redactor">
+                    {!$Label.c.B2C_PTP_CollectFollowingPersonalData}
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_NameandLastName}</li>
+                        <li>{!$Label.c.B2C_PTP_Nickname}</li>
+                        <li>{!$Label.c.B2C_PTP_ProfilePicture}</li>
+                        <li>{!$Label.c.B2C_PTP_EmailAddress}</li>
+                        <li>{!$Label.c.B2C_PTP_ShipmentAddress}</li>
+                        <li>{!$Label.c.B2C_PTP_ProductInterests}</li>
+                        <li>{!$Label.c.B2C_PTP_Location}</li>
+                        <li>{!$Label.c.B2C_PTP_Country}</li>
+                        <li>{!$Label.c.B2C_PTP_ConsumerReviews}</li>
+                        <li>{!$Label.c.B2C_PTP_ResponsesToOurQuestionnaires}</li>
+                    </ul>
+                    <strong>{!$Label.c.B2C_PTP_PhilipsWillCollect}</strong>
+                </div>
+            </div>
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_WhyDoWeNeed}</h2>
+                <div class="article__description redactor">
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_AsUniqueTester}</li>
+                        <li>{!$Label.c.B2C_PTP_NeedToSelectYouAsATester}</li>
+                        <li>{!$Label.c.B2C_PTP_SoThatYouCanParticipate}</li>
+                        <li>{!$Label.c.B2C_PTP_WeWillSendYouEmail}</li>
+                        <li>{!$Label.c.B2C_PTP_InOrderToShip}</li>
+                        <li>{!$Label.c.B2C_PTP_SoThatYouCanPublish}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_WhoCanAccess}</h2>
+                <div class="article__description redactor">
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_PhilipsEmployees}</li>
+                        <li>{!$Label.c.B2C_PTP_3rdParty}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_HowCanIControl}</h2>
+                <div class="article__description redactor">
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_IfYouWantToUpdate}&nbsp;<a href="http://www.philips.nl/c-w/support-home/support-contact-page.html" target="_blank">http://www.philips.nl/c-w/support-home/support-contact-page.html</a></li>
+                        <li>{!$Label.c.B2C_PTP_IfYouWantToDelete}&nbsp;<a href="http://www.philips.nl/c-w/support-home/support-contact-page.html" target="_blank">http://www.philips.nl/c-w/support-home/support-contact-page.html</a></li>
+                        <li>{!$Label.c.B2C_PTP_YouAlsoHaveThe}&nbsp;<a href="http://www.philips.nl/c-w/support-home/support-contact-page.html" target="_blank">http://www.philips.nl/c-w/support-home/support-contact-page.html</a></li>
+                        <li>{!$Label.c.B2C_PTP_WeShallInformYou}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_ForHowLong}</h2>
+                <div class="article__description redactor">
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_YourPersonalData}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_HowIsMyPersonal}</h2>
+                <div class="article__description redactor">
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_PhilipsIsCommitted}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_SpecialInformation}</h2>
+                <div class="article__description redactor">
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_WhileThePhilips}</li>
+                        <li>{!$Label.c.B2C_PTP_PhilipsStrongly}&nbsp;<a href="mailto:privacy@philips.com">privacy@philips.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_CanThisPrivacy}</h2>
+                <div class="article__description redactor">
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_WeMayRevise}&nbsp;<a href="http://www.philips.nl/a-w/privacyverklaring.html" target="_blank">http://www.philips.nl/a-w/privacyverklaring.html</a></li>
+                        <li>{!$Label.c.B2C_PTP_IfWeMake}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container__item">
+                <h2 class="article__subtitle">{!$Label.c.B2C_PTP_Title_HowToContactUs}</h2>
+                <div class="article__description redactor">
+                    <ul>
+                        <li>{!$Label.c.B2C_PTP_ContactUs}&nbsp;<a href="mailto:privacy@philips.com">privacy@philips.com</a>&nbsp;{!$Label.c.B2C_PTP_OrVisit}&nbsp;<a href="http://www.philips.co.uk/c-w/support-home/support-contact-page.html" target="_blank">{!$Label.c.B2C_PTP_ContactPage}</a>.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container__item">
+                <div class="article__description redactor">
+                    <em>{!$Label.c.B2C_PTP_Effective}</em>
+                </div>
+            </div>
+        </div>
+    </div>
+</aura:component>

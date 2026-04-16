@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Account Address Information --></label>
+        <name>B2C_Account_Address_Information</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Account Information --></label>
+        <name>B2C_Account_Information</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- сведения о клиенте --></label>
+        <name>Create_form_0_Contact_info</name>
+    </fieldSets>
+    <layouts>
+        <layout>Account Layout</layout>
+        <sections>
+            <label><!-- Address Validation --></label>
+            <section>Address Validation</section>
+        </sections>
+        <sections>
+            <label><!-- Support Contract &amp; Warranty Information --></label>
+            <section>Support Contract &amp; Warranty Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>B2B2C_ACGPersonAccountLayout</layout>
+        <layoutType>PersonAccount</layoutType>
+        <sections>
+            <label><!-- Address Validation --></label>
+            <section>Address Validation</section>
+        </sections>
+        <sections>
+            <label><!-- Alternate Address --></label>
+            <section>Alternate Address</section>
+        </sections>
+        <sections>
+            <label><!-- Marketing Information --></label>
+            <section>Marketing Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>B2B2C_BusinessAccountLayout</layout>
+        <sections>
+            <label><!-- Address Validation --></label>
+            <section>Address Validation</section>
+        </sections>
+        <sections>
+            <label><!-- Business Account Contact Info --></label>
+            <section>Business Account Contact Info</section>
+        </sections>
+        <sections>
+            <label><!-- Business Account Name --></label>
+            <section>Business Account Name</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>B2B2C_PersonAccountLayout</layout>
+        <layoutType>PersonAccount</layoutType>
+        <sections>
+            <label><!-- Address Validation --></label>
+            <section>Address Validation</section>
+        </sections>
+        <sections>
+            <label><!-- Alternate Address --></label>
+            <section>Alternate Address</section>
+        </sections>
+        <sections>
+            <label><!-- Person Account Contact Info --></label>
+            <section>Person Account Contact Info</section>
+        </sections>
+        <sections>
+            <label><!-- Person Account Medical Information --></label>
+            <section>Person Account Medical Information</section>
+        </sections>
+        <sections>
+            <label><!-- Person Account Name --></label>
+            <section>Person Account Name</section>
+        </sections>
+        <sections>
+            <label><!-- Person Account Profile --></label>
+            <section>Person Account Profile</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>BP Account Agent PageLayout</layout>
+        <sections>
+            <label><!-- Account Communication --></label>
+            <section>Account Communication</section>
+        </sections>
+        <sections>
+            <label><!-- Profiling --></label>
+            <section>Profiling</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>BP Account PageLayout</layout>
+        <sections>
+            <label><!-- Account Communication --></label>
+            <section>Account Communication</section>
+        </sections>
+        <sections>
+            <label><!-- Profiling --></label>
+            <section>Profiling</section>
+        </sections>
+        <sections>
+            <label><!-- Tax Information --></label>
+            <section>Tax Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Person Account Layout</layout>
+        <layoutType>PersonAccount</layoutType>
+        <sections>
+            <label><!-- Address Validation --></label>
+            <section>Address Validation</section>
+        </sections>
+        <sections>
+            <label><!-- Alternate Address --></label>
+            <section>Alternate Address</section>
+        </sections>
+        <sections>
+            <label><!-- Marketing Information --></label>
+            <section>Marketing Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>SRC Account Page Layout</layout>
+        <sections>
+            <label><!-- Lead Information --></label>
+            <section>Lead Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>SRC Person Account</layout>
+        <layoutType>PersonAccount</layoutType>
+        <sections>
+            <label><!-- Opt In / Opt Out --></label>
+            <section>Opt In / Opt Out</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>WC Claimer Page Layout</layout>
+        <sections>
+            <label><!-- Additional Information --></label>
+            <section>Additional Information</section>
+        </sections>
+        <sections>
+            <label><!-- Address Information --></label>
+            <section>Address Information</section>
+        </sections>
+        <sections>
+            <label><!-- Claimer Information --></label>
+            <section>Claimer Information</section>
+        </sections>
+        <sections>
+            <label><!-- Configuration Settings --></label>
+            <section>Configuration Settings</section>
+        </sections>
+        <sections>
+            <label><!-- Customer Details --></label>
+            <section>Customer Details</section>
+        </sections>
+        <sections>
+            <label><!-- Customer Partner --></label>
+            <section>Customer Partner</section>
+        </sections>
+        <sections>
+            <label><!-- Vendor Details --></label>
+            <section>Vendor Details</section>
+        </sections>
+        <sections>
+            <label><!-- Vendor Partner --></label>
+            <section>Vendor Partner</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>WC Customers Page Layout</layout>
+        <sections>
+            <label><!-- Block Information --></label>
+            <section>Block Information</section>
+        </sections>
+        <sections>
+            <label><!-- Customer Information --></label>
+            <section>Customer Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>WC Partner Page Layout</layout>
+        <sections>
+            <label><!-- Address Information --></label>
+            <section>Address Information</section>
+        </sections>
+        <sections>
+            <label><!-- Customer Information --></label>
+            <section>Customer Information</section>
+        </sections>
+        <sections>
+            <label><!-- Partner Information --></label>
+            <section>Partner Information</section>
+        </sections>
+        <sections>
+            <label><!-- System Information --></label>
+            <section>System Information</section>
+        </sections>
+        <sections>
+            <label><!-- Vendor Information --></label>
+            <section>Vendor Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>WC Vendor Page Layout</layout>
+        <sections>
+            <label><!-- Vendor Information --></label>
+            <section>Vendor Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>WC_AYS_Page_Layout</layout>
+        <sections>
+            <label><!-- Account Name --></label>
+            <section>Account Name</section>
+        </sections>
+        <sections>
+            <label><!-- Customer profile --></label>
+            <section>Customer profile</section>
+        </sections>
+        <sections>
+            <label><!-- Goods Supplier profile --></label>
+            <section>Goods Supplier profile</section>
+        </sections>
+        <sections>
+            <label><!-- Ship to profile --></label>
+            <section>Ship to profile</section>
+        </sections>
+        <sections>
+            <label><!-- Vendor profile --></label>
+            <section>Vendor profile</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>WC_BusinessCustomer</layout>
+        <sections>
+            <label><!-- Block Information --></label>
+            <section>Block Information</section>
+        </sections>
+        <sections>
+            <label><!-- Customer Information --></label>
+            <section>Customer Information</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- This record type will be used to capture business account details --></description>
+        <label><!-- Business Account --></label>
+        <name>Business_Account</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This record type will be used to capture Claimer Details --></description>
+        <label><!-- Claimer --></label>
+        <name>Claimer</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This record type will be used to capture Customer Details --></description>
+        <label><!-- Customer --></label>
+        <name>Customer</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This record type will be used to capture Partner Details --></description>
+        <label><!-- Partner --></label>
+        <name>Partner</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This record type will be used to capture Vendor Details --></description>
+        <label><!-- Vendor --></label>
+        <name>Vendor</name>
+    </recordTypes>
+</CustomObjectTranslation>

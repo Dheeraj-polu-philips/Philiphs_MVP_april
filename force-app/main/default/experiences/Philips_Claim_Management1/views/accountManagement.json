@@ -1,0 +1,48 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "da5f3d4f-5130-4a42-ab11-00119e19db3f",
+  "label" : "Account Management",
+  "regions" : [ {
+    "id" : "5dffc318-6076-4234-9364-bbcc0f3e0931",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!CurrentUser.accountId}"
+      },
+      "componentName" : "forceCommunity:recordDetail",
+      "id" : "b1dbd723-afc1-4c86-84a1-cb7073cbfdcd",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "58713ebf-74d7-46be-a87f-aba45b25dc67",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "90475c38-4539-4f5d-bf1b-57df78675e37",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Account Management"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "162607ab-8c7b-43b1-ad85-008e61e4de4d",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "0f2d8e5f-7935-4258-8214-5952ba45b0bb",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "account-management"
+}

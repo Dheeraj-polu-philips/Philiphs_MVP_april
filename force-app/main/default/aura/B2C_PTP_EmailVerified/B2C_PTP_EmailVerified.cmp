@@ -1,0 +1,25 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+   <aura:attribute name="PageName" type="String" default="EmailVerified_Page"/>
+    <aura:attribute name="locale" type="String" default=""/>
+   <!-- Registering the event to fire loginform conmp id US300933-->
+   <aura:registerEvent name="howitworkscomp" type="c:B2C_PTP_HowItWorksComponentEvent" /> 
+    <ltng:require scripts="../resource/B2C_PTP_Janrain/janrain-init.js" afterScriptsLoaded="{!c.handlelocale}" />
+    <!-- <aura:handler name="init" value="{!this}" action="{!c.handlelocale}"/> -->
+    <div class="page page--verification" >
+
+        <div class="image-header">
+            <div class="image-header__image" style="background-image: url('../resource/B2C_PTP/Images/profile-header.jpg');"></div>
+            <div class="container container--inner image-header__content">
+                 <div style="display:block;" id="verifyEmailSuccess">
+                    <div class="capture_header">
+                        <h2 class="image-header__title s-heading-02">{!$Label.c.B2C_PTP_EmailVerification}</h2>
+                    </div>
+                    <p class="profile-box__description">{!$Label.c.B2C_PTP_EmailVerificationSucess}</p>
+                    <div class="capture_left">
+                        <a class="button image-header__button" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_LoginForm">{!$Label.c.B2C_PTP_Login}</a>
+                    </div>
+                </div>      
+            </div>
+        </div>
+    </div>
+</aura:component>

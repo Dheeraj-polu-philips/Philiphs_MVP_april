@@ -1,0 +1,47 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.doinit}"/>
+    <aura:attribute name="generalterms" type="Locale__c" />
+    <aura:attribute name="loc" type="String" />
+    <aura:attribute name="isRejected" type="Boolean" />   
+    <aura:attribute name="locale" type="String" default=""/>
+    <aura:attribute name="PageName" type="String" default="ThankYouEnlist_Page"/>
+    <meta property="og:title" content="Philips-producttester"/>
+    <meta property="og:url" content="https://b2cdev-product-tester-program-dev.cs20.force.com/Philips/s"/>
+    <meta property="og:image" content="https://www.producttesterprogram.philips.com/images/share.jpg"/>
+    <meta property="og:description" content="Word Philips-producttester en deel je mening over onze producten met ons en anderen."/>    
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content=""/>
+    <div id="main">
+        <div class="page page--home">
+            <div class="image-header">
+                <div class="image-header__image" style="{!'background-image: url('+ '../resource/B2C_PTP_' + v.locale + '/Images/thank-you-header.jpg' +')'}"></div>
+                <div class="container container--inner image-header__content">                    
+                    <aura:if isTrue="{!v.isRejected != true}">                        
+                        <h1 class="image-header__title">{!$Label.c.B2C_PTP_ThankYouForEnlisting}</h1>
+                        <p class="image-header__description">{!$Label.c.B2C_PTP_ThankUDescription1}</p>
+                        <div data-controller="GlobalShare">
+                            <aura:if isTrue="{!v.generalterms.Facebook_Link__c}">
+                                <a class="button button--facebook" href="{!'https://www.facebook.com/dialog/feed?%20app_id=514145759094232&amp;link='+$Label.c.B2C_PTP_Dummy_Logout_URL+'&amp;picture=https://www.producttesterprogram.philips.com/images/share.jpg&amp;name='+$Label.c.B2C_PTP_Philips_Product_Tester+'&amp;caption='+$Label.c.B2C_PTP_Philips_Product_Tester+'&amp;description='+v.generalterms.Facebook_Caption__c+'&amp;caption='+$Label.c.B2C_PTP_Dummy_Logout_URL+'&amp;description='+v.generalterms.Facebook_Caption__c+'&amp;domain=$Label.c.2C_PTP_Dummy_Logout_URL'}" target="_blank">
+                                    <i class="button__icon"></i> {!$Label.c.B2C_PTP_ShareOnFacebook}
+
+                                </a>&nbsp;
+                            </aura:if>
+                            <aura:if isTrue="{!v.generalterms.Twitter_Link__c}">
+                                <a class="button button--twitter" href="{!'https://twitter.com/share?url='+$label.c.B2C_PTP_Dummy_Logout_URL+';text='+v.generalterms.Twitter_Caption__c}" target="_blank">
+                                    <i class="button__icon"></i> {!$Label.c.B2C_PTP_ShareOnTwitter}
+                                </a>
+                            </aura:if>
+                        </div>                        
+                    </aura:if>                    
+                    <aura:if isTrue="{!v.isRejected == true}">
+                            <h1 class="image-header__title">{!$Label.c.B2C_PTP_ThankYouForEnlisting}</h1>
+                            <p class="image-header__description">{!$Label.c.B2C_PTP_ThankYouDescription}</p>                        
+                        	<a class="button image-header__button" onclick="{!c.openNewTestsComponent}" href=""> {!$Label.c.B2C_PTP_ViewOtherTests} </a>
+                            <p class="image-header__description">{!$Label.c.B2C_PTP_ThankYouDescription2}</p>
+                    </aura:if>
+                </div>
+            </div>
+            <c:B2C_PTP_BottomModule01 />
+        </div>
+    </div>    
+</aura:component>

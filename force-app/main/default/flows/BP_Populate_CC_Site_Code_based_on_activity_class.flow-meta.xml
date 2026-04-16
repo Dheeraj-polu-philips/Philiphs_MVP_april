@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_CC_Site_Code</name>
+        <label>Assign CC Site Code</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.BP_CC_Site_Code__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CC_Site_Code</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_NPS_Email</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_NPS_Email</name>
+        <label>Assign NPS Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.BP_NPS_Email__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>NPS_Email</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Populate &apos;CC Site Code&apos; value as &apos;CC Stamford&apos; if Activity Class value is &apos;Customer Service&apos; for NAM market</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CC_Site_Code</name>
+        <dataType>String</dataType>
+        <expression>CASE( {!$Record.BP_Activity_Class__c} , &apos;Customer Service&apos;, &apos;CC Stamford&apos;, &apos;&apos; )</expression>
+    </formulas>
+    <formulas>
+        <name>NPS_Email</name>
+        <dataType>String</dataType>
+        <expression>IF( TEXT({!$Record.BP_Activity_Class__c}) &lt;&gt; &apos;Customer Service&apos; , &apos;&apos;, {!$Record.BP_NPS_Email__c})</expression>
+    </formulas>
+    <interviewLabel>Populate {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Populate CC Site Code based on activity class</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assign_CC_Site_Code</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BP_Market__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>NAM</stringValue>
+            </value>
+        </filters>
+        <object>BP_Activities__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

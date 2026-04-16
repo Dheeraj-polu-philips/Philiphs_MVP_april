@@ -1,0 +1,107 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:registerEvent name="productTestEvt" type="c:B2C_PTP_ProductTestCompEvent" />
+    <aura:handler name="productTestEvt" event="c:B2C_PTP_ProductTestCompEvent" action="{!c.handleRefreshArchiveListEvent}" />
+    <aura:attribute name="ProductTests" type="Product_Test__c[]" />
+    <aura:attribute name="limitVar" type="Integer" default="3" />
+    <aura:attribute name="totalProductTests" type="Integer" />
+    <aura:attribute name="loadedProductTests" type="Integer" />
+    <aura:attribute name="disabledLoadMore" type="Boolean" default="false" />
+    <aura:attribute name="testId" type="String"/>
+    <aura:registerEvent name="testDetailClickEvent" type="c:B2C_PTP_ClosedTestDetailClickEvent"/>
+    <aura:handler name="init" value="{!this}" action="{!c.handleRefreshArchiveListEvent}" />
+    <!-- Added page name for omniture tracking-->
+    <aura:attribute name="PageName" type="String" default="testarchive_page"/>
+    <aura:attribute name="searchText" type="String" default=""/>
+    <aura:attribute name="selectedType" type="String" default=""/>
+    <aura:attribute type="boolean" name="noRecordFound" default="false"/>
+    <aura:renderIf isTrue="{!v.totalProductTests > 0}">
+        <div class="container page__v-space">
+            <div class="test-overview__container">
+                <div class="test-overview__tests clearfix">
+                    <div class="sortSearch slds-clearfix">
+                        <div class="slds-size_1-of-1 slds-small-size_1-of-5 slds-float--right sortDD slds-col slds-horizontal_small">
+                            <div class="column__holder column__holder clearfix">                                    
+                                <ui:inputSelect aura:id="TypeList" label="{!$Label.c.B2C_PTP_SortArchive}" value="{!v.selectedType}" class="slds-select" change="{!c.handleSort}">
+                                    <ui:inputSelectOption text="{!$Label.c.B2C_PTP_NoneValue}"/>
+                                    <ui:inputSelectOption text="{!$Label.c.B2C_PTP_AtoZ}"/>
+                                    <ui:inputSelectOption text="{!$Label.c.B2C_PTP_ZtoA}"/>
+                                    <ui:inputSelectOption text="{!$Label.c.B2C_PTP_Latest}"/>
+                                    <ui:inputSelectOption text="{!$Label.c.B2C_PTP_Oldest}"/>
+                                </ui:inputSelect>
+                                <ui:inputDefaultError aura:id="number" value="{!v.warnings}" />
+                            </div>
+                        </div>                       
+                        <div class="slds-size_1-of-1 slds-small-size_1-of-5 slds-float--right searchBox slds-horizontal_small" data-select="single">
+                            <div class="slds-form-element__control">
+                                <div class="slds-input-has-icon slds-input-has-icon--right">
+                                    <div aura:id="toggle" class="showSearch searchClrBtn"> <!-- showClear -->
+                                        <lightning:buttonIcon aura:id="searchArchive" iconName="utility:search" variant="bare" onclick="{!c.handleSearch}" alternativeText="Search" class="slds-input__icon mySearchBtn" />
+                                        <lightning:buttonIcon aura:id="clearSearch" iconName="utility:close"  variant="bare-inverse"  onclick="{!c.clearSearch}" alternativeText="Close" class="slds-input__icon myClrBtn"/>
+                                    </div>
+                                    <ui:inputText value="{!v.searchText}" class="slds-lookup__search-input slds-input serchInput" placeholder="{!$Label.c.B2C_PTP_SearchPlaceHolder}" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <aura:If isTrue="{!v.noRecordFound == true}">
+                        <div class="container container--padding page__v-space">
+                            <h2 class="article__title">{!$Label.c.B2C_PTP_NoRecordFoundResult}</h2>
+                        </div>
+                    </aura:If>
+                    <aura:iteration var="ProdTest" items="{!v.ProductTests}">
+                        <div class="column column--third"  data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}" data-testname="{!ProdTest.Name}">
+                            <div class="enlist-block__image-container"  data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}" data-testname="{!ProdTest.Name}">
+                               
+                                    <img  data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}" data-testname="{!ProdTest.Name}" class="enlist-block__image" src="{!ProdTest.Product_Imge_URL__c}" />
+                              
+                            </div>
+                            <div class="column__holder enlist-block__content"  data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}" data-testname="{!ProdTest.Name}">
+                                <h3 class="enlist-block__title"  data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}" data-testname="{!ProdTest.Name}">{!ProdTest.Name}</h3> <!-- headingTxtBtn -->
+                                <p class="enlist-block__description"  data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}" data-testname="{!ProdTest.Name}">
+                                   <ui:outputRichText value="{!ProdTest.Test_Description__c}" />
+                                </p>                             
+                            </div>
+							<br/>
+                        </div>
+                    </aura:iteration>
+                </div>
+            </div>
+            <div class="test-overview__load-more-container">
+                <!-- <button disabled="{!v.disabledLoadMore}" class="button test-overview__load-more" data-reactid=".0.2.0" onclick="{!c.loadMoreRecords}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button> -->
+                <!-- if else added by Raju--> 
+                <aura:if isTrue="{!v.disabledLoadMore}">
+                    <!-- content renders if true --> 
+                    <button disabled="{!v.disabledLoadMore}" class="button test-overview__load-more disabled" data-reactid=".0.2.0" onclick="{!c.loadMoreRecords}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button>
+                    <aura:set attribute="else">
+                        <!-- content renders if false -->
+                        <button disabled="{!v.disabledLoadMore}" class="button test-overview__load-more" data-reactid=".0.2.0" onclick="{!c.loadMoreRecords}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button>
+                    </aura:set>
+                </aura:if> 
+            </div>
+        </div>
+        <!--aura:set attribute="else">
+            <div class="container page__v-space">
+                <div class="test-overview__container">
+                    <div class="test-overview__tests clearfix" data-reactid=".0.1">
+                        <div class="container container-/-padding page__v-space">
+                            <h2 class="article__title">{!$Label.c.B2C_PTP_NoTestAvailable}</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aura:set-->
+    </aura:renderIf>
+    <aura:if isTrue="{!lessthanorequal(v.totalProductTests,0)}">
+    <!--aura:set attribute="else"-->
+            <div class="container page__v-space">
+                <div class="test-overview__container">
+                    <div class="test-overview__tests clearfix" data-reactid=".0.1">
+                        <div class="container container--padding page__v-space">
+                            <h2 class="article__title">{!$Label.c.B2C_PTP_NoTestAvailable}</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!--/aura:set-->
+    </aura:if>
+</aura:component>

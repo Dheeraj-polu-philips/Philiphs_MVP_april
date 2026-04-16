@@ -1,0 +1,1218 @@
+<aura:component access="Global" implements="forceCommunity:availableForAllPageTypes,flexipage:availableForAllPageTypes,force:hasRecordId" controller="B2B2C_ServiceClass">
+    <!--<ltng:require scripts="/resource/Showdown/showdown-master/dist/showdown.js" afterScriptsLoaded="{!c.afterScriptsLoaded}"/>-->
+    <!--original js file with 1.3 version-->
+    <!--<ltng:require scripts="{!$Resource.Showdown + '/showdown-master/dist/showdown.js'}" afterScriptsLoaded="{!c.afterScriptsLoaded}"/>-->
+    <!--Amruta : US266773 : 19-Apr-2018 : NEW js file with 1.7 version-->
+    <ltng:require scripts="/resource/showdownNew/showdownV2/dist/showdown.js" afterScriptsLoaded="{!c.afterScriptsLoaded}" />
+    
+    <!--<ltng:require scripts="../../../resource/Showdown/showdown-master/dist/showdown.min.js"/>
+   <ltng:require styles="/resource/B2B2C_Resources/B2B2C_Resources/styleCSSFile.css?acbd2"/> -->
+    <!--<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" /> -->
+    <aura:attribute name="article" type="B2B2C_ServiceClass.getArticleWrapper"/>
+     <aura:attribute name="caseNo" type="String"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" /> 
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="hide" type="Boolean"/>
+    <aura:attribute name="userInt" type="Boolean" default="false"/>
+    <aura:attribute name="showCaseAttach" type="Boolean" default="false"/>
+    <aura:attribute name="userProf" type="Boolean" default="false"/>
+    <aura:attribute name="caseId" type="Id" />
+    <aura:attribute name="returndata" type="String" />
+    <aura:attribute name="ProfileName" type="String" />
+    <aura:attribute name="isOpen" type="boolean" default="false"/>
+    <aura:attribute name="isCaseAttach" type="boolean" default="false"/>
+    <aura:attribute name="Feedback" type="String"/>
+    <aura:attribute name="caseNumber" type="String"/>
+    <!-- New Feedback Fields -->
+    <aura:attribute name="RatingOptions" type="String[]" default="['','10','9','8','7','6','5','4','3','2','1','0']"/>
+	<aura:attribute name="Rating" type="String" />
+    <aura:attribute name="FeedbackTypeOptions" type="String[]" default="['','Spelling and grammar','Missing information','Incorrect information']"/>
+	<aura:attribute name="FeedbackType" type="String" /> 
+    <aura:attribute name="ModelNumber" type="String" />
+    <aura:attribute name="userRoleFeedback" type="Boolean"/>
+    <aura:attribute name="spinner" type="boolean" default="FALSE"/>
+   
+
+    <div class="articalDetailMain">
+        <div class="slds-m-around_x-small"><h3 class="h3FontStyle h3FontStyleArtical">{!v.article.knowledgeArticle.Title}</h3></div>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-size_1-of-1 slds-medium-size_4-of-6">
+                <div class="slds-m-around_x-small"> 
+                    <!-- Internal Comments -->
+                    <!--<aura:if isTrue="{!v.article.knowledgeArticle.Internal_Comments__c != null}">
+                        <div class="slds-section slds-is-open">
+                        <h3 class="slds-section__title">
+                            <button onclick="" class="slds-button slds-section__title-action my-slds-button">
+                                <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                <span class="slds-truncate" title="Section Title">Internal Comments</span>
+                            </button>
+                        </h3>
+                        <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                            <div>
+                                <div class="slds-grid slds-wrap">
+                                    <c:B2B2C_OutputTextField fieldLabel="Internal Comments : " fieldValue="{!v.article.knowledgeArticle.Internal_Comments__c}"/>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div> 
+                    </aura:if>-->
+                    
+                    <!--Attachment related section-->
+                    <!-- <aura:if isTrue="{!v.article.knowledgeArticle.Internal_Comments__c != null}">-->
+                    <!--  <aura:iteration items="{!v.article}" var="article">-->
+                    <!-- <aura:if isTrue="{!and(v.userInt==true)}" >
+                        <div class="my-slds-box_x-small slds-clearfix">
+                             
+                            <div class="saveBtnDivCls txtAlCenter slds-float_left">
+                                
+                                <div class="spinner-cont spinner-btn"  aura:id="autoPopulateSpinner">
+                                   <lightning:layout horizontalAlign="center">
+                                 <lightning:layoutItem  flexibility="auto" padding="around-small">
+                                     <div class="slds-m-right_medium"><br/>
+                                   <ui:inputText value="{!v.caseNumber}" placeholder ="Please Enter Case Number"/>
+                                         </div>
+                                     </lightning:layoutItem>
+                                    <br/>
+                                      <lightning:layoutItem padding="around-small">
+                                       <ui:Button label="Attach To Case"  class="myfeedbackBtn slds-button slds-button_brand slds-buttonneutral slds-alignabsolute-right" press="{!c.attach}"/>	
+                                          </lightning:layoutItem>
+                                       </lightning:layout>
+										<br/>
+                                         <div class="my-spinner">
+                                        <div role="status" class="slds-spinner slds-spinner_x-small slds-spinner_brand">
+                                            <span class="slds-assistive-text">Loading</span>
+                                            <div class="slds-spinner__dot-a"></div>
+                                            <div class="slds-spinner__dot-b"></div> 
+                                        </div> 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aura:if>-->
+                    
+                    <div class="slds-section slds-is-open">
+                        <aura:if isTrue="{!v.userInt==true}" >
+                            <aura:if isTrue="{!or(v.article.knowledgeArticle.Internal_Comments_Rich__c,v.article.knowledgeArticle.Internal_Comments__c) != null }" >
+                            	<h3 class="slds-section__title">
+                                    <button onclick="" aura:id="accHdndetailInfo" class="slds-button slds-section__title-action my-slds-button">
+                                        <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                        <span class="slds-truncate" title="Section Title">Internal comments</span>
+                                    </button> 
+                             	</h3>
+                                 
+                          </aura:if>
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Internal_Comments_Rich__c != null}">
+                                
+                               <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Internal_Comments_Rich__c}" />                    
+                               </div>
+                                   <aura:set attribute="else">
+                                        <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                              				<ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Internal_Comments__c}" />                    
+                                       </div>
+                                   </aura:set>
+                            	 
+                            </aura:if>
+                        </aura:if>
+                        <h3 class="slds-section__title">
+                            <button onclick="" aura:id="accHdndetailInfo" class="slds-button slds-section__title-action my-slds-button">
+                                <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title}</span>
+                            </button> 
+                        </h3>
+                        <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                            
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Body__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Main_Body__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body0__c}" />                    
+								   </aura:set>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Image__c != null}">
+                                <div class="img-container"><img src="{!v.article.knowledgeArticle.Main_Image__c}" alt="" /></div>
+                            </aura:if><!-- Adding new images --><br />
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Image1__c != null}">
+                                <div class="img-container"><img src="{!v.article.knowledgeArticle.Main_Image1__c}" alt="" /></div>
+                            </aura:if><br />
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Image2__c != null}">
+                                <div class="img-container"><img src="{!v.article.knowledgeArticle.Main_Image2__c}" alt="" /></div>
+                            </aura:if><br />
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Image3__c != null}">
+                                <div class="img-container"><img src="{!v.article.knowledgeArticle.Main_Image3__c}" alt="" /></div>
+                            </aura:if><br />
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Image4__c != null}">
+                                <div class="img-container"><img src="{!v.article.knowledgeArticle.Main_Image4__c}" alt="" /></div>
+                            </aura:if><br />
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Image5__c != null}">
+                                <div class="img-container"><img src="{!v.article.knowledgeArticle.Main_Image5__c}" alt="" /></div>
+                            </aura:if><br />
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Video__c !=null}">
+                                <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                    <Video controls="true"><Source src="{!v.article.knowledgeArticle.Main_Video__c}" type="video/mp4"/></Video>                        
+                                    <!--  <iframe class="videos" src="{!article.knowledgeArticle.Main_Video__c}" frameborder="0" allowfullscreen="true"/> -->
+                                </div>
+                            </aura:if>                
+                            
+                            <aura:if isTrue="{!v.article.knowledgeArticle.Main_Atachment__c !=null}">
+                                <div>
+                                    <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Main_Atachment__c}" label="Attachment" target="_blank"/>
+                                </div>  
+                            </aura:if>  
+                            <!--Youtube Video for main section-start-->
+                            <aura:if isTrue="{!v.article.knowledgeArticle.YouTube_Video_Main__c !=null}">
+                                <div class="slds-p-top--medium slds-p-bottom--medium video-container">                                  
+                                    <iframe width="420" height="315" src="{!v.article.knowledgeArticle.YouTube_Video_Main__c}" frameborder="0" allow="accelerometer; autoplay; gyroscope; picture-in-picture, fullscreen"></iframe> 
+                                </div>
+                            </aura:if>
+                            <!--Youtube Video for main section-End-->
+                            
+                        </div>
+                    </div>
+                    <!-- </aura:iteration>-->
+                    <!--</aura:if>-->
+                    <!--Title1 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title1__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" aura:id="accHdndetailInfo" class="my-slds-button slds-button slds-section__title-action">
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title1__c}</span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                               <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich1__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich1__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body1__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image1__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image1__c}" alt="" /></div>
+                                </aura:if>  
+                                <!-- Adding new images--><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image1_1__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image1_1__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image1_2__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image1_2__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image1_3__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image1_3__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image1_4__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image1_4__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image1_5__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image1_5__c}" alt="" /></div>
+                                </aura:if><br />
+                                
+                                <aura:renderIf isTrue="{!v.article.knowledgeArticle.Video1__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video1__c}" type="video/mp4"/></Video>                        
+                                        
+                                    </div>
+                                </aura:renderIf>             
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment1__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment1__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                                 <!--Youtube Video for Article section 1-start-->
+                                <aura:If isTrue="{!v.article.knowledgeArticle.YouTube_Video1__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <iframe width="420" height="315" src="{!v.article.knowledgeArticle.YouTube_Video1__c}" cc_load_policy="" frameborder="0" allow="accelerometer; autoplay; gyroscope; picture-in-picture, fullscreen"></iframe> 
+                                    </div>
+                                </aura:If>
+                                <!--Youtube Video for Article section 1-End-->
+                            </div>
+                        </div>
+                    </aura:if>
+                    <!--Title2 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title2__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" aura:id="accHdndetailInfo" class="my-slds-button slds-button slds-section__title-action">
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title2__c}</span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich2__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich2__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body2__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image2__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image2__c}" alt="" /></div>
+                                </aura:if> 
+                                <!-- Adding new images--><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image2_1__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image2_1__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image2_2__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image2_2__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image2_3__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image2_3__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image2_4__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image2_4__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image2_5__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image2_5__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video2__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video2__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video2__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment2__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment2__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                                <!--Youtube Video for Article section 2-start-->
+                                <aura:If isTrue="{!v.article.knowledgeArticle.YouTube_Video2__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <iframe width="420" height="315" src="{!v.article.knowledgeArticle.YouTube_Video2__c}" frameborder="0" allow="accelerometer; autoplay; gyroscope; picture-in-picture, fullscreen"></iframe>            
+                                    </div>
+                                </aura:If>
+                                <!--Youtube Video for Article section 2-End-->
+                            </div>
+                        </div>
+                    </aura:if>
+                    <!--Title3 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title3__c != null}">
+                        <!--start-->
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title3__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                               <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich3__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich3__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body3__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image3__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image3__c}" alt="" /></div>
+                                </aura:if>   
+                                <!-- Adding new images--><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image3_1__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image3_1__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image3_2__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image3_2__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image3_3__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image3_3__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image3_4__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image3_4__c}" alt="" /></div>
+                                </aura:if><br />
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image3_5__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image3_5__c}" alt="" /></div>
+                                </aura:if><br />
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video3__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video3__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video2__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment3__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment3__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                                 <!--Youtube Video for Article section 3-start-->
+                                <aura:If isTrue="{!v.article.knowledgeArticle.YouTube_Video3__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                       <iframe width="420" height="315" src="{!v.article.knowledgeArticle.YouTube_Video3__c}" frameborder="0" allow="accelerometer; autoplay; gyroscope; picture-in-picture, fullscreen"></iframe>                      
+                                    </div>
+                                </aura:If>
+                                <!--Youtube Video for Article section 3-End-->
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    <!--Title4 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title4__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title4__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich4__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich4__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body4__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image4__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image4__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video4__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video4__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video4__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment4__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment4__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                                 <!--Youtube Video for Article section 4-start-->
+                                <aura:If isTrue="{!v.article.knowledgeArticle.YouTube_Video4__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <iframe width="420" height="315" src="{!v.article.knowledgeArticle.YouTube_Video4__c}" frameborder="0" allow="accelerometer; autoplay; gyroscope; picture-in-picture, fullscreen"></iframe>             
+                                    </div>
+                                </aura:If>
+                                <!--Youtube Video for Article section 4-End-->
+                            </div>
+                        </div>    
+                        
+                    </aura:if>
+                    
+                    <!--Title5 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title5__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title5__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                               <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich5__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich5__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body5__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image5__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image5__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video5__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video5__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video5__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment5__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment5__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                                 <!--Youtube Video for Article section 5-start-->
+                                <aura:If isTrue="{!v.article.knowledgeArticle.YouTube_Video5__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <iframe width="420" height="315" src="{!v.article.knowledgeArticle.YouTube_Video5__c}" frameborder="0" allow="accelerometer; autoplay; gyroscope; picture-in-picture, fullscreen"></iframe>               
+                                    </div>
+                                </aura:If>
+                                <!--Youtube Video for Article section 5-End-->
+                            </div>
+                        </div> 
+                    </aura:if>
+                    
+                    
+                    <!--Title6 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title6__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title6__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich6__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich6__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body6__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image6__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image6__c}" alt="" /></div>
+                                </aura:if>   
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video6__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video6__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video6__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment6__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment6__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div> 
+                    </aura:if>
+                    
+                    
+                    <!--Title7 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title7__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title7__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                               <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich7__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich7__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body7__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image7__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image7__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video7__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video7__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video7__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment7__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment7__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div> 
+                    </aura:if>
+                    
+                    <!--Title8 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title8__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title8__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                               <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich8__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich8__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body8__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image8__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image8__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video8__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video8__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video8__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment8__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment8__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div> 
+                    </aura:if>
+                    
+                    
+                    <!--Title9 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title9__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title9__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                               <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich9__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich9__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body9__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image9__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image9__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video9__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video9__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video9__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment9__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment9__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div> 
+                    </aura:if>
+                    
+                    
+                    <!--Title10 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title10__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title10__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                  <aura:if isTrue="{!v.article.knowledgeArticle.BodyRich10__c != null}">
+                                   <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.BodyRich10__c}" />                    
+                                   <aura:set attribute="else">
+                                        <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body10__c}" />                    
+								   </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image10__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image10__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video10__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video10__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video10__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment10__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment10__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div> 
+                    </aura:if>
+                    
+                    
+                    <!--Title11 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title11__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title11__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body11__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body11__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image11__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image11__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video11__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video11__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video11__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment11__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment11__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title12 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title12__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title12__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body12__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body12__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image12__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image12__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video12__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video12__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video12__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment12__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment12__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title13 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title13__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title13__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body13__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body13__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image13__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image13__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video13__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video13__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video13__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment13__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment13__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title14 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title14__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title14__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body14__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body14__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image14__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image14__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video14__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video14__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video14__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment14__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment14__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title15 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title15__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title15__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body15__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body15__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image15__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image15__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video15__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video15__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video15__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment15__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment15__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title16 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title16__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title16__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body16__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body16__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image16__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image16__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video16__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video16__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video16__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment16__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment16__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title17 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title17__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title17__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body17__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body17__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image17__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image17__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video17__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video17__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video17__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment17__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment17__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title18 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title18__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title18__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body18__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body18__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image18__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image18__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video18__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video18__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video18__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment18__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment18__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title19 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title19__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title19__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body19__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body19__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image19__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image19__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video19__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video19__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video19__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment19__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment19__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    
+                    <!--Title20 related section-->
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Title20__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="accHdndetailInfo">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">{!v.article.knowledgeArticle.Title20__c} </span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="detailInfo">
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Body20__c != null}">
+                                    <ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Body20__c}" />                    
+                                </aura:if>
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Image20__c != null}">
+                                    <div class="img-container"><img src="{!v.article.knowledgeArticle.Image20__c}" alt="" /></div>
+                                </aura:if>   
+                                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Video20__c !=null}">
+                                    <div class="slds-p-top--medium slds-p-bottom--medium video-container">
+                                        <Video controls="true" width="420" height="315"><Source src="{!v.article.knowledgeArticle.Video20__c}" type="video/mp4"/></Video>                        
+                                        <!--  <iframe class="videos" src="{!article.knowledgeArticle.Video20__c}" frameborder="0" allowfullscreen="true"/> -->
+                                    </div>
+                                </aura:if>                
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Attachment20__c !=null}">
+                                    <div>
+                                        <ui:outputUrl class="slds-text-link" value="{!v.article.knowledgeArticle.Attachment20__c}" label="Attachment" target="_blank"/>                                
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.article.knowledgeArticle.Linked_To_Article__c != null}">
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button onclick="" class="slds-button my-slds-button slds-section__title-action" aura:id="linkedarticles">
+                                    
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">Linked Article</span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="linkedarticle">
+                                
+                                <aura:if isTrue="{!v.article.knowledgeArticle.Linked_To_Article__c !=null}">
+                                    <div>
+                                       
+										<ui:outputRichText class="slds-text-longform" value="{!v.article.knowledgeArticle.Linked_To_Article__c}" />                    
+                             										
+                                    </div>  
+                                </aura:if>  
+                            </div>
+                        </div>
+                    </aura:if>
+                    <!-- Submit Feedback Section -->
+                    <!---end-->
+                </div>
+            </div>
+            <div class="slds-size_1-of-1 slds-medium-size_2-of-6">
+                
+                <div class="slds-m-around_x-small"> 
+                    <aura:if isTrue="{!and(v.caseId.length == 15, v.userInt==true)}" >
+                        <br/>
+                        <br/>
+                        <p style="line-height:5px; font-size:4px; margin:0px; height:5px;">&nbsp;</p>
+                    </aura:if>
+                    
+                    <div class="slds-m-around_x-small"> 
+                        
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button aura:id="accHdnadditionalInfo" class="my-slds-button slds-button slds-section__title-action">
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">Additional Information</span>
+                                </button>
+                            </h3>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="additionalInfo">
+                                <div class="articalDetailSec">
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-size_1-of-1">
+                                            <div class="marginTp">
+                                                <!--VersionNumber-->
+                                                <c:B2B2C_OutputTextField fieldLabel="Version:" fieldValue="{!v.article.knowledgeArticle.VersionNumber}" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        
+                                        <div class="slds-size_1-of-1">
+                                            <div class="marginTp">
+                                                <!--Article Category-->
+                                                <c:B2B2C_OutputTextField fieldLabel="Article Category:" fieldValue="{!v.article.knowledgeArticle.Article_category__c}" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        
+                                        <div class="slds-size_1-of-1">
+                                            <div class="marginTp">
+                                                <!--Article Category-->
+                                                <c:B2B2C_OutputTextField fieldLabel="Issue Type:" fieldValue="{!v.article.knowledgeArticle.Issue_Type__c}" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        
+                                        <div class="slds-size_1-of-1">
+                                            <div class="marginTp">
+                                                <!--Article Category-->
+                                                <c:B2B2C_OutputTextField fieldLabel="Countries:" fieldValue="{!v.article.Countries}" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        
+                                        <div class="slds-size_1-of-1">
+                                            <div class="marginTp">
+                                                <!--Visible In Public Knowledge Base:-->
+                                                <aura:if isTrue="{!v.article.knowledgeArticle.IsVisibleInPkb}">
+                                                    <c:B2B2C_OutputTextField fieldLabel="Visible In Public Knowledge Base:" fieldValue="True"/>
+                                                    <aura:set attribute="else">
+                                                        <c:B2B2C_OutputTextField fieldLabel="Visible In Public Knowledge Base:" fieldValue="False"/>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+						<aura:if isTrue="{!and(v.showCaseAttach==true)}" >
+						 
+                        
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button aura:id="accHdnadditionalInfo" class="my-slds-button slds-button slds-section__title-action">
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title" >Attach Article to Case</span>
+                                </button>
+                            </h3>
+                            <div class="slds-m-around_x-small"> 
+                             
+                          				<lightning:layout horizontalAlign="center" class="slds-m-top_x-small">
+                                 
+                                   			 <ui:inputText value="{!v.caseNumber}" placeholder ="Please Enter Case Number"/>
+                                        
+                           				 </lightning:layout>
+                                    
+                                       <ui:Button label="Attach To Case"  class="slds-m-top_x-small myfeedbackBtn slds-button slds-button_brand slds-button--neutral slds-align--absolute-right" press="{!c.attach}"/>	
+                            </div>
+						</div>
+                       
+                            </aura:if>
+          <aura:if isTrue="{! or(v.hide,v.userRoleFeedback)}" >
+                        <div class="slds-section slds-is-open">
+                            <h3 class="slds-section__title">
+                                <button aura:id="accHdnfeedback" class="my-slds-button slds-button slds-section__title-action">
+                                    <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                                    <span class="slds-truncate" title="Section Title">Article Feedback</span>
+                                </button>
+                            </h3>
+                            <aura:if isTrue="{!v.userProf==true}" >
+                                <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="additionalInfo">
+                                    <div class="articalDetailSec">
+                                        <div class="slds-grid slds-wrap">
+                                            <div class="slds-size_1-of-1">
+                                                <div class="marginTp">
+                                                    <ui:outputText value="{!$Label.c.B2B2C_KM_Feeback}"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </aura:if>
+                            <div aria-hidden="false" class="slds-section__content slds-box_x-small" aura:id="feedbackSection">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-size_1-of-1">
+                                        <div class="my-txtbox">
+                                            <lightning:input name="ModNum" label="Model Number [If not applicable, fill NA]" placeholder="Please fill in the Model Number..." value="{!v.ModelNumber}" required="true"/>
+                                            <lightning:select 
+                                              label="Type of feedback" 
+                                              name="feedbacktyp" 
+                                              value="{!v.FeedbackType}"
+                                              required="true" > 
+                                             <aura:iteration items="{!v.FeedbackTypeOptions}" var="ftype">
+                                               <option value="{!ftype}" text="{!ftype}"/>
+                                                </aura:iteration>
+                                              </lightning:select>
+                                            <lightning:select 
+                                              label="How helpful was this article?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   [0 = not helpful at all , 10= very helpful]" 
+                                              name="articleRating" 
+                                              value="{!v.Rating}"
+                                              required="true"> 
+                                             <aura:iteration items="{!v.RatingOptions}" var="rate">
+                                               <option value="{!rate}" text="{!rate}"/>
+                                                </aura:iteration>
+                                              </lightning:select>
+                                            <br/>
+                                            <!-- <c:B2B2C_TextAreaField fieldLabel='Provide your feedback in the box below:' fieldValue="{!v.Feedback}" required="true"/>
+                                        -->
+                                            <lightning:textarea name="feedbackbox" label="Provide your feedback in the box below:" value="{!v.Feedback}" required="true"/>
+										</div>
+                                    </div>
+                                </div>
+                                <div class="my-slds-box_x-small slds-clearfix">
+                                    <div class="saveBtnDivCls txtAlCenter slds-float_left">
+                                        <div class="spinner-cont spinner-btn"  aura:id="autoPopulateSpinner">
+                                            <ui:Button label="Submit Feedback"  class="myfeedbackBtn slds-button slds-button_brand slds-button--neutral slds-align--absolute-center" press="{!c.submitFeedback}"/>
+                                           
+                                            <aura:if isTrue="{!v.spinner}">
+									        <div aura:id="spinnerId" class="slds-spinner_container">
+                                            <div class="my-spinner">
+                                                <div class="slds-spinner slds-spinner_x-small slds-spinner_brand">
+                                                    <span class="slds-assistive-text">Loading</span>
+                                                    <div class="slds-spinner__dot-a"></div>
+                                                    <div class="slds-spinner__dot-b"></div>
+                                                </div>
+                                            </div>
+                                                </div>
+                                            </aura:if>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                
+                            </div>
+                        </div>
+            </aura:if>
+                        <!-- </div>-->
+                    </div>
+                    <aura:if isTrue="{!v.isOpen}">
+                        <div role="dialog" tabindex="-1" aria-labelledby="header99" class="slds-modal slds-fade-in-open ">
+                            <div class="slds-modal__container">
+                                <div class="slds-modal__content slds-p-around--medium">
+                                    <div class="">
+                                        <div class="myCloseBtnCont">
+                                            <ui:Button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse myCloseBtn" press="{!c.closeModel}">
+                                                <lightning:icon iconName="utility:close" size="x-small" class="slds-icon slds-icon--selected slds-icon--x-small" />
+                                            </ui:Button>
+                                        </div>
+                                    </div>
+                                    <div class="feedbackData">
+                                        <p><b>{!v.returndata}</b></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-backdrop slds-backdrop--open"></div>
+                    </aura:if>
+                    
+                </div>
+            </div>
+        </div>
+    </div> 
+</aura:component>

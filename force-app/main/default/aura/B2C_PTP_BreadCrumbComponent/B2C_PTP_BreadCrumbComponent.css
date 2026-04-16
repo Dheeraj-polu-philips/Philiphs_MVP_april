@@ -1,0 +1,27 @@
+.THIS .slds-breadcrumb__item {
+    font-size: 13px;
+}
+.THIS .slds-breadcrumb__item {
+    color: #696969;
+}
+.THIS .slds-breadcrumb .slds-list__item::before, .THIS .slds-breadcrumb__item::before {
+    display: inline-block;
+    font-family: 'FontAwesome';
+    font-weight: normal;
+    font-style: normal;
+    content: '\f105';
+    line-height: 10px;
+    padding: 5px 2px;
+}
+
+.THIS .slds-breadcrumb .slds-list__item:first-child::before, .THIS .slds-breadcrumb__item:first-child::before {
+    content: '';
+}
+
+.THIS .p-diactive-link {
+    cursor: default;
+    color: #999;
+}
+
+/*added by Raju*/
+.THIS ol.slds-breadcrumb{list-style-type: none;}

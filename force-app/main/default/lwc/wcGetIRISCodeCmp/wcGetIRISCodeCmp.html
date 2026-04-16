@@ -1,0 +1,42 @@
+<template>
+    <template if:true={showComp}>
+    <lightning-card>
+       <lightning-accordion active-section-name="B">
+          <lightning-accordion-section name="A" label={irisCoding}>
+             <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-border_right slds-border_left slds-table_col-bordered" style="table-layout: fixed; width: 100%;" role="grid">
+                <!--Column Header start-->
+                <thead>
+                   <tr class="slds-line-height_reset">
+                      <th class="" scope="col">
+                         <div class="slds-truncate" title="Code Type">{codeType}</div>
+                      </th>
+                      <th class="" scope="col">
+                         <div class="slds-truncate" title="Code">{code}</div>
+                      </th>
+                      <th class="" scope="col">
+                         <div class="slds-truncate" title="Description">{description}</div>
+                      </th>
+                   </tr>
+                </thead>
+                <tbody>
+                   <!--data is an array of record which is set in .js file-->
+                   <template for:each={IRISCodes} for:item="con">
+                      <tr key={con.Id}>
+                         <th scope="col">
+                            <div class="">{con.codeType}</div>
+                         </th>
+                         <th scope="col" style="white-space: normal;">
+                            <div class="">{con.code}</div>
+                         </th>
+                         <th scope="col" style="white-space: normal;">
+                            <div>{con.description}</div>
+                         </th>
+                      </tr>
+                   </template>
+                </tbody>
+             </table>
+          </lightning-accordion-section>
+       </lightning-accordion>
+    </lightning-card>
+</template>
+ </template>

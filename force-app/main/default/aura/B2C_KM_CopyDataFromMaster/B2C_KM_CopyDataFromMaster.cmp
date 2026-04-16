@@ -1,0 +1,39 @@
+<aura:component controller="B2C_KM_CopyValues_Translation" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global" >
+    <aura:attribute name="isValid" type="Boolean"/>
+    <aura:attribute name="message" type="String" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <div class="slds slds-card slds-box slds-theme_default slds-align_absolute-center">
+        <lightning:spinner variant="brand" size="medium" aura:id="spinner" />
+        <aura:if isTrue="{!v.message == 'Copied'}">
+            <div>
+                <div>
+                    The data was copied successfully.
+                </div>
+                <div class="slds-m-vertical_x-small">
+                    Close this pop up and remember to refresh the console tab.
+                </div>
+                <div>
+                    Tip: to easily refresh the tab, you can use the keyboard shortcut Shift + R
+                </div>
+            </div>
+        </aura:if>
+        <aura:if isTrue="{!v.message == 'DeleteTranslation'}">
+            <div>
+                You cannot proceed with this article as the Master Article is still in Draft Status
+                or is a Medical Device Article.
+                This Article would be deleted now.
+            </div>
+        </aura:if>
+        <aura:if isTrue="{!v.message == 'Invalid'}">
+            <div>
+                You can only perform this action in translations that are in draft status.
+            </div>
+        </aura:if>
+        <aura:if isTrue="{!v.message == 'Error'}">
+            <div>
+                Something went wrong while processing. Please try again or contact IT support.
+            </div>
+        </aura:if>
+    </div>
+</aura:component>

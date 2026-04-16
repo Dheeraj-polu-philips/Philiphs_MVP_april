@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_UpdatedBySDL</name>
+        <label>Check Updated By SDL</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Copy_Article_Category</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>UpdatedBySDL_Checkbox</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.IsMasterLanguage</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.SDL_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SDL In Translation</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_UpdatedBySDL_Checkbox</targetReference>
+            </connector>
+            <label>UpdatedBySDL Checkbox</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Copy_Article_Category</name>
+        <label>Copy Article Category</label>
+        <locationX>182</locationX>
+        <locationY>587</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Copy_Article_Category_to_Summary</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>CopyArticleCategory</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>B2C_Copy_Article_Category_To_Summary</targetReference>
+            </connector>
+            <label>Copy Article Category to Summary</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>CopyArticleCategory</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(AND( NOT(ISPICKVAL({!$Record.Article_category__c}, &apos;&apos; )), OR(ISCHANGED({!$Record.Article_category__c}), ISNEW())), OR(ISPICKVAL({!$Record.Language}, &apos;en_GB&apos; ), AND(ISPICKVAL({!$Record.Language}, &apos;fr&apos; ),ISPICKVAL({!$Record.Article_category__c}, &apos;Instructions&apos; )), AND(ISPICKVAL({!$Record.Language}, &apos;nl_NL&apos; ),ISPICKVAL({!$Record.Article_category__c}, &apos;Troubleshoot&apos; ))) )</expression>
+    </formulas>
+    <interviewLabel>B2C_Knowledge_Aritcle_Beforesave_WF_flows {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Knowledge_Article_Beforesave_WF_flows</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>B2C_Copy_Article_Category_To_Summary</name>
+        <label>B2C Copy Article Category To Summary</label>
+        <locationX>50</locationX>
+        <locationY>695</locationY>
+        <inputAssignments>
+            <field>Summary</field>
+            <value>
+                <elementReference>$Record.Article_category__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Check_UpdatedBySDL_Checkbox</name>
+        <label>Check UpdatedBySDL Checkbox</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>Copy_Article_Category</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Updated_by_SDL__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_UpdatedBySDL</targetReference>
+        </connector>
+        <filterFormula>OR(
+OR(
+{!$Record.IsMasterLanguage}=True,ISPICKVAL({!$Record.SDL_Status__c}, &apos;SDL In Translation&apos;)
+),
+OR(AND( NOT(ISPICKVAL({!$Record.Article_category__c}, &apos;&apos; )), OR(ISCHANGED({!$Record.Article_category__c}), ISNEW())), OR(ISPICKVAL({!$Record.Language}, &apos;en_GB&apos; ), AND(ISPICKVAL({!$Record.Language}, &apos;fr&apos; ),ISPICKVAL({!$Record.Article_category__c}, &apos;Instructions&apos; )), AND(ISPICKVAL({!$Record.Language}, &apos;nl_NL&apos; ),ISPICKVAL({!$Record.Article_category__c}, &apos;Troubleshoot&apos; ))) )
+
+)</filterFormula>
+        <object>Knowledge_Article__kav</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

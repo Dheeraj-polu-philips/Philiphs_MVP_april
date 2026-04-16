@@ -1,0 +1,6 @@
+<aura:event type="APPLICATION" description="Registration Event" >
+    <aura:attribute name="productTestId" type="String"/>
+	<aura:attribute name="compid" type="String"/>
+    <aura:attribute name="enlistOnly" type="Boolean"/>
+    <aura:attribute name="oldLogin" type="Boolean"/>
+</aura:event>

@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CallCenter xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <adapterUrl>https://corplinaesl2.philipshomemonitoring.com:8443/SoftPhone/index.html</adapterUrl>
+    <customSettings>{&quot;reqSoftphoneHeight&quot;:&quot;500&quot;,&quot;reqUseApi&quot;:&quot;true&quot;,&quot;reqSoftphoneWidth&quot;:&quot;206&quot;}</customSettings>
+    <displayName>Avaya Call Center Lifeline</displayName>
+    <displayNameLabel>Display Name</displayNameLabel>
+    <internalNameLabel>Internal Name</internalNameLabel>
+    <sections>
+        <items>
+            <label>CTI Adapter URL</label>
+            <name>reqAdapterUrl</name>
+            <value>https://corplinaesl2.philipshomemonitoring.com:8443/SoftPhone/index.html</value>
+        </items>
+        <items>
+            <label>Use CTI API</label>
+            <name>reqUseApi</name>
+            <value>true</value>
+        </items>
+        <items>
+            <label>Softphone Height</label>
+            <name>reqSoftphoneHeight</name>
+            <value>500</value>
+        </items>
+        <items>
+            <label>Softphone Width</label>
+            <name>reqSoftphoneWidth</name>
+            <value>206</value>
+        </items>
+        <items>
+            <label>Directory Url</label>
+            <name>reqDirectoryUrl</name>
+            <value>https://ap1.salesforce.com/_ui/common/data/LookupPhonePage</value>
+        </items>
+        <label>General Information</label>
+        <name>reqGeneralInfo</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Outside Prefix</label>
+            <name>reqOutsidePrefix</name>
+            <value>9</value>
+        </items>
+        <items>
+            <label>Long Distance Prefix</label>
+            <name>reqLongDistPrefix</name>
+            <value>1</value>
+        </items>
+        <items>
+            <label>International Prefix</label>
+            <name>reqInternationalPrefix</name>
+            <value>011</value>
+        </items>
+        <items>
+            <label>Internal Number Length</label>
+            <name>dialInternalLength</name>
+            <value>4</value>
+        </items>
+        <items>
+            <label>Country Code</label>
+            <name>dialCountryCode</name>
+            <value>1</value>
+        </items>
+        <items>
+            <label>Local Number Length</label>
+            <name>dialLocalLength</name>
+            <value>9</value>
+        </items>
+        <items>
+            <label>Long Distance Length</label>
+            <name>dialLongDistanceLength</name>
+            <value>10</value>
+        </items>
+        <label>Dialing Options</label>
+        <name>reqDialingOptions</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Is Call Center? (Y/N/S)</label>
+            <name>isCallCenter</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Transfer Button Enabled? (Y/N)</label>
+            <name>transferEnabled</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Conference Button Enabled? (Y/N)</label>
+            <name>conferenceEnabled</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Click-to-Consult Enabled? (Y/N)</label>
+            <name>clickToConference</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Ready Type? (A/M)</label>
+            <name>readyType</name>
+            <value>A</value>
+        </items>
+        <items>
+            <label>Not Ready Enabled? (Y/N)</label>
+            <name>AUXEnabled</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Wrapup Enabled? (Y/N/E)</label>
+            <name>wrapupEnabled</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Auto-answer Incoming Calls? (Y/A/N)</label>
+            <name>autoAnswer</name>
+            <value>N</value>
+        </items>
+        <items>
+            <label>My Report Label</label>
+            <name>UrlReportLabel</name>
+            <value>My Calls Today</value>
+        </items>
+        <items>
+            <label>URL Report</label>
+            <name>UrlReportLink</name>
+            <value>00O?rt=24&amp;retURL=%2F00O&amp;closed=closed&amp;type=te&amp;sort=CD&amp;sd=8%2F28%2F2013&amp;scope=user&amp;t=title_MyCallsToday&amp;pc0=CALLTYPE&amp;pn0=ne&amp;pv0=&amp;c=CS&amp;c=OP&amp;c=CO&amp;c=LD&amp;c=AT&amp;c=CD_FMT&amp;c=CL_DISP&amp;c=CALLTYPE&amp;c=SU&amp;c=AS&amp;details=yes</value>
+        </items>
+        <items>
+            <label>Password Enabled? (Y/N)</label>
+            <name>passwordEnabled</name>
+            <value>n</value>
+        </items>
+        <items>
+            <label>Auto Login Enabled? (Y/N)</label>
+            <name>autologinEnabled</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Logo Configuration</label>
+            <name>configurableLogo</name>
+            <value>Images/AvayaLogo.gif</value>
+        </items>
+        <items>
+            <label>ANI Masking Value</label>
+            <name>configurableANIMasking</name>
+            <value>2125551234</value>
+        </items>
+        <items>
+            <label>ANI Masking On Consult? (Y/N)</label>
+            <name>aniMaskingOnConsult</name>
+            <value>Y</value>
+        </items>
+        <label>Softphone Options</label>
+        <name>SoftphoneOptions</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Call Log Enabled? (Y/N/A)</label>
+            <name>callLogEnabled</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Show Call Log? (Y/N)</label>
+            <name>callLogShow</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Call Log on Incomplete Calls? (Y/N)</label>
+            <name>callLogAlways</name>
+            <value>N</value>
+        </items>
+        <items>
+            <label>Preserve Call Log Related Data Selection? (Y/N)</label>
+            <name>callLogSelect</name>
+            <value>N</value>
+        </items>
+        <items>
+            <label>Use Custom Call Log Fields? (Y/N)</label>
+            <name>callLogCustom</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>UCID URL</label>
+            <name>ucidURL</name>
+            <value>http://localhost:63141/index.html</value>
+        </items>
+        <label>Call Log Options</label>
+        <name>CallLogOptions</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Login Agent ID</label>
+            <name>LoginNameLabel</name>
+            <value>Agent ID</value>
+        </items>
+        <items>
+            <label>Login Agent Password</label>
+            <name>LoginPwdLabel</name>
+            <value>Password</value>
+        </items>
+        <items>
+            <label>Login Extension</label>
+            <name>LoginExtLabel</name>
+            <value>Extension</value>
+        </items>
+        <items>
+            <label>Login Queue Extension</label>
+            <name>LoginQueueLabel</name>
+            <value>Queue</value>
+        </items>
+        <items>
+            <label>Ready Label</label>
+            <name>ReadyLabel</name>
+            <value>Ready</value>
+        </items>
+        <items>
+            <label>Not Ready Label</label>
+            <name>NotReadyLabel</name>
+            <value>Not Ready</value>
+        </items>
+        <items>
+            <label>Not Ready New Reason Label</label>
+            <name>NewReasonLabel</name>
+            <value>New Reason</value>
+        </items>
+        <items>
+            <label>Wrapup Label</label>
+            <name>WrapupLabel</name>
+            <value>Wrapup</value>
+        </items>
+        <items>
+            <label>On Call Label</label>
+            <name>OnCallLabel</name>
+            <value>On Call</value>
+        </items>
+        <items>
+            <label>Log Out Label</label>
+            <name>LogoutLabel</name>
+            <value>Logout</value>
+        </items>
+        <items>
+            <label>Extended Wrapup Label</label>
+            <name>ExtendedWrapupLabel</name>
+            <value>Extended Wrapup</value>
+        </items>
+        <label>Label Options</label>
+        <name>LabelOptions</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Pop on Transfer and Conference? (Y/N/D)</label>
+            <name>TranPop</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>Pop on ANI?</label>
+            <name>ANIPop</name>
+            <value>Y</value>
+        </items>
+        <items>
+            <label>DNIS</label>
+            <name>DNIS</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>UUI 1</label>
+            <name>UUI1</name>
+            <value>ANI</value>
+        </items>
+        <items>
+            <label>UUI 2</label>
+            <name>UUI2</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>UUI 3</label>
+            <name>UUI3</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>UUI 4</label>
+            <name>UUI4</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>UUI 5</label>
+            <name>UUI5</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>UUI Start</label>
+            <name>UUIStart</name>
+            <value>;</value>
+        </items>
+        <items>
+            <label>UUI Stop</label>
+            <name>UUIStop</name>
+            <value>:</value>
+        </items>
+        <items>
+            <label>UUI Separator</label>
+            <name>UUISep</name>
+            <value>!</value>
+        </items>
+        <items>
+            <label>Show Full UUI? (Y/N)</label>
+            <name>UUIShow</name>
+            <value>N</value>
+        </items>
+        <items>
+            <label>UUI Label</label>
+            <name>UUILabel</name>
+            <value>IVR Data</value>
+        </items>
+        <items>
+            <label>Append Agent to UUI? (Y/N)</label>
+            <name>UUIAgent</name>
+            <value>N</value>
+        </items>
+        <label>ScreenPop Options</label>
+        <name>ScreenPopOptions</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Wrapup Reason Enabled? (Y/N)</label>
+            <name>WrapupReasonEnabled</name>
+            <value>N</value>
+        </items>
+        <items>
+            <label>Logout Reason Enabled? (Y/N)</label>
+            <name>LogoutReasonEnabled</name>
+            <value>N</value>
+        </items>
+        <items>
+            <label>Not Ready Reason Enabled? (Y/N)</label>
+            <name>AUXReasonEnabled</name>
+            <value>Y</value>
+        </items>
+        <label>Reason Codes Enabled</label>
+        <name>ReasonCodesEnabled</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Wrap-up 1</label>
+            <name>Wrapup01</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 2</label>
+            <name>Wrapup02</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 3</label>
+            <name>Wrapup03</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 4</label>
+            <name>Wrapup04</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 5</label>
+            <name>Wrapup05</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 6</label>
+            <name>Wrapup06</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 7</label>
+            <name>Wrapup07</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 8</label>
+            <name>Wrapup08</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 9</label>
+            <name>Wrapup09</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 10</label>
+            <name>Wrapup10</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 11</label>
+            <name>Wrapup11</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 12</label>
+            <name>Wrapup12</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 13</label>
+            <name>Wrapup13</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 14</label>
+            <name>Wrapup14</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 15</label>
+            <name>Wrapup15</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 16</label>
+            <name>Wrapup16</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 17</label>
+            <name>Wrapup17</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 18</label>
+            <name>Wrapup18</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 19</label>
+            <name>Wrapup19</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Wrap-up 20</label>
+            <name>Wrapup20</name>
+            <value xsi:nil="true"/>
+        </items>
+        <label>Wrapup Reason Codes</label>
+        <name>WrapupReasonCodes</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Logout 1</label>
+            <name>Logout01</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Logout 2</label>
+            <name>Logout02</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Logout 3</label>
+            <name>Logout03</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Logout 4</label>
+            <name>Logout04</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Logout 5</label>
+            <name>Logout05</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Logout 6</label>
+            <name>Logout06</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Logout 7</label>
+            <name>Logout07</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Logout 8</label>
+            <name>Logout08</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Logout 9</label>
+            <name>Logout09</name>
+            <value xsi:nil="true"/>
+        </items>
+        <label>Logout Reason Codes</label>
+        <name>LogoutReasonCodes</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Not Ready 1</label>
+            <name>AUX01</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 2</label>
+            <name>AUX02</name>
+            <value>Lunch</value>
+        </items>
+        <items>
+            <label>Not Ready 3</label>
+            <name>AUX03</name>
+            <value>Meeting</value>
+        </items>
+        <items>
+            <label>Not Ready 4</label>
+            <name>AUX04</name>
+            <value>Break/Personal</value>
+        </items>
+        <items>
+            <label>Not Ready 5</label>
+            <name>AUX05</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 6</label>
+            <name>AUX06</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 7</label>
+            <name>AUX07</name>
+            <value>Project/Away</value>
+        </items>
+        <items>
+            <label>Not Ready 8</label>
+            <name>AUX08</name>
+            <value>Research/Desk</value>
+        </items>
+        <items>
+            <label>Not Ready 9</label>
+            <name>AUX09</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 10</label>
+            <name>AUX10</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 11</label>
+            <name>AUX11</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 12</label>
+            <name>AUX12</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 13</label>
+            <name>AUX13</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 14</label>
+            <name>AUX14</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 15</label>
+            <name>AUX15</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 16</label>
+            <name>AUX16</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 17</label>
+            <name>AUX17</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 18</label>
+            <name>AUX18</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 19</label>
+            <name>AUX19</name>
+            <value xsi:nil="true"/>
+        </items>
+        <items>
+            <label>Not Ready 20</label>
+            <name>AUX20</name>
+            <value xsi:nil="true"/>
+        </items>
+        <label>Not Ready Reason Codes</label>
+        <name>AUXReasonCodes</name>
+    </sections>
+    <sections>
+        <items>
+            <label>Server Name</label>
+            <name>IPAddress</name>
+            <value>corplinaesl2.philipshomemonitoring.com</value>
+        </items>
+        <items>
+            <label>Port</label>
+            <name>Port</name>
+            <value>8090</value>
+        </items>
+        <items>
+            <label>Connection Retry Interval in seconds</label>
+            <name>RetryInterval</name>
+            <value>5</value>
+        </items>
+        <label>CTI Engine Configuration</label>
+        <name>CTIEngineConfig</name>
+    </sections>
+</CallCenter>

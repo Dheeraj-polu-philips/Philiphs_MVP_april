@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Case Escalation</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Case Escalations</value>
+    </caseValues>
+    <layouts>
+        <layout>Case Escalation Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- To Be Filled By Branch / Regional Service Head --></label>
+            <section>To Be Filled By Branch / Regional Service Head</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <label><!-- B2C Case Escalation --></label>
+        <name>B2C_Case_Escalation</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

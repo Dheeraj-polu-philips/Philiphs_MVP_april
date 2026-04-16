@@ -1,0 +1,213 @@
+<template>
+    <template if:true={loadComponent}>
+    <div class="slds-card">
+        <div class="slds-p-around_small">
+            <header
+                class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom borderClr"
+                aria-live="assertive">
+                <div class="slds-media slds-media_center slds-no-space">
+                    <div class="slds-media__figure slds-m-right_x-small">
+                        <span class="slds-icon_container">
+                            <lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+                                size="x-small">
+                            </lightning-icon>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <h2 class="slds-truncate" id="dialog-heading-id-1" title={ReimbursementReportLabel}>{ReimbursementReportLabel}</h2>
+                    </div>
+                </div>
+            </header>
+        </div>
+        <lightning-accordion class="search-accordion" active-section-name={activeSectionName}>
+            <lightning-accordion-section name="A" label={searchFilterLabel}>
+                <div class="slds-p-around_small">
+                    <lightning-layout size="12">
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+                            <span>{reportingOrgLable}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3">
+                            <lightning-input type="text" value={stringSearchRO} read-only=true onchange={handleSearchRO}></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+                            <span>{modelLable}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" class="fixed-grid">
+                            <span>
+                                <lightning-input class="search-input" type="text" label="" onchange={handleFilterProducts} onblur={handleBlur} onfocus={handleProductFocus}></lightning-input>
+                                <template if:true={isShowDropdown}>
+                                    <ul class="slds-dropdown slds-scrollable slds-is-relative slds-size_1-of-1 ulHeight" role="listbox">
+                                        <template for:each={productsInDropdown} for:item="record">
+                                            <li class="slds-m-left_xx-small slds-listbox__item slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" key={record.Id} data-id={record.Id} role="presentation" onclick={handleClaimedProduct}>
+                                                {record.Name}
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </template>
+                            </span>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout size="12">
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+                            <span>{purchaseOrderNumLable}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" >
+                            <lightning-input type="text"  onchange={handleSearchPOR}></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+                            <span>{yourRefeLable}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" >
+                            <lightning-input type="text"   onchange={handleSearchYR}></lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout size="12">
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+                            <span>{batchNumberLable}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" >
+                            <lightning-input type="text"  onchange={handleSearchBN}></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+                            <span>{POStartDte}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" >
+                            <lightning-input type="date" value={poStartDate} onchange={handleSearchRSD} max={today}></lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout size="12">
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemClsleft">
+                            <span>{claimNumberLable}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" >
+                            <lightning-input type="text"  onchange={handleSearchCN}></lightning-input>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+                            <span>{POEndDte}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3">
+                            <lightning-input type="date"  value={poEndDate} onchange={handleSearchRED} max={today} ></lightning-input>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout size="12">
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" >
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" alignment-bump="top" class="layoutItemCls">
+                            <span>{rejectedLable}:</span>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3">
+                            <lightning-combobox 
+                                name="Rejected"
+                                value={stringSearchRej}
+                                placeholder={placeholder}
+                                options={options}
+                                onchange={handleSearchRej} >
+                            </lightning-combobox>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <div class="slds-clearfix buttonCls">
+                        <div class="slds-float_right">
+                            <lightning-button label={searchlabel} onclick={handleSubmit} variant="brand" disabled={isButtonDisabled}></lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </lightning-accordion-section>
+            <lightning-accordion-section name="B" label={searchResultsLabel}>
+                <template if:true={isShowDataTable}>
+                    <lightning-card>
+                        <lightning-layout size="12">
+                            <lightning-layout-item size="6">
+                            </lightning-layout-item>
+                            <lightning-layout-item size="2" alignment-bump="top" class=" SearchCls layoutItemCls">
+                            </lightning-layout-item>
+                            <lightning-layout-item size="4" alignment-bump="top" class="layoutItemCls searchField">
+                                <lightning-input type="search" onchange={handleSearch}> </lightning-input>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-border_right slds-border_left slds-table_col-bordered" role="grid">
+                            <!--Column Header start-->
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th class="mystles" scope="col">
+                                        <div class="slds-truncate" title="Code Type">{claimNum}</div>
+                                    </th>
+                                    <th class="mystles" scope="col">
+                                        <div class="slds-truncate" title="Code">{batchNumberLable}</div>
+                                    </th>
+                                    <th class="mystles" scope="col">
+                                        <div class="slds-truncate" title="Code">{claimNumberLable}</div>
+                                    </th>
+                                    <th class="mystles" scope="col">
+                                        <div class="slds-truncate" title="Description">{modelLable}</div>
+                                    </th>
+                                    <th class="mystles" scope="col">
+                                        <div class="slds-truncate" title="Description">{PoNumber}</div>
+                                    </th>
+                                    <th class="mystles" scope="col">
+                                        <div class="slds-truncate" title="Description">{PODate}</div>
+                                    </th>
+                                    <th class="mystles" scope="col">
+                                        <div class="slds-truncate" title="Description">{totalAmount}</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!--data is an array of record which is set in .js file-->
+                                <template for:each={visibleRecords} for:item="clm">
+                                    <tr key={clm.Id}>
+                                        <th scope="col">
+                                            <a href={clm.claimLink} target="_blank">{clm.tableClaimerId}</a>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="">{clm.claimerBatchIden}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="">{clm.claimerClaimIden}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="">{clm.claimedProd}</div>
+                                        </th>
+                                        <template if:true={clm.poExclusionStatus}>
+                                        <th scope="col">
+                                            <div class="">{clm.tablePONum}</div>
+                                         </th>
+                                        </template>
+                                        <template if:false={clm.poExclusionStatus}>
+                                        <th scope="col">
+                                            <a href={clm.tablelink} target="_blank">{clm.tablePONum}</a>
+                                        </th>
+                                       </template>
+                                        <th scope="col">
+                                            <div class="">{clm.tableConfirmDate}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="">{clm.tableTotalAmount}</div>
+                                        </th>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <lightning-layout>
+                            <lightning-layout-item flexibilty="auto" padding="around-small">
+                                <lightning-button  icon-name ="utility:chevronleft" onclick={previousHandler} disabled={disablePrevious}></lightning-button>
+                            </lightning-layout-item>
+                            <lightning-layout-item flexibility="grow">
+                                <p class="slds-text-align_center"></p>
+                            </lightning-layout-item>
+                            <lightning-layout-item flexibilty="auto" padding="around-small">
+                                <lightning-button  icon-name ="utility:chevronright" icon-position="right" onclick={nextHandler} disabled={disableNext}></lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <lightning-button variant="brand" label={exportlabel}  onclick={handleExport}  disabled={isExportDisabled} class="slds-align_absolute-center custommargin"></lightning-button>
+                    </lightning-card>
+                </template>
+            </lightning-accordion-section>
+        </lightning-accordion>
+        <template if:true={error}>
+            {error}
+        </template>
+    </div>
+</template>
+</template>

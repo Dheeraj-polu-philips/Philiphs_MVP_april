@@ -1,0 +1,57 @@
+<!--
+/*************************************************************************************************\
+*Name: B2C_PTP_ErrorPage																		  *
+*Copyright © Philips																			  *
+*=================================================================================================*
+*Purpose: This lightning component is used to display custom Error page.																					  *
+*=================================================================================================*
+*=================================================================================================*
+*History																						  *
+*																								  *
+*VERSION        AUTHOR                  DATE              										  * 
+*1.0         Deep Kumar			05-Sept-2018
+\*************************************************************************************************/ 
+-->
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global">
+    <!-- Including external CSS file -->
+    <link href="{!$Resource.B2C_PTP+'/StyleCSSFile.css?hfghg'}" rel="stylesheet" /> <!-- common stylesheet -->
+    <link href="{!$Resource.B2C_PTP+ v.locale + '/StyleCSSFile.css?dftgyh'}" rel="stylesheet" /> <!-- region wise stylesheet -->
+    
+    <ltng:require styles="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" />
+    <!-- Existing meta tags -->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+    
+    <div class="error-container">
+        <img src="{!$Resource.B2C_PTP_Error_Image}" class="login-container"/>
+        <div class="login-form-box" >
+            <!--<div class="logo"></div>-->
+            <!-- new logo layout start -->
+            <div class="container container--padding clearfix">
+                <div class="p-n02v3__shape">
+                    <div class="p-n02v3__shapelink">
+                        <div class="p-n02v3__brand">
+                            <div class="p-n02v3__shapegradient">
+                                <div class="p-body-copy-03">{!$Label.c.B2C_PTP_Product_Tester}</div>
+                            </div>
+                            <div class="p-n02v3__philips">
+                                <img src="https://b2cuat-philips1.cs84.force.com/producttesterprogram/resource/B2C_PTP/Images/philips-logo.svg" alt="Philips" />
+                            </div>
+                            <div class="p-n02v3__shapetop" aria-hidden="true">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- new logo layout end -->
+            <div class="login-form-box-details" >
+                <h2>Site Under Maintenance</h2>
+                <div class="login-form-box-value">
+                    <p>This site is down for some essential maintenance. We apologize for the inconvenience and thank you for your patience.</p>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+</aura:component>

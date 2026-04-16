@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AnalyticSnapshot xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>B2C R1: US52670 
+This analytic snapshot is scheduled at 9 AM every morning to store the historic data of &apos;B2C Case Report Based on Queue&apos; report.</description>
+    <groupColumn>CASE_NUMBER</groupColumn>
+    <mappings>
+        <aggregateType>Average</aggregateType>
+        <sourceField>AGE</sourceField>
+        <sourceType>summary</sourceType>
+        <targetField>QueueCase__c.Case_Age__c</targetField>
+    </mappings>
+    <mappings>
+        <sourceField>Case.Country__c</sourceField>
+        <sourceType>tabular</sourceType>
+        <targetField>QueueCase__c.Case_Country__c</targetField>
+    </mappings>
+    <mappings>
+        <sourceField>OWNER</sourceField>
+        <sourceType>tabular</sourceType>
+        <targetField>QueueCase__c.Case_Owner__c</targetField>
+    </mappings>
+    <mappings>
+        <sourceField>RowCount</sourceField>
+        <sourceType>summary</sourceType>
+        <targetField>QueueCase__c.Case_Records__c</targetField>
+    </mappings>
+    <name>B2C Queue Report</name>
+    <runningUser>reddy.surya@philips.com</runningUser>
+    <sourceReport>B2C/B2C_Case_Report_Based_on_Queues</sourceReport>
+    <targetObject>QueueCase__c</targetObject>
+</AnalyticSnapshot>

@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "6fd1aefe-1373-4b25-9250-8614870d828b",
+  "label" : "Enrollment",
+  "regions" : [ {
+    "id" : "f03f5c65-491f-434f-9935-c71b7c2caeff",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "152238c9-5abe-4ac4-9047-d9f9b80c0401",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "b54d08b9-4aa2-4a51-97fc-c5279c31b167",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Enrollment"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "95b76867-8911-4c7f-9236-d16cc9533526",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "da0433f4-215e-42e6-8e7c-3650fc8fba33",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-enrollment"
+}

@@ -1,0 +1,67 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsTwoCol84Layout",
+  "dataProviders" : [ ],
+  "id" : "1fad1b96-82ab-4d13-b446-5336452b9ba3",
+  "label" : "Topic Detail",
+  "regions" : [ {
+    "id" : "a7ea2472-2868-4db8-928d-53272d190701",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "articleListPageSize" : 10,
+        "showTitle" : true,
+        "title" : "Articles",
+        "topicId" : "{!recordId}"
+      },
+      "componentName" : "selfService:topicRelatedArticle",
+      "id" : "6f51fe50-6c61-485c-b18f-1a6d10705193",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "94676e9c-2fa5-4918-8195-94acf2b9fce6",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "showTopicsMetric" : true,
+        "title" : "Related Topics",
+        "topicId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:relatedTopics",
+      "id" : "cb16c9a9-ed69-4c54-a5d3-11f1b0958b10",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fb1e474f-6aaa-4003-b20a-1835b6d2a9d4",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "139ef953-5728-4cd9-8c33-b6d53c749bf7",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "{!Record.Description}",
+        "title" : "{!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "cec6da5a-060a-44d4-b344-47fa7d4bfc91",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ecac7e08-dce1-49c7-9ea3-b87bfef9eb9d",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "topic"
+}

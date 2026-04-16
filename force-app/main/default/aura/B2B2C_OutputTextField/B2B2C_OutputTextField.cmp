@@ -1,0 +1,11 @@
+<!--
+ Decription: A General reusable component. This is to be used by other components for OutPutText type fields
+ Component Name : B2B2C_OutputTextField
+-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<aura:attribute name="fieldValue" type="String" />
+    <aura:attribute name="fieldLabel" type="String" />    
+     
+    <label class="slds-form-element__label" for="text-input-id-1">{!v.fieldLabel}</label>
+    <ui:outputText value="{!v.fieldValue}" />
+</aura:component>

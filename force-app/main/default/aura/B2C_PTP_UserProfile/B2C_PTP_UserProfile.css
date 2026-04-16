@@ -1,0 +1,116 @@
+.THIS .uiInput--default .form-element__label{
+    color: #000000;
+}
+
+.THIS .p-plus{
+	font-size:21px;
+}
+.THIS .p-country-code-input {
+    max-width:calc(100% - 20px);
+    padding: 0px 10px;
+}
+.THIS .uiInputRadio, .THIS .uiInputCheckbox{
+    position: relative;
+}
+
+.THIS .uiInputRadio label{
+    padding-left: 20px;
+}
+
+.THIS .uiInputCheckbox label{
+    position: relative;
+    left: 33px;
+    line-height: 30px;
+}
+
+.THIS .uiInput--radio{
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.THIS .uiInput--checkbox input,.THIS .uiInput--radio input{
+    position: absolute;
+    left: 0;
+}
+
+.THIS .uiInput--checkbox input{
+    top: 2px;
+    width: 22px;
+    height: 22px;
+}
+
+.THIS .uiInput--radio input{
+    top: 4px;
+}
+
+.THIS .uiInput--checkbox input{
+    display: inline-block;
+}
+
+.THIS .cntrCodeCls input{padding-left:10px;padding-right:10px}
+
+
+.THIS .newStylingCss .uiInput--default .form-element__label{color: #000;}
+
+
+.THIS .newStylingCss input[type="email"],
+.THIS .newStylingCss input[type="number"],
+.THIS .newStylingCss input[type="password"],
+.THIS .newStylingCss input[type="tel"],
+.THIS .newStylingCss input[type="text"],
+.THIS .newStylingCss select,
+.THIS .newStylingCss textarea{font-size: 1rem;font-family: centrale_sans,tahoma,arial,helvetica,sans-serif;width: 100%;color: #3c3c3c;font-weight: inherit;border-radius: 2px;background-color: #fff;margin-bottom: 0;border: 1px solid #b0b0b0;background-image:none;}
+
+
+.THIS .newStylingCss input[type="text"],
+.THIS .newStylingCss input[type="email"],
+.THIS .newStylingCss input[type="password"],
+.THIS .newStylingCss input[type="number"],
+.THIS .newStylingCss select{padding: 6px 13px;min-height: 56px;}
+
+/*
+.THIS .newStylingCss textarea::placeholder,
+.THIS .newStylingCss textarea::-ms-input-placeholder,
+.THIS .newStylingCss input::placeholder,
+.THIS .newStylingCss input::-ms-input-placeholder{color: #ccc!important;opacity: 1;}
+*/
+
+.THIS .newStylingCss .has-error textarea,
+.THIS .newStylingCss .has-error input[type="text"],
+.THIS .newStylingCss .has-error input[type="email"],
+.THIS .newStylingCss .has-error input[type="password"],
+.THIS .newStylingCss .has-error input[type="number"],
+.THIS .newStylingCss .has-error select,
+.THIS .newStylingCss .has_error select,
+.THIS .newStylingCss textarea.has-error,
+.THIS .newStylingCss input.has-error[type="text"],
+.THIS .newStylingCss input.has-error[type="email"],
+.THIS .newStylingCss input.has-error[type="password"],
+.THIS .newStylingCss input.has-error[type="number"],
+.THIS .newStylingCss select.has-error{box-shadow:none;border: 1px solid #e65800;}
+.THIS ul.has-error li,
+.THIS .editProfile .slds-text-color_error{color:#ffb640 !important;font-size: 13px !important;line-height: 15px !important;font-weight: normal !important;} 
+.THIS ul.has-error li::before,
+.THIS .editProfile .slds-text-color_error::before{content:"\2139 ";background-color: #ffb640;color: #fff;width: 15px;height: 15px;display: inline-block;padding: 1px;font-size: 11px;line-height: 13px;text-align: center;border-radius: 100%;margin: 0 5px;}
+.THIS .editProfile .slds-text-color_error{padding-top:8px;}
+.THIS  .janrain-capture-ui  .column--half:nth-child(2) .column__holder.column__holder--padding{padding-top: 4px;}
+.THIS  .janrain-capture-ui p.slds-text-heading_x_small{margin-bottom: 0;}
+.THIS  .janrain-capture-ui .capture_form_item > label{margin-top: 0;}
+
+.THIS.iOSDevice ul.has-error li::before,
+.THIS.iOSDevice .editProfile .slds-text-color_error::before{background:none!important;}
+
+.THIS .janrain-capture-ui .capture_tabs li {display: block !important;margin-top: 0 !important;}
+.THIS .janrain-capture-ui .capture_tabs li a {position: relative !important;display: block !important;line-height: 20px !important;padding: 15px 20px 10px !important;border-bottom: 1px solid #efefed !important;text-align: left !important;border-radius: 2px !important;}
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    .THIS .cntrCodeCls input{padding:10px 2px;max-width:100%;}
+}
+
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+	.THIS .column__holder--padding {padding: 38px 18px;}
+    .THIS .contactSec{margin:0;}
+    .THIS .cntrCodeCls input{padding:10px 2px;max-width:100%;}
+}

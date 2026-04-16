@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "3ebbd5b9-834b-4e08-8aee-bda7781c7439",
+  "label" : "qlikReport",
+  "regions" : [ {
+    "id" : "04e487f7-383a-49b0-95a6-ae716c450ff6",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "ddab1555-1b7b-4f61-a4a0-5d7cc78fa742",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "2e944f93-e949-4cd6-94da-6bdd6e621b09",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "qlikReport"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "a65b53f3-d828-4d11-95fb-c4ffdf19f08f",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ef129a0e-7bfd-4f4d-b0b2-a59692c3314b",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-qlikreport"
+}

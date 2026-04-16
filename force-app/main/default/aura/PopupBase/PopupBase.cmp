@@ -1,0 +1,18 @@
+<!--
+ - Created by jevgenisa on 22.07.2021.
+ -->
+
+<aura:component description="PopupBase" implements="lightning:actionOverride,force:lightningQuickActionWithoutHeader" access="global" extensible="true" abstract="true">
+    <aura:attribute name="objectName" type="String" />
+    <aura:attribute name="isRecordPageButton" type="Boolean" default="false"/>
+    <aura:attribute name="defaultFields" type="Map" />
+
+    {!v.body}
+    <aura:renderIf isTrue="{!v.isRecordPageButton}">
+        <div class="slds-backdrop"></div>
+        <aura:set attribute="else">
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:set>
+    </aura:renderIf>
+
+</aura:component>

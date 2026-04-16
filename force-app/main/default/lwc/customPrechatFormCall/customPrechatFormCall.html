@@ -1,0 +1,155 @@
+<template>
+    <template if:true={rec.isNewCallPage} for:each = {miawTranslationData} for:item="rec">
+       <template if:true={callpage1}>
+            <div class="outerbox" key={rec.id}>
+                <div class="btndiv">
+                    <lightning-button-icon icon-name="utility:chevronleft" size="x-small" alternative-text="back" class="arrow-btn" onclick={onBackButtonPage1Click}></lightning-button-icon>
+                    <span style="margin-left: 35%">1/2</span>
+                    <lightning-button-icon icon-name="utility:chevronright" size="x-small" alternative-text="next" class="arrow-btn arrow-next" onclick={onNextButton1Click} disabled="true"></lightning-button-icon>
+                </div>
+                <div class="contentdiv">
+                    <p class="slds-text-heading_small" style="word-spacing: 0.6px;"><b>{rec.callHeader1}</b></p><br>
+                    <lightning-combobox style="padding-bottom: 4%" label={rec.callField1} required=true options={domainPicklist} onchange={handleDomainChange} value={domain}></lightning-combobox>
+                    <lightning-combobox if:true={showProductCategory} style="padding-bottom: 4%" label={rec.callField2}  options={productCategoryPicklist} onchange={handleProductCategoryChange} value={productcategory}></lightning-combobox>
+                    <lightning-combobox if:true={showCaseType1} style="padding-bottom: 4%" label={rec.callField3} required=true options={caseTypePicklist1} onchange={handleCaseTypeChange} value={casetype}></lightning-combobox>
+                    <lightning-combobox if:true={showCaseType2} style="padding-bottom: 4%" label={rec.callField3} required=true options={caseTypePicklist2} onchange={handleCaseTypeChange} value={casetype}></lightning-combobox>
+                    <lightning-combobox if:true={showCaseType3} style="padding-bottom: 4%" label={rec.callField3} required=true options={caseTypePicklist3} onchange={handleCaseTypeChange} value={casetype}></lightning-combobox>
+                    <lightning-combobox if:true={showCaseType4} style="padding-bottom: 4%" label={rec.callField3} required=true options={caseTypePicklist4} onchange={handleCaseTypeChange} value={casetype}></lightning-combobox>
+                    <div if:true={showEmailField}>
+                        <div if:true={showEmailFieldRequired}>
+                            <label class="slds-form-element__label" for="email">
+                                <span style="color: rgb(171, 6, 6);">*</span> {rec.callField4}
+                            </label>
+                            <lightning-input id="email" variant="label-hidden" name="email" onchange={handleEmailChange} value={email}></lightning-input>
+                        </div>
+                        
+                        <lightning-input if:false={showEmailFieldRequired} style="padding-bottom: 4%" label={rec.callField4} type="email" name="email" onchange={handleEmailChange} value={email}></lightning-input>
+                        <p if:true={emailError} style="color:rgb(171, 6, 6); padding-bottom: 4%">{rec.emailerror}</p>
+                    </div>
+                    <div class="container">
+                    <p if:true={validationerror} style="color:rgb(171, 6, 6); padding-bottom: 4%">{rec.validationerror}</p>
+                    <p if:true={emailerror} style="color:rgb(171, 6, 6); padding-bottom: 4%">{rec.emailerror}</p>
+                    <lightning-button label={rec.buttonname} type="submit" onclick={handleSubmitCheckAccount}></lightning-button>
+                </div>
+                </div>
+            </div>
+        </template>
+
+
+
+        <template if:true={callpage2}>
+            <div class="outerbox" key={rec.id}>
+                <div class="btndiv">
+                    <lightning-button-icon icon-name="utility:chevronleft" size="x-small" alternative-text="back" class="arrow-btn" onclick={onBackButtonPage2Click}></lightning-button-icon>
+                    <span style="margin-left: 35%">2/2</span>
+                    <lightning-button-icon icon-name="utility:chevronright" size="x-small" alternative-text="next" class="arrow-btn arrow-next" disabled="true"></lightning-button-icon>
+                </div>
+                <div class="contentdiv">
+                    <p class="slds-text-heading_small" style="word-spacing: 0.6px;"><b>{rec.callHeader2}</b></p>
+                    <lightning-input label="" placeholder={rec.callField5} onchange={handleFnameChange} value={selectedFname}></lightning-input>
+
+                    <label class="slds-form-element__label" for="lastName">
+                                <span style="color: rgb(171, 6, 6);">*</span>
+                    </label>
+                    <lightning-input variant="label-hidden" id="lastName" class="red-label" placeholder={rec.callField6} onchange={handleLnameChange} value={selectedLname}></lightning-input>
+
+                    <label class="slds-form-element__label" for="phone">
+                                <span style="color: rgb(171, 6, 6);">*</span>
+                    </label>
+                    <lightning-input id="phone" variant="label-hidden" class="red-label" placeholder={rec.callField7} onchange={handlePhoneChange} value={selectedPhone}></lightning-input>
+
+                    <label class="slds-form-element__label" for="subject">
+                                <span style="color: rgb(171, 6, 6);">*</span>
+                    </label>
+                    <lightning-textarea variant="label-hidden" id="subject"  class="red-label" max-length="10000" placeholder={rec.callField8} value={selectedSub} onchange={handleSubChange}></lightning-textarea>
+                    <!-- <lightning-input label="" placeholder={rec.callField8} onchange={handleSubChange} required="true"></lightning-input> -->
+                </div>
+                <div class="container">
+                    <p if:true={validationerror} style="color:rgb(171, 6, 6); padding-bottom: 4%">{rec.validationerror}</p>
+                    <lightning-button label={rec.chatButton} type="submit" onclick={handleSubmit}></lightning-button>
+                </div>
+                <lightning-spinner class="spins" if:true={isloading} alternative-text="Loading" size="medium" data-text={rec.waitMsg}></lightning-spinner>
+            </div> 
+        </template>
+
+
+        <template if:true={showPhoneNumberPage}>
+            <div class="outerbox" key={rec.id}>
+                <div class="contentdiv callpage">
+                    <p class="slds-text-heading_small" style="word-spacing: 0.5px;">{rec.line1}</p>
+                    <br>
+                    <p if:true ={showCareNumber} class="slds-text-heading_medium" style="letter-spacing: 1px;"><b>{rec.carenumber}</b></p>
+                    <p if:false ={showCareNumber} class="slds-text-heading_medium" style="letter-spacing: 1px;"><b>{rec.onlineshopnumber}</b></p>
+                    <br><br><br><br><br><br><br><br>
+                    <div if:true ={showCareNumber} class="call-btn slds-text-heading_small">
+                        <a href={carephonelink}><b>{rec.label}</b></a>
+                    </div>
+                    <div if:false ={showCareNumber} class="call-btn slds-text-heading_small">
+                        <a href={onlineshopphonelink}><b>{rec.label}</b></a>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+
+        <template if:true={showExistingCasePage}>
+            <div class="outerbox" key={rec.id}>
+                <div class="contentdiv">
+                    <p class="slds-text-heading_small" style="word-spacing: 0.2px;"><b>{rec.existingOpenCaseHeader}</b></p>
+                    <br><br>
+                    <!-- <p><b>{rec.line2} </b>{wrapperdata.caseNumber}</p>
+                    <p><b>{rec.line3} </b>{wrapperdata.caseSubject}</p>
+                    <br> -->
+                    <div class="btn-div">
+                        <lightning-button label={rec.yesBtn} onclick={yesExistingCaseHandler}></lightning-button>
+                        <lightning-button variant="brand" label={rec.noBtn} class="slds-m-left_medium brandBtn" onclick={noExistingCaseHandler}></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+
+        <template if:true={showExistingClosedCasePage}>
+            <div class="outerbox" key={rec.id}>
+                <div class="contentdiv">
+                    <p class="slds-text-heading_small" style="word-spacing: 0.2px;"><b>{rec.existingClosedCaseHeader}</b></p>
+                    <br>
+                    <!-- <p><b>{rec.line2} </b>{wrapperdata.caseNumber}</p>
+                    <p><b>{rec.line3} </b>{wrapperdata.caseSubject}</p> -->
+                    <br><br>
+                    <div class="btn-div">
+                        <lightning-button label={rec.yesBtn} onclick={yesExistingCaseHandler}></lightning-button>
+                        <lightning-button variant="brand" label={rec.noBtn} class="slds-m-left_medium brandBtn" onclick={noExistingCaseHandler}></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+
+        <template if:true={showDeflectedPage}>
+            <div class="outerbox" key={rec.id}>
+                <div class="contentdiv">
+                    <div if:true={showHouseholdUrl}>
+                        <p class="slds-text-heading_small" style="word-spacing: 0.2px;">{rec.deflectText1} <b>{selectedProductCategory}</b> {rec.deflectText2} <a href={rec.householdURL} class="link-button">{rec.deflectText3}</a></p><br>
+                        <!-- <p class="slds-text-heading_small" style="word-spacing: 0.2px;">{rec.deflectText2} <a href={rec.householdURL} class="link-button">{rec.deflectText3}</a></p> -->
+                    </div>
+                    <div if:true={showLightningUrl}>
+                        <p class="slds-text-heading_small" style="word-spacing: 0.2px;">{rec.deflectText1} <b>{selectedProductCategory}</b> {rec.deflectText2} <a href={rec.lightningURL} class="link-button">{rec.deflectText3}</a></p><br>
+                        <!-- <p class="slds-text-heading_small" style="word-spacing: 0.2px;">{rec.deflectText1} <b>{selectedProductCategory}</b></p><br> -->
+                        <!-- <p class="slds-text-heading_small" style="word-spacing: 0.2px;">{rec.deflectText2} <a href={rec.lightningURL} class="link-button">{rec.deflectText3}</a></p> -->
+                    </div>
+                    <div if:true={showBothUrls}>
+                        <p class="slds-text-heading_small" style="word-spacing: 0.2px;">{rec.deflectText1} <b>{selectedProductCategory}</b> {rec.deflectText2} <a href={rec.lightningURL} class="link-button">{rec.deflectText3}</a></p><br>
+                        <!-- <p class="slds-text-heading_small" style="word-spacing: 0.2px;">{rec.deflectText2} <b></b></p><br> -->
+                        <!-- <p class="slds-text-heading_small" style="word-spacing: 0.2px;"><a href={rec.householdURL} class="link-button">{rec.line4}</a></p>
+                        <p class="slds-text-heading_small" style="word-spacing: 0.2px;"><a href={rec.householdURL} class="link-button">{rec.line5}</a></p> -->
+                    </div>
+                    <br><br><br><br>
+                    <div class="btn-div">
+                        <lightning-button variant="brand" class="slds-m-left_medium brandBtn" label={rec.closeBtn} onclick={closeHandler}></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </template>
+</template>

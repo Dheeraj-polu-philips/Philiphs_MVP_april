@@ -1,0 +1,57 @@
+.layoutItemCls{
+    padding-left: 35px;
+    padding-bottom: 11px;
+}
+.layoutItemClsleft{
+    padding-left: 25px;
+    padding-bottom: 11px;
+}
+.h1Tag{
+    font-size:larger;
+    font-weight: bold;
+    color: rgb(123, 143, 235);;
+    padding-left: 15px;
+    padding-top: 15px;
+}
+
+.mystles{
+    background-color:#F3F3F3;
+}
+.SearchCls{
+    padding-bottom: 20px;
+    font-size: medium;
+    font-weight: bold;
+
+}
+.searchField{
+    padding-right: 15px;
+}
+.buttonCls{
+    padding-top: 15px;
+}
+.ulHeight{
+        max-height:175px;
+}
+.fixed-grid{
+    height: 52px;
+    margin-top:-1%;
+}
+.borderClr{
+    border-color: #1B96FF;
+}
+
+.loading-text {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: #333;
+    text-align: center;
+    font-weight: 500;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.custommargin{
+    width: 6%;
+}

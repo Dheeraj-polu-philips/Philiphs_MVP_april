@@ -1,0 +1,20 @@
+<aura:component implements="lightning:actionOverride,force:hasRecordId,lightning:isUrlAddressable,force:hasSObjectName,force:lightningQuickAction,lightning:availableForFlowActions"
+                access="global" controller="WC_claimscreen_utlityClass">
+    
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="claimData" type="WC_Claim__c"/>
+    <aura:attribute name="clm" type="boolean"/>
+    <aura:attribute name="actId" type="String"/>
+    <aura:attribute name="wrapperInfo" type="Object" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+     <lightning:workspaceAPI aura:id="workspace"/>
+    <aura:html tag="style">
+       .uiModal--medium .modal-container {
+     		min-width: 95vw;
+        }
+    </aura:html> 
+    <aura:if isTrue="{!v.clm}" >
+        <c:wcClaimAction2 editClaimScreen="{!v.claimData}" actInfo="{!v.wrapperInfo}" onshowclaimselectiontype="{!c.show}" style="width: 100%;max-width: 1840px;min-width: 100%;"/>
+    </aura:if>
+   
+</aura:component>

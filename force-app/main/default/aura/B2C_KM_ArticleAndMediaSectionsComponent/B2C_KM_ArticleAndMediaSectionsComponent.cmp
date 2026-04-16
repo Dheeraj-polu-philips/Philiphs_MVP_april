@@ -1,0 +1,205 @@
+<aura:component controller="B2C_KM_ArticleAndMediaSections"
+    implements="force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global">
+    <aura:html tag="style">
+        .slds-modal__container {
+        max-width: 85rem !important;
+        width:85% !important;
+        }
+    </aura:html>
+    <aura:attribute name="articleDetail" type="Knowledge_Article__kav" />
+    <aura:attribute name="isShowLinks" type="Boolean" default="true" />
+    <aura:attribute name="mediaURL" type="String" />
+    <aura:attribute name="showMediaUpload" type="Boolean" default="false" />
+    <aura:attribute name="sectionId" type="Integer" />
+    <aura:attribute name="sectionValue" type="String" default="" />
+    <aura:attribute name="selectedImgValue" type="Integer" />
+    <aura:attribute name="sections" type="String[]" />
+    <aura:attribute name="assetsURL" type="String" default="" />
+    <aura:attribute name="imageURL" type="String" default="" />
+    <lightning:spinner variant="brand" size="large" aura:id="spinnerMedia" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <div class="displayNone" id="published">
+        Media Wizard can be used to draft versions of Knowledge Articles only.
+    </div>
+    <div class="displayNone" id="draft">
+        <aura:if isTrue="{!!v.showMediaUpload}">
+            <lightning:select aura:id="selectSection" name="selectSection" label="Choose Section" required="true"
+                onchange="{!c.sectionSelected}" value="{!v.sectionValue}">
+                <option value="-1" label="Choose section..."></option>
+                <aura:iteration items="{!v.sections}" var="section">
+                    <option value="{!section.value}" label="{!section.label}"></option>
+                </aura:iteration>
+            </lightning:select>
+            <aura:if isTrue="{!v.sectionId == 0}">
+                <br />
+                {!v.sections[0].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Main Digital Assets"
+                    onclick="{!c.setAssetsURL}" class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="1" label="Upload Main Image 2" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="2" label="Upload Main Image 3" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="3" label="Upload Main Image 4" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="4" label="Upload Main Image 5" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="5" label="Upload Main Image 6" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 1}">
+                <br />
+                {!v.sections[1].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets1" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="1" label="Upload Image 1.2" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="2" label="Upload Image 1.3" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="3" label="Upload Image 1.4" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="4" label="Upload Image 1.5" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="5" label="Upload Image 1.6" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 2}">
+                <br />
+                {!v.sections[2].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets2" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="1" label="Upload Image 2.2" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="2" label="Upload Image 2.3" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="3" label="Upload Image 2.4" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="4" label="Upload Image 2.5" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="5" label="Upload Image 2.6" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 3}">
+                <br />
+                {!v.sections[3].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets3" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="1" label="Upload Image 3.2" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="2" label="Upload Image 3.3" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="3" label="Upload Image 3.4" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="4" label="Upload Image 3.5" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" /><br />
+                <lightning:button variant="base" value="5" label="Upload Image 3.6" onclick="{!c.setImagesURL}"
+                    class="slds-m-around_x-small" />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 4}">
+                <br />
+                {!v.sections[4].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets4" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 5}">
+                <br />
+                {!v.sections[5].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets5" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 6}">
+                <br />
+                {!v.sections[6].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets6" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 7}">
+                <br />
+                {!v.sections[7].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets7" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 8}">
+                <br />
+                {!v.sections[8].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets8" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 9}">
+                <br />
+                {!v.sections[9].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets9" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 10}">
+                <br />
+                {!v.sections[10].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets10" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 11}">
+                <br />
+                {!v.sections[11].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets11" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 12}">
+                <br />
+                {!v.sections[12].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets12" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 13}">
+                <br />
+                {!v.sections[13].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets13" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 14}">
+                <br />
+                {!v.sections[14].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets14" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 15}">
+                <br />
+                {!v.sections[15].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets15" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 16}">
+                <br />
+                {!v.sections[16].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets16" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 17}">
+                <br />
+                {!v.sections[17].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets17" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 18}">
+                <br />
+                {!v.sections[18].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets18" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 19}">
+                <br />
+                {!v.sections[19].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets19" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:if isTrue="{!v.sectionId == 20}">
+                <br />
+                {!v.sections[20].label}<br />
+                <lightning:button variant="base" value="0" label="Upload Digital Assets20" onclick="{!c.setAssetsURL}"
+                    class="slds-m-around_x-small" /><br />
+            </aura:if>
+            <aura:set attribute="else">
+                <lightning:button label="Back" onclick="{!c.goBack}" class="slds-m-around_x-small" /><br />
+                <iframe src="{!v.mediaURL}" width="100%" height="500px;" frameBorder="0" />
+            </aura:set>
+        </aura:if>
+    </div>
+</aura:component>

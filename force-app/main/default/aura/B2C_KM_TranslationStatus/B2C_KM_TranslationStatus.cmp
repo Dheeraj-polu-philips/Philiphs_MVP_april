@@ -1,0 +1,60 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" controller="B2C_KM_TranslationsStatusController" access="global" >
+    <aura:attribute name="recordId" type="String" />
+    <aura:handler name="init" value="{!this }" action="{!c.init}"/>
+    <aura:attribute name="TranslationHistory" type="Object"/>
+    <aura:attribute name="isNull" type="boolean" default="false" />
+    <aura:attribute name="isLoading" type="boolean" />
+    
+    <div class="slds-box slds-theme_default">
+        <div class="slds-grid slds-m-bottom_x-small">
+            <div class="slds-col slds-card__header-title slds-truncate">Translation Status</div>
+            <div class="slds-col slds-text-align_right">
+                <lightning:buttonIcon iconName="utility:refresh" variant="border-filled" alternativeText="Refresh" title="click here to see the latest translaion status" onclick="{!c.refresh}"/>
+            </div>
+        </div>
+        <div class="slds-scrollable" style="height:8rem;"> <!-- style="height:5rem;width:24rem" -->
+            <aura:if isTrue="{!v.isLoading}">
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-align_absolute-center">
+                        <h1> Please wait while checking the status of translation...</h1>
+                    </div>
+                    <div class="demo-only" style="height:8rem;position:relative">
+                        <div class="slds-spinner_container">
+                            <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                                <span class="slds-assistive-text">Loading</span>
+                                <div class="slds-spinner__dot-a"></div>
+                                <div class="slds-spinner__dot-b"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!!v.isLoading}">
+                <aura:if isTrue="{!v.isNull}">
+                    <div class="slds-align_absolute-center slds-m-top_medium">
+                        <p><b>There is no translation in progress.</b></p>
+                    </div>
+                    <aura:set attribute="else">
+                        <div class="slds-grid slds-wrap slds-border slds-border_left slds-border_right slds-border_top slds-border_bottom">
+                            <div class="slds-col slds-size_6-of-12 slds-align_absolute-center slds-border_left slds-border_right slds-border_top slds-border_bottom">
+                                <b>Language</b>
+                            </div>
+                            <div class="slds-col slds-size_6-of-12 slds-align_absolute-center slds-border_left slds-border_right slds-border_top slds-border_bottom">
+                                <b>Status</b>
+                            </div>
+                            
+                            <aura:iteration items="{!v.TranslationHistory}" var="th" indexVar="key">
+                                <div class="slds-col slds-size_6-of-12 slds-align_absolute-center slds-border_left slds-border_right slds-border_top slds-border_bottom">
+                                    {!th.value[0]}
+                                </div>
+                                <div class="slds-col slds-size_6-of-12 slds-align_absolute-center slds-border_left slds-border_right slds-border_top slds-border_bottom">
+                                    {!th.value[1]}
+                                </div>
+                            </aura:iteration>
+                        </div>
+                    </aura:set>
+                    </aura:if>
+                </aura:if>
+        </div>
+    </div>
+</aura:component>

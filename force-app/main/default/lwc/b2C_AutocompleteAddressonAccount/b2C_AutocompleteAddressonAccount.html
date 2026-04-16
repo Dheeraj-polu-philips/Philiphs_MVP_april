@@ -1,0 +1,276 @@
+<template>
+        <div class="slds-p-around_small slds-form">
+             <!--  <template if:true={error}>
+                        {error}
+                </template>                         <lightning-messages> </lightning-messages>
+                --> 
+                <lightning-card title="Address Search" variant="narrow" mode="view">
+                        <lightning-spinner variant="brand" size="large" if:true={isLoading}></lightning-spinner>
+                        
+                        <lightning-record-edit-form record-id={recordId} object-api-name="Account"
+                        onsubmit ={handleSubmit} > <!-- onsubmit="" onsuccess={handleSuccess} -->
+                                <div class="slds-p-around_xx-small slds-form">
+                                        <div class="">
+                                                <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_1-of-2">
+                                                                <div class="slds-form-element slds-form-element_horizontal">
+                                                                        <label class="slds-form-element__label slds-p-left_small"
+                                                                                for="fieldid0">Country</label>
+                                                                        <div
+                                                                                class="slds-form-element__control slds-p-right_large">
+                                                                                <lightning-input-field id="fieldid0"
+                                                                                        field-name="ShippingCountryCode"
+                                                                                        value={accCountryCode}
+                                                                                        variant="label-hidden"
+                                                                                        onchange={getcountrycode}>
+                                                                                </lightning-input-field>
+                                                                        </div>
+                                                                </div>
+                                                        </div>
+                                                        <div class="slds-col slds-size_1-of-2">
+                                                                <div  class="slds-form-element slds-form-element_horizontal">
+                                                                        <label class="slds-form-element__label slds-p-left_small"
+                                                                        for="fieldid1">Postal Code</label>
+                                                                        <template lwc:if={isBrazil}>
+                                                                                <div class="slds-form-element__control slds-p-right_large">
+                                                                                        <div class="slds-grid slds-gutters">                                                                                        
+                                                                                                <lightning-input
+                                                                                                id="fieldid01"
+                                                                                                field-name="ShippingPostalCode"
+                                                                                                value={accPincode}
+                                                                                                class="slds-col pinValidate"
+                                                                                                variant="label-hidden"
+                                                                                                onchange={getaccPincode}
+                                                                                                disabled={isCountryFilled}>
+                                                                                                </lightning-input>
+                                                                                                <lightning-input
+                                                                                                type="text"
+                                                                                                variant="label-hidden"
+                                                                                                value={accDPS}
+                                                                                                class="slds-form-element__label slds-p-left_small "
+                                                                                                onmouseleave={handleonblurBR}>
+                                                                                                </lightning-input>
+                                                                                        </div>
+                                                                                </div>
+                                                                        </template>
+                                                                        <template lwc:else>
+                                                                                <div class="slds-form-element__control slds-p-right_large">
+                                                                                        <lightning-input
+                                                                                        id="fieldid1"
+                                                                                        field-name="ShippingPostalCode"
+                                                                                        value={accPincode}
+                                                                                        class="pinValidate"
+                                                                                        variant="label-hidden"                                                                                                        
+                                                                                        onmouseleave={handleonblur} 
+                                                                                        disabled={isCountryFilled}> <!-- onblur={handleonblur} onkeypress={handleEnterKey}-->
+                                                                                        </lightning-input>
+                                                                                </div>
+                                                                        </template>
+                                                                        
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                                <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_1-of-2">
+                                                                <div  class="slds-form-element slds-form-element_horizontal">
+                                                                        <label class="slds-form-element__label slds-p-left_small"
+                                                                                for="fieldid2">State</label>
+                                                                        <div
+                                                                                class="slds-form-element__control slds-p-right_large">
+                                                                                <lightning-input-field id="fieldid2"
+                                                                                        field-name="ShippingStateCode"
+                                                                                        value={accStateCode} onchange={getaccStateCode}
+                                                                                        variant="label-hidden">
+                                                                                </lightning-input-field>
+                                                                        </div>
+                                                                </div>
+                                                        </div>
+
+                                                        <div class="slds-col slds-size_1-of-2">
+                                                                <div
+                                                                        class="slds-form-element slds-form-element_horizontal">
+                                                                        <label class="slds-form-element__label slds-p-left_small"
+                                                                                for="fieldid4">City</label>
+                                                                        <div
+                                                                                class="slds-form-element__control slds-p-right_large ">
+                                                                                <div class="slds-combobox_container">
+                                                                                        <div
+                                                                                                class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right">
+                                                                                                <lightning-spinner
+                                                                                                        variant="brand"
+                                                                                                        size="x-small"
+                                                                                                        if:true={isLoadingCity}></lightning-spinner>
+                                                                                                <lightning-input
+                                                                                                        type="text"
+                                                                                                        id="text-input-id-1"
+                                                                                                        value={accCity}
+                                                                                                        onchange={getaccCityvalue}  > 
+                                                                                                </lightning-input>
+                                                                                        </div>
+                                                                                        <div
+                                                                                                class="slds-combobox  slds-dropdown-trigger_click ">
+                                                                                                <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                                                                                                        role="listbox">
+                                                                                                        <ul class="slds-listbox slds-listbox_vertical"
+                                                                                                                role="presentation">
+                                                                                                                <template
+                                                                                                                        for:each={suggestedCities}
+                                                                                                                        for:item="cityName">
+                                                                                                                        <li key={cityName}
+                                                                                                                                role="presentation"
+                                                                                                                                onclick={handleCityOptionClick}
+                                                                                                                                data-value={cityName}
+                                                                                                                                data-name={cityName}>
+                                                                                                                                <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_large"
+                                                                                                                                        role="option">
+                                                                                                                                        <span class="slds-truncate"
+                                                                                                                                                title="">{cityName}</span>
+                                                                                                                                </div>
+                                                                                                                        </li>
+                                                                                                                </template>
+                                                                                                        </ul>
+                                                                                                </div>
+                                                                                        </div>
+                                                                                </div>
+                                                                        </div>
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                                <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_1-of-2">
+                                                                <div
+                                                                        class="slds-form-element slds-form-element_horizontal">
+                                                                        <label class="slds-form-element__label slds-p-left_small"
+                                                                                for="fieldid4">Street</label>
+                                                                        <div
+                                                                                class="slds-form-element__control slds-p-right_large ">
+                                                                                <div class="slds-combobox_container">
+                                                                                        <lightning-spinner
+                                                                                                variant="brand"
+                                                                                                size="x-small"
+                                                                                                if:true={isLoadingStreet}></lightning-spinner>
+                                                                                        <lightning-input type="text"
+                                                                                                id="text-input-id-2"
+                                                                                                value={accStreetvalue}
+                                                                                                onchange={getaccStreetvalue} mouseleave = {handlefocusout}> <!-- onblur={handlefocusout} -->
+                                                                                        </lightning-input>
+                                                                                        <template if:true={showStreetError}>
+                                                                                                <p class="slds-text-color_destructive">House Number and Street value cannot exceed more than 255 characters.</p>
+                                                                                        </template>
+                                                                                        <div
+                                                                                                class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click">
+                                                                                                <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid"
+                                                                                                        role="listbox">
+                                                                                                        <ul class="slds-listbox slds-listbox_vertical"
+                                                                                                                role="presentation1">
+                                                                                                                <template
+                                                                                                                        for:each={suggestedStreet}
+                                                                                                                        for:item="streetname">
+                                                                                                                        <li key={streetname}
+                                                                                                                                role="presentation1"
+                                                                                                                                onclick={handleOptionClick}  
+                                                                                                                                data-value={streetname}
+                                                                                                                                data-name={streetname}>
+                                                                                                                                <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_large"
+                                                                                                                                        role="option">
+                                                                                                                                        <span class="slds-truncate"
+                                                                                                                                                title="">{streetname}</span>
+                                                                                                                                </div>
+                                                                                                                        </li>
+                                                                                                                </template>
+                                                                                                        </ul>
+                                                                                                </div>
+                                                                                        </div>
+                                                                                </div>
+                                                                        </div>
+                                                                </div>
+                                                        </div>
+                                                        <div class="slds-col slds-size_1-of-2">
+                                                                <div
+                                                                        class="slds-form-element slds-form-element_horizontal">
+                                                                        <label class="slds-form-element__label slds-p-left_small"
+                                                                                for="fieldid4">House Number</label>
+                                                                        <div
+                                                                                class="slds-form-element__control slds-p-right_large">
+                                                                                <!--maxlength="50"-->
+                                                                                <lightning-input id="fieldid4"
+                                                                                        field-name="House_Number__c"
+                                                                                        
+                                                                                        value={accHouseNo} onchange={gethouseNumber}
+                                                                                        variant="label-hidden">
+                                                                                </lightning-input>
+                                                                                <template if:true={showError}>
+                                                                                        <p class="slds-text-color_destructive">House Number value cannot exceed more than 50 characters.</p>
+                                                                                </template>
+                                                                        </div>
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                                <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_1-of-2">
+                                                                <div
+                                                                        class="slds-form-element slds-form-element_horizontal">
+                                                                        <label class="slds-form-element__label slds-p-left_small"
+                                                                                for="fieldid5">Township/Borough/Municipality</label>
+                                                                        <div class="slds-form-element__control slds-p-right_large">
+                                                                                <lightning-input-field id="fieldid5"
+                                                                                        field-name="Township_Borough_Municipality__c"
+                                                                                        value={accBorough} onchange ={getaccBorough}
+                                                                                        variant="label-hidden">
+                                                                                </lightning-input-field>
+                                                                        </div>
+                                                                </div>
+                                                        </div>
+                                                        <template lwc:if={isUSA}>
+                                                                <div class="slds-col slds-size_1-of-2">
+                                                                        <div class="slds-form-element slds-form-element_horizontal">
+                                                                                <label class="slds-form-element__label slds-p-left_small"
+                                                                                for="fieldid6">Apartment</label>
+                                                                                <div class="slds-form-element__control slds-p-right_large">
+                                                                                        <lightning-input id="fieldid6"
+                                                                                        field-name="B2C_Shipping_Appartment__c"                                                                                        
+                                                                                        value={accAppartment} onchange={getAppartment}
+                                                                                        variant="label-hidden">
+                                                                                        </lightning-input> 
+                                                                                        <template if:true={showApptError}>
+                                                                                                <p class="slds-text-color_destructive">Apartment value cannot exceed more than 50 characters.</p>
+                                                                                        </template>  
+                                                                                </div>
+                                                                        </div>
+                                                                </div>
+                                                        </template>
+                                                </div>
+                                                <div class=" slds-p-top_large slds-p-bottom_medium">
+                                                        <h1
+                                                                class="slds-p-left_small slds-page-header slds-text-heading_small">
+                                                                <b>Copy to ..</b></h1>
+                                                               
+                                                        <lightning-checkbox-group name="Checkbox Group" label=''
+                                                                options={options}
+                                                                class="slds-p-left_small slds-p-top_large"
+                                                                value={groupOneValues} onchange={handlegroupOneChange}
+                                                                style="columns: 5;"></lightning-checkbox-group>
+                                                </div>
+                                                
+                                                <template lwc:if={fromcase}>
+                                                        <div  class="slds-align_absolute-center">
+                                                                <lightning-button class="slds-m-top_small slds-m-left_x-small"
+                                                                        type="" name="SaveAccount" label="Save"  onclick={handlecreateaccount}> <!-- onclick={handleSubmit} -->>
+                                                                </lightning-button>
+                                                        </div>
+                                                </template>
+                                                <template lwc:else>
+                                                        <div  class="slds-align_absolute-center">
+                                                                <lightning-button class="slds-m-top_small slds-m-left_x-small"
+                                                                        type="submit" name="Save" label="Save" > <!-- onclick={handleSubmit} -->>
+                                                                </lightning-button>
+                                                        </div>                                                        
+                                                </template>
+                                        </div>
+                                </div>
+                        </lightning-record-edit-form>
+                        
+                </lightning-card>
+        </div>
+        <template if:true={error}> {error} </template>
+</template>

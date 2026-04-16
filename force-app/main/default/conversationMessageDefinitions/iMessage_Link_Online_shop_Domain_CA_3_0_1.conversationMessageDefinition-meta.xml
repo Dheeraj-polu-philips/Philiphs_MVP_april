@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConversationMessageDefinition xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <constants>
+        <constantType>Image</constantType>
+        <primitiveValues>
+            <contentAssetName>iMessage_Link_Online_shop_Domain_C2</contentAssetName>
+            <type>ImageAsset</type>
+        </primitiveValues>
+    </constants>
+    <constants>
+        <constantType>Title</constantType>
+        <primitiveValues>
+            <textValue>Philips Online Store Support | Philips</textValue>
+            <type>Text</type>
+        </primitiveValues>
+    </constants>
+    <constants>
+        <constantType>Url</constantType>
+        <primitiveValues>
+            <type>Url</type>
+            <urlValue>https://www.philips.ca/c-w/support-home/online-store-faq.html#slide_returns</urlValue>
+        </primitiveValues>
+    </constants>
+    <label>iMessage Link Online shop - Domain CA 3_0.1</label>
+    <language>en_US</language>
+    <messageLayouts>
+        <formatType>RichLink</formatType>
+        <layoutItems>
+            <collectionType>None</collectionType>
+            <compositeValues>
+                <compositeTypeName>TitleLinkItem</compositeTypeName>
+                <layoutItems>
+                    <collectionType>None</collectionType>
+                    <compositeValues>
+                        <compositeTypeName>TitleImageItem</compositeTypeName>
+                        <layoutItems>
+                            <collectionType>None</collectionType>
+                            <name>imageId</name>
+                            <primitiveValues>
+                                <type>SourcePrimitiveValue</type>
+                                <valueSourceReference>Constants.Image</valueSourceReference>
+                            </primitiveValues>
+                        </layoutItems>
+                        <layoutItems>
+                            <collectionType>None</collectionType>
+                            <name>title</name>
+                            <primitiveValues>
+                                <type>SourcePrimitiveValue</type>
+                                <valueSourceReference>Parameters.Link_Title</valueSourceReference>
+                            </primitiveValues>
+                        </layoutItems>
+                    </compositeValues>
+                    <name>titleItem</name>
+                </layoutItems>
+                <layoutItems>
+                    <collectionType>None</collectionType>
+                    <name>url</name>
+                    <primitiveValues>
+                        <type>SourcePrimitiveValue</type>
+                        <valueSourceReference>Parameters.Link_URL</valueSourceReference>
+                    </primitiveValues>
+                </layoutItems>
+            </compositeValues>
+            <name>linkItem</name>
+        </layoutItems>
+        <layoutVariant xsi:nil="true"/>
+        <messageType>StaticContent</messageType>
+    </messageLayouts>
+    <messageLayouts>
+        <formatType>Text</formatType>
+        <layoutItems>
+            <collectionType>None</collectionType>
+            <name>text</name>
+            <primitiveValues>
+                <formulaTemplate>{!$Constants.Title}:
+{!$Constants.Url}</formulaTemplate>
+                <type>FormulaTemplate</type>
+            </primitiveValues>
+        </layoutItems>
+        <layoutVariant xsi:nil="true"/>
+        <messageType>StaticContent</messageType>
+    </messageLayouts>
+    <parameters>
+        <parameterType>CustomPrimitive</parameterType>
+        <primitiveTypeDetails>
+            <isList>false</isList>
+            <isRequired>false</isRequired>
+            <label>Link Title</label>
+            <name>Link_Title</name>
+            <valueType>Text</valueType>
+        </primitiveTypeDetails>
+    </parameters>
+    <parameters>
+        <parameterType>CustomPrimitive</parameterType>
+        <primitiveTypeDetails>
+            <isList>false</isList>
+            <isRequired>false</isRequired>
+            <label>Link URL</label>
+            <name>Link_URL</name>
+            <valueType>Url</valueType>
+        </primitiveTypeDetails>
+    </parameters>
+    <type>Link</type>
+</ConversationMessageDefinition>

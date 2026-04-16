@@ -1,0 +1,23 @@
+/*added by Raju*/
+.THIS .image-header ul,.THIS .column__holder.enlist-block__content ul{list-style-type: disc;list-style-position: inside;}
+.THIS .image-header ol,.THIS .column__holder.enlist-block__content ol{list-style-type: decimal;list-style-position: inside;}
+.THIS .image-header__content p.image-header__description a{text-decoration: underline;color:#fff;}
+.THIS .article__description a, .THIS .enlist-block__description a{text-decoration: underline;color:#0b5ed7;}
+
+.THIS .test-overview__load-more.disabled{opacity: 0.2;cursor: default;pointer-events: none;}
+
+/*hover effect for cards*/
+.THIS .column.column--third.enlist-block{padding:0;margin: 10px 1%;width: 31%;}
+.THIS .column.column--third.enlist-block:hover{transform: scale(1.02);box-shadow: 0px 0px 5px #ccc;padding: 0;transition: transform .5s ease;cursor: pointer;}
+.THIS .column.column--third.enlist-block:hover .enlist-block__image{transform: scale(1.15);transition: transform .5s ease;}
+.THIS .column.column--third.enlist-block .enlist-block__description{cursor: auto;display: inline-block;padding:0;}
+.THIS .d2.column.column--third{padding:10px;}
+
+.THIS.page__closed-tests .column__holder.enlist-block__content .enlist-block__description{display: -webkit-box;max-width: 100%;height: 131px;-webkit-line-clamp: 6;-webkit-box-orient: vertical;overflow: hidden;text-overflow: ellipsis;}
+.THIS .buttonHolder a{padding: 11px 15px;}
+.THIS .fullheight{height:100%;}
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    .THIS .enlist-block__content {min-height: 250px;}
+    .THIS .column.column--third.enlist-block{width: 98%;margin-bottom: 31px;}
+}

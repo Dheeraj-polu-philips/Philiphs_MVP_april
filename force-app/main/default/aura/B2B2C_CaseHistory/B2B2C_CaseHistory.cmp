@@ -1,0 +1,36 @@
+<aura:component controller="B2B2C_ServiceClass" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    <!-- Aura Attribute -->
+    <aura:attribute name="casehisresponse" type="String" />
+    <aura:attribute name="subscriberId" type="String"/> 
+    <aura:attribute name="isEditProcess" type="Boolean" default="false"/>
+    <aura:attribute name="showmodal" type="Boolean" default="false"/>
+    <!-- Aura Handler -->  
+    <aura:handler name="init" value="{!this}" action="{!c.pageload}"/>
+    <!-- Aura Handler -->
+    <aura:If isTrue="{!v.isEditProcess}">
+        <div class="saveBtnDivCls">        
+            <ui:Button label="Case History"  class="slds-button_brand" press="{!c.onclickCasehis}"/>     
+        </div>
+    </aura:If>
+    <aura:If isTrue="{!v.showmodal}">    
+        <div aura:id="modalContent" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-close">
+            <div class="slds-modal__container">
+                <aura:If isTrue="{!v.isEditProcess}">
+                    <header class="slds-modal__header">
+                        <div class="myCloseBtnCont">
+                            <ui:Button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse myCloseBtn" press="{!c.modalClose}">
+                                <lightning:icon iconName="utility:close" size="x-small" class="slds-icon slds-icon--selected slds-icon--x-small" />
+                            </ui:Button>
+                        </div>
+                    </header>
+                </aura:If>
+                <div class="slds-modal__content slds-p-around--large">
+                    <div class="caseHistoryTable">
+                        <aura:unescapedHtml value="{!v.casehisresponse}"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div aura:id="modalBg" class="slds-backdrop slds-backdrop--close"></div>
+    </aura:If>
+</aura:component>

@@ -1,0 +1,39 @@
+<aura:component implements="force:appHostable,lightning:availableForFlowScreens" access="global" controller="B2C_FetchFieldData">
+	
+    <aura:attribute name="countryCode" type="List"/>
+    <aura:attribute name="defaultCountryValue" type="String" default="None"/>
+    <aura:attribute name="selectedCountryCode" type="String"/>
+    
+    <aura:attribute name="productCategory" type="List"/>
+    <aura:attribute name="selectedProductCategory" type="String" default="None"/>
+    
+    <aura:attribute name="complaint" type="List"/>
+    <aura:attribute name="selectedComplaint" type="String"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.loadOptions}" />
+    
+    
+    <lightning:select name="select" label="{!$Label.c.B2C_Select_Country_Code}" aura:id="countrycodepicklist" required="true" messageWhenValueMissing="Please Select Country Code" onchange="{!c.changeCountryCode}">
+        <option value="{!v.defaultCountryValue}" text="{!v.defaultCountryValue}"></option>
+        <aura:iteration items="{!v.countryCode}" var="country">
+            <option value="{!country}" text="{!country}"></option>
+        </aura:iteration>
+    </lightning:select>
+    
+    <lightning:select name="select" label="{!$Label.c.B2C_Select_Product_Category}" aura:id="productcategorypicklist" required="true" messageWhenValueMissing="Please Select Product Category" onchange="{!c.changeProductCategory}">
+        <option value="">-- None --</option>
+        <aura:iteration items="{!v.productCategory}" var="category">
+            <option value="{!category}" text="{!category}"></option>
+        </aura:iteration>
+    </lightning:select>
+    
+    <lightning:select name="select" label="{!$Label.c.B2C_Select_Complaint}" aura:id="complaintpicklist" required="true" messageWhenValueMissing="Please Select Complaint" onchange="{!c.changeComplaint}">
+        <option value="">-- None --</option>
+        <aura:iteration items="{!v.complaint}" var="complaintvar">
+            <option value="{!complaintvar}" text="{!complaintvar}"></option>
+        </aura:iteration>
+    </lightning:select>
+	 
+   
+   
+</aura:component>

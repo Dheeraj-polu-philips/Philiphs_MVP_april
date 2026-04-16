@@ -1,0 +1,42 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsTwoCol84Layout",
+  "dataProviders" : [ ],
+  "id" : "1c19e6ab-11c9-4015-b263-ece79afb88c2",
+  "label" : "Question Detail",
+  "regions" : [ {
+    "id" : "5b6e6813-60ac-4e12-8788-caa338d43ff2",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "e8117f21-ca5d-4088-9444-b7f80fff04ff",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "9c10f865-43d7-40f1-a0b7-ea33ec15ce55",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "7dae85c1-0b5e-4663-8cdf-c94b3dacc289",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record.Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "e162de29-b0e7-4e10-a499-e12e5b82c51c",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "69fd2b38-eca7-4517-bd98-bbbf30c961d7",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "feeditem"
+}

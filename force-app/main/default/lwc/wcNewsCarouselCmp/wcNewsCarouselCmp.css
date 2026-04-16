@@ -1,0 +1,72 @@
+.slds-text-color_default {
+    color: #1b1f23;
+}
+.prev {
+    position: absolute;
+    top: 50%;
+    width: auto;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 0 3px 3px 0;
+
+}
+
+
+.next{
+    position: absolute;
+    top: 50%;
+    width: auto;
+    font-weight: 700;
+    cursor: pointer;
+    right: 0;
+    border-radius: 3px 0 0 3px;
+
+}
+.prev:hover,.next:hover{
+    background-color: rgba(231, 226, 226, 0.8);
+}
+
+.dot{
+    height: 15px;
+    width: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    background-color: #f0ebeb;
+    margin: 0 2px;
+    display: inline-block;
+}
+
+.active, .dot.hover{
+    background-color: blue;
+}
+
+.fontsizecls{
+    font-size: medium;
+}
+
+.my-card {
+    display: block;
+}
+.card{
+    padding-left: 30px;
+    padding-right: 30px;
+    margin-left: 40px;
+    margin-right: 40px;
+    top: -10px;
+}
+
+.card.custom-header .slds-card__header {
+    background-color: #c98181; 
+    color: black; 
+    font-weight: bold; 
+}
+/* :host {
+    --slds-c-card-header-color-background: #a1d6e4;
+    --slds-c-card-header-color-text: #000000;
+} */
+.THIS .slds-card__header{
+        background-color: rgb(101, 102, 103);
+}
+.marin-div-top{
+    margin-top:-18px;
+}

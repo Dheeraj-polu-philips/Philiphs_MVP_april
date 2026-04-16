@@ -1,0 +1,78 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" controller="B2C_KM_KnowledgeDetailCustomController">
+    
+    <aura:attribute name="isBlankRT" type="boolean" default="false" />
+    <aura:attribute name="isValid" type="boolean" default="false" />
+    <aura:attribute name="value1" type="Integer" default="-1" />
+    <aura:attribute name="value2" type="Integer" default="-1" />
+    <aura:attribute name="options1" type="list" default="[]" />
+    <aura:attribute name="options2" type="list" default="[]" />
+    <aura:attribute name="enableExecute" type="boolean" default="false" />
+    <aura:attribute name="isLoading" type="boolean" default="false" />
+    <aura:attribute name="isSuccess" type="boolean" default="false" />
+    <aura:attribute name="isError" type="boolean" default="false" />
+    <aura:attribute name="kavDetail" type="Knowledge_Article__kav" />
+    <lightning:spinner variant="brand" size="large" aura:id="spinner" />
+    <lightning:notificationsLibrary aura:id="notifyId"/>
+    <aura:handler name="init" value="{!this }" action="{!c.doInit}"/>
+	
+    <aura:if isTrue="{!or(v.isSuccess, v.isError)}">
+        <aura:if isTrue="{!v.isSuccess}">
+            <div class="slds-grid slds-grid_align-center">
+                <div class="slds-col slds-text-color_success slds-text-heading_medium">
+                    <p>The sections changed successfully!</p><br/>
+                    <p>Close it and remember to refresh your console tab.</p>
+                    <p><b>Tip:</b> To easily refresh your tab, you can use the keyboard shortcut Shift+R.</p>
+                </div>
+            </div>
+        </aura:if>
+        
+        <aura:if isTrue="{!v.isError}">
+            <div class="slds-grid slds-grid_align-center">
+                <div class="slds-col slds-text-color_error slds-text-heading_medium">
+                    <p>Something went wrong, please contact your System Administrator.</p>
+                </div>
+            </div>
+        </aura:if>
+        
+        <aura:set attribute="else">
+            
+            <aura:if isTrue="{!v.isValid}">
+                <div> 
+                    <lightning:combobox class="slds-p-vertical_small" name="Select 1st Section" label="Select 1st section" value="{!v.value1}" placeholder="Click here to select value for section 1" options="{!v.options1}" onchange="{!c.handleChange1}" />
+                    <lightning:combobox name="Select 2nd Section" label="Select 2nd section" value="{!v.value2}" placeholder="Click here to select value for section 2" options="{!v.options2}" onchange="{!c.handleChange2}" />
+                    <lightning:button class="slds-m-vertical_medium slds-align_absolute-center" variant="Neutral" label="Change sections"  onclick="{!c.executeSwapSections}" disabled="{!!v.enableExecute}" />
+                    
+                    <div class="slds-p-top_medium slds-text-heading_small">
+                        Note:-
+                    </div> 
+                    <div>
+                        1. Please choose different sections in the two dropdowns.
+                    </div>
+                    <aura:if isTrue="{!v.isBlankRT}">
+                        <div>
+                            2. In between 1 - 3 OR 4 - 20 section changes allowed.
+                        </div>
+                        <aura:set attribute="else">
+                            <div>
+                                2. In between 1 - 3 OR 4 - 10 section changes allowed.
+                            </div>
+                        </aura:set>
+                    </aura:if>
+                </div>
+                
+                <aura:set attribute="else">
+                    <div class="slds-grid slds-grid_align-center">
+                        <div class="slds-col slds-text-color_error slds-text-heading_medium">
+                            <p>Section changing allowed on draft master versions of Knowledge Articles only.</p>
+                        </div>
+                    </div>
+                </aura:set>
+                
+            </aura:if>
+            
+            
+        </aura:set>
+        
+    </aura:if>
+  
+</aura:component>

@@ -1,0 +1,46 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "e730d1be-b4d6-4847-b76e-ed00c3a52760",
+  "label" : "360 degree search",
+  "regions" : [ {
+    "id" : "a047efb7-08ce-47bc-bae3-8a428ab2cdbb",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:customer360Search",
+      "id" : "5815927d-9215-455a-827e-000094eac06b",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e733fbbf-ab33-441a-b1c8-6434c290daed",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "2278ced3-ef31-44e0-b947-44247b2ad837",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "360 degree search"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "03d6cf4e-9a3f-4930-99dc-7282f10f8bc6",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "ffdf2a96-c957-41d5-8d5b-be5e9b508b86",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-360-degree-search"
+}

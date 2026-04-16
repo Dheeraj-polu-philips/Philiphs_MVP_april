@@ -1,0 +1,100 @@
+<template>
+    <div class="spinner">
+        <template if:true={isLoading}>
+             <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+             </lightning-spinner>
+        </template>
+    </div>
+
+    <img src={philipslogoUrl} id="philipsLogo" class="philips-img" height="7%" width="7%"/> 
+    
+    <template if:true={showPage1}>
+        <div class="slds-box">
+            <img src={emailverificationlogo} height="10%" width="10%" class="center"/>
+            <div class="textBody">
+                <b>Verificar o seu e- mail</b>
+            </div>
+            <div class="textBody1">
+                Será enviado um código de verificação para o endereço de correio eletrónico que fornecer
+            </div>
+            <div class="inputBody">
+                <span onkeypress={emailHandleEnter}>
+                    <lightning-input type="text" placeholder="Introduza o seu e-mail..." id="emailText" value={email} onchange={verifyEmailHandler}></lightning-input>
+                </span>
+                <span class="error"><b>{emailError}</b></span>
+                <button class="slds-button slds-button_brand" onclick={onEmailSubmitHandler}>Verificar o e-mail</button>
+            </div>
+        </div>
+    </template>
+    
+    <template if:true={showPage2}>
+        <div class="slds-box">
+            <img src={otpverificationlogo} height="4%" width="4%" class="imgcls"/>
+            <div class="textBody2">
+                <b>Verificação OTP</b>
+            </div>
+            <div class="textBody3">
+                Introduza o código OTP enviado para o seu e-mail
+            </div>
+            <div class="textBody6">
+                O código OTP só será valido por 5 minutos
+            </div>
+            <div class="inputBody">
+                <span onkeypress={otpHandleEnter}>
+                    <lightning-input type="text" placeholder="Introduza OTP..." id="otpText" value={otp} onchange={verifyOTPHandler}></lightning-input>
+                </span>
+                <span class="error"><b>{otpError}</b></span>
+                <button class="slds-button slds-button_brand" onclick={onOTPSubmitHandler}>Verificar OTP</button>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={showPage3}>
+        <div class="slds-box">
+            <img src={ibanlogo} class="imgcls"/>
+            <div class="textBody2_IBAN">
+                <b>IBAN</b>
+            </div>
+            <div class="textBody3">
+                Introduza o IBAN para proceder ao seu reembolso 
+            </div>
+            <div class="producttext">
+                Produto : <b>{productName}</b>
+            </div>
+            <div class="refundtext">
+                Montante de reembolso : <b>{refund}</b>
+            </div>
+            <div class="inputBody_IBAN">
+                <span onkeypress={IBANHandleEnter}>
+                    <lightning-input type="text" placeholder="Introduzir o número IBAN..." id="IBANText" value={iban} onchange={verifyIBANHandler}></lightning-input>
+                    <lightning-input type="text" placeholder="Colocar novamente o IBAN..." id="reIBANText" value={reiban} onchange={reVerifyIBANHandler} onpaste={handleOnPaste}></lightning-input>
+                </span>
+                <span class="error"><b>{IBANError}</b></span>
+                <button class="slds-button slds-button_brand" onclick={onIBANSubmitHandler}>Enviar</button>
+                <span onkeypress={IBANHandleEnter}>
+                    <lightning-input type="checkbox" checked={checkboxVal} id="conditionCheckBox" label="Confirmo o montante para reembolso e os dados bancários partilhados." onchange={checkboxHandler}></lightning-input>
+                </span>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={isLinkExpired}>
+        <div class="linkexpire">
+            <img src={expiredlinklogo} height="15%" width="15%"/>    Lamento, mas esta ligação já não é válida
+        </div>
+    </template>
+
+    <template if:true={showPage4}>
+        <div class="slds-box">
+            <div class="thankyou">
+                <img src={thankyoulogo} height="15%" width="15%"/>
+                <div class="textBody4">
+                    <b>Obrigado!</b>
+                </div>
+                <div class="textBody5">
+                    O seu envio foi recebido
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

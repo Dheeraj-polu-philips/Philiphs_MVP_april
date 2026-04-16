@@ -1,0 +1,224 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.handleTestDetailClickEvent}"/>
+    <aura:attribute name="testId" type="String"/>
+    <aura:attribute name="ProductTestRec" type="Product_Test__c"/> 
+    <aura:attribute name="userObj" type="User" />
+    <aura:attribute name="dummyUserName" type="String" /> 
+    <aura:attribute name="previewMode" type="String" />
+    <aura:attribute name="locale" type="String" default=""/>
+    <aura:attribute name="isLoggedIn" type="Boolean" default="false"/>
+    <aura:attribute name="PageName" type="String" default="testdetail_page"/>
+    <aura:attribute name="translateValue" type="string" default="transform:translateX(0%);"/>
+    <aura:attribute name="wrapperRecord" type="Object"/>
+    <aura:attribute name="staticRecordId" type="string" />
+    <aura:attribute name="fileCount" type="Integer" default="0" />
+    <aura:attribute name="actIndiValue" type="string" default="0"/>
+    <aura:attribute name="testnumber" type="String" default=""/>
+    <aura:attribute name="parentCarousalIndex" type="Integer" default="1"/>
+    <aura:attribute name="noOfProducts" type="Integer"/>
+    <aura:attribute name="islastProduct" type="Boolean" default="false"/>
+    <aura:attribute name="productName" type="String" />
+    <aura:attribute name="productCTN" type="String" />
+    <aura:attribute name="productDetailURL" type="String" />
+    <aura:attribute name="productDescription" type="String" />
+    <aura:attribute name="totalProduct" type="Integer" default="1"/>
+	<aura:attribute name="oldLogin" type="Boolean"/>
+    <aura:attribute name="url" type="String"/>
+    <aura:attribute name="Regurl" type="String"/>																				  										 
+    <div class="page test-detail">
+        <div class="image-header">
+            <div class="container container--inner image-header__content">
+                <h1 class="image-header__title">{!v.ProductTestRec.Name}</h1>
+                <p class="image-header__description">
+                    <ui:outputRichText value="{!v.ProductTestRec.Test_Description__c}"/>
+                </p>    
+                <aura:If isTrue="{!v.isLoggedIn == true}">
+                    
+                    <a class="button enlist-block__button image-header__button image-header__button" href=""  onclick="{!c.openTestEnlistComponent}" data-testid="{!v.testId}" data-testname="{!v.ProductTestRec.Name}">{!$Label.c.B2C_PTP_Enlist}</a>
+                    
+                    <aura:set attribute="else">
+                        <aura:If isTrue="{!v.previewMode!= Null}">
+                            <a class="button enlist-block__button" href="" data-testid="{!v.ProductTestRec.Id}" data-testname="{!v.ProductTestRec.Name}" onclick="{!c.openTestEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>
+                            <aura:set attribute="else">
+                                <aura:If isTrue="{!v.oldLogin}">								
+                                    <a class="button login-register__button image-header__button image-header__button" href="" data-testid="{!v.ProductTestRec.Id}"  onclick="{!c.openLoginComponent}">{!$Label.c.B2C_PTP_Enlist}</a> <!-- B2C_PTP_Button_LogInOrRegister-->
+                                    <aura:set attribute="else">						   
+                                        <a id="login-or-register" class="button article__button"  data-compid="c:B2C_PTP_LoginForm" href="" data-testid="{!v.ProductTestRec.Id}" onclick="{!c.handleLogin}">{!$Label.c.B2C_PTP_Enlist}</a> <!-- B2C_PTP_Button_LogInOrRegister-->
+                                    </aura:set>
+                                </aura:If> 	
+                                
+                            </aura:set>	
+                        </aura:If> 
+                    </aura:set>
+                </aura:If> &nbsp;&nbsp;
+                <a class="button find-out__button button--white" href="" onclick="{!c.scrollToFindOut}" >{!$Label.c.B2C_PTP_IfWeNeedYou}</a>
+            </div>
+        </div>
+        <div aura:id="breadCrumbDiv">
+        </div>
+        <div class="container page__top-space">
+            <div class="clearfix page__bottom-space">
+                <div class="parentCarouse"> <!-- noParentCarouse -->
+                    <div class="overlayCarouse slds-hidden" aura:id="overlayCarouseId">
+                        <lightning:spinner alternativeText="Loading" size="medium" />
+                    </div>
+                    
+                    <div class="parentCarouseSec">
+                        <div class="column column--half">
+                            <h2 class="article__subtitle"> {!v.productName}</h2>
+                            <div class="article__description redactor">
+                                {!v.productDescription}<br/>
+                                <aura:if isTrue="{!v.productDetailURL != null}">
+                                    <br/><a class="s-link" href="{!v.productDetailURL}" target="_blank">{!$Label.c.B2C_PTP_LearMoreAboutProduct}</a>
+                                </aura:if> 
+                            </div>
+                         
+                                <aura:if isTrue="{!or(v.ProductTestRec.Terms_of_participation__c == null,v.ProductTestRec.Terms_of_participation__c=='')}"> 
+                                    <p class="article__description"><a class="s-link" target="_blank" href="{!v.ProductTestRec.Product_TermsConditions_URL__c}">{!$Label.c.B2C_PTP_Terms_Conditions_Participation}</a></p>
+                                    
+                                </aura:if>
+                  
+                        </div>
+                        <div class="column column--half">
+                            <div class="slds-carousel mycarosel" aura:id="carouselId"> <!-- noCarouselCls  -->
+                                <div class="slds-carousel__stage">
+                                    <div aura:id="carouselContId" class="slds-carousel__panels" style="{!v.translateValue}">
+                                        <aura:iteration items="{!v.wrapperRecord}" var="item">
+                                            <aura:if isTrue="{!item.type == 'Image'}">
+                                                <div class="slds-carousel__panel">
+                                                    <div class="slds-carousel__image">
+                                                        <img src="{!item.fileLink}" alt="" />
+                                                    </div>
+                                                </div>
+                                                <aura:set attribute="else">
+                                                    <div class="slds-carousel__panel">
+                                                        <div class="videoCont videoContChrome">
+                                                            <video controls = "TRUE">
+                                                                <source src="{!item.fileLink}" type="video/mp4" />
+                                                                <source src="{!item.fileLink}" type="video/ogg" />
+                                                                <source src="{!item.fileLink}" type="video/webm" />
+                                                                <source src="{!item.fileLink}" type="video/mp" />
+                                                                Your browser does not support the video tag.
+                                                            </video>
+                                                        </div>
+                                                        <div class="videoCont videoContEdge">
+                                                            <video controls = "TRUE">
+                                                                <source src="{!item.fileLink}" type="video/mp4" codecs="avc1.4D401E, mp4a.40.2" />
+                                                            </video>
+                                                        </div>
+                                                        
+                                                        <!--  <div class="videoCont">
+                                                            <video controls = "TRUE">
+                                                                <source src="{!item.fileLink}" type="video/mp4"/>
+                                                                <source src="{!item.fileLink}" type="video/ogg" />
+                                                                <source src="{!item.fileLink}" type="video/webm" />
+                                                                Your browser does not support the video tag.
+                                                            </video>
+                                                        </div> -->
+                                                        <!-- <iframe src="https://www.youtube.com/embed/52Wn2BGqZig">
+                                                    </iframe> -->
+                                                    </div>
+                                                </aura:set>
+                                            </aura:if> 
+                                        </aura:iteration>
+                                    </div>
+                                    <ul class="slds-carousel__indicators" role="tablist" id="indicatorId">
+                                        <aura:if isTrue="{!v.fileCount > 1}">
+                                            <aura:iteration items="{!v.wrapperRecord}" var="item">
+                                                <aura:if isTrue="{!item.carouselID == 'indicatorId-0'}">
+                                                    <li onclick="{!c.indicatorClick}" class="slds-carousel__indicator">
+                                                        <a id="{!item.carouselID}" class="slds-carousel__indicator-action slds-is-active" href="javascript:void(0);">
+                                                        </a> <!-- slds-is-active -->
+                                                    </li>
+                                                    <aura:set attribute="else">
+                                                        <li onclick="{!c.indicatorClick}" class="slds-carousel__indicator">
+                                                            <a id="{!item.carouselID}" class="slds-carousel__indicator-action" href="javascript:void(0);">
+                                                            </a> <!-- slds-is-active -->
+                                                        </li>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </aura:if>
+                                    </ul>
+                                    <ul class="navigatorCls">
+                                        <aura:if isTrue="{!v.fileCount > 1}">
+                                            <li onclick="{!c.navigatRightClick}" class="navigatorRight"><a href="javascript:void(0);"><img class="" id="naviRight" src="../resource/B2C_PTP/Images/rightArrow.jpg" /></a></li>
+                                            <li onclick="{!c.navigatLeftClick}" class="navigatorLeft"><a href="javascript:void(0);"><img id="naviLeft" src="../resource/B2C_PTP/Images/leftArrow.jpg" /></a></li>
+                                        </aura:if>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="parentCarouselNav">
+                        <aura:if isTrue="{!and(v.noOfProducts > 1 , v.parentCarousalIndex != 1)}">
+                            <a onclick="{!c.parentNavigatLeftClick}" class="P_right_navigation" href="javascript:void(0);">
+                                <lightning:icon size="large" iconName="utility:chevronleft" alternativeText="Right" />
+                            </a>
+                        </aura:if>
+                        <aura:if isTrue="{!and(v.noOfProducts > 1 , v.islastProduct == false)}">
+                            <a onclick="{!c.parentNavigatRightClick}" class="P_left_navigation" href="javascript:void(0);">
+                                <lightning:icon size="large" iconName="utility:chevronright" alternativeText="Left" />
+                            </a>
+                        </aura:if>
+                    </div> 
+                </div>
+            </div>
+            <aura:if isTrue="{!or(v.ProductTestRec.Terms_of_participation__c != null)}"><!--v.ProductTestRec.Terms_of_participation__c != '')}"> -->
+                <div class="clearfix page__bottom-space Terms-conditions">
+                    <!--     <p class="article__description"><b>{!$Label.c.B2C_PTP_Terms_Conditions_Apply}</b></p> -->
+                    <p class="article__description">
+                        <ui:outputRichText value="{!v.ProductTestRec.Terms_of_participation__c}"/>
+                    </p>
+                    <!--     <p class="article__description">
+                            <ui:outputRichText value="{!v.ProductTestRec.PTP_T_C__c}"/> 
+                        </p> -->
+                    <p class="article__description"><a class="s-link" target="_blank" href="{!v.ProductTestRec.Product_TermsConditions_URL__c}">{!$Label.c.B2C_PTP_Terms_Conditions_Participation}</a></p>
+                </div>
+            </aura:if>
+            <div class="clearfix page__bottom-space">
+                <div class="column column--half column--right column--profile">
+                    <h2 class="article__subtitle">{!$Label.c.B2C_PTP_TestProfile}</h2>
+                    <div class="article__description redactor">
+                        <ui:outputRichText value="{!v.ProductTestRec.Tester_Profile_Specification__c}"/>
+                    </div>
+                </div>
+                <div class="column column--half">                    
+                    <img class="article__image" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/test-profile.jpg'}"  alt="Test Profile"/>
+                </div>
+            </div>
+            <div class="clearfix page__bottom-space">
+                <div class="column column--half">
+                    <h2 class="article__subtitle">{!$Label.c.B2C_PTP_TestProcedure}</h2>
+                    <div class="article__description redactor">
+                        <ui:outputRichText value="{!v.ProductTestRec.Test_Process__c}"/>
+                        <aura:If isTrue="{!v.isLoggedIn == true}">
+                            
+                            <a class="button enlist-block__button image-header__button image-header__button--block" href=""  onclick="{!c.openTestEnlistComponent}" data-testid="{!v.testId}" data-testname="{!v.ProductTestRec.Name}">{!$Label.c.B2C_PTP_Enlist}</a>
+                            
+                            <aura:set attribute="else">
+                                <aura:If isTrue="{!v.previewMode!= Null}">
+                                    <a class="button enlist-block__button" href="" data-testid="{!v.ProductTestRec.Id}" data-testname="{!v.ProductTestRec.Name}" onclick="{!c.openTestEnlistComponent}">{!$Label.c.B2C_PTP_Enlist}</a>
+                                    <aura:set attribute="else">
+                                        <aura:If isTrue="{!v.oldLogin}">								
+                                            <a class="button login-register__button image-header__button image-header__button--block" href="" data-testid="{!v.ProductTestRec.Id}"  onclick="{!c.openLoginComponent}">{!$Label.c.B2C_PTP_Enlist}</a> <!-- B2C_PTP_Button_LogInOrRegister-->
+                                            <aura:set attribute="else">						   
+                                                <a id="login-or-register" class="button login-register__button image-header__button image-header__button--block"  data-compid="c:B2C_PTP_LoginForm" href="" data-testid="{!v.ProductTestRec.Id}" onclick="{!c.handleLogin}">{!$Label.c.B2C_PTP_Enlist}</a> <!-- B2C_PTP_Button_LogInOrRegister     button article__button -->
+                                            </aura:set>
+                                        </aura:If> 	
+                                        
+                                    </aura:set>	
+                                </aura:If> 
+                            </aura:set>
+                        </aura:If>
+                    </div>
+                </div>
+                <div class="column column--half">
+                    <img class="article__image" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/test-process.jpg'}"  alt="Test Process"/>
+                </div>
+            </div>
+        </div>
+        <c:B2C_PTP_BottomModule01 />
+    </div>	
+</aura:component>

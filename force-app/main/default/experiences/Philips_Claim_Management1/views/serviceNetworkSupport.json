@@ -1,0 +1,46 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "c751a302-7cac-4579-8f2e-21fb38c3bbbb",
+  "label" : "ServiceNetworkSupport",
+  "regions" : [ {
+    "id" : "7a298e1b-e683-4f09-afc3-c2b994a97f29",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:wcServiceNetworkSupportCmp",
+      "id" : "aa392c2d-e87a-4f38-a0a9-842e8b9d4699",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4ae38f16-5cda-4c9f-a847-1901d0f51cf2",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "c262df90-547b-4a07-a729-7c1a68bd56f8",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "ServiceNetworkSupport"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "09c25a6d-52ad-4238-a0a9-36a12ac1cdf3",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f51479e0-c88c-46ba-acbf-fbf6eed978fc",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-servicenetworksupport"
+}

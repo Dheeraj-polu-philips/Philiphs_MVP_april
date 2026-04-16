@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Config Table</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Config Table</value>
+    </caseValues>
+    <layouts>
+        <layout>Business Events</layout>
+        <sections>
+            <label><!-- Action Items --></label>
+            <section>Action Items</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Maintenance Alarm</layout>
+        <sections>
+            <label><!-- Action Items --></label>
+            <section>Action Items</section>
+        </sections>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Originating Device --></label>
+            <section>Originating Device</section>
+        </sections>
+        <sections>
+            <label><!-- Reporting Device --></label>
+            <section>Reporting Device</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Material Number</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Service Plan</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- This record type contains event code captured on Assets which corresponds to replacement of Products and creation of Case. --></description>
+        <label><!-- Maintenance Alarm --></label>
+        <name>B2C_Maintenance_Alarm</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This record type contains combination of Products which corresponds to a particular Service Plan. --></description>
+        <label><!-- Service Plan --></label>
+        <name>B2C_Service_Plan</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- US208826 - Implement Non-Compliance Case Workflow --></description>
+        <label><!-- Business Events --></label>
+        <name>Business_Events</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- This record type contains combination of Products which corresponds to a SAP serial number used in SFDC2SAP Integration. --></description>
+        <label><!-- Material Number --></label>
+        <name>Material_Number</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

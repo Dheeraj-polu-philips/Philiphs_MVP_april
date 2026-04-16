@@ -1,0 +1,71 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "dba05ded-6342-4a48-be50-44721a306429",
+  "label" : "EmailVerification",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "cb845a73-cef7-4210-a88c-af8d79c82369",
+          "columns" : [ {
+            "UUID" : "0f314084-4244-4036-939b-fbdfe60cbb63",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "cb845a73-cef7-4210-a88c-af8d79c82369",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "flowArguments" : "[{\"label\":\"regId\",\"dataType\":\"String\",\"supportsRecordId\":false,\"value\":\"{!regId}\"}]",
+            "flowName" : "WC_UserRegEmailVerification"
+          },
+          "componentName" : "forceCommunity:flowCommunity",
+          "id" : "e9526bb5-cef3-40e0-8355-8dcff3fa3c08",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "0f314084-4244-4036-939b-fbdfe60cbb63",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f6bfe351-2e6b-4443-93c9-73fc750a9236",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "EmailVerification"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "4e652de6-ecc1-4ae1-85e8-9b0669b78db2",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fb9dc265-5a14-445c-bed6-43bf9460c288",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "cFRQoNB1MdWCSAl8mDzYnYPkRlTYDK",
+  "type" : "view",
+  "viewType" : "custom-emailverification"
+}

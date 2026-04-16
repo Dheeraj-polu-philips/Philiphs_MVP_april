@@ -1,0 +1,645 @@
+<template>
+    <lightning-conversation-toolkit-api lwc:ref="lwcToolKitApi">
+    </lightning-conversation-toolkit-api>
+       <div style="border: 1px solid #d8dde6; padding: 8px; border-radius: 4px;">
+        <lightning-card title="AI Conversational Suggestions" icon-name="utility:einstein">
+            <div slot="actions" class="slds-grid slds-gutters_small slds-grid_vertical-align-center">
+                    <template if:true={hasAnyData}>
+                <lightning-button-icon
+                            icon-name={toggleButtonIcon}
+                    variant="border-filled"
+                            alternative-text={toggleButtonTitle}
+                            title={toggleButtonTitle}
+                            onclick={toggleExpanded}
+                            class="slds-m-left_x-small toggle-button">
+                </lightning-button-icon>
+                    </template>
+            </div>
+           
+            
+            <!-- Loading indicator -->
+            <template if:true={isLoadingSuggestions}>
+                <div class="slds-align_absolute-center slds-p-around_medium">
+                    <p class="slds-text-body_small slds-m-top_x-small slds-text-title_bold">Hang tight — AI is reviewing the conversation</p>
+                </div>
+            </template>
+  <template if:true={showError}>
+      <div class="system">
+      <template for:each={errorDesc} for:item="err">
+         <p key={err.id}>{err.text}</p>
+      </template>
+      </div>
+</template>
+            <!-- Error message -->
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <lightning-icon icon-name="utility:error" size="x-small" variant="inverse" class="slds-m-right_x-small"></lightning-icon>
+                    <h2>{errorMessage}</h2>
+                </div>
+            </template>
+            
+            <!-- Expanded State -->
+            <template if:true={isExpanded}>
+                <hr style="margin: 0; padding: 0; border: none; border-top: 1px solid #000;">
+                <!-- Stage + Personality Section -->
+                <div style="border: 1px solid black;padding: 0; ">
+                <template if:true={hasStagePersonalityData}>
+                    <div class="section-container stage-personality-section">
+                        <h3 class="section-title">
+                            <lightning-button-icon
+                            icon-name={toggleButtonIconStage}
+                            variant="border-filled"
+                            onclick={toggleExpandStage}
+                            class="slds-m-left_x-small toggle-button">
+                            </lightning-button-icon>
+                            <lightning-icon icon-name="utility:person" size="small" class="section-icon"></lightning-icon>
+                            Stage + Personality
+                        </h3>
+                        </div>
+<template if:true={isExpandedStage}>
+<div class="section-container stage-personality-section">                    
+    <div class="personality-content slds-grid">
+    <div class="slds-size_1-of-3">
+        <div class="personality-field-left">
+            <lightning-combobox
+                name="conversationStage"
+                value={conversationStageValue}
+                label="Conversation Stage:"
+                options={conversationStageOptions}
+                onchange={handleConversationStage}
+                class="personality-dropdown">
+            </lightning-combobox>
+        </div>
+    </div>
+     <div class="slds-size_2-of-3">
+        <div class="personality-field-right">
+           
+            <lightning-combobox
+                name="personalityType"
+                label="AI detected DISC-based customer personality type:"
+                value={personalityTypeValue}
+                options={personalityTypeOptions}
+                onchange={handlePersonalityType}
+                class="personality-dropdown">
+            </lightning-combobox>
+        </div>
+    </div>
+</div>
+<div class="facts-section">
+             <!--<div>
+                <lightning-textarea value={factsDetectedList} disabled label="Facts detected by AI:" name="factsTextarea" style="padding-left:6px;padding-right:6px;"></lightning-textarea>
+              </div>-->
+ <div class="slds-form-element">
+        <label class="slds-form-element__label" for="factsBox">Facts detected by AI: </label>
+        <div class="slds-form-element__control">
+            <div id="factsBox" class="slds-textarea facts-box"
+                role="textbox"
+                aria-readonly="true">
+                <lightning-formatted-rich-text
+                    value={factsDetectedList}
+                    class="formatted"
+                ></lightning-formatted-rich-text>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+                
+            </template>
+        </template>
+        </div>
+             <div style="border: 1px solid black;padding: 0; ">
+              <h3 class="section-title">
+                            <lightning-button-icon
+                            icon-name={toggleButtonIconMessage}
+                            variant="border-filled"
+                            onclick={toggleExpandMessage}
+                            class="slds-m-left_x-small toggle-button">
+                            </lightning-button-icon>
+                            <lightning-icon icon-name="utility:idea" size="small" class="section-icon"></lightning-icon>
+                            AI Suggested Messages
+                        </h3>
+                        <template if:true={isExpandedMessage}>
+                        <div class="reply-assistant">
+                                <div class="personality-content slds-grid" style="gap: 4px;">
+                                  <div class="slds-col slds-no-flex" style="flex: 1;">
+                                
+                                     <lightning-textarea lwc:ref="textArea"
+                                        label="AI Reply Assistant"
+                                        data-id="replyAssistant"
+                                        name="replyAssistant"
+                                        class=" auto-expand"
+                                        placeholder={replyAssistantPlaceholder}
+                                        onkeyup={handleKeyPress}
+                                        style="width: 100%; height: 50px; min-height: 33px; resize: none;padding-bottom: 85px">
+
+                                    </lightning-textarea>
+                            </div>
+                            <div class="slds-col slds-no-flex" style="padding-top: 30px;">
+                                  <lightning-button-icon icon-name="utility:send"
+                                        variant="brand"
+                                        size="small"
+                                        disabled={disableSend}
+                                        onclick={sendMessage}>
+                                 </lightning-button-icon>
+                            </div>
+                        </div>
+                     </div>
+                <!-- AI Suggested Messages Section -->
+                <template if:true={hasAiMessagesData}>
+                    <div class="section-container ai-messages-section">
+                        <div class="messages-content">
+                            <div class="proposed-messages">
+                                <label class="field-label">Proposed messages (check before sending):</label>
+                                <template for:each={aiMessagesData.proposedMessages} for:item="message">
+                                    <template if:true={message.isPinned}>
+                                        <div key={message.id} class={message.cardClass} data-message-id={message.id}>
+                                            <template if:false={message.isEditing}>
+                                                <!-- Normal view -->
+                                                <div class="message-header">
+                                                    <div class="message-header-left">
+                                                        <span class="message-timestamp">{message.timestamp}</span>
+                                                        <span class="debug-pinned">[PINNED]</span>
+                                                    </div>
+                                                    <div class="message-header-right">
+                                                        <div class="message-actions">
+                                                            <lightning-button-icon
+                                                                icon-name="utility:pinned"
+                                                                variant="brand"
+                                                                alternative-text="Unpin message"
+                                                                title="Unpin message"
+                                                                data-message-id={message.id}
+                                                                disabled={disableButton}
+                                                                onclick={handleUnpinMessage}
+                                                                class="action-button">
+                                                            </lightning-button-icon>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:close"
+                                                                variant="border-filled"
+                                                                alternative-text="Delete message"
+                                                                title="Delete message"
+                                                                data-message-id={message.id}
+                                                                disabled={disableButton}
+                                                                onclick={handleDeleteMessage}
+                                                                class="action-button delete-button">
+                                                            </lightning-button-icon>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:edit"
+                                                                variant="border-filled"
+                                                                alternative-text="Edit message"
+                                                                title="Edit message"
+                                                                data-message-id={message.id}
+                                                                disabled={disableButton}
+                                                                onclick={handleEditMessage}
+                                                                class="action-button edit-button">
+                                                            </lightning-button-icon>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:einstein"
+                                                                variant="border-filled"
+                                                                data-message-id={message.id}
+                                                                alternative-text="Show references"
+                                                                disabled={disableButton}
+                                                                onclick={handleShowReferences}
+                                                                class="action-button references-button">
+                                                        </lightning-button-icon>
+
+<div class="container">       
+<template if:true={message.showoverlay}>
+ <div class="popover">
+    <div class="popover-bar">
+        <div class="option" data-option="Why this suggestion?" title="Show references" data-message-id={message.id}
+                    data-card-type="message" onclick={handleWhyThisSuggestion}>
+            <lightning-icon icon-name="utility:world" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="shorten" title="Shorten" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick} > 
+            <lightning-icon icon-name="utility:cut" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="clarity" title="Rewrite for Clarity" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>
+           <lightning-icon icon-name="utility:refresh" size="small"></lightning-icon>
+        </div>
+         <div class="option" data-option="concise" title="Concise" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>
+            <lightning-icon icon-name="utility:contract_alt" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="friendly" title="Friendly" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>   
+             <lightning-icon icon-name="utility:smiley_and_people" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="empathetic" title="Empathetic" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>
+           <lightning-icon icon-name="utility:heart" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="formal" title="Formal" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>
+           <lightning-icon icon-name="utility:knowledge_base" size="small"></lightning-icon>
+        </div>
+        <div class="option">
+        <lightning-button-icon icon-name="utility:close" alternative-text="Close" size="small" data-message-id={message.id} onclick={handleClose}></lightning-button-icon>
+        </div>
+    </div>
+    </div>
+</template>
+    </div>
+
+                                                            <lightning-button-icon
+                                                                icon-name="utility:send"
+                                                                variant="border-filled"
+                                                                alternative-text="Send message"
+                                                                title="Send message"
+                                                                data-message-id={message.id}
+                                                                disabled={disableButton}
+                                                                onclick={handleSendMessage}
+                                                                class="action-button send-button">
+                                                            </lightning-button-icon>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="message-content">
+                                                      <lightning-formatted-rich-text value={message.content}></lightning-formatted-rich-text>
+                                                </div>
+                                            </template>
+                                            
+                                            <template if:true={message.isEditing}>
+                                                <!-- Edit mode -->
+                                                <div class="edit-mode">
+                                                    <lightning-textarea
+                                                        data-message-id={message.id}
+                                                        name="editMessage"
+                                                        value={message.content}
+                                                        placeholder="Edit your message here..."
+                                                        class="edit-textarea">
+                                                    </lightning-textarea>
+                                                    <div class="edit-actions">
+                                                        <lightning-button
+                                                            label="Cancel"
+                                                            variant="neutral"
+                                                            data-message-id={message.id}
+                                                            onclick={handleCancelEditMessage}
+                                                            class="cancel-button">
+                                                        </lightning-button>
+                                                        <lightning-button
+                                                            label="Send"
+                                                            variant="brand"
+                                                            data-message-id={message.id}
+                                                            onclick={handleSendMessage}
+                                                            class="send-button">
+                                                        </lightning-button>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    
+                                    <template if:false={message.isPinned}>
+                                        <div key={message.id} class={message.cardClass} data-message-id={message.id}>
+                                            <template if:false={message.isEditing}>
+                                                <!-- Normal view -->
+                                                <div class="message-header">
+                                                    <div class="message-header-left">
+                                                        <span class="message-timestamp">{message.timestamp}</span>
+                                                    </div>
+                                                    <div class="message-header-right">
+                                                        <div class="message-actions">
+                                                            <lightning-button-icon
+                                                                icon-name="utility:pin"
+                                                                variant="border-filled"
+                                                                alternative-text="Pin message"
+                                                                title="Pin message"
+                                                                data-message-id={message.id}
+                                                                disabled={disableButton}
+                                                                onclick={handlePinMessage}
+                                                                class="action-button pin-button">
+                                                            </lightning-button-icon>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:close"
+                                                                variant="border-filled"
+                                                                alternative-text="Delete message"
+                                                                title="Delete message"
+                                                                data-message-id={message.id}
+                                                                disabled={disableButton}
+                                                                onclick={handleDeleteMessage}
+                                                                class="action-button delete-button">
+                                                            </lightning-button-icon>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:edit"
+                                                                variant="border-filled"
+                                                                alternative-text="Edit message"
+                                                                title="Edit message"
+                                                                data-message-id={message.id}
+                                                                disabled={disableButton}
+                                                                onclick={handleEditMessage}
+                                                                class="action-button edit-button">
+                                                            </lightning-button-icon>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:einstein"
+                                                                variant="border-filled"
+                                                                 data-message-id={message.id}
+                                                                alternative-text="Show references"
+                                                                disabled={disableButton}
+                                                                onclick={handleShowReferences}
+                                                                class="action-button references-button">
+                                                            </lightning-button-icon>
+<div class="container">       
+        <template if:true={message.showoverlay}>
+       
+ <div class="popover">
+    <div class="popover-bar">
+        <div class="option" data-option="Why this suggestion?" title="Show references" data-message-id={message.id}
+                    data-card-type="message" onclick={handleWhyThisSuggestion}>
+            <lightning-icon icon-name="utility:world" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="shorten" title="Shorten" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick} > 
+            <lightning-icon icon-name="utility:cut" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="clarity" title=" Rewrite for Clarity" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>
+           <lightning-icon icon-name="utility:refresh" size="small"></lightning-icon>
+        </div>
+         <div class="option" data-option="concise" title="Concise" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>
+            <lightning-icon icon-name="utility:contract_alt" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="friendly" title="Friendly" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>   
+             <lightning-icon icon-name="utility:smiley_and_people" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="empathetic" title="Empathetic" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>
+           <lightning-icon icon-name="utility:heart" size="small"></lightning-icon>
+        </div>
+        <div class="option" data-option="formal" title="Formal" data-card-type="message" data-message-content={message.content} data-card-id={message.id} onclick={handleOptionClick}>
+           <lightning-icon icon-name="utility:knowledge_base" size="small"></lightning-icon>
+        </div>
+        <div class="option">
+        <lightning-button-icon icon-name="utility:close" alternative-text="Close" size="small" data-message-id={message.id} onclick={handleClose}></lightning-button-icon>
+        </div>
+    </div>
+    </div>
+        </template>
+    </div>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:send"
+                                                                variant="border-filled"
+                                                                alternative-text="Send message"
+                                                                title="Send message"
+                                                                data-message-id={message.id}
+                                                                disabled={disableButton}
+                                                                onclick={handleSendMessage}
+                                                                class="action-button send-button">
+                                                            </lightning-button-icon>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="message-content"> <lightning-formatted-rich-text value={message.content}></lightning-formatted-rich-text></div>
+                                            </template>
+                                            
+                                            <template if:true={message.isEditing}>
+                                                <!-- Edit mode -->
+                                                <div class="edit-mode">
+                                                    <lightning-textarea
+                                                        data-message-id={message.id}
+                                                        name="editMessage"
+                                                        value={message.content}
+                                                        placeholder="Edit your message here..."
+                                                        class="edit-textarea">
+                                                    </lightning-textarea>
+                                                    <div class="edit-actions">
+                                                        <lightning-button
+                                                            label="Cancel"
+                                                            variant="neutral"
+                                                            data-message-id={message.id}
+                                                            onclick={handleCancelEditMessage}
+                                                            class="cancel-button">
+                                                        </lightning-button>
+                                                        <lightning-button
+                                                            label="Send"
+                                                            variant="brand"
+                                                            data-message-id={message.id}
+                                                            onclick={handleSendMessage}
+                                                            class="send-button">
+                                                        </lightning-button>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                 <template if:false={hasAiMessagesData}>
+                      <div class="slds-text-align_center slds-p-around_large">
+                            <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_small"></lightning-icon>
+                            <p class="slds-text-color_weak">No Proposed Messages available</p>
+                        </div>
+                 </template>
+             </template>
+           
+</div>              
+  <div style="border: 1px solid black;padding: 0;">
+             
+                 <h3 class="section-title">
+                             <lightning-button-icon
+                            icon-name={toggleButtonIconGuide}
+                            variant="border-filled"
+                            onclick={toggleExpandGuide}
+                            class="slds-m-left_x-small toggle-button">
+                            </lightning-button-icon>
+                            <lightning-icon icon-name="utility:clipboard" size="small" class="section-icon"></lightning-icon>
+                            Agent Guidance
+                 </h3>
+                <!-- Agent Guidance Section -->
+            <template if:true={isExpandedGuide}>
+                <template if:true={hasAgentGuidanceData}>
+                    <div class="section-container agent-guidance-section">
+                        <div class="guidance-content">
+                             <label class="field-label">AI Guidance Assistant:</label>
+                             
+                            <template for:each={agentGuidanceData.guidanceItems} for:item="guidance">
+                                <div key={guidance.id} class={guidance.cardClass} class:guidance-pinned={guidance.isPinned}>
+                                    <div class="guidance-header">
+                                        <div class="guidance-header-left">
+                                            <span class="guidance-timestamp">{guidance.timestamp}</span>
+                                        </div>
+                                        <div class="guidance-header-right">
+                                            <div class="guidance-actions">
+                                                <template if:true={guidance.isPinned}>
+                                                    <lightning-button-icon
+                                                        icon-name="utility:pinned"
+                                                        variant="brand"
+                                                        alternative-text="Unpin guidance"
+                                                        title="Unpin guidance"
+                                                        data-guidance-id={guidance.id}
+                                                        disabled={disableButton}
+                                                        onclick={handleUnpinGuidance}
+                                                        class="action-button">
+                                                    </lightning-button-icon>
+                                                </template>
+                                                <template if:false={guidance.isPinned}>
+                                                    <lightning-button-icon
+                                                        icon-name="utility:pin"
+                                                        variant="border-filled"
+                                                        alternative-text="Pin guidance"
+                                                        title="Pin guidance"
+                                                        data-guidance-id={guidance.id}
+                                                        disabled={disableButton}
+                                                        onclick={handlePinGuidance}
+                                                        class="action-button pin-button">
+                                                    </lightning-button-icon>
+                                        </template>
+                                               <lightning-button-icon
+                                                    icon-name="utility:einstein"
+                                                    variant="border-filled"
+                                                    alternative-text="Show references"
+                                                    title="Show references"
+                                                     data-guidance-id={guidance.id}
+                                                     disabled={disableButton}
+                                                    onclick={handleShowReferencesAgent}
+                                                    class="action-button references-button">
+                                                </lightning-button-icon>
+                                                <div class="container">       
+        <template if:true={guidance.showoverlay}>
+            <div class="popover">
+                <div class="popover-bar">
+                    <div class="options-group">
+                   <div class="option" data-option="Why this suggestion?" title="Show references" data-message-id={guidance.id}
+                    data-card-type="guidance" onclick={handleWhyThisSuggestion}>
+                        <lightning-icon icon-name="utility:world" size="small"></lightning-icon>
+                   </div>
+                   <div class="option" data-option="clarity" title="Rewrite for clarity" data-card-type="guidance" data-message-content={guidance.content} data-card-id={guidance.id} onclick={handleOptionClick}>
+                     <lightning-icon icon-name="utility:refresh" size="small"></lightning-icon> 
+                </div>
+                    </div>             
+         <div class="close-btn">
+
+            <lightning-button-icon icon-name="utility:close" alternative-text="Close" size="small"
+                data-guidance-id={guidance.id} onclick={handleCloseAgent}></lightning-button-icon>
+        </div>
+
+                </div>
+             
+             </div>
+        </template>
+    </div>
+                                                <lightning-button-icon
+                                                    icon-name="utility:close"
+                                                    variant="border-filled"
+                                                    alternative-text="Delete guidance"
+                                                    title="Delete guidance"
+                                                    data-guidance-id={guidance.id}
+                                                     disabled={disableButton}
+                                                    onclick={handleDeleteGuidance}
+                                                    class="action-button delete-button">
+                                                </lightning-button-icon>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="guidance-content-text">
+                                        <lightning-formatted-rich-text value={guidance.content}></lightning-formatted-rich-text>
+                                    </div>
+                                    
+                                 
+                            </div>
+                        </template>
+                    </div>
+                </div>
+                </template>
+                <template if:false={hasAgentGuidanceData}>
+                      <div class="slds-text-align_center slds-p-around_large">
+                            <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_small"></lightning-icon>
+                            <p class="slds-text-color_weak">No Agent Guidance available</p>
+                        </div>
+                 </template>
+            </template>
+</div>
+            </template>
+           
+        </lightning-card>
+    </div>
+    
+    <!-- References Modal -->
+    <template if:true={showReferencesModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        onclick={handleCloseReferencesModal}
+                        alternative-text="close"
+                        variant="bare-inverse"
+                        class="slds-modal__close">
+                    </lightning-button-icon>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">{currentCardTitle}</h2>
+                </header>
+                
+<div class="slds-modal__content slds-p-around_medium">
+    <template if:true={showcard}>
+    <template if:true={showreferences}>
+         <div>
+                   <lightning-formatted-rich-text value={referenceData}></lightning-formatted-rich-text>
+          </div>
+          </template>
+          <template if:false={showreferences}>
+                 <div class="slds-text-align_center slds-p-around_large">
+                            <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_small"></lightning-icon>
+                  <p class="slds-text-color_weak">No references available</p>
+                </div>
+         </template>
+</template>
+<template if:false={showcard}>
+ <template if:true={currentReferences}>
+                     
+    <div class="references-card-container">
+        <template for:each={currentReferences} for:item="reference">
+             <div key={reference.title} class="reference-card">
+            <template if:true={matchingLocale}>
+                <div class="reference-title">{reference.title}</div>
+            </template>
+            <template if:false={matchingLocale}>
+                <div class="reference-title">{reference.translatedTitle}</div>
+            </template>
+
+                <template if:true={reference.url}>
+                    <a href={reference.url} target="_blank" class="reference-link">{reference.url}</a>
+                </template>
+                <template if:false={reference.url}>
+                    <span class="slds-text-color_weak">No URL available</span>
+                </template>
+                <div class="reference-content">
+                    <template if:true={matchingLocale}>
+                    <span class="content-badge">
+                        <lightning-formatted-rich-text value={reference.fragment}></lightning-formatted-rich-text>
+                    </span>
+                    </template>
+                    <template if:false={matchingLocale}>
+    <span class="content-badge">
+           <lightning-formatted-rich-text value={reference.translatedFragment}></lightning-formatted-rich-text>
+    </span>
+    </template>
+    </div>
+   
+<template if:true={reference.relevance}>
+    <span class="content-badge">
+        Relevancy score: {reference.relevance}%
+    </span>
+</template>    
+            </div>
+        </template>
+    </div>
+    </template>
+    
+    <template if:false={currentReferences}>
+                        <div class="slds-text-align_center slds-p-around_large">
+                            <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_small"></lightning-icon>
+                            <p class="slds-text-color_weak">No references available</p>
+                        </div>
+                    </template>
+         </template>
+</div>
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        variant="neutral"
+                        label="Close"
+                        onclick={handleCloseReferencesModal}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

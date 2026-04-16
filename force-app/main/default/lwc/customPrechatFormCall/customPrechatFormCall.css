@@ -1,0 +1,52 @@
+.arrow-next {
+    box-shadow: none;
+    float: right;
+}
+.arrow-btn {
+    display: inline-block;
+    margin-top: 5%;
+}
+.container {
+  text-align: center;
+  margin-top: 7%;
+}
+.spins::after {
+    position: absolute;
+    content: 'Please wait, we are checking your details...';
+    width: 100%;
+    text-align: center;
+    top: calc(50% + 3em);
+    font-weight: bold;
+    font-size:medium;
+    color:#808080;
+}
+.outerbox {
+    padding: 0% 8% 0% 8% ;
+}
+.contentdiv {
+    padding-top : 10%;
+}
+.callpage {
+    text-align: center;
+}
+.call-btn {
+    border: 1px solid black;
+    background-color: #002b5c;
+    color: white;
+    padding: 4%;
+}
+a {
+    color: white;
+    text-decoration: none;
+}
+.btn-div {
+    text-align: center;
+}
+.brandBtn {
+    --slds-c-button-brand-color-background: #002b5c;
+    --slds-c-button-brand-color-text: white;
+}
+.link-button {
+    color: #0070d2;
+    text-decoration: none;
+}

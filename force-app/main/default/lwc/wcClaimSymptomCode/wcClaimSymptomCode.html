@@ -1,0 +1,58 @@
+<template>
+    <div class="slds-card addwidth">
+		<!-- Header -->
+		<header
+			class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+			aria-live="assertive">
+			<div class="slds-media slds-media_center slds-no-space">
+				<div class="slds-media__figure slds-m-right_x-small">
+					<span class="slds-icon_container">
+					<lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+						size="x-small">
+					</lightning-icon>
+				</span>
+				</div>
+				<div class="slds-media__body">
+					<h2 class="slds-truncate" id="dialog-heading-id-1" title="Symptom Coding">{symptomlabel}</h2>
+				</div>
+			</div>
+
+		</header>
+		<div class="slds-docked-composer__body slds-docked-composer__body_form" id="dialog-content-id-Consumer"
+			style = "overflow:inital;" >
+			<fieldset class="slds-form-element slds-form_compound">
+				<legend class="slds-assistive-text">{symptomlabel}</legend>
+				<div class="slds-form-element__control">
+					<div class="slds-form-element__group">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-size_1-of-1">
+                                <template lwc:if={showSympCodes}>
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-combobox name="code1" label={label.Symptom1} value={selectedCode1}
+                                                disabled={nosymcode} options={code1List} onchange={renderCode2}  
+                                                required={isCode1Req}></lightning-combobox>
+                                        </div>
+
+                                        <div class="slds-size_1-of-1">
+                                            <lightning-combobox name="code2" label={label.Symptom2} value={selectedCode2}
+                                                options={code2List} onchange={renderCode3} disabled={isRenderCode2}  
+                                                required={isCode2Req}></lightning-combobox>
+                                        </div>
+                                        <div class="code3hover slds-size_1-of-1">
+                                            <lightning-combobox name="code3" label={label.Symptom3} value={selectedCode3}
+                                                options={code3List} onchange={renderQRSymptomCoding} disabled={isRenderCode3}
+                                                required={isCode3Req} 
+                                                dropdown-alignment="top-left">
+                                            </lightning-combobox>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+					</div>
+				</div>
+			</fieldset>
+		</div>		
+	</div>
+</template>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Events to trigger UC5 Suggestions without affecting chat listeners.</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>MessagingSession Id</description>
+        <fieldName>recordId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Message text (translated or original as applicable)</description>
+        <fieldName>content</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Used only for UC5</description>
+        <fieldName>name</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>Epoch milliseconds</description>
+        <fieldName>timestamp</fieldName>
+    </lightningMessageFields>
+    <masterLabel>UC5 AI Suggestions Trigger</masterLabel>
+</LightningMessageChannel>

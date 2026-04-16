@@ -1,0 +1,61 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global"
+                controller='B2C_AccountQuickActionController'>
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="optInStatus" type="String" />
+    <aura:attribute name="lastUpdatedTime" type="String" />
+    <aura:attribute name="displayMessage" type="String" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>  
+    
+     <aura:attribute name="spinner" type="Boolean" default='true' />
+
+    
+    <div class="modal-header slds-modal__header slds-size_1-of-1">
+        <h4 class="title slds-text-heading--medium" >Get Double Opt-in Status</h4>
+    </div>
+    <div style="color:green;" align="center">
+        {!v.displayMessage}
+    </div>
+		<div class="mainContentDiv" style="padding: 5%;">
+    	<b>Currrent double opt in status is : </b> {!v.optInStatus} <br/>
+            <b>Last updated on : </b> {!v.lastUpdatedTime}
+   		</div>
+    
+    <div class="modal-footer slds-modal__footer slds-size_1-of-1">
+     	<div class="forceChangeRecordTypeFooter">
+           <aura:if isTrue="{!or(v.optInStatus == 'Waiting', v.optInStatus == 'PENDING')}"> 
+            <!-- <aura:if isTrue="{!v.optInStatus == 'Waiting'}"> -->
+                <lightning:button variant="brand" label="Send DOI Confirmation Email" title="Send DOI Confirmation Email"
+                      onclick="{!c.sendConfirmationEmail}" />
+            </aura:if>
+			<lightning:button variant="brand" label="Cancel" title="Cancel"
+                      onclick="{!c.closeAction}" />
+       	</div>
+    </div>
+    
+    <aura:html tag="style">
+        .cuf-content {
+            padding: 0 0rem !important;
+        }
+        .slds-p-around--medium {
+            padding: 0rem !important;
+        }       
+        .slds-modal__content{
+            overflow-y:hidden !important;
+            height:unset !important;
+            max-height:unset !important;
+        }
+    </aura:html>
+    
+     <aura:if isTrue="{!v.spinner}">
+         <div class="spinnerDiv">
+             <div aura:id="spinnerId" class="slds-spinner_container">
+       			<div class="slds-spinner--brand  slds-spinner slds-spinner--medium slds-is-relative" role="alert">
+         			<span class="slds-assistive-text">Loading</span>
+         			<div class="slds-spinner__dot-a"></div>
+         			<div class="slds-spinner__dot-b"></div>
+       			</div>
+  			 </div>
+              
+         </div>
+    </aura:if>
+</aura:component>

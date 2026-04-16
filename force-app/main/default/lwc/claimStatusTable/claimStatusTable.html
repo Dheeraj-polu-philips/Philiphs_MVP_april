@@ -1,0 +1,38 @@
+<!--===================================================================================
+* LWC :           ClaimStatusTable
+* Author :        Navdeep Pundeer
+* Version :       1.0
+* Description :   User Story 3528460: Home Page - Claimer
+* Created Date :  24/feb/2025
+* Iteration :     1
+/* ************************************************************************************************************************* -->
+
+<template>   
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-border_right slds-border_left slds-table_col-bordered" role="grid">
+        <thead>
+        <th class="mystles1" scope="col">    
+        <h1></h1><div class="slds-card__header-title">{claimSummary}</div></h1>
+        </th>
+                <tr class="slds-line-height_reset"> 
+                <th class="mystles" scope="col">  
+                    <div class="slds-truncate" title="Code Type">{claimStatus}</div>
+                </th>
+                <th class="mystles" scope="col">
+                    <div class="slds-truncate" title="Code">{counts}</div>
+                </th> 
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={claimStatuses} for:item="clm">
+                <tr key={clm.Id}>
+                    <th scope="col">
+                        <div class="">{clm.status}</div>
+                    </th>
+                    <th scope="col">
+                        <a data-status={clm.status} onclick={openClaimListHandler} target="_blank">{clm.number}</a>
+                    </th>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

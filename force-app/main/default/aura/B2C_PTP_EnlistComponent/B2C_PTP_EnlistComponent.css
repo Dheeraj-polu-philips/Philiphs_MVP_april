@@ -1,0 +1,207 @@
+.THIS center {
+    display: none;
+}
+.THIS .p-plus{
+    font-size:21px;
+}
+
+
+
+.THIS .healthcheckbox{
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 10px;
+}
+
+.THIS .checkboxcolor{
+    --slds-c-checkbox-mark-color-foreground:#0b5ed7;
+
+}
+
+.THIS .healthalign{
+    text-align: justify;
+    
+}
+
+.THIS .healthConsentUnderline{
+    text-decoration: underline;
+    color: #0b5ed7;
+
+} 
+
+
+
+.THIS .p-country-code-input {
+    max-width:calc(100% - 20px);
+    padding: 0px 10px;
+}
+.THIS .uiInputDefaultError .form-element__help {
+    font-size: 1rem;
+    font-weight: bold;
+}
+.THIS .uiInput--default .form-element__label{
+    color: #000000;
+}
+.THIS .address-label {
+    font-weight: bold;
+}
+.THIS .uiInput {
+    background-position: 0;
+}
+.THIS .uiInputRadio, .THIS .uiInputCheckbox{
+    position: relative;
+}
+
+.THIS .janrain-capture-ui .uiInputRadio label, .THIS .uiInputCheckbox label{
+    padding-left: 20px;
+}
+
+.THIS .uiInput--radio{
+    /*display: inline-block;*/
+    margin-right: 10px;
+}
+
+.THIS .uiInput--checkbox input,.THIS .uiInput--radio input{
+    position: absolute;
+    left: 0;
+}
+
+.THIS .uiInput--checkbox input{
+    top: 2px;
+}
+
+.THIS .uiInput--radio input{
+    top: 4px;
+}
+
+.THIS .uiInput--checkbox input{
+    display: inline-block;
+}
+
+@media screen and (min-width: 480px){
+    .THIS .address-label {
+        text-align:right;
+        padding-right: 10px;
+    }
+}
+
+@media screen and (max-width: 768px){ 
+    .THIS .uiInputCheckbox label{
+        padding-left: 28px;
+    }
+    .THIS .uiInputCheckbox {
+        margin-bottom: 10px;
+    }
+    .THIS .uiInputCheckbox input{
+        top: -1px;
+    }
+    
+.THIS .boldText{
+            font-weight: bold;
+}
+}
+
+
+/*added by Raju*/
+.THIS .queCont{height: 520px;overflow-y: scroll;border: 1px solid #cccccc;margin-bottom: 18px;}
+.THIS .column__holder--padding {padding-left:20px;padding-right:20px;}
+.THIS .container{width:87%;}
+.THIS ul{list-style-type: disc;}
+.THIS ol{list-style-type: decimal;}
+.THIS .image-header__content .image-header__description a{text-decoration: underline;color:#fff;}
+.THIS .article__description a{text-decoration: underline;color:#0b5ed7;}
+.THIS .errorMsg ul.uiInputDefaultError li{list-style-position:inside;margin-top:0;padding:0 10px;}
+
+.THIS .capture_primary.disabled{opacity: 0.2;cursor: default;pointer-events: none;}
+.THIS .invitationOptInCls #invitationOptIn-check{margin-right: 4px;}
+.THIS .disabled input{background-color: rgb(233, 234, 236);border-color: #a8b7c7;cursor: not-allowed;}
+.THIS.ar_RW .invitationOptInCls #invitationOptIn-check, .THIS.ar_AE .invitationOptInCls #invitationOptIn-check{margin-left: 6px;}
+
+/* .THIS .errorMsg{} */
+.THIS .errorMsg ul{list-style-type: none;}
+.THIS .errorMsg ul li{font-size: 13px!important;line-height: 22px!important;font-weight: normal;}
+
+.THIS .newStylingCss .uiInput--default .form-element__label{color: #000;}
+
+
+.THIS .newStylingCss input[type="email"],
+.THIS .newStylingCss input[type="number"],
+.THIS .newStylingCss input[type="password"],
+.THIS .newStylingCss input[type="tel"],
+.THIS .newStylingCss input[type="text"],
+.THIS .newStylingCss select,
+.THIS .newStylingCss textarea{font-size: 1rem;font-family: centrale_sans,tahoma,arial,helvetica,sans-serif;width: 100%;color: #3c3c3c;font-weight: inherit;border-radius: 2px;background-color: #fff;margin-bottom: 0;border: 1px solid #b0b0b0;background-image:none;}
+
+.THIS .newStylingCss input[type="text"],
+.THIS .newStylingCss input[type="email"],
+.THIS .newStylingCss input[type="password"],
+.THIS .newStylingCss input[type="number"],
+.THIS .newStylingCss select{padding: 6px 13px;min-height: 56px;margin-top:0;}
+.THIS .newStylingCss .slds-grid.slds-wrap{margin-top: 10px;}
+.THIS .newStylingCss .slds-size--1-of-3, .THIS .newStylingCss .slds-size--2-of-3{margin:0 auto;float: none;width: 92%;text-align: left;max-width: 400px;}
+.THIS .newStylingCss .newStylingCenter{margin:0 auto;}
+.THIS.ar_AE .newStylingCss .slds-size--1-of-3, 
+.THIS.ar_AE .newStylingCss .slds-size--2-of-3,
+.THIS.ar_RW .newStylingCss .slds-size--1-of-3, 
+.THIS.ar_RW .newStylingCss .slds-size--2-of-3,
+.THIS.ar_EG .newStylingCss .slds-size--1-of-3, 
+.THIS.ar_EG .newStylingCss .slds-size--2-of-3{text-align:right;}
+
+
+.THIS.ar_RW .uiInput--radio,
+.THIS.ar_AE .uiInput--radio,
+.THIS.ar_EG .uiInput--radio,
+.THIS.ar_RW .uiInput--radio input[type="radio"],
+.THIS.ar_AE .uiInput--radio input[type="radio"],
+.THIS.ar_EG .uiInput--radio input[type="radio"]{margin-right: 0;}
+
+
+/*
+.THIS .newStylingCss textarea::placeholder,
+.THIS .newStylingCss textarea::-ms-input-placeholder,
+.THIS .newStylingCss input::placeholder,
+.THIS .newStylingCss input::-ms-input-placeholder{color: #ccc!important;opacity: 1;}
+*/
+
+.THIS .newStylingCss textarea.has-error,
+.THIS .newStylingCss input.has-error[type="text"],
+.THIS .newStylingCss input.has-error[type="email"],
+.THIS .newStylingCss input.has-error[type="password"],
+.THIS .newStylingCss input.has-error[type="number"],
+.THIS .newStylingCss select.has-error{box-shadow:none;border: 1px solid #e65800;}
+.THIS ul.has-error li{color:#ffb640 !important;font-size: 13px !important;line-height: 15px !important;font-weight: normal !important;} 
+.THIS ul.has-error li::before{content:"\2139 ";background-color: #ffb640;color: #fff;width: 15px;height: 15px;display: inline-block;padding: 1px;font-size: 11px;line-height: 13px;text-align: center;border-radius: 100%;margin: 0 5px;}
+.THIS .errorMsg ul.uiInputDefaultError li:empty {display: none;}
+.THIS .QuestionErrorMsg ul.uiInputDefaultError li.form-element__help{padding-left:0;}
+
+.THIS .iOSDevice ul.has-error li::before{background:none!important;}
+.THIS .helpTxt{display: block;font-size: 11px !important;color: gray;line-height: 15px !important;font-weight: normal !important;padding-bottom: 4px;}
+.THIS .uiInputDefaultError .form-element__help {white-space: break-spaces;}
+.THIS .disabledField select.select{pointer-events: none;cursor: not-allowed;background-color: rgb(233, 234, 236) !important;}
+.THIS .helptext{position: relative;background-color: rgb(216 217 218);width: 16px;height: 16px;display: inline-block;text-align: center;padding: 0;margin: 0;border-radius: 22px;font-size: 12px !important;line-height: 16px !important;cursor: pointer;}
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+   .THIS .queCont {height: auto;margin-top: 18px;}
+    .THIS .p-country-code-input{padding: 10px 10px;}
+}
+
+/*Mobile media block for landscape onlye*/
+@media only screen and (min-width : 320px) and (max-width : 767px) and (orientation : landscape){
+    /* .THIS{} */
+}
+
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+    .THIS .queCont {height: 590px;}
+  /*  .THIS .column__holder--padding {padding-left:2px;padding-right:2px;}    */
+    .THIS .page__v-space{width:100%;padding:0;}
+   /* .THIS .txtBxWidth .slds-size--1-of-3,.THIS .txtBxWidth .slds-size--2-of-3{width:50%;}*/
+    .THIS .p-country-code-input{padding: 10px 10px;}
+    .THIS .uiInputCheckbox .uiLabel-left.form-element__label.uiLabel span{padding-left: 10px;}
+}
+/*Tab/iPad media block for landscape only*/ 
+@media only screen and (min-width : 768px) and (max-width : 1024px) and (orientation : landscape){
+    .THIS .queCont {height: 565px}
+    .THIS .uiInputCheckbox {padding-bottom: 10px;} 
+}

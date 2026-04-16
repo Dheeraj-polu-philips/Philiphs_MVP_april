@@ -1,0 +1,576 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.handleEnlistTestEvent}" />
+    <aura:registerEvent name="testEnlistEvent" type="c:B2C_PTP_EnlistTestEvent" />
+    <aura:attribute name="testId" type="String"/>
+    <aura:attribute name="LoggedInUser" type="User" />
+    <aura:attribute name="testnumber" type="String" />
+    <aura:attribute name="ProductTestWrapper" type="Object" />
+    <aura:attribute name="ProductType" type="string" />
+    <aura:attribute name="locale" type="string" />
+    <aura:attribute name="language" type="string" />
+    <aura:attribute name="ProductCountry" type="string" /> 
+    <aura:attribute name="houseNumberHelptext" type="string" />
+    <aura:attribute name="disableSave" type="Boolean" default="true" />
+
+    <aura:attribute name="acceptedHealthConsent" type="Boolean" default="false" />
+
+    <aura:attribute name="enableSave" type="Boolean" default="false" />
+    <aura:attribute name="enableConfidentailSave" type="Boolean" default="false" />
+    <aura:attribute name="disableConfidentailSave" type="Boolean" default="true" />
+    <aura:attribute name="profileInfo" type="Object" />
+    <aura:attribute name="userObj" type="User" />
+    <aura:attribute name="accountObject" type="Object" />
+    <aura:attribute name="enlistmentValidationStructure" type="Object" />
+    <aura:attribute name="loginForEnlistWrapper" type="object" />
+    <aura:attribute name="exceptionMessage" type="String[]" />
+    <aura:attribute name="exceptionMessage1" type="String[]" />
+    <aura:attribute name="exceptionQuestion" type="String[]" />
+    <aura:attribute name="showSuccessMessage" type="Boolean" />
+    <aura:attribute name="showHouseNumberHelptext" type="Boolean" default="false"/>
+    <aura:attribute name="enlistTwice" type="Boolean" />
+    <aura:attribute name="enlistTwice1" type="Boolean" default="false"/>
+    <aura:attribute name="showStatePicklist" type="Boolean" default="false"/>
+    <aura:attribute name="ValidationMsg" type="String" default="{!$Label.c.B2C_PTP_EnlistValidation}"/>
+    <aura:attribute name="ValidationMsgCountry" type="String" default="{!$Label.c.B2C_PTP_EnlistValidationCountry}"/>
+    <aura:attribute name="accountObj" type="Account" /> 
+    <aura:attribute name="userCountry" type="string" /> 
+    <aura:attribute name="trilliumAddressWrap" type="B2B2C_Utility.TrilliumAddressWrapper" default="{ 'strCountry': '','strPostalCode': '','strState': '','strCity': '','strHouseNumber' : '','strStreet': '','strCounty': '','strBorough': '','strFacility': ''}"/>
+    <aura:handler event="c:B2B2C_CountryOnChangeEvent" action="{!c.handleCountryChange}" />   
+    <aura:attribute name="countryStateDependency" type="B2B2C_Utility.CountryStateDependency"/>
+    <aura:attribute name="PageName" type="String" default="testregistration_page"/>
+    <aura:attribute name="prdtTestName" type="String"/>
+    <aura:attribute name="enlistClosed" type="Boolean" default="false"/>
+    <aura:attribute name="cuID" type="string" />
+    <aura:attribute name="invitationOptIN" type="Boolean" default="false" />
+    <aura:attribute name="notPrevMode" type="Boolean" default="true" />
+    <aura:attribute name="isAddressValid" type="Boolean" default="false" />
+    <aura:registerEvent  name="B2C_PTP_UserSync" type="c:B2C_PTP_UserInfoSyncEvnt"/>
+    <aura:attribute name="oldLogin" type="Boolean"/>
+    <aura:attribute name="url" type="String"/>
+    <aura:attribute name="Regurl" type="String"/>
+    
+    <aura:attribute name="showShippingCityHelptext" type="Boolean" default="false"/>
+    <aura:attribute name="shippingCityHelptext" type="string" />
+    
+    <aura:attribute name="showShippingPostalCodeHelptext" type="Boolean" default="false"/>
+    <aura:attribute name="shippingPostalCodeHelptext" type="string" />
+    
+    <aura:attribute name="showAreaCodeHelptext" type="Boolean" default="false"/>
+    <aura:attribute name="areaCodeHelptext" type="string" />
+    
+    <aura:attribute name="showMobileNumberHelptext" type="Boolean" default="false"/>
+    <aura:attribute name="mobileNumberHelptext" type="string" />
+    
+    <aura:attribute name="showShippingStreetHelptext" type="Boolean" default="false"/>
+    <aura:attribute name="shippingStreetHelptext" type="string" />
+    
+    <aura:attribute name="showShippingHouseNumberHelptext" type="Boolean" default="false"/>
+    <aura:attribute name="shippingHouseNumberHelptext" type="string" />
+    
+    <div id="main" class="{!v.locale}">
+        <div class="page page--enlist" data-controller="EnlistController">
+            <div class="image-header">
+                <div class="image-header__image"></div>
+                <div class="container container--inner image-header__content">
+                    <h1 class="image-header__title">{!$Label.c.B2C_PTP_Apply_for+' '} {!v.ProductTestWrapper.strName} </h1>
+                    <!--<p class="image-header__description">{!v.ProductTestWrapper.strDescription}</p> -->
+                    <ui:outputRichText aura:id="description" class="image-header__description" value="{!v.ProductTestWrapper.strDescription}"/>
+                </div>
+            </div>
+            <div aura:id="breadCrumbDiv"> </div>
+            <aura:if isTrue="{!v.enlistTwice1}">
+                <div class="container page__v-space">
+                    <div class="test-overview__container">
+                        <div class="test-overview__tests clearfix" data-reactid=".0.1">
+                            <div class="container container--padding page__v-space">
+                                <h2 class="article__title">{!$Label.c.B2C_PTP_EnlistTwiceError}</h2>
+                                <div class="test-overview__load-more-container">
+                                    <button class="button test-overview__load-more" onclick="{!c.openNewTestsComponent}">{!$Label.c.B2C_PTP_GoToTest}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>      
+                <!--<div class="slds-text-align- -center">
+              <ui:inputDefaultError aura:id="number" value="{!v.exceptionMessage1}" />
+          </div>
+            <div class="slds-text-align- -center">
+            <ui:button disabled="false" class="capture_btn capture_primary" press="{!c.openNewTestsComponent}">Go to test</ui:button>
+            </div>-->
+                <aura:set attribute="else">
+                      <aura:if isTrue="{!v.enlistClosed}">
+                        <div class="container page__v-space">
+                            <div class="test-overview__container">
+                                <div class="test-overview__tests clearfix" data-reactid=".0.1">
+                                    <div class="container container--padding page__v-space">
+                                        <h2 class="article__title">{!$Label.c.B2C_PTP_EnlistClosedError}</h2>
+                                        <div class="test-overview__load-more-container">
+                                            <button class="button test-overview__load-more" onclick="{!c.openNewTestsComponent}">{!$Label.c.B2C_PTP_GoToTest}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>   
+                        <aura:set attribute="else">
+                            <div class="container clearfix page__v-space" aura:id="enlistPage">
+                                <div class="slds-text-align- -center">  
+                                    <aura:if isTrue="{!v.locale == 'pl_PL'}">
+                                        {!$Label.c.B2C_PTP_ProductEnlistmentPrivacyMessaage+' '}
+                                        <a href="https://www.philips.pl/a-w/zasady-poufnosci.html" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_ProductEnlistmentPrivacyMessaageLink}</a>
+                                    </aura:if>
+                                </div><br/>   
+                                <div class="column column--half txtBxWidth newStylingCss">
+                                    <div class="column__holder column__holder--padding column__holder--border">
+                                        <h2 class="article__title article__title--bold">{!$Label.c.B2C_PTP_Profile_Information}</h2>
+                                        <p class="article__description">{!$Label.c.B2C_PTP_Description_To_participate} </p>
+                                        <p class="slds-text-heading_x_small slds-p-bottom_small">{!$Label.c.B2C_PTP_Asterisk_Items_Are_Required}</p>
+                                        <p style="display:none;">LastName: {!v.profileInfo.lastName} &nbsp;FirstName: {!v.profileInfo.firstName} </p>
+                                        <p class="article__description">
+                                            <div class="newStylingCenter">
+                                                <aura:if isTrue="{!v.notPrevMode}">
+                                                   <p style="display:none;">
+                                                        LoginDetail: {!v.oldLogin}
+                                                        <!-- Both Avaliable-->
+                                                        A: {!and(and(v.profileInfo.firstName != '',v.profileInfo.firstName != $Label.c.B2C_PTP_FirstNameUnavailable),and(v.profileInfo.lastName != '' , v.profileInfo.lastName != $Label.c.B2C_PTP_LastNameUnavailable))}
+                                                        
+                                                        <!-- Last Name Available,FirstName Blank-->
+                                                        B: {!and((v.profileInfo.firstName == '' || v.profileInfo.firstName == $Label.c.B2C_PTP_FirstNameUnavailable),and(v.profileInfo.lastName != '' , v.profileInfo.lastName != $Label.c.B2C_PTP_LastNameUnavailable))}
+                                                        
+                                                        <!-- First Name Available,LastName Blank-->
+                                                        C: {!and(and(v.profileInfo.firstName != '' , v.profileInfo.firstName != $Label.c.B2C_PTP_FirstNameUnavailable),(v.profileInfo.lastName == '' || v.profileInfo.lastName == $Label.c.B2C_PTP_LastNameUnavailable))}
+                                                        
+                                                        <!-- Both First,LastName Blank-->
+                                                        D: {!and((v.profileInfo.firstName == '' || v.profileInfo.firstName == $Label.c.B2C_PTP_FirstNameUnavailable),(v.profileInfo.lastName == '' || v.profileInfo.lastName == $Label.c.B2C_PTP_LastNameUnavailable))}
+                                                    </p>
+                                                    
+                                                        <div class="oldLogin">
+                                                            <!-- for Japan-->
+                                                            <aura:if isTrue="{!v.locale == 'ja_JP'}">
+                                                                <!-- Both Avaliable-->
+                                                                    <aura:if isTrue="{!and(and(v.profileInfo.firstName != '',v.profileInfo.firstName != $Label.c.B2C_PTP_FirstNameUnavailable),and(v.profileInfo.lastName != '' , v.profileInfo.lastName != $Label.c.B2C_PTP_LastNameUnavailable))}">
+                                                                    <div class="slds-grid slds-wrap slds-m-bottom_x-small field1 OL">
+                                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_Name + '*'} : </div>
+                                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                            {!v.profileInfo.lastName+' '}  {!v.profileInfo.firstName}
+                                                                        </div>
+                                                                    </div>
+                                                                </aura:if>
+                                                                <!-- Last Name Available,FirstName Blank-->
+                                                                    <aura:if isTrue="{!and((v.profileInfo.firstName == '' || v.profileInfo.firstName == $Label.c.B2C_PTP_FirstNameUnavailable),and(v.profileInfo.lastName != '' , v.profileInfo.lastName != $Label.c.B2C_PTP_LastNameUnavailable))}">
+                                                                    <div class="slds-grid slds-wrap slds-m-bottom_x-small field2 OL">
+                                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_LastName + '*'} : </div>
+                                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                            {!v.profileInfo.lastName}
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="slds-grid slds-wrap slds-m-bottom_x-small field3 OL">
+                                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_FirstName + '*'} : </div>
+                                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                            <ui:inputText aura:id="firstNameId" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_FirstName}" />
+                                                                        </div>
+                                                                    </div>
+                                                                </aura:if>
+                                                                <!-- First Name Available,LastName Blank-->
+                                                                    <aura:if isTrue="{!and(and(v.profileInfo.firstName != '' , v.profileInfo.firstName != $Label.c.B2C_PTP_FirstNameUnavailable),(v.profileInfo.lastName == '' || v.profileInfo.lastName == $Label.c.B2C_PTP_LastNameUnavailable))}">
+                                                                    <div class="slds-grid slds-wrap slds-m-bottom_x-small field4 OL">
+                                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_LastName + '*'} : </div>
+                                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                            <ui:inputText aura:id="lastNameId" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_LastName}" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="slds-grid slds-wrap slds-m-bottom_x-small  field4_1 OL">
+                                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_FirstName + '*'} : </div>
+                                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                            {!v.profileInfo.firstName}
+                                                                        </div>
+                                                                    </div>
+                                                                </aura:if>
+                                                                <!-- Both First,LastName Blank-->
+                                                                    <aura:if isTrue="{!and((v.profileInfo.firstName == '' || v.profileInfo.firstName == $Label.c.B2C_PTP_FirstNameUnavailable),(v.profileInfo.lastName == '' || v.profileInfo.lastName == $Label.c.B2C_PTP_LastNameUnavailable))}">
+                                                                    <div class="slds-grid slds-wrap slds-m-bottom_x-small field5 OL">
+                                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_LastName + '*'} : </div>
+                                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                            <ui:inputText aura:id="lastNameId" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_LastName}" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="slds-grid slds-wrap slds-m-bottom_x-small field6 OL">
+                                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_FirstName + '*'} : </div>
+                                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                            <ui:inputText aura:id="firstNameId" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_FirstName}" />
+                                                                        </div>
+                                                                    </div>
+                                                                </aura:if>
+                                                                <!-- for others-->              
+                                                                <aura:set attribute="else">
+                                                                    <!-- Both Avaliable-->
+                                                                    <aura:if isTrue="{!and(and(v.profileInfo.firstName != '',v.profileInfo.firstName != $Label.c.B2C_PTP_FirstNameUnavailable),and(v.profileInfo.lastName != '' , v.profileInfo.lastName != $Label.c.B2C_PTP_LastNameUnavailable))}">
+                                                                        <div class="slds-grid slds-wrap slds-m-bottom_x-small field7 OL">
+                                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_Name + '*'} : </div>
+                                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                                {!v.profileInfo.firstName+' '}  {!v.profileInfo.lastName}
+                                                                            </div>
+                                                                        </div>
+                                                                    </aura:if>
+                                                                    <!-- Last Name Available,FirstName Blank-->
+                                                                    <aura:if isTrue="{!and((v.profileInfo.firstName == '' || v.profileInfo.firstName == $Label.c.B2C_PTP_FirstNameUnavailable),and(v.profileInfo.lastName != '' , v.profileInfo.lastName != $Label.c.B2C_PTP_LastNameUnavailable))}">
+                                                                        <div class="slds-grid slds-wrap slds-m-bottom_x-small field8 OL">
+                                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_FirstName + '*'} : </div>
+                                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                                <ui:inputText aura:id="firstNameId" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_FirstName}" />                           
+                                                                                
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="slds-grid slds-wrap slds-m-bottom_x-small field9 OL">
+                                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_LastName + '*'} : </div>
+                                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                                {!v.profileInfo.lastName}
+                                                                            </div>
+                                                                        </div>
+                                                                    </aura:if>
+                                                                    <!-- First Name Available,LastName Blank-->
+                                                                    <aura:if isTrue="{!and(and(v.profileInfo.firstName != '' , v.profileInfo.firstName != $Label.c.B2C_PTP_FirstNameUnavailable),(v.profileInfo.lastName == '' || v.profileInfo.lastName == $Label.c.B2C_PTP_LastNameUnavailable))}">
+                                                                        <div class="slds-grid slds-wrap slds-m-bottom_x-small field10 OL">
+                                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_FirstName + '*'} : </div>
+                                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                                {!v.profileInfo.firstName}
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="slds-grid slds-wrap slds-m-bottom_x-small field11 OL">
+                                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_LastName + '*'} : </div>
+                                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                                <ui:inputText aura:id="lastNameId" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_LastName}" />
+                                                                            </div>
+                                                                        </div>
+                                                                        
+                                                                    </aura:if>
+                                                                    
+                                                                    <!-- Both First,LastName Blank-->
+                                                                    <aura:if isTrue="{!and((v.profileInfo.firstName == '' || v.profileInfo.firstName == $Label.c.B2C_PTP_FirstNameUnavailable),(v.profileInfo.lastName == '' || v.profileInfo.lastName == $Label.c.B2C_PTP_LastNameUnavailable))}">
+                                                                        <div class="slds-grid slds-wrap slds-m-bottom_x-small field12 OL">
+                                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_FirstName + '*'} : </div>
+                                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                                <ui:inputText aura:id="firstNameId" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_FirstName}" />
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="slds-grid slds-wrap slds-m-bottom_x-small field13 OL">
+                                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_LastName + '*'} : </div>
+                                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                                <ui:inputText aura:id="lastNameId" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_LastName}" />
+                                                                            </div>
+                                                                        </div>                  
+                                                                    </aura:if>
+                                                                </aura:set>
+                                                            </aura:if>
+                                                        </div>
+                                                    
+                                                    <aura:set attribute="else">
+                                                        <div class="slds-grid slds-wrap slds-m-bottom_x-small field14">
+                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_Name} : </div>
+                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                <div class="disabled"><ui:inputText placeholder="{!$Label.c.B2C_PTP_Name}" value="" disabled="true" /></div>
+                                                            </div>
+                                                        </div>
+                                                    </aura:set>
+                                                </aura:if>
+                                                <div class="slds-grid slds-wrap slds-m-bottom_x-small">
+                                                    <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_EmailAddress + '*'} </div>
+                                                    <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                        <aura:if isTrue="{!v.notPrevMode}">
+                                                            {!v.profileInfo.emailAddress} 
+                                                            <aura:set attribute="else">
+                                                                <div class="disabled"><ui:inputText value="" disabled="true" placeholder="{!$Label.c.B2C_PTP_EmailAddress}" /></div>
+                                                            </aura:set>
+                                                        </aura:if>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <aura:if isTrue="{!v.locale == 'ja_JP'}">
+                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_Postal_Zip_Code + '*'}<aura:renderIf isTrue="{!v.showShippingPostalCodeHelptext}"><span class="helpTxt">{!v.shippingPostalCodeHelptext}</span></aura:renderIf> </div>
+                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                            <ui:inputText aura:id="zipjapanId" value="{!v.profileInfo.zip}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_Town_City}" />
+                                                            
+                                                        </div>
+                                                        <aura:set attribute="else">
+                                                            <aura:if isTrue="{!and(v.locale == 'en_US', v.profileInfo.houseNumber == '')}" >
+                                                                <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_HouseNumber}&nbsp;&amp;&nbsp;{!$Label.c.B2C_PTP_StreetName + '*'} </div>
+                                                                <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                    <ui:inputText aura:id="streetIdLocale" value="{!v.profileInfo.street}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_StreetName}" />
+                                                                </div>
+                                                                <aura:set attribute="else">
+                                                                    <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_StreetName + '*'}<aura:renderIf isTrue="{!v.showShippingStreetHelptext}"><span class="helpTxt">{!v.shippingStreetHelptext}</span></aura:renderIf> </div>
+                                                                    <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                        <ui:inputText aura:id="streetId" value="{!v.profileInfo.street}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_StreetName}" />
+                                                                    </div>
+                                                                </aura:set>
+                                                            </aura:if>
+                                                        </aura:set>
+                                                    </aura:if>    
+                                                    
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    
+                                                    <aura:if isTrue="{!v.locale == 'ja_JP'}">
+                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_Town_City + '*'}<aura:renderIf isTrue="{!v.showShippingCityHelptext}"><span class="helpTxt">{!v.shippingCityHelptext}</span></aura:renderIf> </div>
+                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1 city1">
+                                                            <ui:inputText aura:id="cityjapanId" value="{!v.profileInfo.city}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_Town_City}" />
+                                                        </div>
+                                                        <aura:set attribute="else">
+                                                            <aura:if isTrue="{!and(v.locale == 'en_US', v.profileInfo.houseNumber != '')}" >
+                                                                <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_HouseNumber + '*'}</div>
+                                                                <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                    <ui:inputText aura:id="houseNumberLocale" value="{!v.profileInfo.houseNumber}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_HouseNumber}" />
+                                                                </div>                                                             
+                                                            </aura:if>  
+                                                            <aura:if isTrue="{!v.locale != 'en_US'}" >
+                                                                <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_HouseNumber + '*'}<aura:renderIf isTrue="{!v.showHouseNumberHelptext}"><span class="helpTxt">{!v.houseNumberHelptext}</span></aura:renderIf></div>
+                                                                <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                    <ui:inputText aura:id="houseNumberId" value="{!v.profileInfo.houseNumber}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_HouseNumber}" />
+                                                                </div> 
+                                                            </aura:if>
+                                                            
+                                                        </aura:set>
+                                                    </aura:if>  
+                                                    
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                    <aura:if isTrue="{!v.locale == 'ja_JP'}">
+                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_StreetName + '*'}<aura:renderIf isTrue="{!v.showShippingStreetHelptext}"><span class="helpTxt">{!v.shippingStreetHelptext}</span></aura:renderIf> </div>
+                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                            <ui:inputText aura:id="streetId" value="{!v.profileInfo.street}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_StreetName}" />
+                                                        </div>
+                                                        <aura:set attribute="else">
+                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_Town_City + '*'}<aura:renderIf isTrue="{!v.showShippingCityHelptext}"><span class="helpTxt">{!v.shippingCityHelptext}</span></aura:renderIf> </div>
+                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1 city2">
+                                                                <ui:inputText aura:id="cityId" value="{!v.profileInfo.city}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_Town_City}" />
+                                                            </div>
+                                                        </aura:set>
+                                                    </aura:if>  
+                                                    
+                                                </div> 
+                                                
+                                                <aura:renderIf isTrue="{!v.showStatePicklist}">
+                                                    <div class="slds-grid slds-wrap">  
+                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_State_Province + '*'} </div> 
+                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                            <ui:inputSelect aura:id="statePicklist" value="{!v.trilliumAddressWrap.strState}" class="slds-select" click="{!c.clearErrorMessages}"  blur="{!c.validateFields}" />
+                                                        </div>
+                                                    </div>
+                                                </aura:renderIf>                
+                                                
+                                                
+                                                <div class="slds-grid slds-wrap">
+                                                    
+                                                    <aura:if isTrue="{!v.locale == 'ja_JP'}">
+                                                        <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_HouseNumber + '*'}<aura:renderIf isTrue="{!v.showHouseNumberHelptext}"><span class="helpTxt">{!v.houseNumberHelptext}</span></aura:renderIf></div>
+                                                        <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                            <ui:inputText aura:id="houseNumberId" value="{!v.profileInfo.houseNumber}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_HouseNumber}" />
+                                                        </div> 
+                                                        <aura:set attribute="else">
+                                                            <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_Postal_Zip_Code + '*'}<aura:renderIf isTrue="{!v.showShippingPostalCodeHelptext}"><span class="helpTxt">{!v.shippingPostalCodeHelptext}</span></aura:renderIf> </div>
+                                                            <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                                <ui:inputText aura:id="zipId" value="{!v.profileInfo.zip}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" placeholder="{!$Label.c.B2C_PTP_Postal_Zip_Code}" />
+                                                            </div>
+                                                        </aura:set>
+                                                    </aura:if>    
+                                                    
+                                                </div>
+                                                <div class="slds-grid slds-wrap">
+                                                <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">{!$Label.c.B2C_PTP_Country + '*'}&nbsp;&nbsp;<span class="helptext" title="{!$Label.c.B2C_PTP_CountryHelptext}">?</span></div>
+                                                <div class="slds-size--2-of-3 slds-max-small-size--1-of-1 disabledField">
+                                                    <!--ui:inputSelect aura:id="countryId" value="{!v.profileInfo.countryCode}" class="slds-select" change="{!c.onSelectChange}">
+                                                        <aura:iteration items="{!v.profileInfo.countryList}" var="val">
+                                                          <ui:inputSelectOption text="{!val.pickVal}" label="{!val.picklable}" />
+                                                        </aura:iteration>
+                                                       </ui:inputSelect-->  
+                                                    <!--ui:inputText aura:id="countryId1" value="{!v.ProductCountry}" class="slds-select" disabled='true'/-->
+                                                    
+                                                    
+                                                    <c:B2B2C_SingleSelectPicklist aura:id="countryPicklist"  fieldValue="{!v.trilliumAddressWrap.strCountry}" fieldAPIName="ShippingCountryCode" objectAPIName="Account" isMultiSelect="false" isEventRequired="true" eventName="B2B2C_CountryOnChangeEvent"/> 
+                                                    
+                                                </div>
+                                                
+                                            </div>
+                                            <aura:renderIf isTrue="{!v.locale == 'ja_JP'}">
+                                                <div class="slds-grid slds-wrap">
+                                                    <div class="slds-size--1-of-3 slds-max-small-size--1-of-1 address-label">
+                                                        <strong>{!$Label.c.B2C_PTP_Phonenumber + '*'}</strong>
+                                                        <aura:renderIf isTrue="{!v.showMobileNumberHelptext}"><span class="helpTxt">{!v.mobileNumberHelptext}</span></aura:renderIf>
+                                                    </div>
+                                                    <div class="slds-size--2-of-3 slds-max-small-size--1-of-1">
+                                                        <div class="slds-grid"> <!--  slds-grid-/-pull-padded -->
+                                                            
+                                                                <div class="slds-size--2-of-5"> 
+                                                                    <span class="p-plus">+ </span>                          
+                                                                    <ui:inputText placeholder="{!$Label.c.B2C_PTP_CountryCode}" aura:id="mobileCountry" value="{!v.profileInfo.phoneCode}" class="p-country-code-input" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" />
+                                                                </div>
+                                                            
+                                                            <div class="slds-size--3-of-5">  <!-- slds-p-horizontal-/-small -->
+                                                                <ui:inputText placeholder="{!$Label.c.B2C_PTP_PhoneNum}" aura:id="mobileId" value="{!v.profileInfo.mobile}" click="{!c.clearErrorMessages}" blur="{!c.validateFields}" />
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </aura:renderIf>
+                                            </div>
+
+                                        </p>              
+                                        <!--<a class="button" href="https://www.producttesterprogram.philips.com/de/profile">{!$Label.c.B2C_PTP_Edit_Personal_Info}</a> -->
+                                    </div>
+                                    
+                                </div>
+                                
+                                <div class="column column--half">
+                                    <div class="column__holder clearfix janrain-capture-ui">
+                                        <form accept-charset="UTF-8">
+                                            <div class="queCont column__holder--padding">
+                                                <aura:If isTrue="{!v.ProductTestWrapper.enlistQWrapperList.length > 0}">
+                                                    <h2 class="article__title">{!$Label.c.B2C_PTP_Additional_questions}</h2>
+                                                    <p class="slds-text-heading_x_small slds-p-bottom_small">{!$Label.c.B2C_PTP_Answers_Validation}</p>
+                                                    <aura:iteration items="{!v.ProductTestWrapper.enlistQWrapperList}" var="enlistWrapper">
+                                                        <label for="questions"><b>{!enlistWrapper.qNum}. {!enlistWrapper.strQuestion} </b></label>
+                                                        <div aura:id="{!'question'+enlistWrapper.qNum}" class="slds-m-bottom--small">
+                                                            <aura:If isTrue="{!enlistWrapper.strTypeOfQuestion == 'Open-Ended'}">
+                                                                <ui:inputTextArea aura:id="openEndedAnswer+{!enlistWrapper.qNum}" label="" value="{!enlistWrapper.strTextVal}" rows="2" />
+                                                            </aura:If>
+                                                            <aura:If isTrue="{!enlistWrapper.strTypeOfQuestion == 'Multiple Choice'}">
+                                                                <aura:iteration items="{!enlistWrapper.listofOptions}" var="chioces">
+                                                                </aura:iteration>
+                                                                <ui:inputSelect aura:id="abc" value="{!enlistWrapper.strTextVal}" class="slds-select">
+                                                                    <aura:iteration items="{!enlistWrapper.listofOptions}" var="chioces">
+                                                                        <ui:inputSelectOption text="{!chioces.strOption}" label="{!chioces.strOption}" />
+                                                                    </aura:iteration>
+                                                                </ui:inputSelect>
+                                                            </aura:If>
+                                                            <aura:If isTrue="{!enlistWrapper.strTypeOfQuestion == 'Multiple Response'}">
+                                                                <aura:iteration items="{!enlistWrapper.listofOptions}" var="responses">
+                                                                    <ui:inputCheckbox label="{!responses.strOption}" value="{!responses.optionVal}" text="test"/>
+                                                                </aura:iteration>
+                                                            </aura:If>
+                                                        </div>
+                                                    </aura:iteration>
+                                                </aura:If>
+                                            </div>
+                                            
+                                            <!-- <aura:If isTrue="{!v.profileInfo.invitationEmail == false}">
+                                                <aura:if isTrue="{!and(v.locale != 'pl_PL',v.oldLogin)}">
+                                                    <div class="capture_checkbox slds-m-bottom-small invitationOptInCls" -->
+                                            <!--   <label for="invitationOptIn-check" class="clearfix">
+                                                            <input id="invitationOptIn-check" type="checkbox" value="true"/>{!$Label.c.B2C_PTP_NewOptIn}
+                                                        </label> -->
+                                            <!--    </div> 
+                                                </aura:if> 
+                                            </aura:If>    -->
+                                            
+                                            <div class="capture_checkbox slds-m-bottom--small">
+                                                <label for="terms">
+                                                    {!$Label.c.B2C_PTP_I_accept_the+' '} <a href="{!v.ProductTestWrapper.strTandCURL}" target="_blank" class="s-link"> {!$Label.c.B2C_PTP_Terms_and_Conditions} </a> {!' '+$Label.c.B2C_PTP_of_Participation}
+                                                </label>
+                                                <br/>
+                                                <ui:inputRadio value="{!v.enableSave}" label="{!$Label.c.B2C_PTP_Yes}" aura:id="yesBtn" click="{!c.enableEnlistBtn}" text="Yes" name="check"/>
+                                                <ui:inputRadio value="{!v.disableSave}" label="{!$Label.c.B2C_PTP_No}" aura:id="noBtn" click="{!c.enableEnlistBtn}" text="No" name="check"/>
+                                            </div>
+                                            <aura:If isTrue="{!and(or(v.locale == 'en_US',v.locale == 'de_DE'),v.ProductType == 'Unknown Products')}">                                       
+                                                <div class="capture_checkbox slds-m-bottom--small">
+                                                    <label for="confidentiality">
+                                                        {!$Label.c.B2C_PTP_CampaignProduct_Confidentiality}
+                                                    </label>
+                                                    <br/>
+                                                    <ui:inputRadio value="{!v.enableConfidentailSave}" label="{!$Label.c.B2C_PTP_Yes}" aura:id="ConfidentialYesBtn" click="{!c.enableConfidentailEnlistBtn}" text="Yes" name="confidentialCheck"/>
+                                                    <ui:inputRadio value="{!v.disableConfidentailSave}" label="{!$Label.c.B2C_PTP_No}" aura:id="ConfidentialNoBtn" click="{!c.enableConfidentailEnlistBtn}" text="No" name="confidentialCheck"/>
+                                                </div>                                     
+                                            </aura:If>
+                                            <!-- Health Consent Tick Box-->
+                                             <div class="healthcheckbox">
+                                                <lightning:input class="checkboxcolor" type="checkbox" onchange="{!c.checkedHealthConsent}" />
+                                                <p class="healthalign">
+                                                    {!$Label.c.HealthConsent1+' '}
+                                                    <ui:outputURL class="healthConsentUnderline" value="{!$Label.c.HealthConsentPolicyURL}" label="{!$Label.c.HealthConsentPolicyLabel}" target="_blank" />
+                                                    {!' '+$Label.c.HealthConsent2}
+                                                </p>
+                                            </div> 
+
+                                            <div class="errorMsg QuestionErrorMsg">
+                                                <ui:inputDefaultError class="slds-p-bottom_small"  value="{!v.exceptionQuestion}"  />
+                                            </div>
+                                            <div class="errorMsg QuestionErrorMsg">
+                                                <ui:inputDefaultError class="slds-p-bottom_small-1" aura:id="number" value="{!v.exceptionMessage}" />
+                                            </div>
+                                            <aura:If isTrue="{!v.enlistTwice}">
+                                                <ui:button disabled="true" class="button disabled">{!$Label.c.B2C_PTP_EnlistedBtn}</ui:button>
+                                                <aura:set attribute="else">
+                                                    <aura:If isTrue="{!and(v.ProductType == 'Unknown Products',or(v.locale == 'en_US',v.locale == 'de_DE'))}">
+                                                        <aura:If isTrue="{!and(v.enableSave,v.enableConfidentailSave)}">
+                                                            <ui:button disabled="false" class="button" press="{!c.submitEnlistmentAddressCheck}">{!$Label.c.B2C_PTP_Enlist}</ui:button>
+                                                            <aura:set attribute="else">
+                                                                <ui:button disabled="true" class="button disabled">{!$Label.c.B2C_PTP_Enlist}</ui:button>
+                                                            </aura:set>
+                                                        </aura:If>
+                                                        <aura:set attribute="else">
+                                                            <!-- <aura:If isTrue="{!v.enableSave}"> -->
+                                                                <aura:If isTrue="{!and(v.enableSave, v.acceptedHealthConsent)}">    
+                                                                <ui:button disabled="false" class="button" press="{!c.submitEnlistmentAddressCheck}">{!$Label.c.B2C_PTP_Enlist}</ui:button>
+                                                                <aura:set attribute="else">
+                                                                    <ui:button disabled="true" class="button disabled">{!$Label.c.B2C_PTP_Enlist}</ui:button>
+                                                                </aura:set>
+                                                            </aura:If>
+                                                        </aura:set>
+                                                    </aura:If>
+                                                    
+                                                </aura:set>
+                                            </aura:If>              
+                                        </form>
+                                    </div>
+                                    <div>
+                                    </div>
+                                </div>
+                            </div>
+                            <aura:if isTrue="{!v.locale == 'pl_PL'}">
+                                <div class="container page__v-space">
+                                    <div class="column slds-m-bottom--medium slds-p-horizontal_medium">
+                                        <div class="column__holder column__holder clearfix">
+                                            <label for="firstName">{!$Label.c.B2C_PTP_GDPRViewProfilePrivacyMessage1+' '}</label>
+                                            <!-- <a href="{!v.locale.Privacy_Notice_Link__c}" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_GDPRViewProfilePrivacyMessage1Link}</a> -->
+                                            <a href="https://www.philips.pl/a-w/zasady-korzystania.html" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_GDPRViewProfilePrivacyMessage1Link}</a>
+                                        </div><br/>
+                                        <div class="column__holder column__holder clearfix">
+                                            <label for="firstName">{!$Label.c.B2C_PTP_GDPRViewProfilePrivacyMessage2+' '}</label>
+                                            <!-- <a href="{!v.locale.Privacy_Notice_Link__c}" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_GDPRPrivacyNotice2}</a> -->
+                                            <a href="https://www.philips.pl/a-w/zasady-korzystania.html" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_GDPRViewProfilePrivacyMessage2Link}</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </aura:if>                 
+                        </aura:set>
+                    </aura:if>
+                </aura:set>
+            </aura:if>
+            
+        </div> 
+        
+    </div>
+    
+    <center>
+        <div aura:id="waitingPanel" class="slds-spinner--small ">
+            <div role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <div>
+                        <img src="{!$Resource.B2C_SLDS +  '/assets/images/spinners/slds_spinner_brand.gif'}" alt="Loading..." />
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>
+        </div>
+    </center>
+    <div aura:id="modalContent" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-close">
+        <div class="slds-modal__container">
+            <div class="slds-modal__content slds-p-around--medium">
+                <center>
+                    <h3 class="review-popup__step1-title">{!v.Responsemessage}</h3>
+                    <br/>
+                    <input class="button" onclick="{!c.modelClose}" value="{!$Label.c.B2C_PTP_Cancel}" type="submit" />
+                </center>
+            </div>
+        </div>
+    </div>
+    <div aura:id="modalBg" class="slds-backdrop slds-backdrop--close"></div>
+</aura:component>

@@ -1,0 +1,58 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasSObjectName" access="global" controller="B2C_AccountSearchControllerLtngNew1">
+
+    <aura:attribute name="salesforceList" type="List"/>
+    <aura:attribute name="sfCount" type="integer"/>
+    <aura:attribute name="jrCount" type="integer"/>
+    <aura:attribute name="data" type="List" default="[]"/>
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="selectedRowsCount" type="Integer" default="0"/>
+    <aura:attribute name="maxRowSelection" type="Integer" default="1"/>
+    <aura:attribute name="onrowselection" type="Boolean" default="false"/>
+    <aura:attribute name="currentRow" type="Object" />
+    <aura:attribute name="sObjectName" type="String"/>
+    <aura:attribute name="message" type="String" default=""/>
+    <aura:attribute name="sfList" type="List" default="[]"/>
+    <aura:attribute name="janRainList" type="List" default="[]"/>
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <lightning:card title="Search Accounts" iconName="standard:account">
+        <p class="slds-p-horizontal_small">
+            <lightning:input type="email" aura:id="emailId" placeholder="youraddress@company.com" label="Email" onfocus= "{!c.clearData}"/>
+            <lightning:input name="Phone" aura:id="phId" label="Phone" placeholder="xxxxxxxxxx" onfocus= "{!c.clearData}"/>
+			<br/>
+            <lightning:input type="checkbox" aura:id="checkId" label="Only for Salesforce" checked="false" class="slds-hidden"/>
+            <br/>
+            <div class="slds-align_absolute-center" >
+                <lightning:button label="Search" onclick="{!c.handleSearch}" />
+                <lightning:button label="Reset" onclick="{!c.handleReset}" />
+            </div>
+            <br/> <br/>
+            <div class="slds-box displayData">
+            	<lightning:tabset>
+                    <lightning:tab label="Search Results">
+                        <aura:if isTrue="{!not(empty(v.message))}">
+                            <div class="slds-box">
+                                {!v.message}
+                            </div>
+                        <aura:set attribute="else">
+                            <lightning:datatable
+                                columns="{!v.columns}"
+                                data="{!v.data}"
+                                keyField="id"
+                                onrowselection="{!c.getSelectedText}"
+                                maxRowSelection="{!v.maxRowSelection}"/>
+                        </aura:set>
+                        </aura:if>
+                    </lightning:tab>
+                </lightning:tabset>
+                <div class="slds-align_absolute-center" >
+                	<lightning:button label="Attach to Case" onclick="{!c.attachToCase}" />
+                </div>
+            </div>
+        </p>
+        <aura:set attribute="actions">
+            <lightning:overlayLibrary aura:id="overlayLib"/>
+            <lightning:button label="New Account" onclick="{!c.newAccount}" />
+        </aura:set>
+    </lightning:card>
+</aura:component>

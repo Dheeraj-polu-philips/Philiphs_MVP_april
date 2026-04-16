@@ -1,0 +1,38 @@
+{
+  "appPageId" : "d3e77f19-4085-4a16-a978-7129e35fc31e",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "74c69615-a186-4337-baaf-339eb7e51bff",
+  "label" : "Login",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:B2B2C_Login",
+      "id" : "449564e6-eb7e-4e30-81d5-cbe539156261",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "8e2fce06-3bf2-48ff-9bbb-27325265db87",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Login"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "cf97dd3d-891a-46e9-918b-fd1f73e4da62",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "dc318f20-fc11-4d42-95ad-814c3f15b009",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "login-home"
+}

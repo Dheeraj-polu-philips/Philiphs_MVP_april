@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This flow will incorporate the automation process when an account is created or updated with the Powercerv Id for the business Account is not null then we are updating SAP Identification and Unique Identification to avoid duplications to be allowed to align with the other tracks of the project.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CustomerIDNotNull</name>
+        <dataType>String</dataType>
+        <expression>&apos;C&apos; + {!$Record.BP_PowerCerv_Account_Id__c}</expression>
+    </formulas>
+    <interviewLabel>BP_ {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP_Business Account Identification</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>This node is to update if Account&apos;s PowerCerv Id is not null for the Business Account then updating SAP Identification &amp; Unique Identification</description>
+        <name>Update_Account_Record_with_Identification_Details</name>
+        <label>Update Account Record with Identification Details</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>WC_SAP_Identification__c</field>
+            <value>
+                <elementReference>$Record.BP_PowerCerv_Account_Id__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WC_Unique_Identification__c</field>
+            <value>
+                <elementReference>CustomerIDNotNull</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Account_Record_with_Identification_Details</targetReference>
+        </connector>
+        <filterLogic>1 AND  (2 OR 3) AND 4</filterLogic>
+        <filters>
+            <field>BP_PowerCerv_Account_Id__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WC_SAP_Identification__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>WC_Unique_Identification__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012w0000000UpMkAAK</stringValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

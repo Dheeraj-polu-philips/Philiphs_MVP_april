@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LiveChatButton xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <animation>Slide</animation>
+    <autoGreeting>Hej {!LiveAgent_VisitorName}, Välkommen till Philips online chattjänst.</autoGreeting>
+    <chasitorIdleTimeout>600</chasitorIdleTimeout>
+    <chasitorIdleTimeoutWarning>300</chasitorIdleTimeoutWarning>
+    <customAgentName>{!User_FirstName} {!User_LastName}</customAgentName>
+    <deployments>
+        <deployment>SnapIn_Deployment</deployment>
+    </deployments>
+    <enableQueue>true</enableQueue>
+    <inviteEndPosition>Center</inviteEndPosition>
+    <inviteImage>LandPhilips</inviteImage>
+    <inviteStartPosition>BottomRight</inviteStartPosition>
+    <isActive>true</isActive>
+    <label>Sweden Chat Invitation</label>
+    <optionsCustomRoutingIsEnabled>false</optionsCustomRoutingIsEnabled>
+    <optionsHasChasitorIdleTimeout>true</optionsHasChasitorIdleTimeout>
+    <optionsHasInviteAfterAccept>true</optionsHasInviteAfterAccept>
+    <optionsHasInviteAfterReject>true</optionsHasInviteAfterReject>
+    <optionsHasRerouteDeclinedRequest>false</optionsHasRerouteDeclinedRequest>
+    <optionsIsAutoAccept>true</optionsIsAutoAccept>
+    <optionsIsInviteAutoRemove>false</optionsIsInviteAutoRemove>
+    <perAgentQueueLength>30</perAgentQueueLength>
+    <routingType xsi:nil="true"/>
+    <site>SnapINchat</site>
+    <type>Invite</type>
+</LiveChatButton>

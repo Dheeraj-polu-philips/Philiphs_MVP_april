@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <caseType>Nominative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <caseType>Nominative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <caseType>Dative</caseType>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <article>Definite</article>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <caseValues>
+        <article>None</article>
+        <caseType>Dative</caseType>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Business Rule Field Set --></label>
+        <name>WC_BR_Field_Set</name>
+    </fieldSets>
+    <gender>Neuter</gender>
+    <layouts>
+        <layout>Claim Information</layout>
+        <sections>
+            <label>Partener de afaceri</label>
+            <section>Business Partner</section>
+        </sections>
+        <sections>
+            <label>Identificarea revendicării</label>
+            <section>Claim Identification</section>
+        </sections>
+        <sections>
+            <label>Produs revendicat</label>
+            <section>Claimed Product</section>
+        </sections>
+        <sections>
+            <label>Consumator</label>
+            <section>Consumer</section>
+        </sections>
+        <sections>
+            <label>Linkuri personalizate</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Returnare expediere</label>
+            <section>Return Shipment</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Claim Layout</layout>
+        <sections>
+            <label><!-- Claim Error Information --></label>
+            <section>Claim Error Information</section>
+        </sections>
+        <sections>
+            <label>Linkuri personalizate</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informații despre sistem</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>External user Claim Layout</layout>
+        <sections>
+            <label><!-- Business Partner --></label>
+            <section>Business Partner</section>
+        </sections>
+        <sections>
+            <label>Identificarea revendicării</label>
+            <section>Claim Identification</section>
+        </sections>
+        <sections>
+            <label>Produs revendicat</label>
+            <section>Claimed Product</section>
+        </sections>
+        <sections>
+            <label>Reclamant</label>
+            <section>Claimer</section>
+        </sections>
+        <sections>
+            <label>Consumator</label>
+            <section>Consumer</section>
+        </sections>
+        <sections>
+            <label>Linkuri personalizate</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Dealer vânzător</label>
+            <section>Selling Dealer</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sales Order Layout</layout>
+        <sections>
+            <label>Informații despre ordinul de credit</label>
+            <section>Credit Order Information</section>
+        </sections>
+        <sections>
+            <label>Linkuri personalizate</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informații despre comenzi FOC</label>
+            <section>FOC Order Information</section>
+        </sections>
+        <sections>
+            <label>Câmpuri</label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label>Informaţii</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Informații despre comenzile RIW</label>
+            <section>RIW Order Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Numărul cererii</nameFieldLabel>
+</CustomObjectTranslation>

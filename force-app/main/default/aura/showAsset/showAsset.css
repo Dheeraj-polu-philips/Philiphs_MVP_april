@@ -1,0 +1,11 @@
+.THIS .one {
+    float: left;
+}
+.THIS .two {
+    float: right;
+}
+.THIS .wrapper:after {
+    clear: both;
+    display: table;
+    content: "";
+}

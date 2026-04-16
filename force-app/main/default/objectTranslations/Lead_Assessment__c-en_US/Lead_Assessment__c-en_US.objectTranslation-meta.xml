@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Needs Assessment</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Needs Assessment</value>
+    </caseValues>
+    <layouts>
+        <layout>Oxygen Assessment Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Insurance Coverage --></label>
+            <section>Insurance Coverage</section>
+        </sections>
+        <sections>
+            <label><!-- Product Recommendation --></label>
+            <section>Product Recommendation</section>
+        </sections>
+        <sections>
+            <label><!-- Upsell Recommendation --></label>
+            <section>Upsell Recommendation</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>RDD Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sleep Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Insurance Coverage --></label>
+            <section>Insurance Coverage</section>
+        </sections>
+        <sections>
+            <label><!-- Product Recommendation --></label>
+            <section>Product Recommendation</section>
+        </sections>
+        <sections>
+            <label><!-- Upsell Recommendation --></label>
+            <section>Upsell Recommendation</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <label><!-- Oxygen Product --></label>
+        <name>Oxygen_Product</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- RDD Product --></label>
+        <name>RDD_Product</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Sleep Product --></label>
+        <name>Sleep_Product</name>
+    </recordTypes>
+    <startsWith>Consonant</startsWith>
+</CustomObjectTranslation>

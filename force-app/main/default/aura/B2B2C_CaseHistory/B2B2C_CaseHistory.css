@@ -1,0 +1,10 @@
+.THIS .slds-modal__container {width : auto;max-width : 750px;}
+.THIS .caseHistoryTable{overflow-x:scroll;text-align:left;}
+.THIS .caseHistoryTable table{border-collapse: collapse;margin: 14px 0;}
+.THIS .caseHistoryTable table,
+.THIS .caseHistoryTable td,
+.THIS .caseHistoryTable th{border: 1px solid black;padding: 10px;}
+.THIS .caseHistoryTable table tr:nth-of-type(odd){background-color: #fff;}
+.THIS .caseHistoryTable table tr:nth-of-type(even){background-color: #f9f9f9;}
+.THIS .caseHistoryTable table tr th{background-color: #0089c4;color: #fff;white-space: nowrap;min-width: 110px;}
+.THIS .myCloseBtnCont button{padding:0 !important;}

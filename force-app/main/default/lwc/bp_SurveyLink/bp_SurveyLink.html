@@ -1,0 +1,100 @@
+<!--
+*******************************************************************************************************
+*Name: bp_SurveyLink																	  		      *
+*Copyright © Philips																			      *
+*=====================================================================================================*
+*Purpose: This lightning web component is used to display the Survey from Customer Sure               *
+*=====================================================================================================*
+*=====================================================================================================*
+*History															    							  *
+*															    									  *
+*VERSION        AUTHOR                  DATE      		DESCRIPTION         						  *
+*1.0 		    Esoof Saheb, Shaik		4-Jun-2024	    US-3189881 Create Survey link related to Customer Sure   *
+*1.1            Hrishikesh Upadhye		23-Oct-2025	    US-3335964 L&L Experience 1st Survey changes  *                                                                                                    *
+*******************************************************************************************************
+-->
+<template>
+    <div class="slds-card_boundary slds-page-header slds-page-header_joined slds-page-header_bleed slds-shrink-none test-headerRegion slds-is-relative slds-page-header-no-border">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media">
+                <div class="slds-media__figure">
+                    <div>
+                        <p style="font-size: 1.2em;"><strong>Survey Link</strong></p>    
+                    </div>
+                    <div class="slds-media__body">
+                        <template if:true={showSurvey1}>
+                                <lightning-button variant="base" 
+                                                  label="Philips Sonicare Toothbrush Survey 1" 
+                                                  title="Philips Sonicare Toothbrush Survey 1" 
+                                                  onclick={openSurvey1}
+                                                  class="slds-m-left_x-small">
+                                </lightning-button><br/>
+                            </template>
+                            <template if:true={showSurvey2}>
+                                <lightning-button variant="base" 
+                                                  label="Philips Sonicare Toothbrush Survey 2" 
+                                                  title="Philips Sonicare Toothbrush Survey 2" 
+                                                  onclick={openSurvey2}
+                                                  class="slds-m-left_x-small">
+                                </lightning-button><br/>    
+                            </template>
+                            <template if:true={showLnLSurvey1}>
+                               <template for:each={lnl_1st_Surveys} for:item="surveyRec" >
+                                <div key={surveyRec.Id}>
+                                    <lightning-button variant="base" data-id={surveyRec.Id} 
+                                                  label={surveyRec.suveyName} 
+                                                  title={surveyRec.suveyName} 
+                                                  onclick={openLnLSurvey1} 
+                                                  class="slds-m-left_x-small">
+                                </lightning-button>
+                                 </div> 
+                               </template>    
+                            </template>
+                            <template if:false={isSurveyExist}>
+                                <div>
+                                    <p><strong> No survey found</strong></p>
+                                </div>   
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="slds-card_boundary slds-page-header slds-page-header_joined slds-page-header_bleed slds-shrink-none test-headerRegion slds-is-relative slds-page-header-no-border">
+        <div class="slds-page-header__row">
+          <div class="slds-page-header__col-title">
+            <div class="slds-media">
+                <div class="slds-media__figure">
+                    <div>
+                        <p style="font-size: 1.2em;"><strong>Sign up form</strong></p>    
+                    </div>
+                    <div class="slds-media__body">
+                        <template if:true={isLnLExist}>
+                            <template for:each={lnl_SignUps} for:item="signUpRec" >
+                             <div key={signUpRec.Id}>
+                                 <lightning-button variant="base" data-id={signUpRec.Id} 
+                                               label={signUpRec.name} 
+                                               title={signUpRec.name} 
+                                               onclick={openLnLSignUp} 
+                                               class="slds-m-left_x-small">
+                             </lightning-button>
+                              </div> 
+                            </template>    
+                         </template>
+                         <template if:false={isLnLExist}>
+                            <div>
+                                <p><strong> No sign up form found</strong></p>
+                            </div>   
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</template>

@@ -1,0 +1,236 @@
+<template>
+<template if:false={showmenuoption}>
+
+    <template if:true={showPreChatForm}>
+        <lightning-button-icon icon-name="utility:chevronleft" alternative-text="back" class="arrow-btn" onclick={onBackButtonClick}></lightning-button-icon>
+            <template class="slds-m-around_medium" for:each={fields} for:item="field">
+                <c-custom-pre-chat-form-field key={field.name}
+                                        field-info={field}>
+                </c-custom-pre-chat-form-field>
+            </template>
+            <template for:each={records} for:item="rec">
+                <template if:true={rec.isChatPage}>
+                    <lightning-button key={rec.id} label={rec.chatButton} title={rec.chatButton} onclick={onStartConversationClick} class="slds-var-m-left_x-small start-btn"></lightning-button>
+                </template>
+            </template>
+        <template if:true={isMobileDevice}>
+            <lightning-button-icon icon-name="utility:chevronleft" alternative-text="back" class="arrow-btn-bottom" onclick={onBackButtonClick}></lightning-button-icon>
+        </template>
+    </template>
+
+
+    <template if:false={showPreChatForm}>
+        <template if:true={showcallmodal}>
+            <template if:true={showNewCallPage}>
+                <c-custom-prechat-form-call miaw-translation-data={records} oncallpagebackbuttonevent={handleCallPageBackButtonClick} domain-picklist={mainReason} product-category-picklist={option1} case-type-picklist1={option2} case-type-picklist2={option2_1} case-type-picklist3={option2_2} case-type-picklist4={option2_3} country={urlCountry}></c-custom-prechat-form-call>
+            </template>
+
+            <template if:false={showNewCallPage}>
+                <lightning-button-icon icon-name="utility:chevronleft" alternative-text="back" class="arrow-btn" onclick={onBackButtonClick}></lightning-button-icon>
+                <div class="outer-box2 call-grid">
+                    <template for:each={records} for:item="rec">
+                        <template if:true={rec.isCallPage}>
+                            <template for:each={rec.line1List} for:item="line">
+                                <p class="slds-text-heading_medium" key={rec.Id}>{line}</p>
+                                <br key={rec.Id}>
+                            </template>
+                            <template for:each={rec.callCustomList} for:item="callList">
+                                <ul class="nav-items" key={rec.Id}>
+                                    <li class="phlist">{callList.callText}<br>
+                                    <a href={callList.callLink}><b>{callList.phNumber}</b></a></li>
+                                </ul>
+                            </template>
+                            <div class="bottom-div" key={rec.Id}>
+                                <template for:each={rec.line5List} for:item="line">
+                                    <p key={rec.id}>{line}</p>
+                                </template>
+                            </div>
+                        
+                            <template if:true={isMobileDevice}>
+                                <lightning-button-icon icon-name="utility:chevronleft" alternative-text="back" class="arrow-btn-bottom" onclick={onBackButtonClick} key={rec.Id}></lightning-button-icon>
+                            </template>
+                        </template>
+                    </template>
+                </div>
+            </template>    
+        </template>
+    </template>
+
+
+    <template if:false={showPreChatForm}>
+        <template if:true={showwhatsappmodal}>
+                <lightning-button-icon icon-name="utility:chevronleft" alternative-text="back" class="arrow-btn" onclick={onBackButtonClick}></lightning-button-icon>
+                <div class="outer-box2 call-grid">
+                    <template for:each={records} for:item="rec">
+                        <template if:true={rec.isWhatsappPage}>
+                            <template for:each={rec.line1List} for:item="line">
+                                <p class="slds-text-heading_medium" key={rec.Id}>{line}</p>
+                                <br key={rec.Id}>
+                            </template>
+                            <template for:each={rec.line2List} for:item="line">
+                                <ul class="nav-items" key={rec.Id}>
+                                    <li class="phlist"><a href={WhatsappURL}><b>{line}</b></a></li>
+                                </ul>
+                            </template>
+                            <template for:each={rec.line3List} for:item="line">
+                                <p class="slds-text-body_small" key={rec.Id}>{line}</p>
+                            </template>
+                            <div class="bottom-div" key={rec.id}>
+                                <template for:each={rec.line4List} for:item="line">
+                                    <p key={rec.id}>{line}</p>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+        </template>
+    </template>
+    
+    <!--email to case new logic-->
+    
+    <template if:false={showPreChatForm}>
+        <template if:true = {showemailmodal}>
+            <template if:true = {emailnewLogic}>
+                <c-custom-prechat-form-email miaw-translation-data={records} reason-for-contact-options={reasonForContactData} domain-options={domain} country={urlCountry} language={language} validationerror={validationerror} onbackbuttonclickevent={handlecustomevent}></c-custom-prechat-form-email>
+            </template>
+        </template>
+    </template>
+
+
+    <template if:true={showhomepreviouspage}>
+        <template for:each={records} for:item="rec">
+            <template if:true={rec.isHeader}>
+                <div key={rec.id}><p class="slds-text-heading_medium line2">{rec.headerline2}</p></div>
+                <br key={rec.id}>
+            </template>
+        
+            <template if:true={rec.isCountryPicklistRequired}>
+                <lightning-combobox label={rec.selectCountryText} options={countryPicklist} required=true onchange={handleCountryChange} key={rec.id}></lightning-combobox>
+                <br key={rec.id}>
+            </template>
+
+            <template if:true={rec.isDualCountry}>
+                <lightning-combobox label={rec.dualCountryText} options={languagePicklist} required=true onchange={handleLanguageChange} key={rec.id}></lightning-combobox>
+                <br key={rec.id}>
+            </template>
+        </template>
+
+        <!-- <template for:each={data} for:item="data">
+            <div if:true={data.isProductTypeRequired} key={data.id}>
+                <lightning-combobox label={data.productTypeText} value={productType} options={productTypePicklist} required=true onchange={handleProductTypeChange}></lightning-combobox>
+            </div>
+        </template> -->
+
+        <br>
+        <lightning-button class="slds-float_right" label="Próximo" onclick={handleNextButtonClick}></lightning-button>
+    </template>
+
+    <template if:true={showmenuoptionNew}>
+        <lightning-button-icon icon-name="utility:chevronleft" alternative-text="back" class="arrow-btn" onclick={onBackButtonClickNew}></lightning-button-icon>
+        <template for:each={data} for:item="data">
+            <div class="slds-m-left_medium slds-m-right_medium outer-box1" key={data.Id}>
+                <template if:true={data.isHeader}>
+                    <template if:true={records1}>
+                        <div><p class="slds-text-heading_medium line2">{data.headerline2}</p></div>
+                    </template>
+                    <template if:false={records1}>
+                        <div><p class="slds-text-heading_small line1">{data.headerline1}</p></div>
+                    </template>
+                </template>
+            </div>
+
+            <template if:true={data.isHomePage}>
+                <div class="outer-box2" key={data.id}>
+                    <nav class="slds-nav-vertical" aria-label="Sub page">
+                        <div class="slds-nav-vertical__section">
+                            <ul class="nav-items">
+                                <li class="slds-nav-vertical__item nav-item">
+                                    <template if:true={data.isBusinessHours}>
+                                        <img src={availableIcon} height="6.5%" width="6.5%">
+                                        <lightning-button variant="base" label={data.label} data-id={data.buttonname} onclick={handlenext} class="btnClass"></lightning-button>
+                                        <lightning-button-icon icon-name="utility:chevronright" variant="bare" alternative-text="next" class="arrow-next" data-id={data.buttonname} onclick={handlenext}></lightning-button-icon>
+                                        <template for:each={data.line1List} for:item="line" for:index="i">
+                                            <p class="sub-text" key={line.id}>{line}</p>
+                                        </template>
+                                    </template>
+                                    
+                                    <template if:false={data.isBusinessHours}>
+                                        <img src={busyIcon} height="6%" width="6%">
+                                        <template if:false={data.isOOBH}>
+                                            <lightning-button disabled="true" label={data.label} variant="base" data-id={data.buttonname} onclick={handlenext} class="btnClass"></lightning-button>
+                                            <lightning-button-icon disabled=true icon-name="utility:chevronright" variant="bare" alternative-text="next" class="arrow-next" data-id={data.buttonname} onclick={handlenext}></lightning-button-icon> 
+                                        </template>
+                                        <template if:true={data.isOOBH}>
+                                            <lightning-button variant="base" label={data.label} data-id={data.buttonname} onclick={handlenext} class="btnClass"></lightning-button>
+                                            <lightning-button-icon icon-name="utility:chevronright" variant="bare" alternative-text="next" class="arrow-next" data-id={data.buttonname} onclick={handlenext}></lightning-button-icon>
+                                        </template>
+                                        <template for:each={data.line1List} for:item="line" for:index="i">
+                                            <p class="sub-text" key={line.id}>{line}</p>
+                                        </template>
+                                    </template>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+            </template>
+        </template>
+    </template>
+ 
+</template>
+
+
+
+
+<template if:true={showmenuoption}>
+    <template for:each={records} for:item="rec">
+        <div class="slds-m-left_medium slds-m-right_medium outer-box1" key={rec.Id}>
+            <template if:true={rec.isHeader}>
+                <template if:true={records1}>
+                    <div><p class="slds-text-heading_medium line2">{rec.headerline2}</p></div>
+                </template>
+                <template if:false={records1}>
+                    <div><p class="slds-text-heading_small line1">{rec.headerline1}</p></div>
+                </template>
+            </template>
+        </div>
+
+        <template if:true={rec.isHomePage}>
+            <div class="outer-box2" key={rec.id}>
+                <nav class="slds-nav-vertical" aria-label="Sub page">
+                    <div class="slds-nav-vertical__section">
+                        <ul class="nav-items">
+                            <li class="slds-nav-vertical__item nav-item">
+                                <template if:true={rec.isBusinessHours}>
+                                    <img src={availableIcon} height="6.5%" width="6.5%">
+                                    <lightning-button variant="base" label={rec.label} data-id={rec.buttonname} onclick={handlenext} class="btnClass"></lightning-button>
+                                    <lightning-button-icon icon-name="utility:chevronright" variant="bare" alternative-text="next" class="arrow-next" data-id={rec.buttonname} onclick={handlenext}></lightning-button-icon>
+                                    <template for:each={rec.line1List} for:item="line" for:index="i">
+                                        <p class="sub-text" key={line.id}>{line}</p>
+                                    </template>
+                                </template>
+                                
+                                <template if:false={rec.isBusinessHours}>
+                                    <img src={busyIcon} height="6%" width="6%">
+                                    <template if:false={rec.isOOBH}>
+                                        <lightning-button disabled="true" label={rec.label} variant="base" data-id={rec.buttonname} onclick={handlenext} class="btnClass"></lightning-button>
+                                        <lightning-button-icon disabled=true icon-name="utility:chevronright" variant="bare" alternative-text="next" class="arrow-next" data-id={rec.buttonname} onclick={handlenext}></lightning-button-icon> 
+                                    </template>
+                                    <template if:true={rec.isOOBH}>
+                                        <lightning-button variant="base" label={rec.label} data-id={rec.buttonname} onclick={handlenext} class="btnClass"></lightning-button>
+                                        <lightning-button-icon icon-name="utility:chevronright" variant="bare" alternative-text="next" class="arrow-next" data-id={rec.buttonname} onclick={handlenext}></lightning-button-icon>
+                                    </template>
+                                    <template for:each={rec.line1List} for:item="line" for:index="i">
+                                        <p class="sub-text" key={line.id}>{line}</p>
+                                    </template>
+                                </template>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </template>
+    </template>
+</template>
+
+</template>

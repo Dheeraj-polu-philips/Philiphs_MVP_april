@@ -1,0 +1,23 @@
+<aura:component controller="B2C_KM_ArticlesOnMasterProductController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    <aura:attribute name="articleList" type="List" default="[]" />
+    <aura:attribute name="headers" type="List" default="[]" />
+    <aura:attribute name="sortedBy" type="String" default="ArticleNumber" />
+    <aura:attribute name="sortedDirection" type="String" default="asc" />
+    <lightning:spinner variant="brand" size="large" aura:id="spinner" />
+    <aura:if isTrue="{!v.articleList.length > 0}">
+        Total Articles - {!v.articleList.length}
+        <div class="tableHeight slds-scrollable--y">
+            <lightning:datatable data="{! v.articleList }"
+                                 columns="{! v.headers }"
+                                 keyField="Id"
+                                 onsort="{!c.updateColumnSorting}"
+                                 sortedBy="{!v.sortedBy}"  
+                                 sortedDirection="{!v.sortedDirection}"
+                                 hideCheckboxColumn="true"/>
+        </div>
+        <aura:set attribute="else">
+            This CTN has not been assigned to any article.
+        </aura:set>
+    </aura:if>
+</aura:component>

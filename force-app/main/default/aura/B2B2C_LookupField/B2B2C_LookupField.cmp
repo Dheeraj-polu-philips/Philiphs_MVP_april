@@ -1,0 +1,33 @@
+<aura:component controller="B2B2C_Utility" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:attribute name="accounts" type="Account[]"/>
+    <aura:attribute name="serviceContractObj" type="ServiceContract" 
+     default="{ 'sobjectType': 'ServiceContract',
+              'Description':'','Name' : 'Medical Alert Service',
+              'Service_Contract_Type__c ': '','Program__c':'','Special_Instructions_1__c':'',
+			  'Service_Status__c':'',
+              'Auxillary_Status__c':'','StartDate':'',
+              'Street_1__c':'','City_1__c':'','County_1__c':'',
+              'State_1__c':'','Country_1__c':'','Zip_1__c':'','RecordTypeId':'', 'Hidden_Key_Location_1__c':'','Household_Warnings_1__c':''}"/>
+    <div class="slds-form-element slds-lookup slds-p-horizontal--medium slds-size--1-of-1 slds-medium-size--1-of-2 slds-align-top" aura:id="Institution_Lookup">
+       <ui:inputText class="slds-input slds-lookup__search-input"
+                      aura:id="Program__c"
+                      required="true"
+                      value="{!v.serviceContractObj.Program__c}"
+                      keyup="{!c.searchProgram}"
+                      placeholder="Search Account..."
+                      updateOn="keyup"
+                      label="Account Names"/>
+        <div class="text-box slds-lookup__menu" id="Program__c__lookup">
+            <aura:if isTrue="{!!empty(v.accounts)}">
+                <ul class="slds-lookup__list" role="listbox">
+                    <aura:iteration items="{!v.accounts}" var="account">
+                        <li role="presentation">
+                            <span id="{!account.Name}" data-name="{!account.Name}" onclick="{!c.clickSearchItem}" class="slds-lookup__item-action">{!account.Name}</span>
+                        </li>
+                    </aura:iteration>
+                </ul>
+            </aura:if>
+        </div>
+    </div>
+        
+</aura:component>

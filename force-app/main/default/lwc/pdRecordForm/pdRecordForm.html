@@ -1,0 +1,9 @@
+<!--
+ - Created by jevgenisa on 23.07.2021.
+ -->
+
+<!-- Pd Record Form -->
+<template>
+    <c-field-set-view-form if:false={showEditForm} onformedit={edit} object-api-name={objectApiName} record-id={recordId}></c-field-set-view-form>
+    <c-pd-edit-form if:true={showEditForm} onclose={close} object-api-name={objectApiName} record-id={recordId}></c-pd-edit-form>
+</template>

@@ -1,0 +1,59 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasSObjectName" access="global" controller="B2C_GetAssetDetails">
+    <aura:attribute name="assetWrapper" type="B2C_GetAssetDetails.AssetListWrapper[]"/>
+    <aura:attribute name="sObjectName" type="String" />
+    <aura:attribute name="message" type="String" />
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" access="global" />
+    <aura:handler event="force:refreshView" action="{!c.doInit}" />
+    <aura:attribute name="buttonHide" type="boolean" default="false"/>
+    
+    <lightning:card title="Asset Details" iconName="standard:asset_object">
+        <p class="slds-p-horizontal_small">
+            <aura:if isTrue="{!not(empty(v.message))}">
+                <div class="slds-box">
+                    {!v.message}
+                </div>
+                <aura:set attribute="else">
+                    <aura:iteration items ="{!v.assetWrapper}" var="asset" indexVar="idx">
+                       
+                        <lightning:recordEditForm aura:id="recForm" recordId="{!asset.Id}" objectApiName="Asset">
+                            
+                            <article class="slds-card slds-card_boundary" iconName="standard:asset_object">
+                                <div class="slds-card__header slds-grid">
+                                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                        <div class="slds-media__figure">
+                                            <span class="slds-icon_container" title="{!asset.Name}">
+                                                <lightning:icon iconName="utility:asset_warranty" size="small" alternativeText="{!asset.Name}"/>
+                                                <span class="slds-assistive-text">{!asset.Name}</span>
+                                            </span>
+                                        </div>
+                                        <div class="slds-media__body slds-truncate">
+                                            <b><lightning:formattedUrl value="{!'/' + asset.Id}" tooltip="Asset" label="{!asset.Name}" target="_parent" /></b> 
+                                        </div>
+                                        <!-- Hide Button If Aasset Present -->
+                                        <aura:if isTrue="{!asset.assetPresent}">
+                                            <div class="slds-no-flex">
+                                                <lightning:button label="Attach To Case" value = "{!asset.Name}" disabled="true"/>
+                                            </div>
+                                            <aura:set attribute="else">
+                                            <div class="slds-no-flex">
+                                                <lightning:button label="Attach To Case" value = "{!asset.Name}" onclick="{!c.attachCase}" />
+                                            </div>
+                                            </aura:set>
+                                        </aura:if>
+                                    </header>
+                                </div>
+                                <div class="slds-card__body slds-card__body_inner">Serial Number : {!asset.SerialNumber}</div>
+                                <div class="slds-card__body slds-card__body_inner">Purchase Date : {!asset.PurchaseDate}</div>
+                            </article>
+                        </lightning:recordEditForm>
+                        <br></br>
+                    </aura:iteration>
+                </aura:set>
+            </aura:if>
+        </p>
+        <aura:set attribute="actions">
+            <lightning:button label="New Asset" onclick="{!c.newAsset}" />
+            <!--<lightning:button label="Refresh" onclick="{!c.doInit}" />-->
+        </aura:set>
+    </lightning:card>
+</aura:component>

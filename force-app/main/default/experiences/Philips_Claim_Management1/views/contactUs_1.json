@@ -1,0 +1,42 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsTwoCol66Layout",
+  "dataProviders" : [ ],
+  "id" : "1c74030f-3a32-4bd9-be91-0335cd24765d",
+  "label" : "Contact Us",
+  "regions" : [ {
+    "id" : "edb17cbe-429f-480e-9a6a-20823f0d884a",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "f6c5bf60-b905-4631-9db9-5e2132964328",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "e8e9ff3d-5ae3-4dc5-94a6-9e50766b8ca6",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "347c83ea-462e-4c12-85d1-cb6df2f9113f",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Contact Us"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "10920076-a513-426e-9f86-baae76e887fd",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "aad16fc7-bf89-4e5b-800c-e63e72dcbbbc",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "contactsupport"
+}

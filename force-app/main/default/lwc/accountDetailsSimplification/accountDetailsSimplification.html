@@ -1,0 +1,149 @@
+<!--***************************************************************************************************************************
+Name: AccountDetailsSimplification
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display Account information on Case Page & Chat Transcript Page & Messaging Session Page
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       19/02/2024      Initial Creation (US-3008500)
+1.1         Nithin Vemula       22/04/2024      Added Edit button as part of US 3091751 and included home phone & other email fields
+1.1.1       Nithin Vemula       23/04/2024      Added Logic to show Hybris link when Case Domain is ONLINE SHOP & Showing Asset Detail link
+                                                when Case Domain is CARE.
+1.2         Nithin Vemula       21/06/2024      Added onsubmit method in lightning-record form  as part of US-3213798
+1.2.1       Nithin Vemula       05/08/2024      Added input to search account with email or phone (US-3288244)
+***************************************************************************************************************************-->
+
+<template>
+    <template if:false={showCreateAccount}>
+        <lightning-card class="customCardClass">
+        <template if:true={showSpinner}>
+            <div class="exampleHolder">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+        <template if:true={accountRecord}>
+            <!-- Added Edit button as part of US 3091751-->
+            <lightning-button-group class="slds-float_right slds-p-right_medium">
+                <lightning-button-menu menu-alignment = "right" alternative-text="Show menu" variant="border-filled" icon-size="x-small">
+                    <lightning-menu-item label="Edit" value="edit" onclick={handleEdit}></lightning-menu-item>
+                    <lightning-menu-item label="Change Account" value="changeAccount" onclick={handleChangeAccount}></lightning-menu-item>
+                </lightning-button-menu>
+            </lightning-button-group>
+            <div class="slds-var-m-around_medium">
+                <div class="slds-grid">
+                    <div class="slds-col slds-tile__title slds-wrap" title={fullName}>
+                        <a class="slds-text-heading_medium account-link" href="javascript:void(0);" data-id={accountId}>{fullName}</a> 
+                         <div class = "slds-p-buttom_small">{email}</div>
+                    </div>
+                </div>
+               <br/>
+                <lightning-record-form
+                    record-id={accountId}
+                    object-api-name="Account"
+                    fields={fields}
+                    columns="2"
+                    mode="view"
+                    onsubmit={handleSubmit}
+                    onsuccess={handleAccUpdateClose}
+                >
+                
+                </lightning-record-form>
+           
+                <div style="border-top: 1px solid #bbb;height: 1px;width: 100%;"></div>           
+            </div> 
+        <div class="slds-grid">
+            <!--Displaying Hybris link when case domain is ONLINE SHOP-->
+                <template if:true={showHybrisLink}>
+                    <div class="slds-col slds-size_1-of-2">
+                        <h1 class="slds-tile__title slds-truncate slds-align_absolute-center" title="Hybris Order">
+                            <a href="#" onclick={handleHybrisClick}>Hybris Order</a>
+                        </h1>
+                    </div>
+                </template>
+            <!--Displaying Asset Detail link when case domain is CARE-->
+                <template if:true={showAssetLink}>
+                    <div class="slds-col slds-size_1-of-2"> 
+                        <h1 class="slds-tile__title slds-truncate slds-align_absolute-center" title="Assets">
+                                    <a href="#" onclick={handleAssetClick}> Asset Details</a>
+                        </h1>
+                    </div>
+                </template>
+        </div>
+       
+        <div>
+            <template if:true={showHybrisComponent}>  
+                <c-b2c-hybris-order-lwc record-id ={recordId} email ={email} object-api-name ={objectApiName} case-id ={caseId} onclosewindow={handlerClose} action-name = 'Hybris'> </c-b2c-hybris-order-lwc>
+            </template>
+
+            <template if:true={showMyPhilipsAsset}>               
+                <c-b2c-philips-order-lwc account-id ={accountId} record-id ={recordId} email ={email} phone ={phone} object-api-name ={objectApiName} action-name = 'Asset' onclosewindow={handleCloseAssetModel}></c-b2c-philips-order-lwc>                                                             
+            </template>
+
+            <!-- show Account edit form US 3091751-->
+            <template if:true={showAccEditForm}>               
+                <c-b2c-philips-order-lwc action-name = 'EditAccount' account-id ={accountId} record-id ={recordId} wrapper-data ={accountRecord} email ={email} phone ={phone} object-api-name ={objectApiName} edit-account="true" onclosewindow={handleAccUpdateClose}></c-b2c-philips-order-lwc>                                                             
+            </template>
+
+            <template if:true={changeAccount}>                
+                <c-b2c-philips-order-lwc record-id ={recordId} object-api-name ={objectApiName} wrapper-data ={data} action-name = 'Janrain' onclosewindow={handleAccCreationClose}></c-b2c-philips-order-lwc>
+            </template>
+        </div> 
+
+    </template>
+</lightning-card>
+
+</template>
+    <template if:true={showCreateAccount}>
+        <!-- display Create Account Button when account is null -->
+        <lightning-card title="Create Account" icon-name="standard:account">
+          
+            <!-- adding text input for searching account  as part of US-3288244 -->
+            <lightning-input class="slds-p-left_small slds-p-right_small slds-p-bottom_x-small" type="search" placeholder="Enter an email address OR Phone..." onchange={handleSearchInput} onkeypress={handleEnter} > </lightning-input>
+            <template if:true={showInputError}>
+              <div class="slds-p-left_small slds-text-color_error slds-p-bottom_xx-small"> Please Enter Valid Email or Phone Number.</div>
+            </template>
+          
+            <lightning-button class="slds-p-left_small" label="Search" variant="Neutral" onclick={showAccount}></lightning-button>
+          
+            <lightning-input class="slds-p-around_small" disabled = 'true' type="checkbox" data-id="checkbox" label="No Info Account"  checked></lightning-input>
+           
+            <div style="border-top: 1px solid #bbb;height: 1px;width: 100%;"></div>  
+
+            <div class="slds-grid slds-wrap">
+                <!--<div class="slds-col slds-size_1-of-2">
+                    <h1 class="slds-tile__title slds-truncate slds-align_absolute-center slds-p-around_medium" title="Assets">
+                        <a href="#" onclick={openAccount}> Search & Create Account</a>
+                    </h1>
+                </div>-->
+                <!--Displaying Hybris link when case domain is ONLINE SHOP-->
+                <template if:true={showHybrisLink}>
+                    <div class="slds-col slds-size_1-of-2">
+                        <h1 class="slds-tile__title slds-truncate slds-align_absolute-center slds-p-around_medium" title="Hybris Order">
+                                    <a href="#" onclick={handleHybrisClick}>Hybris Order</a>
+                        </h1>
+                    </div>
+                </template>
+            </div>
+
+        </lightning-card>
+            <template if:true={createAccount}>                
+                <c-b2c-philips-order-lwc record-id ={recordId} object-api-name ={objectApiName} show-create-account = 'true' action-name = 'Account' ></c-b2c-philips-order-lwc>          
+            </template>
+
+            <template if:true={openAccountScreen}>                
+                <c-b2c-philips-order-lwc record-id ={recordId} object-api-name ={objectApiName} wrapper-data ={data} action-name = 'Janrain' input-string={inputString} onclosewindow={handleAccCreationClose}></c-b2c-philips-order-lwc>
+
+            </template>
+        
+            <template if:true={showHybrisComponent}>             
+                    <c-b2c-hybris-order-lwc record-id ={recordId} object-api-name ={objectApiName} case-id ={caseId} onclosewindow={handlerClose}> </c-b2c-hybris-order-lwc>                
+                
+            </template>
+
+            <template if:true={showMyPhilipsAsset}>
+                <c-b2c-my-philips-asset-simplification record-id ={recordId} object-api-name ={objectApiName} onclosewindow={handleCloseAssetModel}> </c-b2c-my-philips-asset-simplification>
+            </template>
+    </template>    
+</template>

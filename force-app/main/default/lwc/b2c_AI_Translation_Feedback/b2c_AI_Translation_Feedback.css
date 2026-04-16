@@ -1,0 +1,26 @@
+.feedback-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+}
+
+.feedback-button {
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+
+.feedback-button:hover:not([disabled]) {
+    opacity: 1;
+}
+
+.feedback-button[disabled] {
+    cursor: not-allowed;
+}
+
+.feedback-thanks {
+    color: #706e6b;
+    font-style: italic;
+    font-size: 0.75rem;
+    margin-left: 0.25rem;
+}

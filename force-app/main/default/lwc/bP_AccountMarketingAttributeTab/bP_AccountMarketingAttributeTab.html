@@ -1,0 +1,272 @@
+<!--
+/*****************************************************************************************
+Name: bPAccountMarketingAttributeTab
+Copyright © Philips
+==========================================================================================
+Purpose: This lightning component is used to show MarketingAttribute details under Account
+==========================================================================================
+History
+
+VERSION        AUTHOR                  DATE             DETAIL 
+1.0 		Hrishikesh Upadhye		   19-Jul-2023    Related to US2719366
+******************************************************************************************/ 
+-->
+<template>
+    <template if:false={showEdit}>
+        <lightning-button variant="brand" label="Edit" title="Edit" onclick={handleEdit} class="slds-var-m-left_x-small slds-float_right editButton" if:false={isReadOnlyAccess}>
+        </lightning-button>
+    <lightning-record-view-form record-id={recordId} object-api-name={objectApiName}>
+            <div>
+                <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open>
+                    <lightning-accordion-section name="AccountOverview" label="Account Overview">
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_WebShop__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Customer_Type__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Total_Ops__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_ProphylaxisDept__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Total_ProphylaxisRoom__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Hygienists__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Avg_patients_day__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_SonicareClassification__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Toothbrush_Sales__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Toothbrush_Technology__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Recommender_Status__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_RecommenderStatusInterDental__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_ZoomRecommendationLadder__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_SonicareRecommendationLadder__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_BKRefillPackageOrdered__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <!--Sayali start-->
+                                <lightning-output-field field-name="BP_BKRefillOrderDate__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12">
+                            </div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_PTP_StarterkitAvailable__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_StarterKitOrderDate__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12">
+                            </div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_ZoomClassification__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12">
+                                <!-- <lightning-output-field field-name="BP_StarterKitOrderDate__c"></lightning-output-field> -->
+                            </div>
+                            <div class="slds-col slds-size_1-of-12">
+                            </div>
+                        </div>
+                        <!--Sayali END -->
+                    </lightning-accordion-section>
+                    <lightning-accordion-section name="MerchandiseMaterials" label="Promotional and Merchandise Materials">
+                        
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_AirflossDemoModels__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Total_SonicareDemoModels__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_TotalSonicareForKidsDemoModels__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_PowerFlosserDemoModels__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_ETPTrialsOffered__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Number_Soni_models__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_PTP_Handover__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_PTP_HandoverTimestamp__c"></lightning-output-field>
+                            </div>
+                        </div>
+                         <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_PTP_Handover_Amount__c"></lightning-output-field>
+                            </div>
+                         </div> 
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Take_home_materials__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Zoom_materials_demo__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Flyers__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Posters__c"></lightning-output-field>
+                            </div>
+                        </div>
+
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_PathToHealth__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <!--<div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                              
+                            </div>-->
+                        </div>
+
+                    </lightning-accordion-section>
+                    <lightning-accordion-section name="ZoomSection" label="Zoom Section">
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_TeethWhiteningPractice__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_ToothWhiteningSessions__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_BleachingMaterialUsed__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_In_Chair_Whitening_Status__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Take_Home_Whitening_Status__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Zoom_finder__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <template if:true={showNotesField}>
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                    <lightning-output-field field-name="BP_Notes_for_other_Whitening__c"></lightning-output-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-12"></div>
+                            </div>
+                        </template>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Infopost__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_Zoom_LetterOfAgreement__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                        </div>
+                        <div class="slds-grid">
+                            <div class="slds-col slds-size_5-of-12 slds-border_bottom">
+                                <lightning-output-field field-name="BP_ZoomCustomerLoyaltyProgram__c"></lightning-output-field>
+                            </div>
+                            <div class="slds-col slds-size_1-of-12"></div>
+                            <div class="slds-col slds-size_5-of-12">
+                            </div>
+                            <div class="slds-col slds-size_1-of-12">
+                            </div>
+                        </div>
+                    </lightning-accordion-section>                    
+                </lightning-accordion>
+            </div>
+    </lightning-record-view-form>
+    </template>
+
+    <lightning-flow flow-api-name="BP_UpdateAccountMarketingAttribute" flow-input-variables={flowVariables}
+        onstatuschange={handleStatusChange} if:true={showEdit}></lightning-flow>
+</template>

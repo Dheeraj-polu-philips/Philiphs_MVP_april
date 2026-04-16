@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layouts>
+        <layout>B2B Device Fulfillment Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>BP_Agent_Sales Order Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Powercerv User Information --></label>
+            <section>Powercerv User Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>BP_Sales Order Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Financial Information --></label>
+            <section>Financial Information</section>
+        </sections>
+        <sections>
+            <label><!-- Powercerv User Information --></label>
+            <section>Powercerv User Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Order Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- Created for US274481 --></description>
+        <label><!-- B2B Device Fulfillment --></label>
+        <name>B2B_Device_Fulfillment</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- BP_Sales Order --></label>
+        <name>BP_Sales_Order</name>
+    </recordTypes>
+</CustomObjectTranslation>

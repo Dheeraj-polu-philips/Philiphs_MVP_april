@@ -1,0 +1,331 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+        
+    <!-- Aura Attributes -->
+    <aura:attribute name="oldLogin" type="Boolean" default="true"/>
+    <aura:attribute name="url" type="String"/>
+    <aura:attribute name="Regurl" type="String"/>
+    <aura:attribute name="generalterms" type="Locale__c" />
+    <aura:attribute name="LoggedInUser" type="User" />
+    <aura:attribute name="LoggedInUserName" type="String" />
+    <aura:attribute name="locale" type="String" default=""/>
+    <aura:attribute name="dummyUserUUID" type="String" />
+    <aura:attribute name="lang" type="String" />
+    <aura:attribute name="loc" type="String" />
+    <aura:attribute name="country" type="String" />
+    <aura:attribute name="currentYear" type="String" />
+    <aura:attribute name="activeComp" type="String" />
+    <aura:attribute name="showCountrySelector" type="Boolean" default="true"/>    
+    <aura:attribute name="loginForEnlistWrapObj" type="object" />
+    <aura:attribute name="loginForEnlistWrapper" type="object" />
+    <aura:attribute name="unAuthFlow" type="Boolean" default="false"/> 
+    <aura:attribute name="LoginDataWrapper" type="object"/>
+    <aura:attribute name="AccEditUrl" type="String" />
+    <aura:attribute name="LogoutSSUrl" type="String" />
+    
+    <!-- Aura Handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.handleLoadHomeComponent}"/>
+    <!--Added two attribute to handle bubble events-->
+    <aura:handler event="c:B2C_PTP_HowItWorksComponentEvent" action="{!c.changeNavigation}" includeFacets="true" phase="bubble"/>
+    <aura:handler event="c:B2C_PTP_HomeComponentEvent" action="{!c.openHomeComponent}" />
+    <aura:handler event="c:B2C_PTP_NewTestCompEvent" action="{!c.changeNavigation}" />
+    <aura:handler event="c:B2C_PTP_TestDetailClickEvent" action="{!c.handleTestDetailComponent}" />
+    <aura:handler event="c:B2C_PTP_EnlistTestEvent" action="{!c.handleTestDetailComponent}" />
+    <aura:handler event="c:B2C_PTP_LoginForEnlistEvent" action="{!c.handleLoginForEnlistEvent}" />
+    <aura:handler event="c:B2C_PTP_ContactSupportEvent" action="{!c.changeNavigation}" />
+    <aura:handler event="c:B2C_PTP_ClosedTestDetailClickEvent" action="{!c.handleClosedTestDetailComponent}" />
+    <aura:handler event="c:B2C_PTP_ReviewStageClickEvent" action="{!c.handleReviewStageComponent}" />
+    <aura:handler event="c:B2C_PTP_ArchiveTestEvent" action="{!c.changeNavigation}" />
+    <aura:handler event="c:B2C_PTP_RegistrationEvent" action="{!c.changeNavigation}" />
+    <aura:handler event="c:B2C_PTP_EnlistFromLoginEvent" action="{!c.handleEnlistFromLoginEvent}" />
+    <aura:handler event="c:B2C_PTP_RegistrationSuccessfulEvent" action="{!c.changeNavigation}" />
+    <aura:handler name="B2C_PTP_UserSync" event="c:B2C_PTP_UserInfoSyncEvnt" action="{!c.updateUserInfo}"/>
+    <!-- Header with menu and burger functionality and a logo -->
+    <header class="header toggle" aura:id="headerId">
+        <div class="container container--padding clearfix">
+            <!-- new logo layout start -->
+            <div class="p-n02v3__shape">
+                <a onclick="{!c.logoutDummy}" href="#" title="" class="p-n02v3__shapelink">
+                    <div class="p-n02v3__brand">
+                        <div class="p-n02v3__shapegradient">
+                            <div class="p-body-copy-03">{!$Label.c.B2C_PTP_Product_Tester}</div>
+                        </div>
+                        <div class="p-n02v3__philips">
+                            <img src="{!'../resource/B2C_PTP/Images/philips-logo.svg'}" alt="Philips" />
+                        </div>
+                        <div class="p-n02v3__shapetop" aria-hidden="true">
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- new logo layout end -->
+            <nav role="primary" class="main-menu" data-controller="MainMenuController" aura:id="mainMenu">
+                <div class="burger" onclick="{!c.toggleMenu}">
+                    <a aura:id="burgerLink" class="burger__handler" href="">
+                        <span class="burger__line"></span>
+                        <span class="burger__line"></span>
+                        <span class="burger__line"></span>
+                    </a>
+                </div>
+                <div class="main-menu__title">{!$Label.c.B2C_PTP_Product_Tester}</div>
+                <div class="main-menu__scroll-container clearfix">
+                    <ul class="main-menu__menu clearfix">
+                        <li class="main-menu__item">
+                            <a class="{!v.activeComp == 'c:B2C_PTP_HomeComponent' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}" href="" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_HomeComponent">{!$Label.c.B2C_PTP_Home}</a>
+                        </li>
+                        <li class="main-menu__item">
+                            <a class="{!v.activeComp == 'c:B2C_PTP_HowItWorksComponent' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}" href="" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_HowItWorksComponent">{!$Label.c.B2C_PTP_Howitworks}</a>
+                        </li>
+                        <li class="main-menu__item main-menu__item--sub-menu" aura:id="subMenu" onmouseover="{!c.openSubMenu}" onmouseout="{!c.closeSubMenu}">
+                            <a class="{!v.activeComp == 'c:B2C_PTP_TestArchiveComponent' || v.activeComp == 'c:B2C_PTP_ProductOverview_Middle' || v.activeComp == 'c:B2C_PTP_MyTests_Component' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}">{!$Label.c.B2C_PTP_Tests}</a>
+                            <ul class="sub-menu">
+                                <li class="sub-menu__item">
+                                    <a class="sub-menu__link" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_ProductOverview_Middle">{!$Label.c.B2C_PTP_Tests}</a>
+                                </li>
+                                <li class="sub-menu__item">
+                                    <a class="sub-menu__link" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_TestArchiveComponent">{!$Label.c.B2C_PTP_Full_tests_archive}</a>
+                                </li>
+                                <aura:If isTrue="{!v.LoggedInUser.UserType == 'CspLitePortal'}">
+                                    <li class="sub-menu__item">
+                                        <a class="sub-menu__link" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_MyTests_Component">{!$Label.c.B2C_PTP_MyTests}</a>
+                                    </li>                                
+                                </aura:If>	
+                            </ul>                           
+                            
+                        </li>
+                        <!--<li class="main-menu__item">
+                            <a class="main-menu__link" href="{!v.generalterms.Contact_Link__c}" target="_blank" data-compid="test1">{!$Label.c.B2C_PTP_Contact}</a>                            
+                        </li>-->
+                        <li class="main-menu__item">
+                            <!--<a class="main-menu__link" href="{!v.generalterms.Contact_Link__c}" target="_blank" data-compid="test1">{!$Label.c.B2C_PTP_Contact}</a> -->
+                            <a class="{!v.activeComp == 'c:B2C_PTP_ContactSupport' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_ContactSupport">{!$Label.c.B2C_PTP_Contact}</a>
+                        </li>
+                        <li class="main-menu__item">
+                            <a class="{!v.activeComp == 'c:B2C_PTP_FAQPage' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_FAQPage">{!$Label.c.B2C_PTP_FAQ}</a>
+                        </li>
+                    </ul>
+                    <aura:If isTrue="{!v.LoggedInUserName == null}">
+                        <aura:If isTrue="{!v.LoggedInUser.UserType != 'CspLitePortal'}">
+                            <ul class="{!'mainMenu1 main-menu__menu--right clearfix mobLanSel' + ' '+ v.locale}">     
+                                <aura:If isTrue="{!v.oldLogin}">
+                                    <li class="main-menu__item">
+                                        <a class="{!v.activeComp == 'c:B2C_PTP_LoginForm' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}" href="" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_LoginForm">{!$Label.c.B2C_PTP_Login}</a>
+                                    </li>
+                                    <li class="main-menu__item">
+                                        <a class="{!v.activeComp == 'c:B2C_PTP_UserRegistration' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}" href="" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_UserRegistration">{!$Label.c.B2C_PTP_Register}</a>
+                                    </li>
+                                    <aura:set attribute="else">                                 
+                                        <li class="main-menu__item uditest">
+                                            <a class="{!v.activeComp == 'c:B2C_PTP_LoginForm' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}" target="_self"  href="javascript:void(0);" onclick="{!c.handleLogin}"  data-compid="c:B2C_PTP_LoginForm">{!$Label.c.B2C_PTP_Login}</a> 
+                                            
+                                        </li>
+                                        <li class="main-menu__item uditest">
+                                            <a class="{!v.activeComp == 'c:B2C_PTP_UserRegistration' ? 'main-menu__link main-menu__link--active' : 'main-menu__link'}" target="_self" href="javascript:void(0);" onclick="{!c.handleLogin}"  data-compid="c:B2C_PTP_UserRegistration">{!$Label.c.B2C_PTP_Register}</a>
+                                            
+                                        </li>
+                                        
+                                    </aura:set>                            
+                                </aura:If>
+                                <c:B2C_PTP_MultiLanguage />
+                            </ul>
+                            <aura:set attribute="else">
+                                <ul class="{!'mainMenu2 main-menu__menu--right clearfix mobLanSel' + ' '+ v.locale}">
+                                    <li class="main-menu__item1 main-menu__item" onmouseover="{!c.openProfile}" onmouseout="{!c.closeProfile}">
+                                        <aura:if isTrue="{!and(v.LoggedInUser.FirstName == $Label.c.B2C_PTP_FirstNameUnavailable,v.LoggedInUser.LastName == $Label.c.B2C_PTP_LastNameUnavailable)}">
+                                            <a class="main-menu__link main-menu__link--login" title="{!v.LoggedInUser.Email}" href="" > <!-- onclick="{!c.toggleProfile}" -->
+                                                <i class="fa fa-user">&nbsp;</i> {!v.LoggedInUser.Email}
+                                            </a>
+                                        </aura:if>
+                                        
+                                        <aura:if isTrue="{!and(v.LoggedInUser.FirstName == $Label.c.B2C_PTP_FirstNameUnavailable,v.LoggedInUser.LastName != $Label.c.B2C_PTP_LastNameUnavailable)}">
+                                            <a class="main-menu__link main-menu__link--login" title="{!v.LoggedInUser.LastName}" href="" >
+                                                <i class="fa fa-user">&nbsp;</i> {!v.LoggedInUser.LastName}
+                                            </a>
+                                        </aura:if>
+                                        
+                                        <aura:if isTrue="{!and(v.LoggedInUser.FirstName != $Label.c.B2C_PTP_FirstNameUnavailable,v.LoggedInUser.LastName == $Label.c.B2C_PTP_LastNameUnavailable)}">
+                                            <a class="main-menu__link main-menu__link--login" title="{!v.LoggedInUser.FirstName}" href="" >
+                                                <i class="fa fa-user">&nbsp;</i> {!v.LoggedInUser.FirstName}
+                                            </a>
+                                        </aura:if>
+                                        
+                                        <aura:if isTrue="{!and(v.LoggedInUser.FirstName != $Label.c.B2C_PTP_FirstNameUnavailable,v.LoggedInUser.LastName != $Label.c.B2C_PTP_LastNameUnavailable)}">
+                                            <aura:if isTrue="{!v.loc == 'ja_JP'}">
+                                                <a class="main-menu__link main-menu__link--login" title="{!v.LoggedInUser.LastName + ' ' + v.LoggedInUser.FirstName}" href="" >
+                                                    <i class="fa fa-user">&nbsp;</i> {!v.LoggedInUser.LastName + ' ' + v.LoggedInUser.FirstName}
+                                                </a>
+                                                <aura:set attribute="else">
+                                                    <a class="main-menu__link main-menu__link--login" title="{!v.LoggedInUser.FirstName + ' ' + v.LoggedInUser.LastName}" href="" >
+                                                        <i class="fa fa-user">&nbsp;</i> {!v.LoggedInUser.FirstName + ' ' + v.LoggedInUser.LastName}
+                                                    </a>
+                                                </aura:set>                            
+                                            </aura:if>
+                                        </aura:if>
+                                        <!--<a class="main-menu__link main-menu__link-/-login" title="{!v.loc == 'ja_JP' ? v.LoggedInUser.LastName + ' ' + v.LoggedInUser.FirstName : v.LoggedInUser.FirstName + ' ' + v.LoggedInUser.LastName}" href="" > 
+                                            <aura:if isTrue="{!v.loc == 'ja_JP'}">
+                                                <i class="fa fa-user">&nbsp;</i> {!v.LoggedInUser.LastName + ' '}{!v.LoggedInUser.FirstName}
+                                                <aura:set attribute="else">
+                                                    <i class="fa fa-user">&nbsp;</i> {!v.LoggedInUser.FirstName + ' ' + v.LoggedInUser.LastName}
+                                                </aura:set>                            
+                                            </aura:if>
+                                        </a> -->
+                                        <div class="profile-box profile-box--login"  aura:id="profileBox">
+                                            <div class="profile-box__form-holder">
+                                                <aura:if isTrue="{!and(v.LoggedInUser.FirstName == $Label.c.B2C_PTP_FirstNameUnavailable,v.LoggedInUser.LastName == $Label.c.B2C_PTP_LastNameUnavailable)}">
+                                                    <h2 class="profile-box__title">{!v.LoggedInUser.Email}</h2>
+                                                </aura:if>
+                                                
+                                                <aura:if isTrue="{!and(v.LoggedInUser.FirstName == $Label.c.B2C_PTP_FirstNameUnavailable,v.LoggedInUser.LastName != $Label.c.B2C_PTP_LastNameUnavailable)}">
+                                                    <h2 class="profile-box__title">{!v.LoggedInUser.LastName}</h2>
+                                                </aura:if>
+                                                
+                                                <aura:if isTrue="{!and(v.LoggedInUser.FirstName != $Label.c.B2C_PTP_FirstNameUnavailable,v.LoggedInUser.LastName == $Label.c.B2C_PTP_LastNameUnavailable)}">
+                                                    <h2 class="profile-box__title">{!v.LoggedInUser.FirstName}</h2>
+                                                </aura:if>
+                                                
+                                                <aura:if isTrue="{!and(v.LoggedInUser.FirstName != $Label.c.B2C_PTP_FirstNameUnavailable,v.LoggedInUser.LastName != $Label.c.B2C_PTP_LastNameUnavailable)}">
+                                                    <aura:if isTrue="{!v.loc == 'ja_JP'}">
+                                                        <h2 class="profile-box__title">{!v.LoggedInUser.LastName + ' ' + v.LoggedInUser.FirstName}</h2>
+                                                        <aura:set attribute="else">
+                                                            <h2 class="profile-box__title">{!v.LoggedInUser.FirstName + ' ' + v.LoggedInUser.LastName}</h2>
+                                                        </aura:set>                            
+                                                    </aura:if>
+                                                </aura:if>
+                                                <!-- <aura:if isTrue="{!v.loc == 'ja_JP'}">
+                                                    <h2 class="profile-box__title"> {!v.LoggedInUser.LastName + ' ' + v.LoggedInUser.FirstName}</h2>
+                                                    <aura:set attribute="else">
+                                                        <h2 class="profile-box__title"> {!v.LoggedInUser.FirstName + ' ' + v.LoggedInUser.LastName}</h2>   
+                                                    </aura:set>                            
+                                                </aura:if> -->
+                                                <a class="profile-box__link" href="" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_MyTests_Component">{!$Label.c.B2C_PTP_MyTests}</a>
+                                            </div>
+                                            <div class="profile-box__footer">
+                                                <aura:If isTrue="{!v.oldLogin}">
+                                                    <a class="profile-box__link" href="" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_UserProfile">{!$Label.c.B2C_PTP_ViewProfile}</a>
+                                                    <a class="profile-box__link profile-box__link--logout" href="" onclick="{!c.logout}">{!$Label.c.B2C_PTP_LogOut}</a>
+                                                    <aura:set attribute="else">
+                                                        <a href="{!v.AccEditUrl}" class="profile-box__link" target="_self">{!$Label.c.B2C_PTP_ViewProfile}</a>
+                                                        <a href="{!v.LogoutSSUrl}" class="profile-box__link" target="_self">{!$Label.c.B2C_PTP_LogOut}</a>
+                                                    </aura:set> 
+                                                    
+                                                </aura:If>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <c:B2C_PTP_MultiLanguage />
+                                </ul>
+                            </aura:set>
+                        </aura:If>
+                        <aura:set attribute="else">
+                            <ul class="{!'mainMenu3 main-menu__menu--right clearfix' + ' '+ v.locale}">
+                                <li class="main-menu__item1 main-menu__item" onmouseover="{!c.openProfile}" onmouseout="{!c.closeProfile}">
+                                    <a class="main-menu__link main-menu__link--login userEmail" title="{!v.LoggedInUserName}" href=""> <!-- onclick="{!c.toggleProfile}" -->
+                                        <i class="fa fa-user">&nbsp;</i>{!v.LoggedInUserName}
+                                    </a>
+                                    <div class="profile-box profile-box--login"  aura:id="profileBox">                                            
+                                        <div class="profile-box__form-holder">
+                                            <h2 class="profile-box__title">{!v.LoggedInUserName}</h2>
+                                        </div>
+                                        <div class="profile-box__footer">       
+                                            <aura:If isTrue="{!v.oldLogin}">
+                                                <a class="profile-box__link" href="" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_UserProfile">{!$Label.c.B2C_PTP_ViewProfile}</a>
+                                                <a class="profile-box__link profile-box__link--logout" href="" onclick="{!c.logoutDummy}">{!$Label.c.B2C_PTP_LogOut}</a>
+                                                <aura:set attribute="else">
+                                                    <a href="{!v.AccEditUrl}" class="profile-box__link" target="_self">{!$Label.c.B2C_PTP_ViewProfile}</a>
+                                                    <a class="profile-box__link profile-box__link--logout" href="" onclick="{!c.logoutDummy}">{!$Label.c.B2C_PTP_LogOut}</a>
+                                                </aura:set> 
+                                            </aura:If>
+                                        </div>
+                                    </div>
+                                </li>
+                                <c:B2C_PTP_MultiLanguage />
+                            </ul>
+                        </aura:set>
+                    </aura:If>
+                </div>
+            </nav>
+            <div class="main-menu__overlay"></div>
+        </div>
+    </header>
+    
+    <!-- Main div is to open components dynamically -->
+    <div aura:id="main1">
+    </div>
+    {!v.body}
+    <!-- Footer -->
+    <footer class="footer toggle" data-controller="FooterController" aura:id="footerId">
+        <div class="footer__wrapper container clearfix">
+            <div class="footer__social-links">
+                <p class="footer__social-title">{!$Label.c.B2C_PTP_ConnectWithPhilips}</p>
+                <ul class="footer__social-buttons clearfix">
+                    <aura:if isTrue="{!v.generalterms.Twitter_Link__c}">
+                        <li class="footer__social-button footer__social-button--0">
+                            <a class="footer__social-link" href="{!v.generalterms.Twitter_Link__c}" data-service="twitter" target="_blank">Twitter</a>
+                        </li></aura:if>
+                    <aura:if isTrue="{!v.generalterms.Facebook_Link__c}">
+                        <li class="footer__social-button footer__social-button--1">    
+                            <a class="footer__social-link" href="{!v.generalterms.Facebook_Link__c}" data-service="facebook" target="_blank">Facebook</a>
+                        </li> </aura:if>
+                    <aura:if isTrue="{!v.generalterms.Youtube_Link__c}">
+                        <li class="footer__social-button footer__social-button--2">
+                            <a class="footer__social-link" href="{!v.generalterms.Youtube_Link__c}" data-service="youtube" target="_blank">YouTube</a>
+                        </li></aura:if>
+                    <aura:if isTrue="{!v.generalterms.Google_Link__c}">
+                        <li class="footer__social-button footer__social-button--3">
+                            <a class="footer__social-link" href="{!v.generalterms.Google_Link__c}" data-service="googleplus" target="_blank">Google+</a>
+                        </li></aura:if>
+                    <aura:if isTrue="{!v.generalterms.Pinterest_Link__c}">
+                        <li class="footer__social-button footer__social-button--4">
+                            <a class="footer__social-link" href="{!v.generalterms.Pinterest_Link__c}" data-service="pinterest" target="_blank">Pinterest</a>
+                        </li></aura:if>
+                    <aura:if isTrue="{!v.generalterms.Instagram_Link__c}">
+                        <li class="footer__social-button footer__social-button--5">
+                            <a class="footer__social-link" href="{!v.generalterms.Instagram_Link__c}" data-service="instagram" target="_blank">Instagram</a>
+                        </li></aura:if>
+                    <aura:if isTrue="{!v.generalterms.Linkedin_Link__c}">
+                        <li class="footer__social-button footer__social-button--6">
+                            <a class="footer__social-link" href="{!v.generalterms.Linkedin_Link__c}" data-service="linkedin" target="_blank">LinkedIn</a>
+                        </li></aura:if>
+                </ul>
+            </div>
+            <div class="footer__selectors">
+                <div class="footer__row">
+                    <!-- US898760-->
+                 <!--   <aura:If isTrue="{!and(v.LoggedInUser.UserType != 'CspLitePortal', v.LoggedInUserName == null)}"> -->
+                        <span class="country-select">
+                            <a href="" onclick="{!c.changeNavigation}" data-compid="c:B2C_PTP_CountrySelector">{!$Label.c.B2C_PTP_SelectCountry}</a>
+                        </span>
+                 <!--   </aura:If> -->
+                </div>                
+            </div>
+            <div class="footer__links">
+                <p class="footer__links-holder">
+                    <a id="terms_of_use_Link" class="footer__link" href="{!v.generalterms.Terms_of_use_Link__c}" onclick="{!c.omnitureTracking}" target="_blank">{!$Label.c.B2C_PTP_TermsofUse}</a>
+                    <span class="footer__divider"> | </span>
+                    <a id="investor_Relations_Link" class="footer__link" href="{!v.generalterms.Investor_Relations_Link__c}" onclick="{!c.omnitureTracking}" target="_blank">{!$Label.c.B2C_PTP_InvestorRelations}</a>
+                    <span class="footer__divider"> | </span>
+                    <a id="cookie_policy_Link" class="footer__link" href="{!v.generalterms.Cookie_policy_Link__c}" onclick="{!c.omnitureTracking}" target="_blank">{!$Label.c.B2C_PTP_CookiePolicy}</a>
+                    <span class="footer__divider"> | </span>
+                    <a id="privacy_Notice_Link" class="footer__link" href="{!v.generalterms.Privacy_Notice_Link__c}" onclick="{!c.omnitureTracking}" target="_blank">{!$Label.c.B2C_PTP_Title_PrivacyNotice}</a>
+                    <span class="footer__divider"> | </span>
+                    <a id="about_Philips_Link" class="footer__link" href="{!v.generalterms.About_Philips_Link__c}" onclick="{!c.omnitureTracking}" target="_blank">{!$Label.c.B2C_PTP_AboutPhilips}</a>
+                </p>
+                <p class="footer__copyright">&copy; Koninklijke Philips N.V. 2004 - {!v.currentYear}.{!' '+$Label.c.B2C_PTP_All_rights_reserved}</p>
+            </div>
+            <!-- <div class="p-cookiebar slds-hide" aura:id="p-cookiebar">
+                <aura:if isTrue="{!v.generalterms.Cookie_Enabled__c}"> 
+                    <div onclick="{!c.pCloseCookieBar}">
+                        <span>{!$Label.c.B2C_PTP_CookieMsg}</span>
+                        <a class="p-close" href="" onclick="{!c.pCloseCookieBar}">{!$Label.c.B2C_PTP_CloseButton}</a>
+                    </div>
+                </aura:if>
+            </div>
+            <div class="p-cookiebar">
+                <div class="disclaimer-ie-display " aura:id="disclaimerModal">
+                    <span>{!$Label.c.B2C_PTP_IEDisclaimermessage}</span>
+                    <a class="p-close" onclick="{!c.closeCorss}">{!$Label.c.B2C_PTP_CloseButton}</a>
+                </div>
+            </div>-->
+        </div> 
+    </footer>
+    
+</aura:component>

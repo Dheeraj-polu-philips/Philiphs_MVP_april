@@ -1,0 +1,224 @@
+<template>
+    <template if:true={showSpinner}>        
+        <div class="slds-size_1-of-12" style="background-color: white;">
+            <lightning-spinner alternative-text="Loading" variant="base"></lightning-spinner>
+        </div>                    
+    </template>
+    <!-- Added By Nithin Vemula-->
+    <template if:true={showPinCodeMatcher}>
+        <c-b2c-search-workshop record-id={recordId} object-api-name={objectApiName} mag-code={magCode} pin-code={pinCode}></c-b2c-search-workshop>            
+        
+    </template>
+    
+    <template if:false={showSpinner}>            
+        <template if:true={isEditMode}>            
+            <template if:true={showSpinneronedit}>                           
+                <div class="slds-size_1-of-12" style="background-color: white;">
+                    <lightning-spinner alternative-text="Loading" variant="base"></lightning-spinner>
+                </div>                                                                                
+            </template>                
+            <lightning-record-edit-form object-api-name={objectApiName} record-id={recordId} onload={handleLoad} onsubmit={handleSubmit} onsuccess={handleSucess} onerror={handleError}>                                    
+                <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open>
+                    <lightning-accordion-section name="woInfo" label="Work Oder Information">
+                        <div class="slds-grid slds-wrap">                            
+                            <template for:each={woInfoAPIFields} for:item="fieldApiName">                               
+
+                                <template if:true={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2">                                    
+                                        <lightning-input-field id={fieldApiName.apifield} data-id={fieldApiName.apifield} data-fieldname={fieldApiName.apifield} field-name={fieldApiName.apifield}></lightning-input-field>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2">
+                                        <lightning-output-field class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>                                                                                  
+                                    </div>
+                                </template>
+
+
+                            </template>
+                        </div>
+                    </lightning-accordion-section>                         
+
+                    <lightning-accordion-section name="woSettlement" label="Work Order Settlement Information">                            
+                        <div class="slds-grid slds-wrap">
+                            <template for:each={woSettlementAPIFields} for:item="fieldApiName">
+                                <template if:true={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2">                                    
+                                        <lightning-input-field id={fieldApiName.apifield} data-id={fieldApiName.apifield} data-fieldname={fieldApiName.apifield} field-name={fieldApiName.apifield}></lightning-input-field>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2">
+                                        <lightning-output-field class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>                                                                                  
+                                    </div>
+                                </template>
+
+                            </template>
+                        </div>    
+                    </lightning-accordion-section>                           
+
+                    <lightning-accordion-section name="ROInfo" label="Replacement Order Information">                            
+                        <div class="slds-grid slds-wrap">
+                            <template for:each={replaceAPIFields} for:item="fieldApiName">
+                                <template if:true={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2">                                    
+                                        <lightning-input-field id={fieldApiName.apifield} data-id={fieldApiName.apifield} data-fieldname={fieldApiName.apifield} field-name={fieldApiName.apifield}></lightning-input-field>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2">
+                                        <lightning-output-field class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>                                                                                  
+                                    </div>
+                                </template>
+
+                            </template>
+                        </div>    
+                    </lightning-accordion-section>                           
+
+                </lightning-accordion>                                                                                                 
+                    
+                <div if:false={showSpinneronedit} class="slds-docked-form-footer stickyFooter slds-align_absolute-center" style="position: sticky;bottom: 5px; width: 100%;height:60px; box-sizing:border-box; box-shadow:var(--lwc-shadowDocked,0 -7px 7px 0 rgb(243, 243, 243));">
+                    <template if:true={customIcon}>
+                        <button type="button" id="testing-123" class="slds-button slds-button_icon slds-button_icon slds-button_icon-error" title="Resolve error">
+                            <lightning-icon icon-name="utility:error" size="small" variant="error" class="slds-icon-text-default"  aria-hidden="true" alternative-text="Resolve error" title="Resolve error" onclick={hideerrorMsg}>
+                            </lightning-icon>                    
+                        </button>     
+                        <div>
+                            <template if:true={showerrorMsgPopup}>
+                                <section aria-describedby="dialog-body-id-5" aria-labelledby="dialog-heading-id-2" class="slds-popover slds-popover_error slds-nubbin_bottom-left" role="dialog" style="position:absolute;bottom:56px;left:50%;margin-left:62px;transform:translateX(-50%)">
+                                    <button class="slds-button slds-button_icon slds-button_icon-small slds-float_right slds-popover__close slds-button_icon-inverse" title="Close dialog" >
+                                        <lightning-icon icon-name="utility:close" size="small" alternative-text="Close dialog" title="Close dialog" onclick={hideerrorMsg}>                                            
+                                        </lightning-icon>
+                                        <span class="slds-assistive-text">Close dialog</span>
+                                    </button>      
+                                    <header class="slds-popover__header">
+                                        <div class="slds-media slds-media_center slds-has-flexi-truncate ">                            
+                                            <div>
+                                                <h6 class="slds-truncate slds-text-heading_small" id="dialog-heading-id-3" title="Resolve error1">Resolve error</h6>
+                                            </div>
+                                        </div>
+                                    </header>
+                                    <div class="slds-popover__body" id="dialog-body-id-5">
+                                        <strong lwc-1v0sjpqissb="" aria-label="error Message"><p>{messageError}</p></strong>
+                                        <template if:true={errorFields}>                        
+                                            <ul lwc-1v0sjpqissb="" class="errorsList slds-list_dotted slds-m-left_medium">
+                                                <template for:each={errorFields} for:item="err">                            
+                                                    <div key={err}>                                
+                                                        <li lwc-1v0sjpqissb="">                                                      
+                                                            <a lwc-1v0sjpqissb="" name={err.fieldAPIName} href="javascript:void(0)" data-index="0" onclick={handlefocus}>{err.fieldLabel}</a>
+                                                        </li>                                                                            
+                                                    </div>                                                    
+                                                </template>
+                                            </ul>
+                                        </template>
+                                    </div>
+                                </section>
+                            </template>
+                        </div>                                     
+                    </template>
+                    <lightning-button  name="Cancel" label="Cancel" onclick={handleEdit} ></lightning-button>
+                    &nbsp;&nbsp;
+                    <lightning-button variant="brand" type="submit" name="Save" label="Save"></lightning-button>
+                </div>                    
+            </lightning-record-edit-form>                            
+        </template>    
+        
+        <template if:false={isEditMode}>          
+            <template if:true={showSpinneronedit}>                            
+                <div class="slds-size_1-of-12" style="background-color: white;">
+                    <lightning-spinner alternative-text="Loading" variant="base"></lightning-spinner>
+                </div>                                                    
+            </template>                
+            <lightning-record-view-form object-api-name={objectApiName} record-id={recordId} onload={handleLoad}>    
+               
+                <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open >
+                    <lightning-accordion-section name="woInfo" label="Work Oder Information">
+                        <div class="slds-grid slds-wrap">                        
+                            <template for:each={woInfoAPIFields} for:item="fieldApiName">
+                                <template if:true={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2 slds-var-p-around_medium slds-form-element slds-form-element_edit slds-form-element__control slds-form-element_stacked slds-form-element__static">                                    
+                                        <label>{fieldApiName.label}</label>
+                                        <lightning-output-field variant="label-hidden" class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>          
+                                        <span style="right: 0.5rem; top: 0.5rem; cursor: pointer;" class="slds-is-absolute slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">  
+                                            <lightning-icon icon-name="utility:edit" size="xx-small" class="slds-icon-text-default" onclick={handleEdit} aria-hidden="true" alternative-text={fieldApiName} title={fieldApiName.label} >
+                                            </lightning-icon>
+                                        </span>                                 
+                                        <div style="border-top: 1px solid #bbb;height: 1px;width: 100%;"></div>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2 slds-var-p-around_medium slds-form-element slds-form-element_edit slds-form-element__control slds-form-element_stacked slds-form-element__static">
+                                        <label>{fieldApiName.label}</label> 
+                                        <lightning-output-field variant="label-hidden" class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>                                                  
+                                        <div style="border-top: 1px solid #bbb;height: 1px;width: 100%;"></div>
+                                    </div>
+                                </template>
+
+                            </template>                                                                            
+                        </div>  
+                        <div class="slds-size_1-of-2 slds-var-p-around_medium slds-form-element slds-form-element_edit slds-form-element__control slds-form-element_stacked slds-form-element__static">
+                            <lightning-formatted-url value={pinCodeMatcherNavigate} label="Pin Code Matcher" target="_blank" ></lightning-formatted-url>
+                        </div>
+                    </lightning-accordion-section>                            
+                    
+                    <lightning-accordion-section name="woSettlement" label="Work Order Settlement Information">                            
+                        <div class="slds-grid slds-wrap">                        
+                            <template for:each={woSettlementAPIFields} for:item="fieldApiName">
+                                <template if:true={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2 slds-var-p-around_medium slds-form-element slds-form-element_edit slds-form-element__control slds-form-element_stacked slds-form-element__static">                                    
+                                        <label>{fieldApiName.label}</label>
+                                        <lightning-output-field variant="label-hidden" class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>          
+                                        <span style="right: 0.5rem; top: 0.5rem; cursor: pointer;" class="slds-is-absolute slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">  
+                                            <lightning-icon icon-name="utility:edit" size="xx-small" class="slds-icon-text-default" onclick={handleEdit} aria-hidden="true" alternative-text={fieldApiName} title={fieldApiName.label} >
+                                            </lightning-icon>
+                                        </span>                                 
+                                        <div style="border-top: 1px solid #bbb;height: 1px;width: 100%;"></div>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2 slds-var-p-around_medium slds-form-element slds-form-element_edit slds-form-element__control slds-form-element_stacked slds-form-element__static">
+                                        <label>{fieldApiName.label}</label> 
+                                        <lightning-output-field variant="label-hidden" class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>                                                  
+                                        <div style="border-top: 1px solid #bbb;height: 1px;width: 100%;"></div>
+                                    </div>
+                                </template>
+                            </template>                                                                            
+                        </div>                            
+                    </lightning-accordion-section>                                               
+
+                    <lightning-accordion-section name="ROInfo" label="Replacement Order Information">                            
+                        <div class="slds-grid slds-wrap">                        
+                            <template for:each={replaceAPIFields} for:item="fieldApiName">
+                                <template if:true={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2 slds-var-p-around_medium slds-form-element slds-form-element_edit slds-form-element__control slds-form-element_stacked slds-form-element__static">                                    
+                                        <label>{fieldApiName.label}</label>
+                                        <lightning-output-field variant="label-hidden" class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>          
+                                        <span style="right: 0.5rem; top: 0.5rem; cursor: pointer;" class="slds-is-absolute slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">  
+                                            <lightning-icon icon-name="utility:edit" size="xx-small" class="slds-icon-text-default" onclick={handleEdit} aria-hidden="true" alternative-text={fieldApiName} title={fieldApiName.label} >
+                                            </lightning-icon>
+                                        </span>                                 
+                                        <div style="border-top: 1px solid #bbb;height: 1px;width: 100%;"></div>
+                                    </div>
+                                </template>
+                                
+                                <template if:false={fieldApiName.iseditable}>
+                                    <div key={fieldApiName} class="slds-size_1-of-2 slds-var-p-around_medium slds-form-element slds-form-element_edit slds-form-element__control slds-form-element_stacked slds-form-element__static">
+                                        <label>{fieldApiName.label}</label> 
+                                        <lightning-output-field variant="label-hidden" class="outputFont" field-name={fieldApiName.apifield}></lightning-output-field>                                                  
+                                        <div style="border-top: 1px solid #bbb;height: 1px;width: 100%;"></div>
+                                    </div>
+                                </template>
+                            </template>                                                                            
+                        </div>                            
+                    </lightning-accordion-section>                                               
+
+                </lightning-accordion>                            
+            </lightning-record-view-form>                
+        </template>
+    </template>    
+</template>

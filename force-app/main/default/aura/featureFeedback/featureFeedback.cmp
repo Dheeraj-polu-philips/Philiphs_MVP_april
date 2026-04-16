@@ -1,0 +1,118 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction,force:hasSObjectName" access="global" controller="submitFeedback">
+    <aura:attribute name="featureName" type="String"/>
+           
+    <aura:attribute name="ratingText" type="String" />
+    <aura:attribute name="enableRatingQuestion" type="Boolean"/>
+    <aura:attribute name="finalRating" type="Integer" />
+    
+    <aura:attribute name="feedbackText" type="String" />
+    <aura:attribute name="enableLongQS1" type="Boolean"/>
+    <aura:attribute name="finalLongQs1" type="String" />
+    
+    <aura:attribute name="longQS2" type="String" />
+    <aura:attribute name="enableLongQS2" type="Boolean"/>
+	<aura:attribute name="finalLongQs2" type="String" />
+    
+    <aura:attribute name="optionQS1" type="String" />
+    <aura:attribute name="enableOptionQS1" type="Boolean"/>
+    <aura:attribute name="options" type="String" />
+    <aura:attribute name="enableOption1" type="Boolean" />
+    <aura:attribute name="option2" type="String" />
+    <aura:attribute name="enableOption2" type="Boolean" />
+    <aura:attribute name="option3" type="String" />
+    <aura:attribute name="enableOption3" type="Boolean" />
+    <aura:attribute name="option4" type="String" />
+    <aura:attribute name="enableOption4" type="Boolean" />
+    <aura:attribute name="selectedValue1" type="string" />
+    
+    <aura:attribute name="optionQS2" type="String" />
+    <aura:attribute name="enableOptionQS2" type="Boolean"/>
+    <aura:attribute name="enableOption2_1" type="Boolean" />
+    <aura:attribute name="option2_1" type="String" />
+    <aura:attribute name="enableOption2_2" type="Boolean" />
+    <aura:attribute name="option2_2" type="String" />
+    <aura:attribute name="enableOption2_3" type="Boolean" />
+    <aura:attribute name="option2_3" type="String" />
+    <aura:attribute name="enableOption2_4" type="Boolean" />
+    <aura:attribute name="option2_4" type="String" />
+    <aura:attribute name="selectedValue2" type="string" />
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <div class="slds-box slds-box_small">
+        <div class="sample">
+            <lightning:card title="{!v.featureName}" iconName="standard:feedback" class="slds-card__body_inner">
+                <aura:if isTrue="{!v.enableRatingQuestion}">
+                    <div class="slds-p-top_small slds-p-left_large slds-p-right_large">
+                        <div class="slds-text-body_regular">{!v.ratingText}</div>
+                        <lightning:buttonGroup>
+                            <lightning:button label="1" aura:id="button1" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="2" aura:id="button2" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="3" aura:id="button3" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="4" aura:id="button4" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="5" aura:id="button5" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="6" aura:id="button6" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="7" aura:id="button7" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="8" aura:id="button8" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="9" aura:id="button9" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                            <lightning:button label="10" aura:id="button10" class="slds-button slds-button_neutral ratingBtn" onclick="{!c.handleClick}"/>
+                        </lightning:buttonGroup>
+                      </div>
+                </aura:if>
+                <aura:if isTrue="{!v.enableOptionQS1}">
+                    <div class="slds-p-top_large slds-p-left_large slds-p-right_large">
+                        <lightning:select name="select" label="{!v.optionQS1}" aura:id="select1" value="{!v.selectedValue1}">
+                            <aura:if isTrue="{!v.enableOption1}">
+                                <option value="{!v.options}" text="{!v.options}"></option>
+                            </aura:if>
+                            <aura:if isTrue="{!v.enableOption2}">
+                                <option value="{!v.option2}" text="{!v.option2}"></option>
+                            </aura:if>
+                            <aura:if isTrue="{!v.enableOption3}">
+                                <option value="{!v.option3}" text="{!v.option3}"></option>
+                            </aura:if>
+                            <aura:if isTrue="{!v.enableOption4}">
+                                <option value="{!v.option4}" text="{!v.option4}"></option>
+                            </aura:if>
+                        </lightning:select>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!v.enableOptionQS2}">
+                    <div class="slds-p-top_large slds-p-left_large slds-p-right_large">
+                        <lightning:select name="select" label="{!v.optionQS2}" aura:id="option2" value="{!v.selectedValue2}">
+                            <aura:if isTrue="{!v.enableOption2_1}">
+                                <option text="{!v.option2_1}" value="{!v.option2_1}"></option>
+                            </aura:if>
+                            <aura:if isTrue="{!v.enableOption2_2}" >
+                                <option text="{!v.option2_2}" value="{!v.option2_2}"></option>
+                            </aura:if>
+                            <aura:if isTrue="{!v.enableOption2_3}">
+                                <option text="{!v.option2_3}" value="{!v.option2_3}"></option>
+                            </aura:if>
+                            <aura:if isTrue="{!v.enableOption2_4}">
+                                <option text="{!v.option2_4}" value="{!v.option2_4}"></option>
+                            </aura:if>
+                        </lightning:select>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!v.enableLongQS1}">
+                    <div class="slds-p-top_large slds-p-left_large slds-p-right_large">
+                        <lightning:textarea name="input" label="{!v.feedbackText}" placeholder="type here..." maxlength="500" value="{!v.finalLongQs1}"/>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!v.enableLongQS2}">
+                    <div class="slds-p-top_large slds-p-left_large slds-p-right_large">
+                        <lightning:textarea name="input" label="{!v.longQS2}" placeholder="type here..." maxlength="500" value="{!v.finalLongQs2}"/>
+                    </div>
+                </aura:if>
+                <div class="slds-p-top_medium">
+                    <div class="slds-clearfix">
+                        <div class="slds-float_right slds-p-right_large">
+                            <lightning:button variant="brand-outline" label="Send Feedback" onclick="{!c.handleSubmit}" />
+                        </div>
+                    </div>
+                </div>
+        </lightning:card>
+       </div>
+    </div>
+</aura:component>

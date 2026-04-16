@@ -1,0 +1,257 @@
+<aura:component controller="B2C_Search_Hybris_Orders_Class" implements="force:LightningQuickActionWithoutHeader,force:hasRecordId">
+    
+    <!--@Description : 	Lightning component to fetch and display records from Hybris System
+    @Author : 			Pavan
+    @Last Modified:     27/Sep/2018   -->
+    <lightning:workspaceAPI aura:id="workspace"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="caseId" type="String" default="{!v.caseId}"/>
+    <aura:attribute name="caseOrder" type="String" />
+    <aura:attribute name="caseobj" type="Object"/>
+    <aura:attribute name="setTable" type="Boolean" default="False"/>
+    <aura:attribute name="showNewOrder" type="Boolean" default="False"/>
+    <aura:attribute name="valueEntered" type="String" default=''/>
+    <aura:attribute name="valueEntered1" type="String" default=''/>
+    <aura:attribute name="selectedProdCode" type="String" default=''/>
+    <aura:attribute name="invalidEmail" type="String" default=''/>
+    <aura:attribute name="checkEmail" type="Boolean" default='true'/>
+    <aura:attribute name="ClearList" type="Boolean" default="true"/>
+    <aura:attribute name="ClearOrdData" type="Boolean" default="true"/>
+    <aura:attribute name="CleardefaultData" type="Boolean" default="false"/>
+    <aura:attribute name="ShowDetails" type="Boolean" default="false"/>
+    <aura:attribute name="isEmail" type="Boolean" default="false"/>
+    <aura:attribute name="isOrderNumber" type="Boolean" default="false"/>
+    <aura:attribute name="showError" type="Boolean" default="false"/>
+    <aura:attribute name="ExcMessage" type="Boolean" default="true"/>
+    <aura:attribute name="ExcMessage1" type="String" default="" />
+    <aura:attribute name="listData" type="B2C_Search_Hybris_Orders_Class.WrapperDemoController[]" />
+    <aura:attribute name="OrderData" type="B2C_Search_Hybris_Orders_Class.WrapperOrderDetailsController[]" />
+    
+    <!-- <aura:handler name="init" value="{!this}" action="{!c.PageLoad}"/> -->
+  	<div class="slds-modal__container" style="width: 100%">
+    <div class="slds-size--12-of-12" >
+            <ui:inputText label="Email" placeholder="Enter Email" value="{!v.valueEntered}" 
+                          class="slds-input">
+            </ui:inputText>
+    </div>  
+    
+    <div class="slds-align_absolute-center"><BR></BR><BR></BR><b>OR</b></div>
+        
+    <div class="slds-size--12-of-12" >
+        <ui:inputText label="Order Number" placeholder="Enter Order Number" value="{!v.valueEntered1}"
+                      class="slds-input">
+        </ui:inputText> 
+    </div> 
+    <br/>
+    
+    <div class="slds-align_absolute-center ">
+        <Lightning:button type='button' aura:id="InputSelectSingle" 
+                          label="Search Hybris" class="slds-button_brand" onclick="{!c.searchHybris}"/>
+    </div>
+    <br/>
+
+    <aura:if isTrue="{!and(v.ExcMessage==false,v.valueEntered!= null,v.valueEntered1== null)}">
+        <Center><img src="/resource/B2C_Warning" height="30" width="30"/><b>No Records Found!</b></Center>  
+    </aura:if>
+    
+    <aura:if isTrue="{!v.checkEmail==false}">
+        <Center><img src="/resource/B2C_Warning" height="30" width="30"/><b>Please enter valid Email Id!</b></Center>  
+    </aura:if>
+    
+    <aura:if isTrue="{!v.ClearList==false}"> <br/> 
+        <aura:if isTrue="{!and(v.valueEntered!= null,v.valueEntered!= '',v.valueEntered1=='')}"><br/> 
+            <div > 
+                <table class="slds-table_bordered slds-table_col-bordered slds-table_cell-buffer">     
+                    <thead>
+                        <tr>
+                            <th><b>Order Number&nbsp;&nbsp;</b></th>
+                            <th><b>&nbsp;&nbsp;Date Placed&nbsp;&nbsp;</b></th>
+                            <th><b>&nbsp;&nbsp;Order Status&nbsp;&nbsp;</b></th>
+                            <th><b>&nbsp;&nbsp;Order Amount&nbsp;&nbsp;</b></th>
+                            <th><b>&nbsp;&nbsp;Store&nbsp;&nbsp;</b></th>
+                            <th><b>&nbsp;&nbsp;Site&nbsp;&nbsp;</b></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <aura:iteration items="{!v.listData}" var="ListValue">
+                            <tr>                    
+                                <!--  <td><ui:outputText value="{!ListValue.OrderNumber}" click="{!c.ClickFunc}"/></td>-->
+                                <td><a aria-selected="false" data-id="{!ListValue.OrderNumber}" onclick="{!c.ClickFunc}"> {!ListValue.OrderNumber} </a>&nbsp;&nbsp;</td>
+                                <td>&nbsp;&nbsp;
+                                    <ui:outputTextArea value="{!ListValue.DatePlaced}"/>&nbsp;&nbsp;</td>
+                                <td>&nbsp;&nbsp;{!ListValue.OrderStatus}&nbsp;&nbsp;</td>
+                                <td>&nbsp;&nbsp;{!ListValue.OrderAmount}&nbsp;&nbsp;</td>
+                                <td>&nbsp;&nbsp;{!ListValue.Store}&nbsp;&nbsp;</td>
+                                <td>&nbsp;&nbsp;{!ListValue.Site}&nbsp;&nbsp;</td>
+                            </tr>
+                        </aura:iteration>
+                    </tbody>  
+                </table>    
+            </div>   
+        </aura:if>
+        
+    </aura:if> 
+    
+    <br/>
+    <aura:if isTrue="{!and(v.ShowDetails,v.ClearOrdData==false)}">
+        <div class = "h3">Order Details</div> 
+        <div class="slds-grid slds-m-around--small">
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer" columns ="1">
+                <td>
+                    <tr><b>Order No:</b></tr>
+                    <tr><b>Placed:</b></tr>
+                    <tr><b>Status:</b></tr>
+                    <tr><b>Store:</b></tr>
+                    <tr><b>Site:</b></tr>  
+                    <tr><b>Total Amount:</b></tr>
+                    <tr><b>Total Discounts:</b></tr>
+                    <tr><b>Detailed Order Status</b></tr>
+                </td>
+                <td>
+           <tr>{!v.OrderData[0].OrderNumber}</tr>
+           <tr>{!v.OrderData[0].DatePlaced}</tr>
+           <tr>{!v.OrderData[0].OrderStatus}</tr>
+           <tr>{!v.OrderData[0].Store}</tr>
+           <tr>{!v.OrderData[0].Site}</tr>  
+           <tr>{!v.OrderData[0].OrderAmount}</tr>
+    		<tr>{!v.OrderData[0].OrderDiscount}</tr>
+            <tr>{!v.OrderData[0].DelStatusNew}</tr>         
+                </td>
+           
+            </table>
+        </div>
+        
+                <div class="slds-size--12-of-12"> 
+            <div class="slds-size--5-of-12 slds-m-around--small slds-float--left">
+                <td><tr><th><b>Discounts:</b></th></tr>
+                    <table>
+                        <tr style="width:45%;">
+                            <aura:if isTrue="{!v.OrderData[0].promotions.lenght!=0}" >
+                                <aura:iteration items="{!v.OrderData[0].promotions}" var="PromValue">
+                                    {!PromValue}<br/>
+                                </aura:iteration>
+                            </aura:if>
+                        </tr>
+                    </table> 
+                    <aura:if isTrue="{!v.OrderData[0].promotions.length==0}">
+                        <table>NA</table>
+                    </aura:if>
+                    
+                </td>  
+            </div>
+            
+            <div class="slds-size--5-of-12 slds-m-around--small slds-float--right">
+                <td><tr><th><b>Vouchers:</b></th></tr>
+                    <table>
+                        <tr style="width:55%">
+                            <aura:if isTrue="{!v.OrderData[0].vouchers.length!=0}" >
+                                <aura:iteration items="{!v.OrderData[0].vouchers}" var="VouchValue">
+                                    {!VouchValue}<br/>
+                                </aura:iteration> 
+                            </aura:if>
+                        </tr> </table>
+                    <aura:if isTrue="{!v.OrderData[0].vouchers.length==0}">
+                        <table>NA</table>
+                    </aura:if>
+                </td>  
+            </div>
+            <div class="clear"></div>         
+            <div class="slds-align_absolute-center "><BR></BR><BR></BR>
+            </div>
+        </div> 
+        
+        <div class = "h3">Delivery Details</div> 
+        <div class="slds-grid slds-m-around--small">
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer" columns ="1"> 
+                <td>
+                    <tr><b>Name:</b></tr>
+                    <tr><b>Address:</b></tr>
+                    <tr><b>Postal Code:</b></tr>
+                    <tr><b>City:</b></tr>
+                    <tr><b>Email:</b></tr>
+                    <tr><b>UUID:</b></tr>
+                    <tr><b>Phone Number:</b></tr>
+                    <tr><b>Country:</b></tr>
+                    <tr><b>Delivery Mode:</b></tr>
+                </td>
+               
+                <td>&nbsp;</td>
+                <td>
+                    <tr>{!v.OrderData[0].DelName}</tr>
+                    <tr>{!v.OrderData[0].DelAddress}</tr>
+                    <tr>{!v.OrderData[0].DelCode}</tr>
+                    <tr>{!v.OrderData[0].DelCity}</tr>
+                    <tr>{!v.OrderData[0].uEmail}</tr>
+                    <tr>{!v.OrderData[0].DelUUID}</tr>
+                    <tr>{!v.OrderData[0].DelPhone}</tr>
+                    <tr>{!v.OrderData[0].DelCountry}</tr>
+                    <tr>{!v.OrderData[0].DelMode}</tr>
+                </td>
+                
+            </table> </div>  
+        
+
+        <div class = "h3">Product Details</div>
+        <div class="slds-grid slds-m-around--small">
+            <table border="1">
+                <thead>
+                    <tr>
+                        <td><b><Center>Associate</Center></b></td>
+                        <td><b><Center>Product Code</Center></b></td>
+                        <td><b><Center>Quantity</Center></b></td>
+                        <td><b><Center>Status</Center></b></td>
+                        <td><b><Center>Status Date</Center></b></td>
+                        <td><b><Center>Track-n-Trace</Center></b></td>
+                    </tr></thead>
+                
+                <tbody>
+                    <aura:iteration items="{!v.OrderData[0].prodDetailsList}" var="ProdValue">
+                        <tr> 
+                            <td><Center><input type="radio" name="radios" aura:id = "auraRadio1" id="radio1" data-id="{!ProdValue.prodName}" onclick="{!c.handleRadioClick}"/></Center></td>
+                            <td><Center>{!ProdValue.prodName}</Center></td>
+                            <td><Center>{!ProdValue.quantity}</Center></td>
+                            <td><Center>{!ProdValue.Status}</Center></td>
+                            <td><Center>{!ProdValue.statusDate}</Center></td>
+                            <td><Center><a href="{!ProdValue.trackUrl}" target="_blank">{!ProdValue.track}</a></Center></td>
+                           <!-- <td><Center><ui:outputURL value="{!ProdValue.trackUrl}" label="{!ProdValue.track}"/></Center></td> -->
+                        </tr>
+                    </aura:iteration>
+                </tbody>  
+                
+            </table>
+        </div>
+        
+        <div class="slds-size--5-of-12 slds-m-around--small slds-float--left">
+            <Lightning:button type='button' label="Associate Order To Case" class="slds-button_brand" aura:id="InputSelectSingle" 
+                              onclick="{!c.SaveToCase}"/> <br/><br/>
+        </div>
+      
+         <div>
+    	<aura:If isTrue="{!v.ExcMessage1.length >0}"> 
+            <br/>
+          <img src="/resource/B2C_Warning" height="20" width="20"/>
+            <ui:outputText value="{!v.ExcMessage1}"/><br/>
+              </aura:If>
+              </div>
+    </aura:if>  
+    
+
+    <aura:if isTrue="{!or(v.valueEntered== null,v.valueEntered== '')}">
+    <aura:if isTrue="{!or(v.valueEntered1!= null,v.valueEntered1!= '')}">
+    <aura:if isTrue="{!v.CleardefaultData==true}">
+        <Center><img src="/resource/B2C_Warning" height="30" width="30"/><b>No Order Found!</b></Center> 
+    </aura:if> 
+    </aura:if> 
+    </aura:if> 
+    
+    <aura:if isTrue="{!or(v.valueEntered!= null,v.valueEntered!= '')}">
+    <aura:if isTrue="{!or(v.valueEntered1!= null,v.valueEntered1!= '')}">
+    <aura:if isTrue="{!v.showError == 'true'}"> <br/>
+        <Center><img src="/resource/B2C_Warning" height="30" width="30"/><b>Select Any One for Search Record!</b></Center>   
+    </aura:if>
+    </aura:if>
+    </aura:if>
+    <br/><br/>
+    </div>
+</aura:component>

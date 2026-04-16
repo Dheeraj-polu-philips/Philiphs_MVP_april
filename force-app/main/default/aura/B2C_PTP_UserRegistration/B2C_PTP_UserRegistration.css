@@ -1,0 +1,46 @@
+.THIS .uiInputCheckbox{
+    position: relative;
+}
+
+.THIS .uiInputCheckbox label{
+    padding-left: 20px;
+}
+.THIS .uiInput--checkbox input{
+    display: inline-block;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+}
+
+.THIS .capture_form_item_registration_salutation label{
+    padding-left: 22px !important;
+}
+
+.THIS #capture_traditionalRegistrationBlank_form_item_registration_emailAddressOrMobile {
+			display: none;
+		}
+
+.THIS .janrain-capture-ui .capture_checkbox .capture_input_checkbox, .THIS #emails-check {
+    position: initial;
+    margin-right: 4px;margin-left: 4px;
+}
+
+.THIS .page--registration .capture_validated, .THIS .page--registration .capture_error {
+    background-image: none;
+}
+
+.THIS .slds-icon-standard-close {
+    background-color:#0073b4;
+    padding: 5px;
+}
+
+
+.THIS .janrain-capture-ui .capture_tip_error_my{display: inline-block;}
+.THIS .invitationOptInCls #invitationOptIn-check,
+.THIS #capture_traditionalRegistrationBlank_informationOptIn{margin-right: 6px;margin-left: 6px;}
+.THIS .janrain-capture-ui .cls1 .capture_checkbox{background-position: right top;}
+.THIS .janrain-capture-ui .capture_checkbox label, 
+.THIS .janrain-capture-ui .capture_form_collection label, 
+.THIS .janrain-capture-ui .capture_radio label {padding-left: 0;}

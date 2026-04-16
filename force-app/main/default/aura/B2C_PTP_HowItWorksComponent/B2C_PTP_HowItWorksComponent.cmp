@@ -1,0 +1,118 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="locale" type="String" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.callgetlocale}" /> 
+    <aura:attribute name="userObj" type="User" />
+    <aura:attribute name="isLoggedIn" type="Boolean" default="false"/>
+    <aura:attribute name="dummyUserName" type="String" />
+    <aura:attribute name="oldLogin" type="Boolean"/>
+    <aura:attribute name="selectedlocale" type="Boolean" default="false"/>
+    <aura:attribute name="url" type="String"/>
+    <aura:attribute name="Regurl" type="String"/>
+    <!-- Added page name for omniture tracking-->
+    <aura:attribute name="PageName" type="String" default="howitworks_page"/>
+    <div class="page page--about" data-controller="AboutController">
+        <div class="image-header">
+            <div class="container container--inner image-header__content">
+                <h1 class="image-header__title s-heading-01">{!$Label.c.B2C_PTP_Title_About}</h1>
+                <p class="image-header__description">{!$Label.c.B2C_PTP_Para_ParticipatingInPTP}</p>
+                <aura:If isTrue="{!v.isLoggedIn == false}">
+                    <aura:If isTrue="{!v.oldLogin}">
+                        <a class="button login-register__button image-header__button" href="" onclick="{!c.openLoginComponent}">{!$Label.c.B2C_PTP_Button_LogInOrRegister}</a>
+                        <aura:set attribute="else">
+                            <a class="button login-register__button image-header__button" data-compid="c:B2C_PTP_LoginForm" href="" onclick="{!c.handleLogin}">{!$Label.c.B2C_PTP_Button_LogInOrRegister}</a>    
+                        </aura:set>
+                    </aura:If>
+                </aura:If>
+            </div>
+        </div>
+        <div class="container page__v-space clearfix">
+            <div class="enlist-intro clearfix">
+                <div class="column column--half">
+                    <h2 class="enlist-intro__title">{!$Label.c.B2C_PTP_Title_HowToBecomeTester} </h2>
+                    <p class="enlist-intro__description">{!$Label.c.B2C_PTP_Para_SignUpAndActivate} </p>
+                    <aura:If isTrue="{!v.selectedlocale}">
+                        <a href= "{!$Label.c.B2C_PTP_HowItWorks_PDF}" class="s-link" target="_blank" style="color:#0b5ed7">{!$Label.c.B2C_PTP_LatviaTerms}</a>
+                    </aura:If>
+                </div>
+                <div class="column column--half">
+                    <img class="enlist-block__image" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/how-it-works.jpg'}" alt="Shaving" />
+                </div>
+            </div>
+            <!--<div id="steps-container" class="howitworksContainer">
+                <div class="howitworksColumn">
+                    <img class="howitworksImage" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/playing.jpg'}" alt="Playing living room" />
+                    <div class="howitworksContent">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_SignUpAndApply}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_AfterRegistered}</p>
+                    </div>
+                </div>
+                <div class="howitworksColumn">
+                    <img class="howitworksImage" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/set-temp.jpg'}" alt="Setting temperature" />
+                    <div class="howitworksContent">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_RecieveProduct}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_DependingOnTypeOfTest}</p>
+                    </div>
+                </div>
+                <div class="howitworksColumn">
+                    <img class="howitworksImage" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/baker.jpg'}" alt="Baker" />
+                    <div class="howitworksContent">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_TryTheProductAndSubmit}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_TestTheProduct}</p>
+                    </div>
+                </div>
+                <div class="howitworksColumn">
+                    <img class="howitworksImage" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/stofzuiger.jpg'}"  alt="Vacuum cleaner" />
+                    <div class="howitworksContent">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_WriteAReivew}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_IndicateForWhichSite}</p>
+                    </div>
+                </div>
+                <div class="howitworksColumn">
+                    <img class="howitworksImage" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/playing-2.jpg'}"  alt="Playing living room" />
+                    <div class="howitworksContent">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_RetainYourProduct}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_SuccessfullyCompletedTheProductTest}</p>
+                    </div>
+                </div>
+            </div> -->
+            <div id="steps-container">
+                <div class="column column--third enlist-block">
+                    <img class="enlist-block__image" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/step-1.jpg'}" alt="Playing living room" />
+                    <div class="column__holder enlist-block__content">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_SignUpAndApply}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_AfterRegistered}</p>
+                    </div>
+                </div>
+                <div class="column column--third enlist-block">
+                    <img class="enlist-block__image" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/step-2.jpg'}" alt="Setting temperature" />
+                    <div class="column__holder enlist-block__content">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_RecieveProduct}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_DependingOnTypeOfTest}</p>
+                    </div>
+                </div>
+                <div class="column column--third enlist-block">
+                    <img class="enlist-block__image" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/step-3.jpg'}" alt="Baker" />
+                    <div class="column__holder enlist-block__content">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_TryTheProductAndSubmit}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_TestTheProduct}</p>
+                    </div>
+                </div>
+                <div class="column column--third enlist-block">
+                    <img class="enlist-block__image" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/step-4.jpg'}"  alt="Vacuum cleaner" />
+                    <div class="column__holder enlist-block__content">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_WriteAReivew}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_IndicateForWhichSite}</p>
+                    </div>
+                </div>
+                <div class="column column--third enlist-block">
+                    <img class="enlist-block__image" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/step-5.jpg'}"  alt="Playing living room" />
+                    <div class="column__holder enlist-block__content">
+                        <h3 class="enlist-block__title">{!$Label.c.B2C_PTP_Title_RetainYourProduct}</h3>
+                        <p class="enlist-block__description">{!$Label.c.B2C_PTP_Para_SuccessfullyCompletedTheProductTest}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <c:B2C_PTP_BottomModule01 />
+    </div>
+</aura:component>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Not Applicable</fullName>
+        <default>true</default>
+        <label>Not Applicable</label>
+    </customValue>
+    <customValue>
+        <fullName>Accepted</fullName>
+        <default>false</default>
+        <label>Accepted</label>
+    </customValue>
+    <customValue>
+        <fullName>To be reviewed</fullName>
+        <default>false</default>
+        <label>To be reviewed</label>
+    </customValue>
+    <customValue>
+        <fullName>Refused</fullName>
+        <default>false</default>
+        <label>Refused</label>
+    </customValue>
+    <customValue>
+        <fullName>Rejected</fullName>
+        <default>false</default>
+        <label>Rejected</label>
+    </customValue>
+    <masterLabel>Business Rule Result</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

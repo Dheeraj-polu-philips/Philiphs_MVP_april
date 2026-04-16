@@ -1,0 +1,117 @@
+.slds-card {
+    margin-top: 0px;
+    border: 0.01rem solid #9d9a9a;
+    border-width: 0.01em;
+    box-shadow: 0px -2px 2px 0px #4545451a;
+    width: 133.4%;
+}
+
+.slds-border_bottom
+{border-bottom: 2px solid #0072DB; padding: 0.5rem 0.75rem; border-radius: 0 0 0 0; }
+
+.secondaryDefaultButton{
+    --sds-c-button-brand-color-background: #FFFFFF;
+    --sds-c-button-brand-color-border: #0072DB;
+    --sds-c-button-brand-color-background-hover: #F3F3F3;
+    --sds-c-button-brand-color-border-hover: #F3F3F3;
+    --sds-c-button-brand-color: #0072DB;
+  }
+
+.headerClass {
+  /* width: 10rem;  */
+  height: 32px;
+  padding: 6px 12px;
+  gap: 10px;
+  opacity: 1; 
+  background: #F3F3F3; 
+  box-shadow: 0px 1px 0px 0px #C9C9C9; 
+}
+.headerClassButton {
+  /* width: 30px;  */
+  height: 32px;
+  padding: 0px 0px;
+  gap: 10px;
+  opacity: 1; 
+  background: #F3F3F3; 
+  box-shadow: 0px 1px 0px 0px #C9C9C9; 
+}
+.slds-dropdown_scrollable {
+    max-height: 150px;
+    /* z-index: 10; */
+    overflow-y: auto; 
+}
+.errorMsg{
+  color: red;
+  font-size: small;
+  width: 150px;
+  text-wrap: auto;
+}
+h2{
+    font-size: 1.5em;
+}
+
+
+.defect-comment-container {
+    width: 100%;           /* Set the width to 200px */
+    white-space: pre-wrap;    /* Allow wrapping of text */
+    overflow-y: auto;       /* Add vertical scrollbar if content overflows */
+    max-height: 60px;      /* Set a maximum height for the container */
+    padding: 0px;           /* Optional: to add some space around the text */
+}
+
+/* .tooltip-container {
+    position: relative;
+    display: inline-block;
+} */
+
+.tooltip {
+    visibility: hidden;
+    /* width: 350px; */
+    width: 100%;
+    background-color: rgb(228, 225, 225);
+    color: #232323;
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 110%; /* Position above the combobox */
+    /* left: 1%; */
+    /* margin-left: -1px; Center the tooltip */
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: pre-wrap; 
+    border: 1px solid black;
+    /* overflow-y: auto;       Add vertical scrollbar if content overflows */
+    /* max-height: 60px; */
+}
+
+.tooltip-container:hover .tooltip {
+    visibility: visible;
+    opacity: 2;
+}
+.PartNumber{
+  width: 100%;
+}
+.addButton{
+  margin: 0px;
+  padding: 2px;
+}
+.fixed-width-combobox {
+    width: 100%;
+    white-space: normal; 
+    word-wrap: break-word;
+    /* --slds-c-combobox-min-width: 250px; */
+}
+.slds-accordion__summary-heading{
+  background: rgb(209, 208, 208);
+}
+
+.tooltip-container {
+    position: relative;
+    width: 20vw;
+}
+
+.numberField{
+  width: 4vw;
+}

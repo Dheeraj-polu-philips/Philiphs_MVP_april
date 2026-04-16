@@ -1,0 +1,31 @@
+<!--***************************************************************************************************************************
+Name: b2C_fetchMessagingSessionRecs
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display messaging session records
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       25/01/2025     Initial Creation (US-3597681)
+ 
+***************************************************************************************************************************-->
+
+<template>
+    <lightning-card title="Previous Conversation">
+        
+        <template if:true={sessions}>
+            <lightning-datatable
+                key-field="Id"
+                data={sessions}
+                columns={columns}
+                hide-checkbox-column
+            >
+            </lightning-datatable>
+        </template>
+        <template if:true={showNoData}>
+            <div class="slds-p-left_medium"><b>No Records...</b></div>
+        </template>
+    </lightning-card>
+
+</template>

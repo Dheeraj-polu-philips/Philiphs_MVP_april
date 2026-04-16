@@ -1,0 +1,48 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "3ab46f94-fc1d-497f-b85f-aa380542fb43",
+  "label" : "WC SparePartOrderPage",
+  "regions" : [ {
+    "id" : "028d8f4f-b97a-462e-8b16-66f46fe06e05",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<div style=\"width: 100%; background-color: #fff; height: 85px; color:#0176D3; border-radius: 2px; border: 1px solid black; margin: 0; padding: 15px 0px; font-weight:300; font-size: large; text-align: center;text-transform:uppercase;\">\n\n\t<a href=\"https://www.philipsservicepartseurope.com/PhilipsEsales/ccrz__CCSiteLogin?startURL=%2fPhilipsEsales%2fccrz__HomePage?isCSRFlow%3Dtrue%26portalUser%3D%26store%3DPhilipsEsales\" target=\"_blank\">Flextronics</a><br/>\n    <a href=\"https://www.issa.philips.com/issaorderportal/\" target=\"_blank\">ISSA</a>\n\n</div>"
+      },
+      "componentName" : "forceCommunity:htmlBlock",
+      "id" : "37069360-38bc-4b10-8c76-fabb3535b7a1",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e2a9cf04-1e07-484a-a7b4-a9d91f9d2bd9",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "24ff2f71-c8b5-4e04-b0f8-c8fca3f1d8c1",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "WC SparePartOrderPage"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "816c46c9-c06c-4304-9356-d50cb7a5fbcb",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "02043e10-f430-47e4-9ef8-b5eafe33c84c",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-wc-sparepartorderpage"
+}

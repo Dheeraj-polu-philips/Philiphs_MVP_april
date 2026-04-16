@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LiveChatButton xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <autoGreeting>Bem-vindo à Philips. Devido às circunstâncias atuais causadas pela pandemia do COVID-19, os nossos agentes encontram-se a desenvolver uma medida para assegurar a sua saúde e segurança. O tempo de espera pode ser superior ao normal. Agradecemos a sua compreensão. Iremos ajudá-lo o mais rápido possível.</autoGreeting>
+    <chasitorIdleTimeout>600</chasitorIdleTimeout>
+    <chasitorIdleTimeoutWarning>300</chasitorIdleTimeoutWarning>
+    <chatPage>DA_B2C_CustomChatPage_Portugal</chatPage>
+    <deployments/>
+    <enableQueue>true</enableQueue>
+    <isActive>true</isActive>
+    <label>DA_OnlineShop_Portugal_General</label>
+    <onlineImage>OnlineImage_Portugal</onlineImage>
+    <optionsCustomRoutingIsEnabled>false</optionsCustomRoutingIsEnabled>
+    <optionsHasChasitorIdleTimeout>true</optionsHasChasitorIdleTimeout>
+    <optionsHasInviteAfterAccept>false</optionsHasInviteAfterAccept>
+    <optionsHasInviteAfterReject>false</optionsHasInviteAfterReject>
+    <optionsHasRerouteDeclinedRequest>false</optionsHasRerouteDeclinedRequest>
+    <optionsIsAutoAccept>true</optionsIsAutoAccept>
+    <optionsIsInviteAutoRemove>false</optionsIsInviteAutoRemove>
+    <perAgentQueueLength>30</perAgentQueueLength>
+    <preChatFormPage>DA_B2C_CustomPreChat_Portugal</preChatFormPage>
+    <routingType xsi:nil="true"/>
+    <site>ChatPhilips</site>
+    <type>Standard</type>
+</LiveChatButton>

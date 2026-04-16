@@ -1,0 +1,40 @@
+<template>
+    
+    <lightning-card>
+        
+        <div class="slds-p-around_medium" style="height: 400px; overflow-y: auto;">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                <thead>
+                    <tr class="slds-text-title_caps">
+                        <th scope="col" style="width: 20%;">Timer Record</th>
+                        <th scope="col" style="width: 20%;">Name</th>
+                        <th scope="col" style="width: 15%;">Time Spent (seconds)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={tabInfoList} for:item="tabInfo">
+                        <tr key={tabInfo.tabId}>
+                            <td>{tabInfo.tabName}</td>
+                            <td><lightning-formatted-url value={tabInfo.recUrl} label={tabInfo.caseNumber} target="_self" ></lightning-formatted-url></td>
+                            <td>{tabInfo.timeFocused}</td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        <div class="slds-p-around_medium">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered">
+                <tfoot>
+                    <tr>
+                        <td colspan="5" style="text-align: right;"><b>Total Time Spent:</b></td>
+                        <td>
+                            <template if:true={totalTimeInHours}> {totalTimeInHours} hrs</template>
+                            <template if:true={totalTimeInMinutes}> {totalTimeInMinutes} min</template>
+                            <template if:true={totalTimeInSeconds}> {remainingSeconds} sec</template>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </lightning-card>
+</template>

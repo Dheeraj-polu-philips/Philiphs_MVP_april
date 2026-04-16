@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>If_DuplicateRecordItems_Exists</name>
+        <label>If DuplicateRecordItems Exists</label>
+        <locationX>350</locationX>
+        <locationY>292</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>DuplicateRecordItemsExists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_DuplicateRecordItem</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_DuplicateRecordItems</targetReference>
+            </connector>
+            <label>DuplicateRecordItemsExists</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Marked_as_not_a_duplicate</name>
+        <label>Marked as not a duplicate</label>
+        <locationX>484</locationX>
+        <locationY>98</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_a_Dup_is_set_to_NO</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.SRC_Is_a_Dup__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>NO</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_DuplicateRecordItem</targetReference>
+            </connector>
+            <label>Is a Dup is set to NO</label>
+        </rules>
+    </decisions>
+    <interviewLabel>B2C SRC Delete DuplicateRecordItems of Lead {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>B2C SRC Delete DuplicateRecordItems of Lead</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordDeletes>
+        <name>Delete_DuplicateRecordItems</name>
+        <label>Delete DuplicateRecordItems</label>
+        <locationX>111</locationX>
+        <locationY>302</locationY>
+        <inputReference>Get_DuplicateRecordItem</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <name>Get_DuplicateRecordItem</name>
+        <label>Get DuplicateRecordItem</label>
+        <locationX>627</locationX>
+        <locationY>283</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>If_DuplicateRecordItems_Exists</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>DuplicateRecordItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Marked_as_not_a_duplicate</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BP_Is_OHC_Lead__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Lead</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,6 @@
+<aura:component implements="flexipage:availableForRecordHome,force:appHostable,force:hasRecordId" access="global" controller="B2C_ToastController_CaseEsc">
+	<aura:attribute name="recordId" type="Id" />
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}"/>
+    <div>
+    </div>
+</aura:component>

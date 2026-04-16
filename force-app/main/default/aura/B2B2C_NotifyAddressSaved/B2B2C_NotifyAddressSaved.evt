@@ -1,0 +1,10 @@
+<!--
+ Decription: An Even used for Enrollment process
+ Component Name : B2B2C_NotifyAddressSaved
+-->
+<aura:event type="APPLICATION" description="Event template">
+    <aura:attribute name="accountRecord" type="Account"/>
+    <aura:attribute name="isNew" type="Boolean" default="false"/>
+    <aura:attribute name="isPersonAccount" type="Boolean" default="false"/>
+    <aura:attribute name="forServiceContact" type="Boolean" default="false"/>
+</aura:event>

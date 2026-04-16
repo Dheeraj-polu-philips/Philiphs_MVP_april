@@ -1,0 +1,39 @@
+<!--***************************************************************************************************************************
+Name: B2cHybrisOrderLwc
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display Hybris Order information on Case Page & Account page
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       19/02/2024          Initial Creation 
+ 
+***************************************************************************************************************************-->
+
+<template>
+    <template if:true={searchHybrisTab}>
+        <template if:true={showHybrisOrder}>
+            <c-hybris-order-simplification record-id={recordId} email={emailValue} object-api-name='Account' oncreatecase={createCaseMethod}></c-hybris-order-simplification>
+        </template>
+    </template>
+
+    <template if:true={searchHybrisModel}>
+        <div tabindex="-1" class="modal-glass slds-backdrop fadein scoped slds-backdrop_open" style="Z-INDEX: 10;">
+        </div>
+        <div class="background">
+            <div class="popup-container">
+                <div class="popup" if:true={showPopup}>
+                    <div class="slds-docked-composer__header" style="font-size: 150%;text-align: center;">Hybris Order
+                        <span style="font-size:30px;" class="close" onclick={closeModal}>&times;</span>
+                    </div>
+                    <div style="height:450px; overflow-y:auto">
+                        <div class="popup-content">
+                            <c-hybris-order-simplification record-id={recordId} email={email} object-api-name={objectApiName} case-id={caseId} onclosewindow={handlerClose}></c-hybris-order-simplification>                             
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>        
+    </template>
+</template>

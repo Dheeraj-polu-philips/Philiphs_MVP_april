@@ -1,0 +1,45 @@
+<!--* Create By       :   	Rohit Middha  
+    * User Story     :   	
+    * Description     :   	Lightning Component To retrieve Group names and SLA Threshold based on 
+                            Country Code and pass it to other component B2C_OmniSALCountryWise
+    * Modification Log:
+    *   ************************************************************************
+    *   * Developer             Date                Description
+    *   ************************************************************************
+    *   * Middha Rohit          7-Dec-2018           Initial Version. -->
+<aura:component implements="forceCommunity:availableForAllPageTypes,force:appHostable" access="global" controller = "B2C_OmniSLADashboardServer" >
+    <aura:attribute name="countryCode"  type="String"  />
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    <aura:attribute name="CountryButtonValues"  type="B2C_Country_Buttons_Mapping__mdt" />
+     <aura:attribute name="wrapOnline" type="object"/>
+      <aura:attribute name="wrapCare" type="object"/>
+     <aura:attribute name="wrapProactive" type="object"/>
+    <div style="width:100%; border:1px; margin:0px;" class="slds-grid slds-scrollable slds-nowrap slds-gutters slds-wrap slds-align--absolute-center">
+        <div style="  border:1px; margin:0px;" class="slds-grid slds-nowrap    slds-gutters slds-wrap slds-align--absolute-center">
+            <c:B2C_OmniSALCountryWise countryCode="{!v.CountryButtonValues.MasterLabel}" 
+                                      buttonName="{!v.CountryButtonValues.Care_Button__c}"
+                                      slaThreshold = "{!v.CountryButtonValues.SLA_Threshold__c}"
+                                      proActiveButton = "{!v.CountryButtonValues.Proactive_button__c}"
+                                      wrapperList = "{!v.wrapCare}"/>
+        </div>
+        <div style="   border:1px; margin:0px;" class="slds-grid slds-nowrap   slds-gutters slds-wrap slds-align--absolute-center">
+            <c:B2C_OmniSALCountryWise countryCode="{!v.CountryButtonValues.MasterLabel}" 
+                                      buttonName="{!v.CountryButtonValues.Online_Button__c}"
+                                      slaThreshold = "{!v.CountryButtonValues.SLA_Threshold__c}"
+                                      proActiveButton = "{!v.CountryButtonValues.Proactive_button__c}"
+                                       wrapperList = "{!v.wrapOnline}"/>
+        </div>
+         <aura:if isTrue="{!not(empty(v.CountryButtonValues.Proactive_button__c))}">
+        <div style=" border:1px; margin:0px;" class="slds-grid slds-nowrap  slds-gutters slds-wrap slds-align--absolute-center">
+            <c:B2C_OmniSALCountryWise countryCode="{!v.CountryButtonValues.MasterLabel}" 
+                                      buttonName="{!v.CountryButtonValues.Proactive_button__c}"
+                                      slaThreshold = "{!v.CountryButtonValues.SLA_Threshold__c}"
+                                      proActiveButton = "{!v.CountryButtonValues.Proactive_button__c}"
+                                       wrapperList = "{!v.wrapProactive}"/>
+        </div>
+        </aura:if>
+        
+        
+    </div>
+    
+</aura:component>

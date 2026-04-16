@@ -1,0 +1,99 @@
+<!--***************************************************************************************************************************
+Name: b2c_KM_CategoryTreeGrid
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display Data categories in tree view on Knowledge article page.
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       19/03/2025      Initial Creation (US-3664245)
+***************************************************************************************************************************-->
+
+<template>
+    
+   <template if:false={isModalOpen}>
+       <lightning-card variant="narrow">
+            <h3 slot="title">Data Categories</h3>
+
+            <div slot="actions">
+                <lightning-button label="Edit" variant="neutral" onclick={handleEdit} disabled={disableButton} class="slds-m-right_x-small slds-float_right"></lightning-button>
+                <template if:false={showExpandAll}><lightning-button variant="base" label="Collapse All" onclick={collapseAllSections} class="slds-m-right_x-small slds-float_right"></lightning-button></template>
+                <template if:true={showExpandAll}><lightning-button variant="base" disabled={disableExpandAllButton} label="Expand All" onclick={expandAllSections} class="slds-m-right_x-small slds-float_right"></lightning-button></template>
+            </div>
+            <div>
+                <lightning-accordion allow-multiple-sections-open  active-section-name={activeSections}>
+                    <template for:each={topLevelCategories} for:item="categoryGroup">
+                        <lightning-accordion-section key={categoryGroup.topLevelCategory} name={categoryGroup.topLevelCategory} label={categoryGroup.label}>
+                            <template for:each={categoryGroup.categoryNames} for:item="categoryName">
+                                <p key={categoryName} class="slds-m-left_large">{categoryName}</p>
+                            </template>
+                        </lightning-accordion-section>
+                    </template>
+                </lightning-accordion>
+            </div>
+       </lightning-card>
+       
+   </template>
+       <template if:true={isModalOpen}>
+        <div tabindex="-1" class="modal-glass slds-backdrop fadein scoped slds-backdrop_open" style="Z-INDEX: 10;">
+        </div>
+        <div class="background">
+            <div class="popup-container">
+                <div class="popup" if:true={isModalOpen}>
+                    <div class="slds-docked-composer__header" style="font-size: 150%;text-align: center;">Edit Article Categories
+                        <span style="font-size:30px;" class="close" onclick={closeModal}>&times;</span>
+                    </div>
+                    <div style="height:450px; overflow-y:auto">
+                        <div class="popup-content"> 
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_3-of-5 slds-p-around_medium">
+                                    <div>
+                                        <lightning-button variant="base" label="Collapse All" onclick={clickToCollapseAll} class="slds-m-right_x-small slds-float_right"></lightning-button>
+                                        <lightning-button variant="base" label="Expand All" onclick={clickToExpandAll} class="slds-m-right_x-small slds-float_right"></lightning-button>
+                                    </div> 
+                                    <br/> 
+                                    <lightning-input type="Search" value={searchQuery} onchange={handleSearchChange} placeholder="Search Categories"></lightning-input>
+                                    <br/>
+                                <div>
+                                    <lightning-tree-grid
+                                        key-field="id"
+                                        data={filteredData}
+                                        columns={columns}
+                                        selected-rows={selectedCategoryIds}
+                                        expanded-rows={gridExpandedRows}
+                                        ontoggle={handleRowToggle}
+                                        onrowselection={handleRowSelection}
+                                        >
+                                    </lightning-tree-grid>
+                                </div>
+                                </div>
+                                <div class="slds-col slds-size_2-of-5 slds-p-around_medium">
+                                    <div style="width: 100%;height: 100%; border: 1px solid rgb(55, 52, 52);box-sizing: border-box;">
+                                        <div class="slds-align_absolute-center slds-text-heading_small slds-p-around_small">Selected Categories</div>
+                                        <br/>
+                                        <div class="slds-p-around_medium">
+                                            <template if:true={pillSelectedRows}>
+                                                <template for:each={pillSelectedRows} for:item="pillRow">
+                                                    <lightning-pill class="slds-p-around_xx-small" key={pillRow.id} label={pillRow.name} data-id={pillRow.id} onremove={handlePillRemove}>
+                                                       <!-- <lightning-avatar src="https://www.lightningdesignsystem.com/assets/images/avatar2.jpg" fallback-icon-name="standard:user" variant="circle"  alternative-text="User avatar"></lightning-avatar>-->
+                                                    </lightning-pill>
+                                                </template>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>           
+                        </div>
+                    </div>
+                    <footer class="slds-docked-composer__footer slds-shrink-none">
+                        <div class="slds-col_bump-left slds-align_absolute-center">
+                            <lightning-button class="slds-m-right_small" variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                            <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button> 
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

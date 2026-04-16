@@ -1,0 +1,15 @@
+/* Basic spacing and responsive tweaks for the report */
+:host {
+  display: block;
+}
+.slds-card__header .slds-media__body h2 {
+  font-weight: 600;
+}
+.slds-card__body {
+  min-height: 140px;
+}
+
+.slds-modal__container {
+  width: 90%;
+  max-width: 90%;
+}

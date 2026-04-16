@@ -1,0 +1,36 @@
+<!--
+ - Created by jevgenisa on 23.07.2021.
+ -->
+
+<!-- Field Set View Form -->
+<template>
+    <div class="slds-box slds-theme_default">
+        <lightning-record-view-form record-id={recordId} if:true={formReady} object-api-name={objectApiName}>
+            <lightning-messages></lightning-messages>
+            <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+                <template for:each={sectionDefinitions} for:item="s">
+                    <lightning-accordion-section name={s.name} label={s.label} key={s.name}>
+                        <div class="slds-grid slds-wrap" >
+                            <template for:each={s.fields} for:item="f">
+                                <div class={columnStyle} key={f.name}>
+                                    <div class="slds-grid slds-wrap slds-border--bottom">
+                                        <div class="slds-col slds-size_11-of-12">
+                                            <lightning-output-field class="slds-m-bottom_none slds-p-bottom_none" field-name={f.name} ></lightning-output-field>
+                                        </div>
+                                        <template if:false={readOnly} class="slds-col slds-size_1-of-12 slds-align-bottom">
+                                            <lightning-button-icon class="edit_icon slds-p-bottom--xx-small slds-float_right" icon-name="utility:edit" variant="bare"
+                                                                   onclick={fieldChangeClick} alternative-text="Edit" ></lightning-button-icon>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+
+        </lightning-record-view-form>
+
+    </div>
+</template>

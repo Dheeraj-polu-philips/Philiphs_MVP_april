@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>myRule_1</name>
+        <label>Add Person Account,Contact and Product Test on Case</label>
+        <locationX>578</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BV2__Original_Interaction__r.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.BV2__Original_Interaction__r.Product_Test__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>Add Person Account and Product Test on Case</label>
+        </rules>
+        <rules>
+            <name>Add_Contact_on_Case</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BV2__Original_Interaction__r.Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_3_A1</targetReference>
+            </connector>
+            <label>Add Contact on Case</label>
+        </rules>
+        <rules>
+            <name>Add_product_test_on_Case</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.BV2__Original_Interaction__r.Product_Test__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_5_A1</targetReference>
+            </connector>
+            <label>Add product test on Case</label>
+        </rules>
+        <rules>
+            <name>Contact_Updation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Origin</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Online chat</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Contact_Name</targetReference>
+            </connector>
+            <label>Contact Name Updation</label>
+        </rules>
+    </decisions>
+    <description>This flow has been created as part of migration of B2C_PTP_CasePB Process builder. Version 14 is migrated and first 4 diamonds are moved to before context</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_TRUE_myRule_1</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+{!$Record.RecordType.Name} = &quot;Product Tester&quot;,
+NOT(ISNULL({!$Record.BV2__Original_Interaction__c} )),
+NOT(ISNULL({!$Record.BV2__Original_Interaction__r.Account__c} )),
+NOT(ISNULL({!$Record.BV2__Original_Interaction__r.Product_Test__c} )),
+NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_3</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+{!$Record.RecordType.Name} = &quot;Product Tester&quot;,
+NOT(ISNULL({!$Record.BV2__Original_Interaction__c} )),
+NOT(ISNULL({!$Record.BV2__Original_Interaction__r.Account__c} )),
+NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_5</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+{!$Record.RecordType.Name} = &quot;Product Tester&quot;,
+NOT(ISNULL({!$Record.BV2__Original_Interaction__c} )),
+NOT(ISNULL({!$Record.BV2__Original_Interaction__r.Product_Test__c})),
+NOT($Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c )
+)</expression>
+    </formulas>
+    <interviewLabel>B2C PTP Case-Before Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>B2C PTP Case-Before Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>myRule_1_A1</name>
+        <label>Update Case with PA,PT and Country</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record.BV2__Original_Interaction__r.Account__r.PersonContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Bazaarvoice</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PTP_Country__c</field>
+            <value>
+                <elementReference>$Record.BV2__Original_Interaction__r.Account__r.ShippingCountryCode</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Product_Test__c</field>
+            <value>
+                <elementReference>$Record.BV2__Original_Interaction__r.Product_Test__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_3_A1</name>
+        <label>Update contact</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record.BV2__Original_Interaction__r.Account__r.PersonContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Bazaarvoice</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PTP_Country__c</field>
+            <value>
+                <elementReference>$Record.BV2__Original_Interaction__r.Account__r.ShippingCountryCode</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_5_A1</name>
+        <label>Update product test</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Bazaarvoice</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PTP_Country__c</field>
+            <value>
+                <elementReference>$Record.BV2__Original_Interaction__r.Account__r.ShippingCountryCode</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Product_Test__c</field>
+            <value>
+                <elementReference>$Record.BV2__Original_Interaction__r.Product_Test__r.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Contact_Name</name>
+        <label>Update Contact Name</label>
+        <locationX>842</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>ContactId</field>
+            <value>
+                <elementReference>$Record.Account.PersonContactId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_1</targetReference>
+        </connector>
+        <filterLogic>(1 OR 2) AND 3</filterLogic>
+        <filters>
+            <field>BV2__Original_Interaction__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Origin</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Online chat</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012w0000000cm0sAAA</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

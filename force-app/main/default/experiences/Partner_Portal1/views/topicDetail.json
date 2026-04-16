@@ -1,0 +1,81 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsTwoCol84Layout",
+  "dataProviders" : [ ],
+  "id" : "fc328f4e-3b2b-4829-947e-ed2723006dec",
+  "label" : "Topic Detail",
+  "regions" : [ {
+    "id" : "acb4ef86-98a2-4592-b659-e79a5de7cab7",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "numberOfArticles" : 5,
+        "title" : "Trending Articles",
+        "topicId" : "{!topicId}"
+      },
+      "componentName" : "selfService:topicTrendingArticles",
+      "id" : "c78b8013-8d81-4559-9cc9-bf1ffa4086d1",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "showArticles" : true,
+        "showFollowers" : true,
+        "showPosts" : true,
+        "showTalkingAbout" : true,
+        "topicId" : "{!topicId}"
+      },
+      "componentName" : "forceCommunity:topicMetrics",
+      "id" : "40cbd527-ea3a-4b24-99b5-631a1420651c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "recordId" : "{!topicId}",
+        "showNotificationMenu" : true
+      },
+      "componentName" : "forceCommunity:follow",
+      "id" : "58db58b5-8213-4e38-aca9-137c1f20750c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "313f6532-c9f1-4ce5-85cf-3c109eac1611",
+    "regionName" : "featured",
+    "type" : "region"
+  }, {
+    "id" : "dc33f1ab-cf6a-47ef-9a55-44681b36323a",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "c4f1deff-8f81-4dba-82a1-918a9a4079cb",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "3b1d0c58-f490-4b0f-ad5e-a39bb92d6578",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "{!Record.Description}",
+        "title" : "{!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "998a51cf-e184-4dca-b03d-3ad2d1fdd771",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "07cbf6fe-264d-42d1-9e69-2d8da8f7f663",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "topic"
+}

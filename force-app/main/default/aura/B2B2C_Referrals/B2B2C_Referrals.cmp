@@ -1,0 +1,65 @@
+<aura:component   implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    
+    <div class="referral-main">
+        
+        <div class="slds-section slds-is-open" aura:id="sectionId9">
+            
+            <div class="slds-accordion__summary">
+                <h3 class="slds-section__title slds-text-heading_small slds-accordion__summary-heading slds-has-flexi-truncate">
+                    <button aria-controls="accordion-details-09" data-btnId="sectionBtnId9" aura:id="sectionBtnId9" data-sectionId="sectionId9" aria-expanded="false" class="my-slds-button slds-button slds-button_reset slds-accordion__summary-action slds-section__title-action" onclick="{!c.onSectionClick}">
+                        <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                        <span class="slds-truncate" title="Accordion summary">Adding new referral sources</span>
+                    </button>
+                </h3>
+            </div>
+            
+            
+            
+            
+            <div aria-hidden="true" class="slds-accordion__content" id="accordion-details-09">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-size_1-of-1 ">
+                        <div class="slds-m-around_x-small">
+                            To add one or more new referral sources to your program and have a welcome kit mailed out, 
+                            Please send an email to directmarketing@lifelinesys.com
+                            <br></br><br></br>
+                            Please include the following in your email: Your Program Code, your referrers First Name, Last Name, Email, Phone, Title, Company, Street Address, City, State, Zipcode.
+                            <br></br><br></br>
+                            For multiple additions, please feel free to send an excel spread with the above information and we will be sure to add these new referral sources to your program’s list.
+                            
+                        </div>
+                    </div> 
+                    
+                </div>
+            </div>
+        </div>
+        <br></br>
+        
+           <div class="slds-section slds-is-open" aura:id="sectionId2">
+            	
+            <div class="slds-accordion__summary">
+                <h3 class="slds-section__title slds-text-heading_small slds-accordion__summary-heading slds-has-flexi-truncate">
+                    <button aria-controls="accordion-details-09" data-btnId="sectionBtnId9" aura:id="sectionBtnId9" data-sectionId="sectionId2" aria-expanded="false" class="my-slds-button slds-button slds-button_reset slds-accordion__summary-action slds-section__title-action" onclick="{!c.onSectionClick}">
+                        <lightning:icon iconName="utility:switch" size="x-small" class="my-slds-icon" />   
+                        <span class="slds-truncate" title="Accordion summary">Referral Activity</span>
+                    </button>
+                </h3>
+            </div>
+            
+            
+            
+            
+            <div aria-hidden="true" class="slds-accordion__content" id="accordion-details-02">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-size_1-of-1 ">
+                        <div class="slds-m-around_x-small">
+                           To request a list of the activity from your referral sources for the last quarter, please send an email to directmarketing@lifelinesys.com  Please remember to include your program code.
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>    
+</aura:component>

@@ -1,0 +1,146 @@
+<aura:component controller="B2C_SymptomCodeCheck_Class" implements="force:lightningQuickAction,force:LightningQuickActionWithoutHeader,force:hasRecordId,force:appHostable,flexipage:availableForRecordHome,force:hasSObjectName,lightning:availableForFlowScreens,lightning:availableForFlowScreens,flexipage:availableForAllPageTypes" access="global">
+
+    <!--@Description : 		Lightning component to render default Symptom code 1, 2 and 3 values from case and give ability to choose
+							new Symptom values for case
+		@Author : 			Anjali
+		@Last Modified:     20/07/2017-->
+    
+ <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <lightning:workspaceAPI aura:id="workspace"/>
+    <aura:attribute name="caseId" type="String" default="{!v.caseId}"/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="ScreenFlowForNBA" type="boolean" default="false" />
+	<aura:attribute name="code1List" type="String[]"/>
+	<aura:attribute name="code2List" type="String[]"/>
+	<aura:attribute name="code3List" type="String[]"/>
+    <aura:attribute name="submitLabel" type="String" default="Submit"/>
+	<aura:attribute name="defaultCode1" type="String"/>
+    <aura:attribute name="defaultCode2" type="String"/>
+    <aura:attribute name="defaultCode3" type="String"/>
+    <aura:attribute name="selectedCode1" type="String"/>
+    <aura:attribute name="selectedCode2" type="String"/>
+    <aura:attribute name="selectedCode3" type="String"/>
+    <aura:attribute name="isRenderCode1" type="Boolean" default="false"/>
+	<aura:attribute name="isRenderCode2" type="Boolean" default="false"/>
+    <aura:attribute name="isRenderCode3" type="Boolean" default="false"/>
+    <aura:attribute name="isRenderSubmit" type="Boolean" default="true"/>
+    <aura:attribute name="isRenderError" type="Boolean" default="false"/>
+    <aura:attribute name="errorMessage1" type="String"/>
+     <aura:attribute name="errorMessage2" type="String"/>
+    <aura:attribute name="ExcMessage" type="String"/>
+    <aura:attribute name="isRenderExc" type="Boolean" default="false"/>
+    <aura:attribute name="followUpQuestions" type="String"/><!--  US 2250023 -->
+    <aura:attribute name="isRenderFollowUpQues" type="Boolean" default="false"/><!-- US 2250023 -->
+     <lightning:navigationItemAPI aura:id="navigationItemAPI"/>
+    <!--custom POP Up -->
+    <aura:attribute name="isOpen" type="boolean" default="false"/>
+    
+    <!--Use "slds-m-around_xx-large" class to add standard X-Large padding to the component--> 
+    <div class="slds-m-around_xx-small">
+        
+       
+        <!--Use aura:if tag to display Model Box, on the bese of conditions. [isOpen boolean attribute] -->   
+        <aura:if isTrue="{!v.isOpen}">
+            
+            <!--###### MODAL BOX Start######--> 
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- ###### MODAL BOX HEADER Start ######-->
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close"/>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Information</h2>
+                    </header>
+                    <!--###### MODAL BOX BODY Part Start######-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p><b>No symptom Code Required !!
+                            </b>
+                        </p>
+                    </div>
+                    <!--###### MODAL BOX FOOTER Part Start ######-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="neutral" 
+                                          label="Ok"
+                                          title="Ok"
+                                          onclick="{! c.closeModel }"/>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+            <!--###### MODAL BOX Part END Here ######-->
+            
+        </aura:if>
+    </div>
+    
+      <div class = "h2"><p>Select Symptom Codes</p> </div>
+     <br/>
+     
+	<div class="blue">
+    	<aura:If isTrue="{!v.ExcMessage.length >0}"> 
+          <img src="/resource/B2C_Warning" height="20" width="20"/>
+            <ui:outputText value="{!v.ExcMessage}"/><br/>
+              </aura:If>
+              </div>
+    
+    
+ <div class="blue1">
+ 
+    <ui:inputSelect aura:id="picklistCode1" multiple="false" label="Select Code 1" value="{!v.selectedCode1}" class="slds-input" change="{!c.renderCode2}">
+     </ui:inputSelect> 
+    </div>
+    
+     <div class="blue1">
+    <br/>
+  	<aura:If isTrue="{!v.isRenderCode2 == true}"> 
+          <ui:inputSelect aura:id="picklistCode2" multiple="false" label="Select Code 2" value="{!v.selectedCode2}" class="slds-input" change="{!c.renderCode3}">
+     	</ui:inputSelect> 
+    </aura:If>
+    </div>
+    
+     <div class="blue1">
+    <br/>
+     <aura:If isTrue="{!v.isRenderCode3 == true}">    
+     <ui:inputSelect aura:id="picklistCode3" multiple="false" label="Select Code 3" value="{!v.selectedCode3}" class="slds-input" change="{!c.renderSubmit}">
+     	</ui:inputSelect> 
+      </aura:If>
+ 
+    </div> 
+              
+    <div class="blue1">
+    	<aura:If isTrue="{!v.isRenderError == true}"> 
+            <aura:If isTrue="{!v.errorMessage1.length>0}"> 
+              <img src="/resource/B2C_Warning" height="20" width="20"/>
+            <ui:outputText value="{!v.errorMessage1}"/><br/>
+            </aura:If>
+            <aura:If isTrue="{!v.errorMessage2.length>0}"> 
+                <img src="/resource/B2C_Warning" height="20" width="20"/>
+            <ui:outputText value="{!v.errorMessage2}"/>
+            </aura:If>
+              </aura:If>
+              </div>
+            <br/>
+            
+    		<!-- :START US 2250023 -->
+    		<div class="blue1">
+                 <aura:If isTrue="{!v.isRenderFollowUpQues == True}">  
+                     <!--<label>Follow-Up Questions</label>
+                     <p><br/>{!v.followUpQuestions}</p>-->
+                     <!--<lightning:input type="String" name="input1"  disabled="true" value="{!v.followUpQuestions}" maxlength="255" variant="label-hidden"/>-->
+                   <lightning:textarea  type="String" name="input1" label="Follow-Up Questions"  value="{!v.followUpQuestions}" disabled="true" class="topText"></lightning:textarea>
+                </aura:If>
+    		</div>                
+                <br/>
+                <br/>
+    		<!-- :END US 2250023-->
+          <div class="slds-align--absolute-center">
+           <Lightning:button type='button' label="Cancel" onclick="{!c.closeWindow}" class="slds-button_brand"/> 
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+
+           <Lightning:button label="{!v.submitLabel}" class="slds-button_brand"  disabled="{!v.isRenderSubmit}" onclick="{!c.submitSymptom}"/>
+	
+             </div>    
+    </aura:component>

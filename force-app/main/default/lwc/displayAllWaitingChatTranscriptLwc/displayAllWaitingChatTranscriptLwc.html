@@ -1,0 +1,13 @@
+<template>
+    <template if:true={isLoaded}>
+    <lightning-spinner alternative-text="Loading" variant="brand"></lightning-spinner>
+	</template>
+    <div style="height:250px;">
+            <lightning-datatable class="slds-max-medium-table_stacked"
+                key-field="chatTranscriptId"
+                hide-checkbox-column
+                data={chatTransList}
+                columns={columns}>
+            </lightning-datatable>
+    </div>  
+</template>

@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "325b7a8d-2e65-4a3e-901d-9b3dbf02f08d",
+  "label" : "editrecord",
+  "regions" : [ {
+    "id" : "5da04064-c873-4dbe-b982-85cb5f15855d",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "5a4118d7-35da-4bbb-ab6a-29f53de80664",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "a484e8e4-4a9e-4c50-813e-8b76f9390934",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "editrecord"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1b4d6bec-4bb5-4a1e-9225-ca25fdeff4df",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d518a5fa-9777-43d7-a517-482e2e4b42ff",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-editrecord"
+}

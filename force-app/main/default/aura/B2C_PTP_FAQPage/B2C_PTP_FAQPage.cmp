@@ -1,0 +1,81 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.fetchFAQdetails}" />
+    <aura:attribute name="FAQTopics" type="FAQ_Topic__c[]" />
+    <aura:attribute name="PageName" type="String" default="FAQ_Page"/>
+    <aura:attribute name="locale" type="String" default=""/>
+    
+    <!-- <ltng:require styles="../resource/B2C_PTP_Philips_Global_Icon_Font/iconFont.css" /> --> <!-- <link href="../resource/B2C_PTP_Philips_Global_Icon_Font/iconFont.css" rel="stylesheet" />-->
+
+    <!--<aura:attribute name="currTime" type="String" default="currTimeVal1"/> -->
+    
+  <!--   <ltng:require scripts="../resource/B2C_PTP_JQP/jquery.min.js" afterScriptsLoaded="{!c.scriptsLoad}"/> -->
+    <!-- <ltng:require scripts="../resource/B2C_PTP_JQP/jqueryFile.js" /> -->
+
+  <!-- <ltng:require scripts="{!'../resource/B2C_PTP_JQP/jquery.min.js?' + 'data-' + v.currTime + '-end'}" afterScriptsLoaded="{!c.scriptsLoad}"/>--> <!--  beforeLoadingResources="{!c.setlocale}" -->
+    <!--
+    <ltng:require scripts="join(',',
+    ../resource/B2C_PTP_JQP/jquery-1.12.4.js',
+    ../resource/B2C_PTP_JQP/jquery-ui.js')"  afterScriptsLoaded="{!c.myFunction}"/>
+    -->
+    
+    <div id="main" class="{!v.locale}">
+        <div class="page page--registration" id="faqID">   
+            <div class="image-header">
+                <div class="image-header__image" style=""></div>
+                <div class="container container--inner image-header__content">
+                    <aura:if isTrue="{!not(empty(v.FAQTopics))}">
+                        <h1 class="image-header__title s-heading-01">{!v.FAQTopics[0].FAQ__r.Name}</h1>
+                        <p class="image-header__description">{!v.FAQTopics[0].FAQ__r.FAQ_Welcome_Title__c }</p>
+                        <aura:set attribute="else">
+                            <h2 class="image-header__title s-heading-02">{!$Label.c.B2C_PTP_No_FAQ}</h2>
+                        </aura:set>    
+                    </aura:if>
+                </div>
+            </div>  
+            <div class="faqMainSec">
+                <!--  <div class="faqQuestSec">
+                    <ul>
+                        <aura:iteration items="{!v.FAQTopics}" var="column">
+                            <li>
+                                <a href="{!'#'+column.Id}">{!column.Question__c}</a>
+                            </li>
+                        </aura:iteration>
+                    </ul>
+                </div> -->
+                 <div class="faqQuestAnsSec">
+                      <!-- <ul>
+                        <aura:iteration items="{!v.FAQTopics}" var="column">
+                            <li>  
+                                <h2 id="{!column.Id}"><b>{!column.Question__c}</b></h2>
+                                <ui:outputRichText aura:id="outputRT" value="{!column.Answer__c}"></ui:outputRichText><br></br><br></br>
+                            </li>
+                        </aura:iteration>
+                    </ul> -->
+                 <!--   <div class="expandCollapse">
+                         <a class="expand" href="javascript:void(0);">Expand all</a> &nbsp;
+                         <a class="collapse" href="javascript:void(0);">Collapse all</a>
+                     </div>
+                     <ul class="faqQuestAnsSecUl">
+                        <aura:iteration items="{!v.FAQTopics}" var="column">
+                            <li class="faqQuestionLiSec">
+                                <p class="faqQuestion" id="{!column.Id}">{!column.Question__c}</p>
+                                <div class="faqAns"><ui:outputRichText aura:id="outputRT" value="{!column.Answer__c}"></ui:outputRichText></div>
+                            </li>
+                        </aura:iteration>
+                    </ul> -->
+                   <lightning:accordion aura:id="accordion">
+                         <aura:iteration items="{!v.FAQTopics}" var="column">
+                             <div class="faqQuestion">
+                                 <lightning:accordionSection name="{!column.Id}" label="{!column.Question__c}">
+                                     <div class="faqAns"><ui:outputRichText aura:id="outputRT" value="{!column.Answer__c}"></ui:outputRichText></div>
+                                 </lightning:accordionSection>
+                             </div>
+                         </aura:iteration>
+                     </lightning:accordion> 
+                </div>
+                <div class="clear"></div>
+               <!-- <a href="#faqID" class="scrollTop" title="TOP">TOP</a> -->
+            </div>
+        </div>
+    </div>
+</aura:component>

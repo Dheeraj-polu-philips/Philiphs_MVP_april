@@ -1,0 +1,118 @@
+<!--***************************************************************************************************************************
+Name: b2c_MessagingDashboard_Countrywise
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display messaging session object data based on channels
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       25/01/2025     Initial Creation (US-3557426)
+ 
+***************************************************************************************************************************-->
+
+<template>
+    <template if:true={showMiawHedding}>
+        <lightning-card>
+        <div class="demo-only" style="padding:0.5rem;background:#16325c">
+            <div class="slds-text-color_inverse slds-align_absolute-center slds-text-heading_medium">{headingText}</div>
+        </div>
+    <template if:true={embendedChannelType}>
+        <template if:true={showCareValue}>
+            <div class="slds-box" style="background-color: #F5F5F5;">
+                <h2 class="slds-align_absolute-center slds-text-heading_medium slds-p-bottom_small" style="color: #16325c;"><b>Care</b></h2>
+                        <h2><b><span class="slds-align_absolute-center slds-text-heading_medium">Service Level</span></b></h2>
+                            <template if:true={isCareSLAPercentLow}>
+                                <h1 style="color:red;"><b><span class="slds-text-heading_medium slds-align_absolute-center">{careSLAPercent}%</span></b></h1>
+                            </template>
+                            <template if:false={isCareSLAPercentLow}>
+                                <h1 style="color:lime;"><b><span class="slds-text-heading_medium slds-align_absolute-center">{careSLAPercent}%</span></b></h1>
+                            </template>
+                            <div class="slds-grid">
+                                <div class="slds-col">
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Waiting</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{careWaitingCount}</b></h1>
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Available</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{availableUsersCountCare}</b></h1>
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Total Chats</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{totalCountOfCareChats}</b></h1>
+                                </div>
+                                <div class="slds-col">
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Longest Waiting</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{longestWaitingCare}</b></h1>
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Longest Available</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{longestAvailableCare}</b></h1>
+                                </div>
+
+                            </div>
+                </div>
+            </template>
+            
+            <template if:true={showOnlineValue}>
+                <br/>
+                <div class="slds-box" style="background-color: #F5F5F5;">
+                    <h2 class="slds-align_absolute-center slds-text-heading_medium slds-p-bottom_small" style="color: #16325c;"><b>ONLINE</b></h2>
+                   
+                        <h2><b><span class="slds-align_absolute-center slds-text-heading_medium">Service Level</span></b></h2>
+                            <template if:true={isOnlineSLAPercentLow}>
+                                <h1 style="color:red;"><b><span class="slds-text-heading_medium slds-align_absolute-center">{onlineSLAPercent}%</span></b></h1>
+                            </template>
+                            <template if:false={isOnlineSLAPercentLow}>
+                                <h1 style="color:lime;"><b><span class="slds-text-heading_medium slds-align_absolute-center">{onlineSLAPercent}%</span></b></h1>
+                            </template>
+
+                            <div class="slds-grid">
+                                <div class="slds-col">
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Waiting</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{onlineWaitingCount}</b></h1>
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Available</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{availableUsersCountOS}</b></h1>
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Total Chats</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{totalCountOfOnlineChats}</b></h1>
+                                </div>
+                                <div class="slds-col">
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Longest Waiting</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{longestWaitingOnline}</b></h1>
+                                    <div class="slds-text-heading_medium slds-align_absolute-center">Longest Available</div>
+                                    <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{longestAvailableOnline}</b></h1>
+                                </div>
+
+                            </div>
+                </div>
+            </template>
+    </template>
+    <template if:false={embendedChannelType}>
+        <div class="slds-box" style="background-color: #F5F5F5;">
+           
+                <h2><b><span class="slds-align_absolute-center slds-text-heading_medium">Service Level</span></b></h2>
+                    <template if:true={isOnlineSLAPercentLow}>
+                        <h1 style="color:red;"><b><span class="slds-text-heading_medium slds-align_absolute-center">{onlineSLAPercent}%</span></b></h1>
+                    </template>
+                    <template if:false={isOnlineSLAPercentLow}>
+                        <h1 style="color:lime;"><b><span class="slds-text-heading_medium slds-align_absolute-center">{onlineSLAPercent}%</span></b></h1>
+                    </template>
+
+                    <div class="slds-grid">
+                        <div class="slds-col">
+                            <div class="slds-text-heading_medium slds-align_absolute-center">Waiting</div>
+                            <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{onlineWaitingCount}</b></h1>
+                            <div class="slds-text-heading_medium slds-align_absolute-center">Available</div>
+                            <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{availableUsersCountOS}</b></h1>
+                            <div class="slds-text-heading_medium slds-align_absolute-center">Total Chats</div>
+                            <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{totalCountOfOnlineChats}</b></h1>
+                        </div>
+                        <div class="slds-col">
+                            <div class="slds-text-heading_medium slds-align_absolute-center">Longest Waiting</div>
+                            <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{longestWaitingOnline}</b></h1>
+                            <div class="slds-text-heading_medium slds-align_absolute-center">Longest Available</div>
+                            <h1 style="color:#16325c" class="slds-text-heading_medium slds-align_absolute-center slds-m-bottom_small"><b>{longestAvailableOnline}</b></h1>
+                        </div>
+
+                    </div>
+            </div>
+            <br/>
+    </template>
+        </lightning-card>
+    </template>
+
+</template>

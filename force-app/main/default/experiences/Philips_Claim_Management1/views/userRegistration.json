@@ -1,0 +1,71 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "8398b940-3649-48b3-a201-7db735d9740a",
+  "label" : "UserRegistration",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "a2f3889f-8f99-4202-b908-e3b6fc445079",
+          "columns" : [ {
+            "UUID" : "74b5de9d-b46f-459b-b7f1-9cf31b92e0be",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "a2f3889f-8f99-4202-b908-e3b6fc445079",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "flowArguments" : "",
+            "flowName" : "WC_CreateUserRegistration"
+          },
+          "componentName" : "forceCommunity:flowCommunity",
+          "id" : "787801e0-26f8-4d80-b8ee-898b7b08deba",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "74b5de9d-b46f-459b-b7f1-9cf31b92e0be",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "f730a277-80d6-4e80-b658-0be3f536bee5",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "UserRegistration"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "c5b1616f-51fa-4c7d-b949-cb4c41255fbd",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e417b1aa-b487-49d3-b814-abe1b6f96aa7",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-userregistration"
+}

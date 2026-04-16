@@ -1,0 +1,68 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "ea6f9af3-4cf5-4b53-8726-89f1c23ae874",
+  "label" : "ContactUs",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(46,41,41,0.11)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 92,
+        "sectionConfig" : {
+          "UUID" : "70f46bb4-7de2-422a-adb4-886a41480384",
+          "columns" : [ {
+            "UUID" : "2afdb8d5-8621-4f60-94f6-dd0d2b74a6f9",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 400
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "70f46bb4-7de2-422a-adb4-886a41480384",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : { },
+          "componentName" : "c:wC_Community_Contact_Us",
+          "id" : "5cf35f70-76cf-4816-bf0a-e61d746d67a5",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "2afdb8d5-8621-4f60-94f6-dd0d2b74a6f9",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "1ee85b39-d024-48ee-bce2-2360667fc230",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "ContactUs"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "387427bd-551c-4df0-89d1-3653c0a05c21",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "401ea510-baf1-4437-8168-43f33f3eadca",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-contactus"
+}

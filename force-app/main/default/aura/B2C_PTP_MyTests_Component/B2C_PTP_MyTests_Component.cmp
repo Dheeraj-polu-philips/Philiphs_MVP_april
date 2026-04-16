@@ -1,0 +1,19 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+<!-- Added page name for omniture tracking-->
+<aura:attribute name="PageName" type="String" default="myTest_page"/>    
+    <div id="main">
+  <div class="page page--my-tests">
+    <div class="image-header">
+      <div class="container container--inner image-header__content">
+        <h1 class="image-header__title">{!$Label.c.B2C_PTP_MyTests}</h1>
+        <p class="image-header__description">{!$Label.c.B2C_PTP_ThisPageShows}</p>
+      </div>
+    </div>
+	<div aura:id="breadCrumbDiv"> </div>
+	<c:B2C_PTP_MyTestsMiddle_Component />
+      
+      <c:B2C_PTP_BottomModule01 />
+  </div>
+</div>
+</aura:component>

@@ -1,0 +1,28 @@
+<template>
+    <div class="slds-is-relative marin-div-top">
+		<template if:true={loadData}>
+            <template for:each={slidesData} for:item ="slide">
+                <div key={slide.index} class={slide.cardClasses}>
+                    <lightning-card variant="narrow" title={newslabel} icon-name="standard:news" class="card  slds-card_boundary custom-header slds-border_bottom">
+                        <div class="text-section slds-p-around_medium slds-card_boundary card">
+                            <h1 class="slds-p-bottom_small fontsizecls"> <b>{slide.title}</b></h1>
+                            <div lwc:dom="manual" class="slide-content content " data-id={slide.index}></div>
+                        </div>
+                    </lightning-card>
+                </div>
+            </template>
+            <a class="prev slds-button slds-button_neutral leftArrowButton uiButton" style="padding-left: 10px;padding-right: 5px;" onclick={backSlide} >&#10094;</a>
+            <a class="next slds-button slds-button_neutral leftArrowButton uiButton" style="padding-left: 5px;padding-right: 10px;" onclick={forwardSlide}>&#10095;</a>
+            <div class="slds-text-align_center">
+                <template for:each={slidesData} for:item = "slide">
+                    <span key={slide.index} data-id={slide.index} class={slide.dotClasses} onclick={currentSlide}></span>
+                </template>
+            </div>
+		</template>
+		<template if:false={loadData}>
+            <template if:true={checklabel}>
+                <lightning-card variant="narrow" title={newslabel} icon-name="standard:news" ></lightning-card>
+            </template>
+		</template>
+    </div>
+</template>

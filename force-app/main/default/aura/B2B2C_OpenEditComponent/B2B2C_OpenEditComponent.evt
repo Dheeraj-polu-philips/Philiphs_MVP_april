@@ -1,0 +1,8 @@
+<aura:event type="APPLICATION" description="Event template">
+    <aura:attribute name="editRole" type="Boolean" default="false"/> 
+    <aura:attribute name="editAccount" type="Boolean" default="false"/> 
+    <aura:attribute name="accountType" type="String"/>
+    <aura:attribute name="serviceRoleId" type="String"/>
+    <aura:attribute name="serviceContactId" type="String"/>
+    <aura:attribute name="serviceRole" type="Service_Role__c"/>
+</aura:event>

@@ -1,0 +1,273 @@
+<template>
+	<template if:true={isLoading}>
+		<div class="full-screen-spinner">
+			<lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+		</div>
+	</template>
+	<div class="slds-card">
+		<!-- Header -->
+		<header
+			class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+			aria-live="assertive">
+			<div class="slds-media slds-media_center slds-no-space">
+				<div class="slds-media__figure slds-m-right_x-small">
+					<span class="slds-icon_container">
+						<lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+							size="x-small">
+						</lightning-icon>
+					</span>
+				</div>
+				<div class="slds-media__body">
+					<h2 class="slds-truncate" id="dialog-heading-id-1" title="Business Partner">{businessPartner}</h2>
+				</div>
+			</div>
+		</header>
+
+		<div class="slds-docked-composer__body slds-docked-composer__body_form" id="dialog-content-id-BusinessPartner">
+			<fieldset class="slds-form-element slds-form_compound">
+				<legend class="slds-assistive-text">New Busi </legend>
+				<div class="slds-form-element__control">
+					<div class="slds-form-element__group">
+						<template if:true={isCommunityUser}>
+						<div class="SearchInput">
+							<lightning-input class="Ship-to" label={businessshiptolabel} required = "true"
+								name="ShipTo" value={dealerShipToName} onchange={search} type="search" 
+							></lightning-input>
+							<template if:false={showDropDown}>
+								<template if:true={lookupError}>
+									<p class='errorMsg'>{label.lookupError}</p>
+								</template>
+							</template>
+							<div class="slds-size_1-of-2">
+							<div if:true={showDropDown}>
+								<div if:true={dropDownShipTo}
+									class="slds-dropdown slds-dropdown_length-3 slds-dropdown_fluid"
+									role="listbox"
+									>
+									<ul class="slds-listbox slds-listbox_vertical slds-dropdown_scrollable" role="presentation">
+
+										<template for:each={dropDownShipTo} for:item="searchResult">
+
+												<!-- data-value={searchResult.WC_Ship_To_Partner__r.WC_SAP_Identification__c}  -->
+											<li key={searchResult.Id} 
+												data-value={searchResult.Id} 
+												data-index ={index}
+												name="PartNumber"
+												role="presentation" 
+												onclick={selectSearchResult} 
+												class="slds-listbox__item">
+
+												<div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+													role="option">
+													<span class="slds-media__body">
+														<span class="slds-truncate" title={searchResult.WC_Ship_To_Partner__r.WC_SAP_Identification__c}><b>{searchResult.WC_Ship_To_Partner__r.WC_SAP_Identification__c}</b>- {searchResult.WC_Claimer_Id__c} - {searchResult.WC_Ship_To_Partner__r.Name} </span>
+													</span>
+												</div>
+											</li>
+										</template>
+									</ul>
+								</div> 
+							</div>
+							</div>
+						</div>
+						</template>
+						<div class="slds-grid slds-wrap">
+							<template if:false={isCommunityUser}>
+							<div class="slds-size_1-of-2 slds-p-around_xxx-small">
+								<div class="slds-card">
+								<div class="slds-form-element__row ">
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input label={label.Sold_to_Name} required="true" name={selectedSoldToAccount}
+											disabled="true" value={dealerSoldToName}></lightning-input>
+									</div>
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="txtDealerSoldtoNameDisabled"
+											label={label.Sold_to_Identification} placeholder={dealerSoldToSAP}>
+										</lightning-input>
+									</div>
+								</div>
+								<div class="slds-form-element__row ">
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="txtDealerSoldtoAddressDisabled"
+											label={label.Sold_to_Address} placeholder={dealerSoldToAddress}>
+										</lightning-input>
+									</div>
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="txtDealerSoldtoCity"
+											label={label.Sold_to_City} placeholder={dealerSoldToCity}>
+										</lightning-input>
+									</div>
+								</div>
+								<div class="slds-form-element__row ">
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="comDealerSoldtoCountryDisabled"
+											label={label.Sold_to_Country} placeholder={dealerSoldToCountry}>
+										</lightning-input>
+									</div>
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="txtDealerSoldtoZipCodeDisabled"
+											label={label.Sold_to_Zip_code} placeholder={dealerSoldToZipCode}>
+										</lightning-input>
+									</div>
+								</div>
+							</div>
+							</div>
+							
+							<div class="slds-size_1-of-2  slds-p-around_xxx-small">
+								<div class="slds-card">
+								<div class="slds-form-element__row ">
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<!--<c-wc_-custom-lookup-comp-1 icon-name="standard:account"
+											s-object-api-name='Account' label="Dealer - Ship to Identification"
+											typename='Ship To' required-value={requiredValue}
+											selected-ship-sold-first=false selected-account={selectedAccount} selected-ship-account={selectedShipAccount}
+											onlookupupdate={lookupUpdateRecord} record-type-name=''
+											default-record-id='Yes' onisvalidshipto={validityshipto} edit-claim={editClaim}
+											placeholder="Search here..."></c-wc_-custom-lookup-comp-1>-->
+											<template lwc:if={multipleRecord}>
+											<lightning-combobox
+											name="Ship to Accounts"
+											label={label.Ship_to_Name}
+											placeholder={selectedShipToAccount}
+											options={shipToAccounts}
+											value={selectedShiptoAccountID}
+											required ="true"
+											disabled={singleShipto}
+											onchange={handleShiptoAccounts}>
+										</lightning-combobox>
+									</template>
+										<template lwc:if={singleRecord}>
+											<lightning-input  type="text" disabled
+											label={label.Ship_to_Name} value={selectedShipToAccount}>
+										</lightning-input>
+										</template>
+											<!--<lightning-record-picker object-api-name="Account" label="Dealer - Ship to Identification"
+										   filter={shipTofilter} value={selectedRecordId} onchange={prodser} required="true">
+									</lightning-record-picker>-->
+									</div>
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="txtDealerShiptoName"
+											label={label.Ship_to_Idenitification} placeholder={dealerShipToName}>
+										</lightning-input>
+									</div>
+								</div>
+								<div class="slds-form-element__row ">
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="txtDealerShiptoAddress"
+											label={label.Ship_to_Address} placeholder={dealerShipToAddress}>
+										</lightning-input>
+									</div>
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="txtDealerShiptoCity"
+											label={label.Ship_to_City} placeholder={dealerShipToCity}>
+										</lightning-input>
+									</div>
+								</div>
+
+								<div class="slds-form-element__row ">
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="comDealerShiptoCountryDisabled"
+											label={label.Ship_to_Country} placeholder={dealerShipToCountry}>
+										</lightning-input>
+									</div>
+									<div class="slds-size_1-of-2 slds-p-around_xx-small">
+										<lightning-input disabled type="text" id="txtDealerShiptoZipCode"
+											label={label.Ship_to_Zip_code} placeholder={dealerShipToZipCode}>
+										</lightning-input>
+									</div>
+								</div>
+							</div>
+							</div>
+							</template>
+							<template if:true={isCommunityUser}>
+								<div class="slds-size_1-of-2  slds-p-around_xxx-small">
+									<div class="slds-card">
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											
+											<!-- <template lwc:if={singleRecord}> -->
+												<lightning-input  type="text" disabled
+													label={label.Ship_to_Name} value={selectedShipToAccount} onmouseover={handleMouseout}>
+												</lightning-input>
+											<!-- </template> -->
+										</div>
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="txtDealerShiptoNameAYS"
+												label={label.Ship_to_Idenitification} placeholder={dealerShipToName} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+									</div>
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="txtDealerShiptoAddressAYS"
+												label={label.Ship_to_Address} placeholder={dealerShipToAddress} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="txtDealerShiptoCityAYS"
+												label={label.Ship_to_City} placeholder={dealerShipToCity} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+									</div>
+
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="comDealerShiptoCountryDisabledAYS"
+												label={label.Ship_to_Country} placeholder={dealerShipToCountry} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="txtDealerShiptoZipCodeAYS"
+												label={label.Ship_to_Zip_code} placeholder={dealerShipToZipCode} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+									</div>
+								</div>
+								</div>
+								<div class="slds-size_1-of-2 slds-p-around_xxx-small" onclick={handleMouseout}>
+									<div class="slds-card" onclick={handleMouseout}>
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+												<lightning-input label={label.Sold_to_Name}  name={selectedSoldToAccount}
+												disabled="true" value={dealerSoldToName} onmouseover={handleMouseout}></lightning-input>
+										</div>
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="txtDealerSoldtoNameDisabledAYS"
+												label={label.Sold_to_Identification} placeholder={dealerSoldToSAP} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+									</div>
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="txtDealerSoldtoAddressDisabledAYS"
+												label={label.Sold_to_Address} placeholder={dealerSoldToAddress} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="txtDealerSoldtoCityAYS"
+												label={label.Sold_to_City} placeholder={dealerSoldToCity} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+									</div>
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="comDealerSoldtoCountryDisabledAYS"
+												label={label.Sold_to_Country} placeholder={dealerSoldToCountry} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+										<div class="slds-size_1-of-2 slds-p-around_xx-small">
+											<lightning-input disabled type="text" id="txtDealerSoldtoZipCodeDisabledAYS"
+												label={label.Sold_to_Zip_code} placeholder={dealerSoldToZipCode} onmouseover={handleMouseout}>
+											</lightning-input>
+										</div>
+									</div>
+								</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+			</fieldset>
+		</div>
+	</div>
+</template>

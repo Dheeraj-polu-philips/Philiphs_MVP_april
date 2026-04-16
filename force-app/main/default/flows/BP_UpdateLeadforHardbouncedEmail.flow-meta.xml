@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Flow to update Lead for hard bounced email address</description>
+    <environments>Default</environments>
+    <interviewLabel>BP_UpdateLeadforHardbouncedEmail {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP_UpdateLeadforHardbouncedEmail</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update Marketing Opt-in date to blank and uncheck Marketing Opt-In and Email Hardbounced checkbox</description>
+        <name>Update_Lead_Record</name>
+        <label>Update Lead Record</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>BP_Lead_Email_Hardbounced__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_MarketingOptindate__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_Opt_In_Mail__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Lead_Record</targetReference>
+        </connector>
+        <filterFormula>AND(ISCHANGED({!$Record.Email}),{!$Record.BP_Lead_Email_Hardbounced__c},{!$Record.RecordType.DeveloperName}= &apos;BP_OHC&apos;)</filterFormula>
+        <object>Lead</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

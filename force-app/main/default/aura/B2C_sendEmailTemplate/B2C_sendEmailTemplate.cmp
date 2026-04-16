@@ -1,0 +1,89 @@
+<aura:component controller="B2C_SendEmailTemplateController"
+    implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+    access="global">
+
+    <!--Part 1 [for attribute declare]-->
+    <aura:attribute name="loaded" type="Boolean" default="true" />
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>
+    <aura:attribute name="CC" type="string"/>
+    <aura:attribute name="email" type="string"  />
+    <aura:attribute name="subject" type="string" />
+    <aura:attribute name="body" type="string" />
+    <!--<aura:attribute name="mailStatus" type="boolean" default="false" />-->
+    <aura:attribute name="emailfolderVSTemplateList" type="object[]" default="[]" />
+    <aura:attribute name="emailFolderList" type="object[]" default="[]" />
+    <aura:attribute name="emailTemplateList" type="object[]" default="[]" />
+    <aura:attribute name="emailbody" type="String" default="" />
+    <aura:attribute name="folderId1" type="String" default="" />
+    <aura:attribute name="templateIDs" type="String" default="" />
+    <aura:attribute name="closeStatus" type="string" />
+    <aura:attribute name="header" type="string" />
+   
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+     
+    <div>
+    <lightning:input name="To"  value="{!v.email}" label="To Address" aura:id="To" />
+    </div>
+    <div>
+    <lightning:input name="CC" label="CC"  value ="{!v.CC}" aura:id="CC" />
+    </div>
+
+    
+        <div class="slds-form-element" aura:id="selectFolder">
+            <label class="slds-form-element__label" for="select-Folder">Select Folder</label>
+            <div class="slds-form-element__control">
+                <div class="slds-select_container">
+                    <select class="slds-select" id="select-Folder"
+                        onchange="{!c.onSelectEmailFolder}">
+                        <option value="">Please Select Folder</option>
+                        <aura:iteration items="{!v.emailfolderVSTemplateList}" var="folder">
+                            <option value="{!folder.folderId}">{!folder.folderName}</option>
+                        </aura:iteration>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-form-element" aura:id="selectTemplate">
+            <label class="slds-form-element__label" for="select-Template">Select
+                Template</label>
+            <div class="slds-form-element__control">
+                <div class="slds-select_container">
+                    <select class="slds-select" id="select-Template" aura:id="select-Template"
+                        onchange="{!c.onSelectEmailTemplate}"> 
+                        <option value="">Please Select Email Template</option>
+                        <aura:iteration items="{!v.emailTemplateList}" var="template">
+                            <option value="{!template.emailTemplateId}">
+                                {!template.emailTemplatename}</option>
+                        </aura:iteration>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="slds-form-element">
+            <label class="slds-form-element__label" for="CC">Subject</label>
+            <div class="slds-form-element__control">
+               <ui:inputText class="slds-input" aura:id="subject"  value="{!v.subject}" placeholder="Subject"/>
+            </div>
+         </div>
+
+
+                 
+    <div class="slds-form-element">
+        <label class="slds-form-element__label" for="textareaSample2">Mail Body</label>
+        <div class="slds-form-element__control">
+            <lightning:inputRichText aura:id="body" value="{!v.emailbody}" />
+        </div>
+    </div>
+
+
+    <div>
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick="{!c.closeMessage}">Cancel</button>
+                <button class="slds-button slds-button_brand" onclick="{!c.sendMail}">Send</button>
+            </footer>
+    </div>
+
+     
+</aura:component>

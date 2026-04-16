@@ -1,0 +1,1237 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="B2C_KM_RequestIntake" >
+    <lightning:workspaceAPI aura:id="workspace" />
+    <aura:attribute name="articleNumbers" type="List" />
+    <aura:attribute name="isError" type="boolean" />
+    
+    <aura:attribute name="selectedLookUpRecords" type="sObject[]" default="[]"/>
+    <aura:handler name="oSelectedRecordEvent" event="c:B2C_KM_SelectedsObjectRecordEvent" action="{!c.handleComponentEvent}"/>
+    <aura:handler name="oSelectedRecordEventMP" event="c:B2C_KM_SearchMPRecordEvent" action="{!c.handleComponentEventMP}"/>
+    <aura:attribute name="kavRecordId" type="string" default="" />
+    <aura:attribute name="articleNumberCM" type="string" default="" />
+    <aura:attribute name="isBlankRT" type="boolean" />
+    <aura:attribute name="isTraslationNeeded" type="boolean" />
+    <aura:attribute name="ModificationText" type="string" default="" />
+    <aura:attribute name="languages" type="string" default="" />
+    <aura:attribute name="isLoading" type="boolean" />
+    <aura:attribute name="recordDetialRI" type="B2C_KM_Request_Intake__c" />
+    <aura:attribute name="requestType" type="string" default="" />
+    <aura:attribute name="requestIntakeCTNList" type="List" />
+    <aura:attribute name="requestIntakeLanguageList" type="List" />
+    <aura:attribute name="showCTNRows" type="List" />
+    <aura:attribute name="showTranslationRows" type="List" />
+    <aura:attribute name="numberOfCTNRows" type="Integer" default="0" />
+    <aura:attribute name="isTranslationAvailable" type="boolean" />
+    <aura:attribute name="translations" type="List" default="[]" />
+    <aura:attribute name="addCTNsValue" type="List" default="[]" />
+    <aura:attribute name="languageList" type="List" default="[]" description="Langauge Picklist Values"/>
+    <aura:attribute name="selectedLanguageList" type="List" default="[]" description="Selected Langauge Picklist Values"/>
+    <aura:attribute name="statusRI" type="String" default="" />
+    <lightning:notificationsLibrary aura:id="notifyId"/>
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    
+    <aura:if isTrue="{!v.statusRI == 'Draft'}">
+        <div class="slds-grid slds-m-bottom_x-small">
+            <div class="slds-col slds-text-align_left">
+                <lightning:buttonIcon iconName="utility:refresh" variant="border-filled" alternativeText="Refresh" title="Click here after submitting the request." onclick="{!c.doInit}"/>
+            </div>
+        </div>
+        <aura:if isTrue="{!v.requestType == 'Content Modification'}">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_5-of-12 slds-p-vertical_small">
+                    Search Article Number
+                    <c:B2C_KM_ReUsableMultiSelectLookup objectAPIName="Knowledge_Article__kav"
+                                                        IconName="utility:knowledge_base"
+                                                        lstSelectedRecords="{!v.selectedLookUpRecords}"
+                                                        label="Article Number"
+                                                        isModifyIntake="true"
+                                                        requestType="{!v.requestType}"/>
+                </div>
+                <div class="slds-col slds-size_7-of-12"></div>
+            </div>
+            
+            <aura:if isTrue="{!and(v.kavRecordId != null, v.kavRecordId != '')}">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_6-of-12 slds-p-horizontal_small">
+                        <!-- Show here the article -->
+                        <lightning:recordViewForm recordId="{!v.kavRecordId}" objectApiName="Knowledge_Article__kav">
+                            <lightning:messages />
+                            <lightning:accordion aura:id="accordion" activeSectionName="A">
+                                <aura:if isTrue="{!v.requestType == 'Content Modification'}">
+                                    <lightning:accordionSection name="General" label="General Information">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="ArticleNumber" />
+                                            <lightning:outputField fieldName="Title" />
+                                            <lightning:outputField fieldName="Article_category__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="MainAM" label="Main Article and Media Section">
+                                        <aura:set attribute="body">
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body0__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="Main_Body__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Internal_Comments__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="Internal_Comments_Rich__c" />
+                                            <lightning:outputField fieldName="Main_Image__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image__c" />
+                                            <lightning:outputField fieldName="Main_Video__c" />
+                                            <lightning:outputField fieldName="Main_Atachment__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment__c" />
+                                            <lightning:outputField fieldName="YouTube_Video_Main__c" />
+                                            <lightning:outputField fieldName="Main_Image1__c" />
+                                            <lightning:outputField fieldName="Main_Alt_Tag_Image1__c" />
+                                            <lightning:outputField fieldName="Main_Image2__c" />
+                                            <lightning:outputField fieldName="Main_Alt_Tag_Image2__c" />
+                                            <lightning:outputField fieldName="Main_Image3__c" />
+                                            <lightning:outputField fieldName="Main_Alt_Tag_Image3__c" />
+                                            <lightning:outputField fieldName="Main_Image4__c" />
+                                            <lightning:outputField fieldName="Main_Alt_Tag_Image4__c" />
+                                            <lightning:outputField fieldName="Main_Image5__c" />
+                                            <lightning:outputField fieldName="Main_Alt_Tag_Image5__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM1" label="Article and Media Section 1">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title1__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body1__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich1__c" />
+                                            <lightning:outputField fieldName="Image1__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image1__c" />
+                                            <lightning:outputField fieldName="Video1__c" />
+                                            <lightning:outputField fieldName="Attachment1__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment1__c" />
+                                            <lightning:outputField fieldName="YouTube_Video1__c" />
+                                            <lightning:outputField fieldName="Image1_1__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image1_1__c" />
+                                            <lightning:outputField fieldName="Image1_2__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image1_2__c" />
+                                            <lightning:outputField fieldName="Image1_3__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image1_3__c" />
+                                            <lightning:outputField fieldName="Image1_4__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image1_4__c" />
+                                            <lightning:outputField fieldName="Image1_5__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image1_5__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM2" label="Article and Media Section 2">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title2__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body2__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich2__c" />
+                                            <lightning:outputField fieldName="Image2__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image2__c" />
+                                            <lightning:outputField fieldName="Video2__c" />
+                                            <lightning:outputField fieldName="Attachment2__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment2__c" />
+                                            <lightning:outputField fieldName="YouTube_Video2__c" />
+                                            <lightning:outputField fieldName="Image2_1__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image2_1__c" />
+                                            <lightning:outputField fieldName="Image2_2__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image2_2__c" />
+                                            <lightning:outputField fieldName="Image2_3__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image2_3__c" />
+                                            <lightning:outputField fieldName="Image2_4__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image2_4__c" />
+                                            <lightning:outputField fieldName="Image2_5__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image2_5__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM3" label="Article and Media Section 3">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title3__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body3__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich3__c" />
+                                            <lightning:outputField fieldName="Image3__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image3__c" />
+                                            <lightning:outputField fieldName="Video3__c" />
+                                            <lightning:outputField fieldName="Attachment3__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment3__c" />
+                                            <lightning:outputField fieldName="YouTube_Video3__c" />
+                                            <lightning:outputField fieldName="Image3_1__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image3_1__c" />
+                                            <lightning:outputField fieldName="Image3_2__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image3_2__c" />
+                                            <lightning:outputField fieldName="Image3_3__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image2_3__c" />
+                                            <lightning:outputField fieldName="Image3_4__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image3_4__c" />
+                                            <lightning:outputField fieldName="Image3_5__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image3_5__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM4" label="Article and Media Section 4">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title4__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body4__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich4__c" />
+                                            <lightning:outputField fieldName="Image4__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image4__c" />
+                                            <lightning:outputField fieldName="Video4__c" />
+                                            <lightning:outputField fieldName="Attachment4__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment4__c" />
+                                            <lightning:outputField fieldName="YouTube_Video4__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM5" label="Article and Media Section 5">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title5__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body5__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich5__c" />
+                                            <lightning:outputField fieldName="Image5__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image5__c" />
+                                            <lightning:outputField fieldName="Video5__c" />
+                                            <lightning:outputField fieldName="Attachment5__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment5__c" />
+                                            <lightning:outputField fieldName="YouTube_Video5__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM6" label="Article and Media Section 6">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title6__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body6__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich6__c" />
+                                            <lightning:outputField fieldName="Image6__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image6__c" />
+                                            <lightning:outputField fieldName="Video6__c" />
+                                            <lightning:outputField fieldName="Attachment6__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment6__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM7" label="Article and Media Section 7">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title7__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body7__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich7__c" />
+                                            <lightning:outputField fieldName="Image7__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image7__c" />
+                                            <lightning:outputField fieldName="Video7__c" />
+                                            <lightning:outputField fieldName="Attachment7__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment7__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM8" label="Article and Media Section 8">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title8__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body8__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich8__c" />
+                                            <lightning:outputField fieldName="Image8__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image8__c" />
+                                            <lightning:outputField fieldName="Video8__c" />
+                                            <lightning:outputField fieldName="Attachment8__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment8__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM9" label="Article and Media Section 9">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title9__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body9__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich9__c" />
+                                            <lightning:outputField fieldName="Image9__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image9__c" />
+                                            <lightning:outputField fieldName="Video9__c" />
+                                            <lightning:outputField fieldName="Attachment9__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment9__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    <lightning:accordionSection name="AM10" label="Article and Media Section 10">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Title10__c" />
+                                            <aura:if isTrue="{!v.isBlankRT}">
+                                                <lightning:outputField fieldName="Body10__c" />
+                                            </aura:if>
+                                            <lightning:outputField fieldName="BodyRich10__c" />
+                                            <lightning:outputField fieldName="Image10__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Image10__c" />
+                                            <lightning:outputField fieldName="Video10__c" />
+                                            <lightning:outputField fieldName="Attachment10__c" />
+                                            <lightning:outputField fieldName="Alt_Tag_Attachment10__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    
+                                    <!-- sections for 11 to 20 for Blank record type -->
+                                    <aura:if isTrue="{!v.isBlankRT}">
+                                        <lightning:accordionSection name="AM11" label="Article and Media Section 11">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title11__c" />
+                                                <lightning:outputField fieldName="Body11__c" />
+                                                <lightning:outputField fieldName="Image11__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image11__c" />
+                                                <lightning:outputField fieldName="Video11__c" />
+                                                <lightning:outputField fieldName="Attachment11__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment11__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM12" label="Article and Media Section 12">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title12__c" />
+                                                <lightning:outputField fieldName="Body12__c" />
+                                                <lightning:outputField fieldName="Image12__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image12__c" />
+                                                <lightning:outputField fieldName="Video12__c" />
+                                                <lightning:outputField fieldName="Attachment12__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment12__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM13" label="Article and Media Section 13">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title13__c" />
+                                                <lightning:outputField fieldName="Body13__c" />
+                                                <lightning:outputField fieldName="Image13__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image13__c" />
+                                                <lightning:outputField fieldName="Video13__c" />
+                                                <lightning:outputField fieldName="Attachment13__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment13__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM14" label="Article and Media Section 14">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title14__c" />
+                                                <lightning:outputField fieldName="Body14__c" />
+                                                <lightning:outputField fieldName="Image14__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image14__c" />
+                                                <lightning:outputField fieldName="Video14__c" />
+                                                <lightning:outputField fieldName="Attachment14__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment14__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM15" label="Article and Media Section 15">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title15__c" />
+                                                <lightning:outputField fieldName="Body15__c" />
+                                                <lightning:outputField fieldName="Image15__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image15__c" />
+                                                <lightning:outputField fieldName="Video15__c" />
+                                                <lightning:outputField fieldName="Attachment15__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment15__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM16" label="Article and Media Section 16">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title16__c" />
+                                                <lightning:outputField fieldName="Body16__c" />
+                                                <lightning:outputField fieldName="Image16__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image16__c" />
+                                                <lightning:outputField fieldName="Video16__c" />
+                                                <lightning:outputField fieldName="Attachment16__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment16__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM17" label="Article and Media Section 17">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title17__c" />
+                                                <lightning:outputField fieldName="Body17__c" />
+                                                <lightning:outputField fieldName="Image17__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image17__c" />
+                                                <lightning:outputField fieldName="Video17__c" />
+                                                <lightning:outputField fieldName="Attachment17__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment17__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM18" label="Article and Media Section 18">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title18__c" />
+                                                <lightning:outputField fieldName="Body18__c" />
+                                                <lightning:outputField fieldName="Image18__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image18__c" />
+                                                <lightning:outputField fieldName="Video18__c" />
+                                                <lightning:outputField fieldName="Attachment18__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment18__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM19" label="Article and Media Section 19">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title19__c" />
+                                                <lightning:outputField fieldName="Body19__c" />
+                                                <lightning:outputField fieldName="Image19__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image19__c" />
+                                                <lightning:outputField fieldName="Video19__c" />
+                                                <lightning:outputField fieldName="Attachment19__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment19__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                        <lightning:accordionSection name="AM20" label="Article and Media Section 20">
+                                            <aura:set attribute="body">
+                                                <lightning:outputField fieldName="Title20__c" />
+                                                <lightning:outputField fieldName="Body20__c" />
+                                                <lightning:outputField fieldName="Image20__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Image20__c" />
+                                                <lightning:outputField fieldName="Video20__c" />
+                                                <lightning:outputField fieldName="Attachment20__c" />
+                                                <lightning:outputField fieldName="Alt_Tag_Attachment20__c" />
+                                            </aura:set>
+                                        </lightning:accordionSection>
+                                    </aura:if>
+                                    
+                                    <lightning:accordionSection name="AP" label="Assigned Products">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Assigned_Products_Count__c" />
+                                            <lightning:outputField fieldName="All_CTN_Information__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                    
+                                    <lightning:accordionSection name="RA" label="Related Articles">
+                                        <aura:set attribute="body">
+                                            <lightning:outputField fieldName="Related_Title_1__c" />
+                                            <lightning:outputField fieldName="Related_Title_2__c" />
+                                            <lightning:outputField fieldName="Related_Title_3__c" />
+                                            <lightning:outputField fieldName="Related_Title_4__c" />
+                                            <lightning:outputField fieldName="Related_Title_5__c" />
+                                        </aura:set>
+                                    </lightning:accordionSection>
+                                </aura:if>
+                            </lightning:accordion>
+                        </lightning:recordViewForm>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 slds-p-horizontal_small">
+                        <lightning:recordEditForm recordId="{!v.recordId}" objectApiName="B2C_KM_Request_Intake__c">
+                            <lightning:inputField fieldName="B2C_KM_Modification_details__c" value="{!v.ModificationText}" />
+                        </lightning:recordEditForm>
+                        <div class="slds-float_right slds-p-vertical_small">
+                            <lightning:button variant="brand" label="Save" name="save" title="Save record detials" onclick="{!c.handleSaveCM}" />
+                        </div>
+                    </div>
+                    
+                </div>
+            </aura:if>
+        </aura:if>
+        
+        <aura:if isTrue="{!v.requestType == 'Add or Remove CTNs'}">
+            <aura:if isTrue="{!and(v.kavRecordId != null, v.kavRecordId != '')}">
+                <lightning:recordViewForm recordId="{!v.kavRecordId}" objectApiName="Knowledge_Article__kav">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="ArticleNumber" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="Grant_Group__c" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="Article_category__c" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="Owner__c" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="Controlled_Content_Ref_No__c" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="Main_Article_Group_Code__c" />
+                        </div>
+                        <div class="slds-col slds-size_6-of-12">
+                            <lightning:outputField fieldName="Title" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="Business_Group_Code__c" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="Business_Unit_Code__c" />
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning:outputField fieldName="Assigned_Products_Count__c" />
+                        </div>
+                    </div>
+                </lightning:recordViewForm>
+            </aura:if>
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col">   
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer"> 
+                        <thead>
+                            <tr class="slds-text-title">
+                                <th scope="col">
+                                    <div class="slds-truncate">#</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="">Article Number
+                                        <lightning:helptext class="helptext" content="Number used to identify the knowledge article." />
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="">Add CTNs
+                                        <lightning:helptext class="helptext" content="Add the CTN/SKU." />
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="">Remove CTNs
+                                        <lightning:helptext class="helptext" content="Remove the Commercial Type Number." />
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>   
+                        <tbody>      
+                            <aura:iteration items="{!v.showCTNRows}" var="ri" indexVar="index">
+                                <tr>
+                                    <td> 
+                                        {!index + 1}
+                                    </td>
+                                    <td>
+                                        <c:B2C_KM_ReUsableMultiSelectLookup objectAPIName="Knowledge_Article__kav"
+                                                                            IconName="utility:knowledge_base"
+                                                                            lstSelectedRecords="{!v.selectedLookUpRecords}"
+                                                                            label="Article Number"
+                                                                            isModifyIntake="true"
+                                                                            requestType="{!v.requestType}"
+                                                                            rowNumber="{!index}"
+                                                                            ArticleNumber="{!ri.ArticleNumber}"
+                                                                            articleNumbers="{!v.articleNumbers}"/>
+                                        <ui:outputText value="{!ri.ArticleNumber}"/>
+                                    </td>
+                                    <td>
+                                        <c:B2C_KM_SearchMPMultiSelectLookup objectAPIName="Master_Product__c"
+                                                                            IconName="utility:products"
+                                                                            lstSelectedRecords="{!v.selectedLookUpRecords}"
+                                                                            label="Master Product"
+                                                                            requestType="AddCTNs"
+                                                                            index="{!index}"/>
+                                        <lightning:textarea name="addCTN" label="" placeholder="Mention CTNs which you want to add..." value="{!ri.AddCTNs}" />
+                                    </td>
+                                    <td>
+                                        <c:B2C_KM_SearchMPMultiSelectLookup objectAPIName="Master_Product__c"
+                                                                            IconName="utility:products"
+                                                                            lstSelectedRecords="{!v.selectedLookUpRecords}"
+                                                                            label="Master Product"
+                                                                            requestType="RemoveCTNs"
+                                                                            index="{!index}"/>
+                                        <lightning:textarea name="removeCTN" label="" placeholder="Mention CTNs which you want to remove..." value="{!ri.RemoveCTNs}" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" style="white-space: pre-wrap;">
+                                        {!ri.AssignedCTNs}
+                                    </td>
+                                </tr>
+                            </aura:iteration>
+                        </tbody>
+                    </table>
+                    <div class="slds-float_right slds-p-vertical_small">
+                        <lightning:button variant="brand" label="Add" name="add" title="Add new row" onclick="{!c.addRow}" />
+                        <lightning:button variant="brand" label="Delete" name="delete" title="Delete last row" onclick="{!c.removeRow}" />
+                        <lightning:button variant="brand" label="Save" name="save" title="Save record detials" onclick="{!c.handleSaveCTNs}" />
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+        
+        <aura:if isTrue="{!v.requestType == 'Request Translations'}">
+            <aura:if isTrue="{!and(v.kavRecordId != null, v.kavRecordId != '')}">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_12-of-12 slds-p-horizontal_xx-small">
+                        <lightning:recordViewForm recordId="{!v.kavRecordId}" objectApiName="Knowledge_Article__kav">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_4-of-12">
+                                    <lightning:outputField fieldName="ArticleNumber" />
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <lightning:outputField fieldName="Grant_Group__c" />
+                                </div>
+                                <div class="slds-col slds-size_4-of-12">
+                                    <lightning:outputField fieldName="Article_category__c" />
+                                </div>
+                                <div class="slds-col slds-size_12-of-12">
+                                    <lightning:outputField fieldName="Title" />
+                                </div>
+                            </div>
+                        </lightning:recordViewForm>
+                    </div>
+                </div>
+            </aura:if>
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col">
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer"> 
+                        <thead>
+                            <tr class="slds-text-title">
+                                <th scope="col">
+                                    <div class="slds-truncate">#</div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="">Article Number
+                                        <lightning:helptext class="helptext" content="Number used to identify the knowledge article." />
+                                    </div>
+                                </th>
+                                <th scope="col">
+                                    <div class="slds-truncate" title="">Request Translation
+                                        <lightning:helptext class="helptext" content="Select the languages into which the article should be translated." />
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>   
+                        <tbody> 
+                            <aura:iteration items="{!v.showTranslationRows}" var="ri" indexVar="index">
+                                <tr>
+                                    <td> {!index + 1} </td>
+                                    <td style="width: 50%;">
+                                        <c:B2C_KM_ReUsableMultiSelectLookup objectAPIName="Knowledge_Article__kav"
+                                                                            IconName="utility:knowledge_base"
+                                                                            lstSelectedRecords="{!v.selectedLookUpRecords}"
+                                                                            label="Article Number"
+                                                                            isModifyIntake="true"
+                                                                            requestType="{!v.requestType}"
+                                                                            rowNumber="{!index}"
+                                                                            articleNumbers="{!v.articleNumbers}"
+                                                                            ArticleNumber="{!ri.ArticleNumber}"
+                                                                            showTranslationRows="{!v.showTranslationRows}" />
+                                        <ui:outputText value="{!ri.ArticleNumber}"/>
+                                        <div style="white-space: pre-wrap;">{!ri.AvailableTranslations}</div>
+                                    </td>
+                                    <td>
+                                        <lightning:dualListbox name="{!index + 1}"
+                                                               label="Select Language"
+                                                               sourceLabel="Available Languages"
+                                                               selectedLabel="Selected Languages"
+                                                               options="{!v.languageList }"
+                                                               value="{!ri.Langauges}"
+                                                               onchange="{!c.handleLanguageChange}"/>
+                                    </td>
+                                </tr>
+                            </aura:iteration>
+                        </tbody>
+                    </table>
+                    <div class="slds-float_right slds-p-vertical_small">
+                        <lightning:button variant="brand" label="Add" name="add" title="Add new row" onclick="{!c.addRowTransltion}" />
+                        <lightning:button variant="brand" label="Delete" name="delete" title="Delete last row" onclick="{!c.removeRowTransltion}" />
+                        <lightning:button variant="brand" label="Save" name="save" title="Save record detials" onclick="{!c.handleSaveTranslation}" />
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+        
+    </aura:if>
+    
+    <aura:if isTrue="{!v.statusRI != 'Draft'}">
+         
+         <aura:if isTrue="{!v.requestType == 'Content Modification'}">
+             <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="B2C_KM_Request_Intake__c">
+                 <div class="slds-grid slds-wrap slds-p-horizontal_medium">
+                     <div class="slds-col slds-size_12-of-12" style="font-size: 16px;">
+                         Content Modification Detail
+                     </div>
+                     <div class="slds-col slds-size_2-of-12">
+                         <lightning:outputField fieldName="B2C_KM_Article_Number_1__c" />
+                     </div>
+                     <div class="slds-col slds-size_2-of-12">
+                         <lightning:outputField fieldName="B2C_KM_Modification_details__c" />
+                     </div>
+                 </div>
+             </lightning:recordViewForm>
+         </aura:if>
+            
+        <aura:if isTrue="{!v.requestType == 'Add or Remove CTNs'}">
+            <div class="slds-p-horizontal_medium">
+                <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="B2C_KM_Request_Intake__c">
+                    <lightning:accordion aura:id="accordion" activeSectionName="ctn1">
+                        <lightning:accordionSection name="ctn1" label="CTNs Request 1">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_1__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_1__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_1__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn2" label="CTNs Request 2">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_2__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_2__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_2__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn3" label="CTNs Request 3">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_3__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_3__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_3__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn4" label="CTNs Request 4">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_4__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_4__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_4__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn5" label="CTNs Request 5">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_5__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_5__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_5__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn6" label="CTNs Request 6">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_6__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_6__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_6__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn7" label="CTNs Request 7">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_7__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_7__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_7__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn8" label="CTNs Request 8">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_8__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_8__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_8__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn9" label="CTNs Request 9">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_9__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_9__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_9__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn10" label="CTNs Request 10">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_10__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_10__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_10__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn11" label="CTNs Request 11">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_11__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_11__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_11__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn12" label="CTNs Request 12">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_12__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_12__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_12__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn13" label="CTNs Request 13">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_13__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_13__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_13__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn14" label="CTNs Request 14">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_14__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_14__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_14__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn15" label="CTNs Request 15">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_15__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_15__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_15__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn16" label="CTNs Request 16">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_16__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_16__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_16__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn17" label="CTNs Request 17">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_17__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_17__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_17__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn18" label="CTNs Request 18">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_18__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_18__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_18__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn19" label="CTNs Request 19">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_19__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_19__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_19__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="ctn20" label="CTNs Request 20">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_2-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Article_Number_20__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Add_CTNs_20__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Remove_CTNs_20__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                    </lightning:accordion>
+                </lightning:recordViewForm>
+            </div>
+        </aura:if>
+            
+        <aura:if isTrue="{!v.requestType == 'Request Translations'}">
+            <div class="slds-p-horizontal_medium">
+                <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="B2C_KM_Request_Intake__c">
+                    <lightning:accordion aura:id="accordion" activeSectionName="trans1">
+                        <lightning:accordionSection name="trans1" label="Translation Request 1">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_1__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_1__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans2" label="Translation Request 2">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_2__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_2__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans3" label="Translation Request 3">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_3__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_3__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans4" label="Translation Request 4">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_4__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_4__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans5" label="Translation Request 5">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_5__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_5__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans6" label="Translation Request 6">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_6__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_6__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans7" label="Translation Request 7">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_7__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_7__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans8" label="Translation Request 8">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_8__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_8__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans9" label="Translation Request 9">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_9__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_9__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans10" label="Translation Request 10">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_10__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_10__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans11" label="Translation Request 11">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_11__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_11__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans12" label="Translation Request 12">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_12__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_12__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans13" label="Translation Request 13">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_13__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_13__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans14" label="Translation Request 14">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_14__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_14__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans15" label="Translation Request 15">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_15__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_15__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans16" label="Translation Request 16">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_16__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_16__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans17" label="Translation Request 17">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_17__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_17__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans18" label="Translation Request 18">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_18__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_18__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans19" label="Translation Request 19">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_19__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_19__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                        <lightning:accordionSection name="trans20" label="Translation Request 20">
+                            <aura:set attribute="body">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_4-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Article_Number_20__c" />
+                                    </div>
+                                    <div class="slds-col slds-size_8-of-12">
+                                        <lightning:outputField fieldName="B2C_KM_Translation_Language_20__c" />
+                                    </div>
+                                </div>
+                            </aura:set>
+                        </lightning:accordionSection>
+                        
+                    </lightning:accordion>
+                </lightning:recordViewForm>
+            </div>
+        </aura:if>
+         
+    </aura:if>
+    
+</aura:component>

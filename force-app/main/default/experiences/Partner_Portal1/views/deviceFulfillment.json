@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "8ea2d866-f8fe-4c8a-9cfc-9762584d95a6",
+  "label" : "DeviceFulfillment",
+  "regions" : [ {
+    "id" : "789235f2-a07f-489a-a92a-36159da1adaa",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "9c82c867-a29a-48fa-bf8a-3cc0a92fd717",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "fbdbab4e-bea1-462b-9e8b-79edbbdee3b5",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "DeviceFulfillment"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "35b14f87-99fe-4041-8508-9ff39e55fdb6",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "22602e3c-b301-46f2-b702-49dd18d30186",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-devicefulfillment"
+}

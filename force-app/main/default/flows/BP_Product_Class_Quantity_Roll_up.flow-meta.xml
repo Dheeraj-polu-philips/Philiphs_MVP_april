@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Add the quantity from the current product class record to the sum variable</description>
+        <name>Calculate_Quantity_Sum</name>
+        <label>Calculate Quantity Sum</label>
+        <locationX>620</locationX>
+        <locationY>85</locationY>
+        <assignmentItems>
+            <assignToReference>Quantity_Sum</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Current_Product_Class.BP_Quantity__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_through_Product_classses</targetReference>
+        </connector>
+    </assignments>
+    <description>Used to calculate roll up of quantities from product classes</description>
+    <interviewLabel>BP_Product_Class_Quantity_Rollup {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP_Product_Class_Quantity_Roll_up</label>
+    <loops>
+        <description>This loop iterates through the collected product class records, in the get record step.</description>
+        <name>Loop_through_Product_classses</name>
+        <label>Loop through Product classes</label>
+        <locationX>408</locationX>
+        <locationY>75</locationY>
+        <assignNextValueToReference>Current_Product_Class</assignNextValueToReference>
+        <collectionReference>get_all_product_classes</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Calculate_Quantity_Sum</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Opportunity_Record</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Get all the product class records related to the opportunity</description>
+        <name>get_all_product_classes</name>
+        <label>get_all_product_classes</label>
+        <locationX>244</locationX>
+        <locationY>58</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_through_Product_classses</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>BP_Opportunity__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Opportunity_ID</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>BP_Product_Class__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>BP_Quantity__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Update the quantity field with the sum of quantities from all associated product classes</description>
+        <name>Update_Opportunity_Record</name>
+        <label>Update Opportunity Record</label>
+        <locationX>400</locationX>
+        <locationY>254</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Opportunity_ID</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>BP_Expected_Quantity__c</field>
+            <value>
+                <elementReference>Quantity_Sum</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <start>
+        <locationX>55</locationX>
+        <locationY>64</locationY>
+        <connector>
+            <targetReference>get_all_product_classes</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>This variable stores the record that is being currently being worked upon in the loop.</description>
+        <name>Current_Product_Class</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>BP_Product_Class__c</objectType>
+    </variables>
+    <variables>
+        <name>Opportunity_ID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>The variable stores the opportunity record to be updated</description>
+        <name>Opportunity_Record_to_Update</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+    <variables>
+        <description>Stores the sum of quantities from product classes</description>
+        <name>Quantity_Sum</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+</Flow>

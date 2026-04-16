@@ -1,0 +1,18 @@
+<!--
+ User Story : US278400
+ Decription: This component displays the External Links on Portal from Metadata Type B2B2C_Portal_External_Link__mdt 
+ Component Name : B2B2C_PortalExternalLinks
+ Created By :Preeti and Raju
+ Created Date : 28-Feb-2018
+-->
+
+<aura:component controller="B2B2C_Utility" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:attribute name="fetchedExtLinks" type="Object" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <div><p class="pHdStyle">External Links</p></div>
+    <ul class="slds-grid slds-grid_pull-padded slds-wrap">
+        <aura:iteration items="{!v.fetchedExtLinks}" var="extLink" >
+            <li class="slds-p-horizontal_small slds-size_1-of-1 slds-medium-size_1-of-2"><a href="{!extLink.URL__c}" target="_blank" title="{!extLink.Label}">{!extLink.Label}</a></li>                   	
+        </aura:iteration>
+    </ul>
+</aura:component>

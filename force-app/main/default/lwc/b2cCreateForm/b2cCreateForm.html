@@ -1,0 +1,82 @@
+<template>
+    <div style={compStyle}> 
+    <lightning-card>
+    <div class="slds-docked-composer__header slds-text" style="font-size: 150%;text-align: center;">New Case</div>
+    <template if:true={showSpinner}>
+        <div class="demo-only">
+            <div class="slds-spinner_container">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div> 
+    </template>
+    <lightning-record-edit-form object-api-name="Case" onsubmit={handleSubmitApex} onload={handleLoad} record-type-id={prodRecTypeId}>
+            <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open>
+                <lightning-accordion-section name="CaseInformation" label="Case Information">
+                    <template lwc:if={phoneCall}>
+                        <div class="slds-section-header" slot="actions">
+                            <p><lightning-formatted-text value="Mobile"></lightning-formatted-text></p>
+                            <p><lightning-icon class="ph-icon" icon-name="utility:call" size="xx-small"></lightning-icon>
+                            <lightning-formatted-phone value={pageRefPhone}></lightning-formatted-phone></p>
+                        </div>
+                    </template>
+                    <lightning-input-field variant="label-stacked" field-name="Subject"></lightning-input-field>                        
+                    <div class="slds-grid"> 
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field field-name="Case_Domain__c" variant="label-stacked"  name="caseDomain" value={domainDefaultvalue} onchange={domainValueChangeHandler}></lightning-input-field>
+                        </div>     
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input-field variant="label-stacked" field-name="Origin" data-field="originField" value={originDefaultvalue} onchange={originHandleChange}></lightning-input-field>
+                        </div>
+                    </div>        
+                </lightning-accordion-section>
+            </lightning-accordion>
+            <div></div>
+            <div></div>
+            <div  class="slds-docked-form-footer stickyFooter" style={modalFooterStyle}>
+                <template if:true={customIcon}>
+                    <button type="button" id="testing-123" class="slds-button slds-button_icon slds-button_icon slds-button_icon-error" title="Resolve error">
+                        <lightning-icon icon-name="utility:error" size="small" variant="error" class="slds-icon-text-default"  aria-hidden="true" alternative-text="Resolve error" title="Resolve error" onclick={hideerrorMsg}>
+                        </lightning-icon>                    
+                    </button>
+                    <template if:true={showerrorMsgPopup}>
+                    <section aria-describedby="dialog-body-id-5" aria-labelledby="dialog-heading-id-2" class="slds-popover slds-popover_error slds-nubbin_bottom-left" role="dialog" style="z-index: auto;position:absolute;bottom:60px;margin-left: 110px;">
+                        <button class="slds-button slds-button_icon slds-button_icon-small slds-float_right slds-popover__close slds-button_icon-inverse" title="Close dialog" >
+                            <lightning-icon icon-name="utility:close" size="small" alternative-text="Close dialog" title="Close dialog" onclick={hideerrorMsg}>                                            
+                            </lightning-icon>
+                            <span class="slds-assistive-text">Close dialog</span>
+                        </button>      
+                        <header class="slds-popover__header">
+                            <div class="slds-media slds-media_center slds-has-flexi-truncate ">                            
+                                <div>
+                                    <h6 class="slds-truncate slds-text-heading_small" id="dialog-heading-id-3" title="Resolve error1">Resolve error</h6>
+                                </div>
+                            </div>
+                        </header>
+                        <div class="slds-popover__body" id="dialog-body-id-5">
+                            <template if:true={messageTitle}> 
+                            <strong lwc-1v0sjpqissb="" aria-label="error Message"><p>{messageTitle}</p></strong>
+                            </template>
+                            <template if:true={errorMessage}>                        
+                                <ul class="slds-list_dotted">
+                                    <template for:each={errorMessage} for:item="err">                            
+                                            <li key={err}>          
+                                                {err}
+                                            </li>                                                                            
+                                    </template>
+                                </ul>
+                            </template>
+                        </div>
+                    </section>
+                </template>    
+                </template>                     
+                <lightning-button variant="Neutral" onclick={handleCancel} name="Cancel" label="Cancel" class="slds-m-left_x-small"></lightning-button>
+                <lightning-button variant="brand" type="submit" name="Save" label="Save" class="slds-m-left_x-small"></lightning-button>
+            </div>
+    </lightning-record-edit-form>
+    </lightning-card>
+</div>
+</template>

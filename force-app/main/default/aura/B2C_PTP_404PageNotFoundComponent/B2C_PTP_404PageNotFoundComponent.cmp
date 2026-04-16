@@ -1,0 +1,117 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+
+    <!-- Including external CSS file -->
+    <link href="../resource/B2C_PTP/StyleCSSFile.css" rel="stylesheet"/>
+    <ltng:require styles="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" />
+
+    <!-- Existing meta tags -->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+
+    <!-- Aura Attributes -->
+    <aura:attribute name="generalterms" type="Locale__c" />
+    <aura:attribute name="lang" type="String" />
+    <aura:attribute name="loc" type="String" />
+	<aura:attribute name="currentYear" type="String" />
+    
+    <!-- Aura Handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <!-- Header with menu and burger functionality and a logo -->
+    <header class="header toggle" aura:id="headerId">
+        <div class="container container--padding clearfix">
+             <!-- new logo layout start -->
+            <div class="p-n02v3__shape">
+                <a onclick="{!c.logoutDummy}" href="#" title="" class="p-n02v3__shapelink">
+                    <div class="p-n02v3__brand">
+                        <div class="p-n02v3__shapegradient">
+                            <div class="p-body-copy-03">{!$Label.c.B2C_PTP_Product_Tester}</div>
+                        </div>
+                        <div class="p-n02v3__philips">
+                            <img src="{!'../resource/B2C_PTP/Images/philips-logo.svg'}" alt="Philips" />
+                        </div>
+                        <div class="p-n02v3__shapetop" aria-hidden="true">
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <!-- new logo layout end -->
+            
+            <!--<div class="header__logo">
+                <a class="header__logo-link" href=""></a>
+                <a class="header__pay-off header__pay-off-/-medium" aura:id="headerText" onclick="{!c.logoutDummy}" href="" >{!$Label.c.B2C_PTP_Product_Tester}</a>
+            </div> -->
+            <nav role="primary" class="main-menu" data-controller="MainMenuController" aura:id="mainMenu">
+                <div class="burger" onclick="{!c.toggleMenu}">
+                    <a aura:id="burgerLink" class="burger__handler" href="">
+                        <span class="burger__line"></span>
+                        <span class="burger__line"></span>
+                        <span class="burger__line"></span>
+                    </a>
+                </div>
+                <div class="main-menu__title">{!$Label.c.B2C_PTP_Philips_Product_Tester}</div>
+                <div class="main-menu__scroll-container clearfix">
+                    <ul class="main-menu__menu clearfix">
+                        <li class="main-menu__item">
+                            <a class="main-menu__link main-menu__link--active" href="/s?language=en" >{!$Label.c.B2C_PTP_Home}</a>
+                        </li>
+                        
+                    </ul>
+                    <ul class="main-menu__menu--right clearfix">
+                       
+                    </ul>
+                </div>
+            </nav>
+            <div class="main-menu__overlay"></div>
+        </div>
+</header>
+
+  <div id="main">
+    <div class="page page--404">
+        <div class="image-header">
+            <div class="container container--inner image-header__content">
+                <h1 class="image-header__title">{!$Label.c.B2C_PTP_404_Page_Not_Found}</h1>
+                <p class="image-header__description">  
+                {!$Label.c.B2C_PTP_Sorry_That_Page}                    
+                </p>
+            </div>
+        </div>
+    </div>
+  </div>
+    
+    <!-- Footer -->
+    <footer class="footer toggle" data-controller="FooterController" aura:id="footerId" >
+        <div class="footer__wrapper container clearfix">
+            <div class="footer__social-links">
+                <p class="footer__social-title">{!$Label.c.B2C_PTP_ConnectWithPhilips}</p>
+                <ul class="footer__social-buttons clearfix">
+                    <li class="footer__social-button footer__social-button--0">
+                        <a class="footer__social-link" href="http://twitter.com/Philips" data-service="twitter" target="_blank">Twitter</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--1">
+                        <a class="footer__social-link" href="http://www.facebook.com/Philips" data-service="facebook" target="_blank">Facebook</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--2">
+                        <a class="footer__social-link" href="https://www.youtube.com/user/Philips" data-service="youtube" target="_blank">YouTube</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--3">
+                        <a class="footer__social-link" href="https://plus.google.com/+philips" data-service="googleplus" target="_blank">Google +</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--4">
+                        <a class="footer__social-link" href="http://www.pinterest.com/philipsglobal" data-service="pinterest" target="_blank">Pinterest</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--5">
+                        <a class="footer__social-link" href="http://www.instagram.com/Philips" data-service="instagram" target="_blank">Instagram</a>
+                    </li>
+                    <li class="footer__social-button footer__social-button--6">
+                        <a class="footer__social-link" href="http://www.linkedin.com/company/1090?trk=tyah" data-service="linkedin" target="_blank">LinkedIn</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer__links">
+                <p class="footer__links-holder"></p>       
+                <p class="footer__copyright">&copy; Koninklijke Philips N.V. 2004 - {!v.currentYear}.{!' '+$Label.c.B2C_PTP_All_rights_reserved}</p>
+            </div>
+        </div>
+    </footer>
+</aura:component>

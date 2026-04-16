@@ -1,0 +1,63 @@
+<template>
+    <div>
+    <lightning-record-edit-form object-api-name="Asset" onsubmit={handleSubmit} onerror={handleError} onsuccess={handleSuccess} >                                
+        <lightning-messages></lightning-messages> 
+            <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open> 
+                <template if:true={showSpinner}>
+                    <div class="exampleHolder">
+                        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                    </div>
+                </template>  
+                <template if:true={showForm}>                                    
+                    <lightning-accordion-section name="AssetDetails" label="Asset Details">
+                        <div class="slds-grid slds-m-around_medium">
+                            <div class="slds-col slds-size_1-of-2">
+                                <lightning-input-field field-name="AccountId" value={wrapperData.accRecId} required></lightning-input-field>
+                                <lightning-input-field field-name="Status"></lightning-input-field>
+                                
+                                <lightning-input-field field-name="SerialNumber"></lightning-input-field>
+                               <!-- <lightning-input-field field-name="PurchaseDate" ></lightning-input-field> -->
+                               <div class="slds-form-element slds-m-around_xx-small">
+                                <label class="slds-form-element__label" for="form-element-01">Purchase Date</label>
+                                <div class="slds-form-element__control">
+                                  <input type="date" id="form-element-01" name="PurchaseDate"  class="slds-input" onchange={handlePurchageChange} />
+                                </div>
+                              </div>
+                                
+                               <lightning-input-field field-name="Registration_ID__c"></lightning-input-field>
+                                
+                                <lightning-input-field field-name="Description"></lightning-input-field>
+                                
+                            </div>  
+                            <div class="slds-col slds-size_1-of-2">                                                    
+                                <lightning-input-field field-name="Product2Id" onchange={handleProductChange} value={wrapperData.prodId} required></lightning-input-field>
+                                <lightning-input-field field-name="PoP_Location__c"></lightning-input-field>
+                                
+                                <lightning-input-field field-name="Legacy_Id__c"></lightning-input-field>
+                                <!--<lightning-input-field field-name="Registration_Date__c" onclick={handleOnFocus}></lightning-input-field> -->
+
+                                <div class="slds-form-element slds-m-around_xx-small">
+                                    <label class="slds-form-element__label" for="form-element-02">Registration Date</label>
+                                    <div class="slds-form-element__control">
+                                      <input type="date" id="form-element-02" name="RegistrationDate"  class="slds-input" onchange={handleRegChange}/>
+                                    </div>
+                                  </div>
+                                <lightning-input-field field-name="Asset_External_Id__c"></lightning-input-field>            
+                                <lightning-input-field class="slds-hidden" field-name="Name" value={assetName}></lightning-input-field>         
+                            </div>
+                        </div>  
+                    </lightning-accordion-section> 
+                    
+                </template> 
+            </lightning-accordion>  
+            <template if:true={showForm}>
+                <div class = "slds-modal__footer slds-align_absolute-center "> 
+                    <div data-id="redDiv" class="container_1"> </div> 
+                    <button class="slds-float_right  slds-button slds-button_neutral" aria-label="Cancel and close" onclick={closeModal}>Close</button> 
+                    <lightning-button class="slds-float_right  slds-m-left_xx-small" variant="brand" type="submit" label="Save"></lightning-button>                 
+                </div>
+                
+            </template>    
+    </lightning-record-edit-form>
+</div>
+</template>

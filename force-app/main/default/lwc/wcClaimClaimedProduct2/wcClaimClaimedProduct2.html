@@ -1,0 +1,315 @@
+<template>
+	<template if:true={isLoading}>
+		<div class="full-screen-spinner">
+			<lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+		</div>
+	</template>
+	<div class="slds-card">
+
+		<!-- Header -->
+		<header
+			class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+			aria-live="assertive">
+			<div class="slds-media slds-media_center slds-no-space">
+				<div class="slds-media__figure slds-m-right_x-small">
+					<span class="slds-icon_container">
+						<lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+							size="x-small">
+						</lightning-icon>
+					</span>
+				</div>
+				<div class="slds-media__body">
+					<h2 class="slds-truncate" id="dialog-heading-id-1" title="Claimed Product">{claimedProduct}</h2>
+				</div>
+			</div>
+		</header>
+		<div class="slds-docked-composer__body slds-docked-composer__body_form" id="dialog-content-id-ClaimedProduct"  > 
+			<fieldset class="slds-form-element slds-form_compound">
+				<legend class="slds-assistive-text">{claimedProduct}</legend>
+				<div class="slds-form-element__control">
+					<div class="slds-form-element__group">
+						<div class="slds-form-element__row">
+							<template lwc:if={model}>
+								<!-- <div class="slds-form-element slds-size_1-of-4">
+									<lightning-record-picker class="recordpicker" object-api-name="Master_Product__c" label={label.Product_Model} 
+										   filter={modelfilter} value={selectedRecordId} onchange={prodser} required="true" >
+									</lightning-record-picker>
+									<template if:true={businessError}>
+										<p class='errorMsg'>Please select Business Account.</p>
+									</template>
+								</div> -->
+								
+								<div class="slds-form-element slds-size_1-of-4">
+									<lightning-input class="Ship-to" label={label.Product_Model} disabled={disProd} required=true
+										name="ProductModel" value={productName} onchange={search} type="search" 
+									>{productName}</lightning-input>
+									<template if:false={showDropDown}>
+									<template if:true={lookupError}>
+										<p class='errorMsg'>{label.lookupError}</p>
+									</template>
+									<!-- <template if:true={businessError}>
+										<p class='errorMsg'>Please select Business Account.</p>
+									</template> -->
+									</template>
+									<div class="slds-size_1-of-2">
+									<div if:true={showDropDown}>
+										<div if:true={dropDownProductModel}
+											class="slds-dropdown slds-dropdown_length-3 slds-dropdown_fluid"
+											role="listbox"
+											>
+											<ul class="slds-listbox slds-listbox_vertical slds-dropdown_scrollable" role="presentation">
+
+												<template for:each={dropDownProductModel} for:item="searchResult">
+
+													<li key={searchResult.Id} 
+														data-value={searchResult.Name} 
+														data-name='ProductModel' 
+														data-index ={index}
+														name="ProductModel"
+														role="presentation" 
+														onclick={selectSearchResult} 
+														class="slds-listbox__item">
+
+														<div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+															role="option">
+															<span class="slds-media__body">
+																<span class="slds-truncate" title={searchResult.Name}>{searchResult.Name}</span>
+															</span>
+														</div>
+													</li>
+												</template>
+											</ul>
+										</div> 
+									</div>
+									</div>
+								</div>
+								
+							</template>
+							<template lwc:if={repairType}>
+								<div class="slds-form-element slds-size_1-of-4">
+									<lightning-input type="text" id="txtProductionNumber" required="true" onmouseover={handleMouseout}
+										max-length="20" value={SerialNo} onchange={ProdNumberCheck}
+										label={label.Serial_Number}></lightning-input>
+										<template lwc:if={unPrd}>
+										<span class="un">{label.ErrorSerialNumber}</span>
+									</template>
+								</div>
+								<template lwc:if={purchaseDate}>
+									<div class="slds-form-element slds-size_1-of-4" style = "overflow:hidden; !important">
+										<lightning-input type="date" id="dtPurchaseDate" label={label.Purchase_Date} onmouseover={handleMouseout}
+											onchange={handlePurchaseDate} value={selectedDate} placeholder="mm/dd/yyyy" >
+										</lightning-input>
+										<template lwc:if={prodValidation}>
+											<span class="un">{label.PurchaseDateError}</span>
+										</template>
+										<template lwc:if={futurepur}>
+											<span class="un">{label.PastPurchaseDate}</span>
+										</template>
+									</div>
+								</template>
+							</template>
+							<template lwc:if={repairType}>
+								<div class="slds-form-element slds-size_1-of-4">
+									<lightning-combobox id="comClaimedProductPickup" label={label.Repair_Type} dropdown-alignment="auto" onblur={handleRepairBlur} onfocus={handlerepairClick}
+												onmouseover={handleMouseout} data-field="RepairType" options={StockRepairOptions} value={repairtypevalue} onchange={handlerepairtyp} >
+									</lightning-combobox>
+							</div>
+							</template>
+						</div>
+						<div class="slds-form-element__row">
+							<template lwc:if={repairTypeSt}>
+								<div class="slds-form-element slds-size_1-of-4">
+									<div class="checkstock">
+										<lightning-button variant="brand" label="Check Stock Availability"
+											title="Stock Availability"  disabled={nocheckStock} onmouseover={handleMouseout}
+											onclick={CheckStock} class="slds-m-left_x-small"></lightning-button>
+									</div>
+								</div>
+							</template>
+							<template lwc:if={dateReceivedFromConsumer}>
+								<div class="slds-form-element slds-size_1-of-4" style = "overflow:hidden; !important">
+									<lightning-input type="date" id="dtDateReceivedFromConsumer" required="true"
+										label={label.Date_Received_from_Consumer} placeholder="mm/dd/yyyy" 
+										value={selectedDateDOAC} min={selectedDate} onmouseover={handleMouseout}
+										onchange={handledDateReceivedFromConsumer} ></lightning-input>
+										<!-- //onfocus={handlecalenderClick} onblur={handlecalenderBlur} -->
+										<template lwc:if={consumervalidation}>
+											<span class="un">{label.ConDateError}</span>
+										</template>
+										<template lwc:if={futurecon}>
+											<span class="un">{label.PastConError}</span>
+										</template>
+								</div>
+							</template>
+							<template lwc:if={dateReceivedByRepairer}>
+								<div class="slds-form-element slds-size_1-of-4" style = "overflow:hidden; !important">
+									<lightning-input type="date" id="dtDataReceivedByRepairer" required="true"
+										label={label.Date_Received_by_Service_Desk} placeholder="mm/dd/yyyy"
+										value={selectedDateDOAR}  onmouseover={handleMouseout}
+										onchange={handledDateReceivedByRepairer} 
+										onfocus={handlecalenderClick} onblur={handlecalenderBlurr}></lightning-input>
+										<template lwc:if={repairervalidation}>
+											<span class="un">{label.RepairPurError}</span>
+										</template>
+										<template lwc:if={repairervalidationPur}>
+											<span class="un">{label.LessRepairPur}</span>
+										</template>
+										<template lwc:if={futurerep}>
+											<span class="un">{label.PastRepairer}</span>
+										</template>
+								</div>
+							</template>
+							<template lwc:if={isCommunityUser}>
+								<div class="slds-form-element slds-size_1-of-4" style = "overflow:hidden; !important">
+									<lightning-input type="date" id="dtRepairCompletedDate" required="true"
+										label={label.Repair_Completed_date} placeholder="mm/dd/yyyy"
+										value={selectedDateRCD} onmouseover={handleMouseout}
+										onchange={handleRCD} 
+										onfocus={handlecalenderClickk} onblur={handlecalenderBlurr}></lightning-input>
+										<template if:true={repairCompDtError}>
+											<!-- <span class="un">Repair Completed Date should be greater than the Date Received by Repairer.</span> -->
+											<span class="un">{label.RepairCompDtError}</span>
+										</template>
+										<template if:true={futureRepairCompDt}>
+											<!-- <span class="un">Repair Completed Date should be in the past. Please enter a valid Repair Completed Date.</span> -->
+											<span class="un">{label.FutureRepairCompDt}</span>
+										</template>
+								</div>
+								<div class="slds-form-element slds-size_1-of-4" >
+									<lightning-combobox id="dtServiceLocation" label={label.Service_Location}  dropdown-alignment="auto" onblur={handleRepairBlur} onfocus={handlerepairClick}
+										data-field="RepairType" options={ServiceLocationOptions} value={selectedServiceLocation} onchange={handleServiceLocation} onmouseover={handleMouseout}>
+									</lightning-combobox>
+								</div>
+							</template>
+						</div>
+
+						<div class="slds-form-element__row">
+							<!-- <template if:true={showExchangeModel}>
+								<template lwc:if={exchangeProduct}>
+									<div class="slds-form-element slds-size_1-of-4">
+										<lightning-record-picker object-api-name="Master_Product__c" label={label.Exchange_by_Product} disabled={disXchange}
+											filter={filter} value={ExchangeProductID} onchange={handleExchangeProduct} required="true">
+										</lightning-record-picker>		
+										<template lwc:if={available}>
+											<span class="av">{label.InStock}:{exStockquanity} ({exCheckDate})</span>
+										</template>
+										<template lwc:if={unavailable}>
+											<span class="un">{label.NoStock}</span>
+										</template>
+										<template lwc:if={MSPError}>
+											<span class="un">{label.StockError}</span>
+										</template>
+									</div>
+								</template>
+							</template> -->
+							
+							<template if:true={showExchangeModel}>
+								<template lwc:if={exchangeProduct}>	
+									<div class="slds-form-element slds-size_1-of-4">				
+									<lightning-input class="Exchange" label={label.Exchange_by_Product}  required={showExchangeModel}
+											name="ExchangeProductModel" value={exchangeProductName} onchange={search} type="search" 
+										>{exchangeProductName}</lightning-input>
+										<template if:false={showDropDown1}>
+										<template if:true={lookupError1}>
+											<p class='errorMsg'>{label.lookupError}</p>
+										</template>
+										</template>
+										<div class="slds-size_1-of-2">
+										<div if:true={showDropDown1}>
+											<div if:true={dropDownProductModel}
+												class="slds-dropdown slds-dropdown_length-3 slds-dropdown_fluid"
+												role="listbox"
+												>
+												<ul class="slds-listbox slds-listbox_vertical slds-dropdown_scrollable" role="presentation">
+
+													<template for:each={dropDownProductModel} for:item="searchResult">
+
+														<li key={searchResult.Id} 
+															data-value={searchResult.Name} 
+															data-name='ExchangeProductModel'
+															data-index ={index}
+															name="ExchangeProductModel"
+															role="presentation" 
+															onclick={selectSearchResult} 
+															class="slds-listbox__item">
+
+															<div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+																role="option">
+																<span class="slds-media__body">
+																	<span class="slds-truncate" title={searchResult.Name}>{searchResult.Name}</span>
+																</span>
+															</div>
+														</li>
+													</template>
+												</ul>
+											</div> 
+										</div>
+										</div>
+										<template lwc:if={available}>
+											<span class="av">{label.InStock}:{exStockquanity} ({exCheckDate})</span>
+										</template>
+										<template lwc:if={unavailable}>
+											<span class="un">{label.NoStock}</span>
+										</template>
+										<template lwc:if={MSPError}>
+											<!-- <span class="un">{label.StockError}</span> -->
+											<span class="un">{mspmsg}</span>
+										</template>
+									</div>
+								</template>
+							</template>
+							<template if:true={isCommunityUser}>
+								<template if:true={showVoucher}>
+									<div class="slds-form-element slds-size_1-of-4" >
+										<!-- <lightning-record-picker class="recordpicker" object-api-name="WC_Voucher__c" label={label.VoucherIdentification} 
+												value={VoucherNumber} required="true"  filter={matchingVoucherInfo} display-info ={displayVoucher} matching-info={matchingInfoVoucher}>
+										</lightning-record-picker> -->
+										
+											<lightning-input label={label.VoucherIdentification} required="true" onblur={handleVoucherBlur}
+												name="VoucherNumber" value={VoucherNumber} onchange={searchVoucherNumber} type="search"  onmouseover={handleMouseVoucherout}
+											>{VoucherNumber}</lightning-input>
+											
+											<div class="slds-size_1-of-2">
+											<div if:true={showVoucherDropDown}>
+												<div if:true={dropDownVoucher}
+													class="slds-dropdown slds-dropdown_length-3 slds-dropdown_fluid"
+													role="listbox"
+													>
+													<ul class="slds-listbox slds-listbox_vertical slds-dropdown_scrollable" role="presentation">
+
+														<template for:each={dropDownVoucher} for:item="searchResult">
+
+															<li key={searchResult.Id} 
+																data-value={searchResult.WC_Voucher_Number__c} 
+																data-index ={index}
+																role="presentation" 
+																onclick={selectVoucherSearchResult} 
+																class="slds-listbox__item">
+
+																<div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+																	role="option">
+																	<span class="slds-media__body">
+																		<span class="slds-truncate" title={searchResult.WC_Voucher_Number__c}>{searchResult.WC_Voucher_Number__c}</span>
+																	</span>
+																</div>
+															</li>
+														</template>
+													</ul>
+												</div> 
+											</div>
+											</div>
+										
+									</div>
+								</template>
+							</template>
+						</div>
+						<div class="slds-form-element__row">
+							<template lwc:if={extendedWarranty}>
+							</template>
+						</div>
+					</div>
+				</div>
+			</fieldset>
+		</div>
+	</div>
+</template>

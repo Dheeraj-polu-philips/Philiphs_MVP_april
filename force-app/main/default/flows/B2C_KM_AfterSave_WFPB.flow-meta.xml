@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>myRule_1_A1</name>
+        <label>Update Article type</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <actionName>B2C_Knowledge_Article_Type_Update_XC</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Check_Update_Record_is_null</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>kMA</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>B2C_Knowledge_Article_Type_Update_XC</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>myRule_3_A1</name>
+        <label>Update Product Category</label>
+        <locationX>314</locationX>
+        <locationY>1139</locationY>
+        <actionName>B2C_Knowledge_Article_PorductCategory_XC</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Check_Update_Record_is_null</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>kMA</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>B2C_Knowledge_Article_PorductCategory_XC</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Update_Grand_Group</name>
+        <label>Update Grant Group</label>
+        <locationX>116</locationX>
+        <locationY>731</locationY>
+        <actionName>B2C_Knowledge_GrantGroup_Update_XC</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>myRule_1</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>kMA</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>B2C_Knowledge_GrantGroup_Update_XC</nameSegment>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Owner</name>
+        <label>Assign Owner</label>
+        <locationX>116</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>UpdateKnowledgeRecord.Owner_Text__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OwnerFirstLastName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>UpdateKnowledgeRecord.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Grant_Group_Update_1</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Update_Record_is_null</name>
+        <label>Check Update Record is null?</label>
+        <locationX>248</locationX>
+        <locationY>1415</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_null1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>UpdateKnowledgeRecord</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Knowledge_record</targetReference>
+            </connector>
+            <label>Is null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Grant_Group_Update_1</name>
+        <label>Grant Group Update</label>
+        <locationX>248</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>myRule_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True_Grant_Group_Update_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_4</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Grand_Group</targetReference>
+            </connector>
+            <label>True_Grant Group Update</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_1</name>
+        <label>Article type verification</label>
+        <locationX>248</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Product_Category_verification</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_myRule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_1</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>TRUE_Article Type Verification</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Owner_Not_null</name>
+        <label>Owner Not null</label>
+        <locationX>248</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Grant_Group_Update_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Not_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.OwnerId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Owner</targetReference>
+            </connector>
+            <label>Not null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Product_Category_verification</name>
+        <label>Product Category verification</label>
+        <locationX>446</locationX>
+        <locationY>1031</locationY>
+        <defaultConnector>
+            <targetReference>Check_Update_Record_is_null</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>FALSE_Product Category verification</defaultConnectorLabel>
+        <rules>
+            <name>TRUE_Product_Category_verification</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TRUE_myRule_3</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_3_A1</targetReference>
+            </connector>
+            <label>TRUE_Product Category verification</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_TRUE_myRule_1</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISCHANGED( {!$Record.Article_category__c} )|| ISNEW() ) &amp;&amp;
+{!$Record.IsMasterLanguage} = TRUE</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_3</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISCHANGED( {!$Record.Main_Article_Group_Code__c} ) || ISNEW() ) &amp;&amp;
+{!$Record.IsMasterLanguage} = TRUE</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TRUE_myRule_4</name>
+        <dataType>Boolean</dataType>
+        <expression>(ISCHANGED({!$Record.Grant_Group__c})  &amp;&amp; {!$Record.IsMasterLanguage} &amp;&amp; {!$Record.Business_Group_Code__c}  != &apos;9042&apos; 
+ &amp;&amp;  {!$Record.Business_Group_Code__c}  != &apos;9051&apos;  &amp;&amp;  {!$Record.Grant_Group__c}  != &apos;Domestic Appliances&apos;  ) ||  ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>isnew</name>
+        <dataType>Boolean</dataType>
+        <expression>isnew()</expression>
+    </formulas>
+    <formulas>
+        <name>OwnerFirstLastName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Owner__r.FirstName} + &quot; &quot; + {!$Record.Owner__r.LastName}</expression>
+    </formulas>
+    <interviewLabel>B2C KM AfterSave WFPB {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>B2C KM AfterSave WFPB</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Knowledge_record</name>
+        <label>Update Knowledge record</label>
+        <locationX>116</locationX>
+        <locationY>1523</locationY>
+        <inputReference>UpdateKnowledgeRecord</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>122</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Owner_Not_null</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Article_category__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Knowledge_Article__kav</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>kaRec</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Knowledge_Article__kav</objectType>
+    </variables>
+    <variables>
+        <name>kmList</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Knowledge_Article__kav</objectType>
+    </variables>
+    <variables>
+        <name>recordsToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Knowledge_Article__kav</objectType>
+    </variables>
+    <variables>
+        <name>UpdateKnowledgeRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Knowledge_Article__kav</objectType>
+    </variables>
+</Flow>

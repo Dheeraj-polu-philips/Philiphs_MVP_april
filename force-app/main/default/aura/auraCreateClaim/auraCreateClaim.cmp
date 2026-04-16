@@ -1,0 +1,16 @@
+<aura:component implements="lightning:actionOverride,force:hasRecordId,lightning:isUrlAddressable,force:hasSObjectName,force:lightningQuickAction,lightning:availableForFlowActions,forceCommunity:availableForAllPageTypes" 
+                controller="WC_claimscreen_utlityClass"
+                access="global">
+    
+    <aura:attribute name="showTypeSelection" type="Boolean" default="false"/>
+    <aura:attribute name="selectedClaimType" type="String"/>
+    <aura:attribute name="wrapperInfo" type="Object" />
+    <lightning:workspaceAPI aura:id="workspace"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.doInit}"/>
+    
+    <aura:if isTrue="{!v.showTypeSelection}">
+    	<c:wcClaimAction2 acctId="{!v.wrapperInfo}"  onshowclaimselectiontype="{!c.show}" />
+    </aura:if>
+    
+</aura:component>

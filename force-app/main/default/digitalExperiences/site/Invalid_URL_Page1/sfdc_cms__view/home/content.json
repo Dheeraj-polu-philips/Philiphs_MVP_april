@@ -1,0 +1,70 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Home",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "layoutDirectionDesktop" : "row",
+            "layoutDirectionMobile" : "column",
+            "layoutDirectionTablet" : "column",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"b384faf2-2609-4dfa-b96f-49136129f697\",\"columns\":[{\"UUID\":\"18fd91bc-2d34-42b8-8e53-ba212b7d276b\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+            "sectionMinHeight" : "",
+            "sectionVerticalAlign" : "flex-start"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : {
+                "imageInfos" : "",
+                "richTextValue" : "<div style=\"display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; font-weight: bold;\"><h1>Kindly Check the URL you entered is correct , if not please enter the correct URL</h1></div>"
+              },
+              "definition" : "community_builder:htmlEditor",
+              "id" : "88de7495-2e5a-4cef-9614-5a6010c160fa",
+              "type" : "component"
+            } ],
+            "id" : "18fd91bc-2d34-42b8-8e53-ba212b7d276b",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "b384faf2-2609-4dfa-b96f-49136129f697",
+          "type" : "component"
+        } ],
+        "id" : "2730db47-eeed-4878-b480-88de9063b286",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Home",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "3da835c6-ece1-4481-b9d9-44d71c44608a",
+          "type" : "component"
+        } ],
+        "id" : "63940d96-92a8-4192-b1f2-421043245676",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "467bd579-bf67-44f4-8fef-2cf945b342ed",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "home"
+  },
+  "urlName" : "home"
+}

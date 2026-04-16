@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Basket_Offered_Task_Close</name>
+        <label>Basket_Offered_Task_Close</label>
+        <locationX>380</locationX>
+        <locationY>887</locationY>
+        <defaultConnector>
+            <targetReference>Create_or_Update</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>B2C_Basket_Offered_Task_Close</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>BasketOfferedTaskClose</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Task_Closed</targetReference>
+            </connector>
+            <label>B2C_Basket_Offered_Task_Close</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Create_or_Update</name>
+        <label>Create or Update</label>
+        <locationX>380</locationX>
+        <locationY>1187</locationY>
+        <defaultConnectorLabel>Update</defaultConnectorLabel>
+        <rules>
+            <name>Create</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Task_Subject_on_Voucher_Tasks</targetReference>
+            </connector>
+            <label>Create</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Number_on_Lead_Task</name>
+        <label>Update Number on Lead Task</label>
+        <locationX>380</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Update_Phone_and_home_phone_number_on_Task_from_Account</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Lead_on_Task</name>
+            <conditionLogic>(1 AND 2 AND 3) AND (4 OR 5)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CreatedBy.Profile.Name</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>SRC</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Automated_Activity__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhoId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>00Q</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhatId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhatId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Lead_on_Task1</targetReference>
+            </connector>
+            <label>Update Lead on Task</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Phone_and_home_phone_number_on_Task_from_Account</name>
+        <label>Update Phone and home phone number on Task from Account</label>
+        <locationX>380</locationX>
+        <locationY>587</locationY>
+        <defaultConnector>
+            <targetReference>Basket_Offered_Task_Close</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Phone_and_Home_phone_on_Task</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CreatedBy.Profile.Name</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>SRC</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.WhatId</leftValueReference>
+                <operator>StartsWith</operator>
+                <rightValue>
+                    <stringValue>001</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Task</targetReference>
+            </connector>
+            <label>Update Phone and Home phone on Task</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Task_Subject_on_Voucher_Tasks</name>
+        <label>Update Task Subject on Voucher Tasks</label>
+        <locationX>182</locationX>
+        <locationY>1295</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Task_Subject</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Automated_Activity__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Automated Outbound Email Vouchers</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Subject_For_Automatic_Task_Update</targetReference>
+            </connector>
+            <label>Update Task Subject</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>BasketOfferedTaskClose</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+ISPICKVAL({!$Record.Sales_Offered__c}, &apos;Completed&apos;),
+ISPICKVAL({!$Record.Sales_Offered__c}, &apos;Deferred&apos;),
+ISPICKVAL({!$Record.Type}, &apos;Opt-In&apos;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>TypeText</name>
+        <dataType>String</dataType>
+        <expression>TEXT({!$Record.Type})</expression>
+    </formulas>
+    <interviewLabel>B2C_Task_Beforesave_WF_flows {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Task_Beforesave_WF_flows</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Task_Closed</name>
+        <label>Task Closed</label>
+        <locationX>248</locationX>
+        <locationY>995</locationY>
+        <connector>
+            <targetReference>Create_or_Update</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Lead_on_Task1</name>
+        <label>Update Lead on Task</label>
+        <locationX>248</locationX>
+        <locationY>395</locationY>
+        <connector>
+            <targetReference>Update_Phone_and_home_phone_number_on_Task_from_Account</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>SRC_Lead__c</field>
+            <value>
+                <elementReference>$Record.WhoId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Subject_For_Automatic_Task_Update</name>
+        <label>Update Subject For Automatic Task Update</label>
+        <locationX>50</locationX>
+        <locationY>1403</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>TypeText</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Task</name>
+        <label>Update Task</label>
+        <locationX>248</locationX>
+        <locationY>695</locationY>
+        <connector>
+            <targetReference>Basket_Offered_Task_Close</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>SRC_Home_Phone__c</field>
+            <value>
+                <elementReference>$Record.Account.Phone</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SRC_Mobile_Phone__c</field>
+            <value>
+                <elementReference>$Record.Account.PersonMobilePhone</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>254</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Number_on_Lead_Task</targetReference>
+        </connector>
+        <filterFormula>OR(
+OR(
+ISPICKVAL({!$Record.Sales_Offered__c}, &apos;Completed&apos;),
+ISPICKVAL({!$Record.Sales_Offered__c}, &apos;Deferred&apos;),
+ISPICKVAL({!$Record.Type}, &apos;Opt-In&apos;)
+),
+AND(
+{!$Record.Automated_Activity__c}=True,
+ISPICKVAL({!$Record.Type}, &apos;Automated Outbound Email Vouchers&apos;)
+)
+)</filterFormula>
+        <object>Task</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

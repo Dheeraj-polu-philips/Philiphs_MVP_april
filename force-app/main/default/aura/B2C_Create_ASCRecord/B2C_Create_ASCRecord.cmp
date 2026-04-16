@@ -1,0 +1,50 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" access="global" controller="B2C_BSH_DetailController">
+    <aura:attribute name="ASCrec" type="B2C_ASC_List__c" default="{ 'sobjectType': 'B2C_ASC_List__c',
+                                                                       'Name': '',
+                                                                       'ASC_Email__c': '',
+                                                                       'CSC_Email__c': '',
+                                                                       'CSC_Email_1__c': '',
+                                                                       'CSC_Email_2__c': '' }" />
+    
+    
+    <fieldset class="slds-box slds-theme--default slds-container--medium slds-align_absolute-center">
+    		<form >
+                
+                <div class="slds-clearfix " >
+            		<div class="slds-page-header slds-align_absolute-center" role="banner" style="width:600px">
+               			 <p class="slds-page-header__title slds-align_absolute-center">Create New ASC record</p>
+           			 </div>
+    			</div >
+                
+    			<div class="slds-clearfix" style="font-size:10px,width:300px">
+                    
+                    <lightning:layout class="slds-align_absolute-center" >
+                        <div style="width:250px" class="slds-float_left slds-p-right_large">
+                        <lightning:layoutItem>
+                        
+                                <lightning:input value="{!v.ASCrec.Name}" label="ASC Name" placeholder="Enter ASC name" required="true" />
+                                <lightning:input value="{!v.ASCrec.Region__c}" label="Region" placeholder="Enter Region" required="true" />
+                                <lightning:input value="{!v.ASCrec.Branch__c}" label="Branch" placeholder="Enter Branch" required="true" />
+                                <lightning:input value="{!v.ASCrec.RCCM_Email__c}" label="RCCM Email" placeholder="Enter RCCM Email" required="true" />
+                                <lightning:input value="{!v.ASCrec.BSH_Email__c}" label="BSH Email" placeholder="Enter BSH Email" required="true" />
+                   		 </lightning:layoutItem>
+                   	 </div>
+                      <div style="width:250px" class="slds-float_right slds-p-left_large">
+                          <lightning:layoutItem>
+                                  <lightning:input value="{!v.ASCrec.ASC_Email__c}" label="ASC Email" placeholder="Enter ASC Email"/>
+                                  <lightning:input value="{!v.ASCrec.CSC_Email__c}" label="CSC Email" placeholder="Enter CSC Email"/>
+                                  <lightning:input value="{!v.ASCrec.CSC_Email_1__c}" label="CSC Email 1" placeholder="Enter CSC Email 1"/>
+                                  <lightning:input value="{!v.ASCrec.CSC_Email_2__c}" label="CSC Email 2" placeholder="Enter CSC Email 2"/> 
+                          </lightning:layoutItem>
+                      </div>
+                    </lightning:layout>
+                </div>
+                    <div>
+                        <br/>
+                        <lightning:button variant="brand" label ="Create ASC" title="Save" onclick="{!c.createASCrec}" class="slds-align_absolute-center"/>
+                    </div>  
+        
+     			      
+    		</form> 
+    </fieldset>
+</aura:component>

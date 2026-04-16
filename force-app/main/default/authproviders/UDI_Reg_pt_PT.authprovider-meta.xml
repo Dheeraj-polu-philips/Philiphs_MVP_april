@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuthProvider xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customMetadataTypeRecord>B2C_PTP_CustomAuthProvider__mdt.UDI_Reg_pt_PT</customMetadataTypeRecord>
+    <errorUrl>https://www.producttester.philips.com/s/redirectingtoproducttesterplatform</errorUrl>
+    <executionUser>ptpudiadminprod@philips.com</executionUser>
+    <friendlyName>UDI_Reg_pt_PT</friendlyName>
+    <includeOrgIdInIdentifier>false</includeOrgIdInIdentifier>
+    <isPkceEnabled>false</isPkceEnabled>
+    <logoutUrl>https://www.producttester.philips.com/secur/logout.jsp</logoutUrl>
+    <plugin>B2C_PTP_AkamaiAuthReg</plugin>
+    <providerType>Custom</providerType>
+    <registrationHandler>B2C_PTP_AkamaiRegistrationHandler</registrationHandler>
+    <requireMfa>false</requireMfa>
+    <sendAccessTokenInHeader>false</sendAccessTokenInHeader>
+    <sendClientCredentialsInHeader>false</sendClientCredentialsInHeader>
+    <sendSecretInApis>true</sendSecretInApis>
+</AuthProvider>

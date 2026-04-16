@@ -1,0 +1,8 @@
+<!--
+ Decription: An Even used for Enrollment process
+ Component Name : B2B2C_ServiceRoleCreateContinue
+-->
+<aura:event type="APPLICATION" description="Event template">
+    <aura:attribute name="isServiceRoleCreationContinue" type="Boolean"/>
+    <aura:attribute name="fromServiceContactTab" type="Boolean"/>
+</aura:event>

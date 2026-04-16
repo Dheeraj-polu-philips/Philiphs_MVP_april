@@ -1,0 +1,127 @@
+<!--
+*******************************************************************************************************
+*Name: bp_signUpForm																	  		      *
+*Copyright © Philips																			      *
+*=====================================================================================================*
+*Purpose: This lightning web component is used to display the Survey from Customer Sure               *
+*=====================================================================================================*
+*=====================================================================================================*
+*History															    							  *
+*															    									  *
+*VERSION        AUTHOR                  DATE      		DESCRIPTION         						  *
+*1.1            Hrishikesh Upadhye		02-Apr-2025	    Changes related US3661844 Link related to L&L SignUp  *
+*1.2            Hrishikesh Upadhye      15-Jan-2026     Changes related to US4107497 to add confirmation Check *                                                                                                   *
+*******************************************************************************************************
+-->
+<template>
+    <!-- <lightning-card> -->
+        <div class="slds-p-around_medium complete-survey-body">
+            <div class="container survey-intro-container">
+                <!-- Logo -->
+                <div class="slds-align_absolute-center">
+                    <img src={logoUrl} alt="Logo" style="max-height: 80px;" />
+                </div>
+    
+                <!-- Heading -->
+                <h1 class="slds-text-heading_medium slds-text-align_center slds-m-top_medium">
+                    Sign-up for the Philips Sonicare Power Toothbrush Evaluation Program
+                </h1>
+            </div>
+            
+ 
+            <!-- Terms and Conditions -->
+            <p class="slds-m-vertical_medium slds-text-body_regular">
+            Terms & Conditions<br/>
+            Philips North America LLC (“Philips”) may provide you with Philips Sonicare product evaluation sample(s) so that you as a dental professional can experience using the product yourself.<br/>
+            You, the Dental Professional, agree:<br/>
+            1. that the Evaluation Samples are not provided to you as a gift or charitable contribution;<br/>
+            2. not to gift, sell or trade the Evaluation Samples to anyone, including friends or family;<br/>
+            3. not to bill any public or private healthcare programs or individuals on behalf of the patients for the provided Evaluation Samples;<br/>
+            4. to comply with all applicable laws and regulations on this Evaluation Sample program;<br/>
+            5. you are willing to share your feedback with Philips after receiving the Evaluation Sample(s).<br/>
+
+            The above agreement is governed by New York law.<br/>
+            <a href="https://www.usa.philips.com/c-dam/b2c/en_US/marketing-catalog/personal-care-and-beauty/dental-professionals/nebula/sonicare-evaluation-privacy-notice.pdf">Privacy notice</a> 
+            </p>
+ 
+            <!-- Form -->
+            <lightning-input label="Please input the Evaluation Lunch & Learn Event ID (Ask your Philips business manager)" 
+                            data-id="customerId"
+                            value={customerId} 
+                            onchange={handleCustomerId}
+                            class="custom-input"
+                            required="true"></lightning-input>
+
+            
+            <template if:true={isAccountExists}>
+                        <template if:true={showModal}>
+                <!--Modal start-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" 
+                                    aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideModalBox}>
+                <lightning-icon icon-name="utility:close"
+                   alternative-text="close"
+                   
+                   size="small" ></lightning-icon>
+                <span class="slds-assistive-text">Close</span>
+             </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Account Information</h2>
+                </header>
+            
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p>Account Name: <strong>{accName}</strong></p>
+                        <p class="slds-p-top_medium">
+                            <lightning-input 
+                                type="checkbox"
+                                label={label.confirmMessage}
+                                onchange={handleCheckChange} >
+                            </lightning-input>
+                        </p>
+                </div>
+
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                   <div class="slds-align_absolute-center">
+                    <lightning-button label={label.confirmButtonLabel} 
+                                        variant="brand"
+                                        disabled={isDisabled} 
+                                        onclick={handleContinue}>
+                    </lightning-button>
+                   </div>
+                </footer>
+            </div>
+            </section>
+            <!--Modal End-->
+            <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+            
+
+            <template if:false={showModal}>
+                    <div class="slds-m-top_medium slds-align_absolute-center">
+                        <lightning-button label="Check Account" variant="brand" onclick={handleCheck}></lightning-button>
+                    </div>
+                </template>
+
+            </template>
+
+            <template if:false={isAccountExists}>
+                <template if:false={isSubmit}>
+                    <div class="slds-m-top_medium slds-align_absolute-center">
+                        <lightning-button label="Check Account" variant="brand" onclick={handleCheck}></lightning-button>
+                    </div>
+                </template>
+                <template if:true={isSubmit}>
+                    <div class="slds-text-body_regular slds-m-top_medium">
+                        <p>
+                            Account does not exists with Event ID: {customerId}. Please enter valid Event ID.
+                        </p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    <!-- </lightning-card> -->
+</template>

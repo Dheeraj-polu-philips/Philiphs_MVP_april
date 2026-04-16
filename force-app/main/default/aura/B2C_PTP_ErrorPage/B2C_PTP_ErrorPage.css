@@ -1,0 +1,35 @@
+.THIS.error-container{
+    font-family: 'CentraleSans-Book', sans-serif, helvetica, georgia, serif;
+}
+.THIS .login-container{
+	width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+.THIS .login-form-box {
+    width: 464px;
+    background-color: rgba(255,255,255,.95);
+   	margin: 2.125rem;
+    position: absolute;
+    right:0;
+}
+.THIS .login-form-box-details{
+   margin: 15% 24px;
+}
+.THIS .container{width:auto !important;}
+.THIS .login-form-box-details h2{font-weight:bold;}
+/* new logo layout */
+.THIS .p-n02v3__shape{position:absolute;z-index:40;top:0;left: 5%;width:98px;z-index:0;}
+.THIS .p-n02v3__brand{position:absolute;z-index:20;top:0;width:98px;height:45px;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.5))}
+.THIS .p-n02v3__philips{position:absolute;z-index:20;top:15px;left:7px;width:85px}
+.THIS .p-n02v3__philips img{position:absolute}
+.THIS .p-n02v3__shapetop{position:absolute;top:0;left:0;width:98px;height:45px;background-color: #fff;border-bottom-right-radius: 17px;}
+.THIS .p-n02v3__subbrand .p-n02v3__shapegradient{margin-top:10px}
+.THIS .p-n02v3__shapegradient{position:relative;transition:height 400ms ease;height:35px;margin-top:16px;background:linear-gradient(to right,#1d4c84 0,#1474a4 100%)}
+.THIS .p-n02v3__shapegradient .p-body-copy-03{position:absolute;bottom:4px;left:8px;right:8px;color:#fff;line-height:21px;font-size:16px;word-wrap:break-word;}
+.THIS .p-n02v3__shapelink:hover .p-n02v3__shapegradient{transition:height 400ms ease;height:82px}
+.THIS .container.container--padding.clearfix{position:relative;}
+.THIS .p-n02v3__shapegradient font{font-size: 13px;line-height: 15px;}

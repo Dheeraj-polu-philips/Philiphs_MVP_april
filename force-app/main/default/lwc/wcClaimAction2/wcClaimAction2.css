@@ -1,0 +1,94 @@
+.slds-card
+{ height:260px; 
+box-shadow: 0px -2px 2px 0px #0000001A;}
+
+.slds-border_bottom
+{border-bottom: 2px solid #0072DB; padding: 0.5rem 0.75rem; border-radius: 0 0 0 0; }
+
+.primaryDefaultButton{
+    --sds-c-button-brand-color-background: #0072DB;
+    --sds-c-button-brand-color-border: #0072DB;
+    --sds-c-button-brand-color-background-hover: #0061C2;
+    --sds-c-button-brand-color-border-hover: #0061C2;
+    --sds-c-button-brand-color: #FFFFFF;
+  }
+
+  .secondaryDefaultButton{
+    --sds-c-button-brand-color-background: #FFFFFF;
+    --sds-c-button-brand-color-border: #0072DB;
+    --sds-c-button-brand-color-background-hover: #F3F3F3;
+    --sds-c-button-brand-color-border-hover: #F3F3F3;
+    --sds-c-button-brand-color: #0072DB;
+  }
+
+  h2{
+    font-size: 1.5em;
+}
+.ActionSection{
+  box-shadow: 0px -2px 2px 0px #0000001A;
+ height: 85px;
+  border-radius: 5px;
+}
+.slds-box{
+  background: white;
+}
+
+  .actionSection {
+    height: 85px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #f8f8f8;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1000; /* Ensure it stays on top of other elements */
+}
+
+.lightning-spinner {
+  /* Custom CSS for the spinner */
+  margin: auto;
+  display: relative;
+  background-color: gainsboro;
+}
+
+.spinner-wrapper {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999; /* Ensures the spinner is on top of other content */
+}
+
+.back {
+  background: white;
+  border-radius: 5px;
+}
+
+.defect-comment-container {
+    width: 200px;           /* Set the width to 200px */
+    white-space: pre-wrap;    /* Allow wrapping of text */
+    overflow-y: auto;       /* Add vertical scrollbar if content overflows */
+    max-height: 150px;      /* Set a maximum height for the container */
+    padding: 2px;           /* Optional: to add some space around the text */
+}
+.slds-table th, .slds-table td {
+    white-space: pre-wrap;
+    position: relative;
+}
+.full-screen-spinner {
+    position: fixed;
+    top: 175px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0); /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it is on top of other content */
+}
+.slds-backdrop_open{
+	display: none !important;
+}

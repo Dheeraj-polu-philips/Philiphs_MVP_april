@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldSets>
+        <label><!-- Details Section Fields --></label>
+        <name>B2C_Details</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Hybris Order Details --></label>
+        <name>B2C_HybrisOrder</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- B2C IFU Details --></label>
+        <name>B2C_IFU_Details</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Product Information --></label>
+        <name>B2C_ProdInfo</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Product Finicial Structure --></label>
+        <name>B2C_Prod_Finicial</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Replacement Order Information --></label>
+        <name>B2C_RO_Info</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Support Details --></label>
+        <name>B2C_SuppDetails</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Symptom Coding --></label>
+        <name>B2C_Sympt</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Work Order Information --></label>
+        <name>B2C_WOInfo</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Work Order Settlement Information --></label>
+        <name>B2C_WOSettlement_Info</name>
+    </fieldSets>
+    <fieldSets>
+        <label><!-- Wrap Up --></label>
+        <name>B2C_Wrap_Up</name>
+    </fieldSets>
+    <layouts>
+        <layout>B2C BL Case Page Layout</layout>
+        <sections>
+            <label>製品の財務構造</label>
+            <section>Product Financial Structure</section>
+        </sections>
+        <sections>
+            <label>製品情報</label>
+            <section>Product Information</section>
+        </sections>
+        <sections>
+            <label>交換注文情報</label>
+            <section>Replacement Order Information</section>
+        </sections>
+        <sections>
+            <label>症状のコーディング</label>
+            <section>Symptom Coding</section>
+        </sections>
+        <sections>
+            <label>作業指示情報</label>
+            <section>Work Order Information</section>
+        </sections>
+        <sections>
+            <label>作業指図決済情報</label>
+            <section>Work Order Settlement Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>B2C Case Page Layout</layout>
+        <sections>
+            <label><!-- D2B Details --></label>
+            <section>D2B Details</section>
+        </sections>
+        <sections>
+            <label>ハイブリス注文</label>
+            <section>Hybris Order</section>
+        </sections>
+        <sections>
+            <label>製品の財務構造</label>
+            <section>Product Financial Structure</section>
+        </sections>
+        <sections>
+            <label>製品情報</label>
+            <section>Product Information</section>
+        </sections>
+        <sections>
+            <label>交換注文情報</label>
+            <section>Replacement Order Information</section>
+        </sections>
+        <sections>
+            <label>Sprinklr</label>
+            <section>Sprinklr</section>
+        </sections>
+        <sections>
+            <label>症状のコーディング</label>
+            <section>Symptom Coding</section>
+        </sections>
+        <sections>
+            <label>作業指示情報</label>
+            <section>Work Order Information</section>
+        </sections>
+        <sections>
+            <label>作業指図決済情報</label>
+            <section>Work Order Settlement Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>B2C_Warehouse Case Page Layout</layout>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>顧客情報</label>
+            <section>Customer Information</section>
+        </sections>
+        <sections>
+            <label>注文情報</label>
+            <section>Order Information</section>
+        </sections>
+        <sections>
+            <label>その他の情報</label>
+            <section>Other Information</section>
+        </sections>
+        <sections>
+            <label>ウェアハウスフレックス</label>
+            <section>Warehouse Flex</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Case Layout</layout>
+        <sections>
+            <label>症状のコーディング</label>
+            <section>Symptom Coding</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>KM Case Page Layout</layout>
+        <sections>
+            <label><!-- Article Details --></label>
+            <section>Article Details</section>
+        </sections>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Feedback Details --></label>
+            <section>Feedback Details</section>
+        </sections>
+        <sections>
+            <label>フィールド</label>
+            <section>Fields</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Product Tester Layout</layout>
+        <sections>
+            <label>カスタムリンク</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>フィールド</label>
+            <section>Fields</section>
+        </sections>
+    </layouts>
+    <recordTypes>
+        <description><!-- US261082 - Case record type for B2B2C portal users --></description>
+        <label><!-- B2B Partners --></label>
+        <name>B2B_Partners</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Create cases pertaining to Consumer Lifestyle products --></description>
+        <label><!-- Products --></label>
+        <name>Consumer_Lifestyle</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Create cases pertaining to Knowledge Management Article for consumers --></description>
+        <label><!-- KM Feedback --></label>
+        <name>KM_Feedback</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- Create cases pertaining to Managed Services for consumers (Medical Alert Service, Directlife) --></description>
+        <label><!-- Managed Services --></label>
+        <name>Managed_Services</name>
+    </recordTypes>
+    <recordTypes>
+        <description><!-- It is used for Product Tester Platform --></description>
+        <label><!-- Product Tester --></label>
+        <name>Product_Tester</name>
+    </recordTypes>
+</CustomObjectTranslation>

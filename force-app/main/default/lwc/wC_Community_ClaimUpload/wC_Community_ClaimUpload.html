@@ -1,0 +1,56 @@
+<template>
+    <template if:true={isLabelLoaded}>
+        <div class="slds-align_absolute-center">
+            <lightning-button variant="brand" label={claimUpload} title={claimUpload} onclick={openModal}>
+            </lightning-button>
+        </div>
+    </template>
+
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title={close} onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" size="small" alternative-text="close" class="slds-button__icon slds-button__icon_large"></lightning-icon>
+                        <span class="slds-assistive-text">{close}</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">{uploadFile}</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-input type="file" label={chooseFile} accept={acceptedFormats}
+                        disabled={disableUpload} onchange={handleUploadFinished}>
+                    </lightning-input>
+                    <br>
+                    <template if:true={isFileParsingDone}>
+                        <div class="slds-align_right">
+                            <p style="font-size:11.5px; font-weight:bold;"> {claimCount}:
+                                {numOFClaims}</p>
+                        </div>
+                    </template>
+                    <template if:true={isProcessing}>
+                        <div class="slds-align_right">
+                            <p style="font-size:11.5px; font-weight:bold;">{uploadingClaim}:
+                                {processCount}/{numOFClaims}</p>
+                            <p style="font-size:11.5px; font-weight:bold;">{uploadstatus}: {status}</p>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label={close} title={close} onclick={closeModal}>
+                    </lightning-button>
+                    &nbsp;
+                    <lightning-button variant="brand" disabled={disableUpload2} label={upload} title={upload}
+                        onclick={handleUpload}></lightning-button>
+                    &nbsp;
+                    <template if:true={isPreview}>
+                        <lightning-button variant="brand" disabled={disablePreview} label="Preview JSON"
+                            title="Preview JSON" onclick={handlePreview}></lightning-button>
+                    </template>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+</template>

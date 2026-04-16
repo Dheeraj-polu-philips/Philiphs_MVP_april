@@ -1,0 +1,262 @@
+<template>
+    <lightning-conversation-toolkit-api lwc:ref="lwcToolKitApi"></lightning-conversation-toolkit-api>
+    <c-b2-c_-log-conversation
+        record-id={recordId}
+        onmessagesloaded={handleMessagesLoaded}
+        lwc:ref="lwcToolKitApi">
+    </c-b2-c_-log-conversation>
+
+    <div style="border:1px solid #d8dde6;padding:8px;border-radius:4px;max-width:100%;width:100%;min-width:320px;">
+        <lightning-card title={name} icon-name="utility:chat">
+            <span slot="actions" class="slds-m-right_small slds-text-body_small">
+                {sessionStatus}
+            </span>
+            <lightning-button
+                slot="actions"
+                variant="destructive"
+                disabled={disableButton}
+                label={endChat}
+                onclick={endConversation}
+                class="slds-p-vertical_small slds-m-right_small"
+                size="small">
+            </lightning-button>
+
+            <hr class="slds-m-vertical_small">
+
+            <div class="chat-scroll-container" style="height:520px;overflow-y:scroll;margin-bottom:5px;" onscroll={handleScroll}>
+                <section role="log" class="slds-chat slds-color__background_gray-1">
+                    <ul class="slds-chat-list slds-scrollable_y" style="overflow-y:auto;">
+                        <template for:each={messages} for:item="message">
+                            <li key={message.id} class={message.class}>
+                                <div class="slds-chat-message slds-grid slds-grid_vertical">
+                                    <div class="slds-chat-message__body" style="background-color:white">
+                                        <div class={message.msgClass} style="max-width:100%;word-wrap:break-word;white-space:pre-wrap;">
+                                            <template if:true={message.type}>
+                                                <template if:true={message.file}>
+                                                    <!-- Attachment Block -->
+                                                    <template if:true={message.file.isVideo}>
+                                                        <!-- Inline playable video -->
+                                                        <template if:true={message.file.inlinePlayable}>
+                                                            <div class="video-shell" onclick={playInlineVideo}>
+                                                                <video
+                                                                    src={message.file.videoUrl}
+                                                                    type={message.file.mimeType}
+                                                                    playsinline
+                                                                    preload="metadata"
+                                                                    class="inline-video"
+                                                                    oncontextmenu={blockContextMenu}
+                                                                    aria-label="Inline video attachment">
+                                                                </video>
+                                                                <div class="overlay-play">
+                                                                    <lightning-icon icon-name="utility:play" size="medium" alternative-text="Play"></lightning-icon>
+                                                                </div>
+                                                                <div class="video-actions">
+                                                                    <lightning-button-icon
+                                                                        icon-name="utility:download"
+                                                                        alternative-text="Download video"
+                                                                        size="small"
+                                                                        variant="bare"
+                                                                        onclick={downloadVideo}
+                                                                        data-url={message.file.downloadUrl}>
+                                                                    </lightning-button-icon>
+                                                                </div>
+                                                            </div>
+                                                        </template>
+                                                        <!-- Non-inline playable fallback (navigate/download) -->
+                                                        <template if:false={message.file.inlinePlayable}>
+                                                            <div class="attachment-wrapper"
+                                                                 data-docid={message.file.id}
+                                                                 onclick={previewAttachment}
+                                                                 style="cursor:pointer;">
+                                                                <lightning-icon
+                                                                    size="x-small"
+                                                                    class="slds-m-right_x-small"
+                                                                    icon-name={message.file.iconName}
+                                                                    alternative-text={message.file.ext}>
+                                                                </lightning-icon>
+                                                                <span class="slds-truncate" title={message.file.title}>{message.file.title}</span>
+                                                                <a class="slds-m-top_x-small"
+                                                                   href={message.file.downloadUrl}
+                                                                   target="_blank"
+                                                                   rel="noopener noreferrer">
+                                                                    {message.file.title} (Download)
+                                                                </a>
+                                                            </div>
+                                                        </template>
+                                                    </template>
+
+                                                    <template if:false={message.file.isVideo}>
+                                                        <div class="attachment-wrapper"
+                                                             data-docid={message.file.id}
+                                                             onclick={previewAttachment}
+                                                             style="cursor:pointer;">
+                                                            <lightning-icon
+                                                                size="x-small"
+                                                                class="slds-m-right_x-small"
+                                                                icon-name={message.file.iconName}
+                                                                alternative-text={message.file.ext}>
+                                                            </lightning-icon>
+                                                            <span class="slds-truncate" title={message.file.title}>{message.file.title}</span>
+
+                                                            <template if:true={message.file.isImage}>
+                                                                <div class="slds-m-top_x-small">
+                                                                    <img src={message.file.thumbUrl}
+                                                                         alt={message.file.title}
+                                                                         style="max-width:120px;max-height:80px;border:1px solid #ddd;border-radius:2px;" />
+                                                                </div>
+                                                            </template>
+
+                                                            <!-- Non-image non-video generic file -->
+                                                            <template if:false={message.file.isImage}>
+                                                                <template if:false={message.file.isVideo}>
+                                                                    <div class="slds-m-top_x-small">
+                                                                        <a href={message.file.downloadUrl}
+                                                                           target="_blank"
+                                                                           rel="noopener noreferrer">
+                                                                            Download
+                                                                        </a>
+                                                                    </div>
+                                                                </template>
+                                                            </template>
+                                                        </div>
+                                                    </template>
+                                                </template>
+
+                                                <!-- Non-file messages -->
+                                                <template if:false={message.file}>
+                                                    <template if:true={message.hasLinks}>
+                                                        <lightning-formatted-rich-text
+                                                            value={message.c}
+                                                            class={message.msgClass}>
+                                                        </lightning-formatted-rich-text>
+                                                    </template>
+                                                    <template if:false={message.hasLinks}>
+                                                        <div class={message.msgClass}>{message.c}</div>
+                                                    </template>
+                                                </template>
+                                            </template>
+                                        </div>
+                                        <template if:true={message.isCustomerMessage}>
+                                          <c-b2c_-a-i_-translation_-feedback
+                                                message-id={message.id}
+                                                record-id={recordId}
+                                                translated-text={message.c}
+                                                original-text={message.original}
+                                                onfeedbacksubmitted={handleFeedbackSubmitted}>
+                                        </c-b2c_-a-i_-translation_-feedback>
+                                        </template>
+                                    </div>
+                                    <div class="slds-chat-message__meta" style="text-align:left;">
+                                        <span class="slds-chat-message__author slds-text-body_small">{message.a}</span>
+                                        <span class="slds-chat-message__timestamp slds-text-body_small" style="margin-left:1px;">{message.t}</span>
+                                    </div>
+                                </div>
+                            </li>
+                        </template>
+
+                        <template if:true={isTranslating}>
+                            <div class="translating-message">
+                                <p>{translatingText}<span class="dots">...</span></p>
+                            </div>
+                        </template>
+                    </ul>
+
+                    <!-- Hidden attachment poller -->
+                    <c-b2-c_-a-i_-recent-attachments
+                        record-id={recordId}
+                        onnewfiles={handleNewFiles}
+                        hidden>
+                    </c-b2-c_-a-i_-recent-attachments>
+                </section>
+            </div>
+
+            <template if:true={showJumpToRecent}>
+                <div style="text-align:center;margin-bottom:10px;border-radius:25px;">
+                    <lightning-button
+                        label={mostRecent}
+                        icon-name="utility:arrowdown"
+                        icon-position="left"
+                        onclick={scrollToBottomNew}
+                        variant="brand"
+                        size="small"
+                        class="slds-m-top_x-small custom-button">
+                    </lightning-button>
+                </div>
+            </template>
+
+            <hr style="margin:0">
+
+            <!-- Language Selection Row -->
+            <div class="slds-grid slds-grid_vertical-align-center slds-p-around_xx-small" style="gap:4px;">
+                <div class="slds-col slds-no-flex">
+                    <lightning-button-icon
+                        variant="neutral"
+                        size="medium"
+                        icon-name="utility:sync"
+                        disabled={isRefreshDisabled}
+                        onclick={refreshHandle}>
+                    </lightning-button-icon>
+                </div>
+                 <div class="slds-col slds-no-flex">
+                    <c-b2c_-a-i_emoji-picker onemojiselected={handleEmojiSelected}></c-b2c_-a-i_emoji-picker>
+                </div>
+ 
+                <div class="slds-col slds-no-flex" style="width:250px;">
+                    <lightning-combobox
+                        name="language"
+                        value={sourceLanguage}
+                        label=""
+                        placeholder="User's Language"
+                        options={optionsNew}
+                        disabled={isRefreshDisabled}
+                        onchange={handleLanguageSelectNew}
+                        variant="label-hidden">
+                    </lightning-combobox>
+                </div>
+                   <div class="slds-col slds-no-flex" style="width:250px;">
+                    <lightning-button
+                        name="TranslateMessages"
+                        title="Translate All"
+                        label="Translate All"
+                        disabled={isTranslateAllDisabled}
+                        onclick={handleTranslateAllMessages}
+                        variant="brand">
+                    </lightning-button>
+
+                </div>
+            </div>
+
+            <!-- Message Input Row -->
+            <div class="slds-grid slds-p-around_xx-small" style="gap:4px;">
+                <div class="slds-col slds-no-flex" style="flex:1;">
+                     <textarea
+                        lwc:ref="textArea"
+                        class="slds-textarea auto-expand"
+                        placeholder={typeMessage}
+                        onkeyup={handleInput}
+                        disabled={disableTextarea}
+                        style="width:100%;height:33px;min-height:33px;resize:none;overflow:hidden;">
+                    </textarea>
+                </div>
+                <div class="slds-col slds-no-flex">
+                    <lightning-button-icon
+                        icon-name="utility:send"
+                        variant="brand"
+                        size="large"
+                        disabled={disableSend}
+                        onclick={sendTextMessage}>
+                    </lightning-button-icon>
+                </div>
+            </div>
+
+            <!-- Tooltip Row -->
+            <div class="slds-grid">
+                <div class="slds-col slds-size_12-of-12 slds-p-left_small">
+                    <template if:true={showTooltip}>
+                        <div class="tooltip slds-text-body_small">{showTooltipText}</div>
+                    </template>
+                </div>
+            </div>
+        </lightning-card>
+    </div>
+</template>

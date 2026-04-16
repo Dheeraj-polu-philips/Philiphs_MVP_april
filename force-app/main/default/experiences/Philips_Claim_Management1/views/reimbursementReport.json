@@ -1,0 +1,46 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "9b26fa79-9222-4042-b30c-932c776ea791",
+  "label" : "Reimbursement Report",
+  "regions" : [ {
+    "id" : "cf544f8a-0243-434a-88d8-93f3026136b1",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "c:wc_ReimbursementReport",
+      "id" : "397090b9-e3a4-434c-a5b1-05fee8bb40d8",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "fe30fe87-c198-41fe-a546-81d2c29e98bf",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "6ce5050e-d85a-4418-a80b-6123ccfb206c",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Reimbursement Report"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "e0cb43cb-c22f-43ce-a5a6-0d27d8794425",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e3c77315-afe0-440a-8eaa-18222ed7fde9",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-reimbursement-report"
+}

@@ -1,0 +1,10 @@
+:host { --sds-c-accordion-summary-color-background: var(--lwc-colorBackground,rgba(243, 243, 243,1));}
+
+lightning-accordion-section button.section-control.slds-button.slds-button_reset.slds-accordion__summary-action {
+    padding: 0 var(--lwc-spacingXSmall,0.5rem) !important;
+    height: 32.22px !important;
+}
+
+lightning-accordion-section.slds-accordion__list-item {
+    margin-top: 5px;
+}

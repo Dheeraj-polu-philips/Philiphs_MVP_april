@@ -1,0 +1,80 @@
+.THIS .floatContainer:after {content: " ";clear: both!important;display: block;}
+.THIS.pageBg{width:100%;/*background-color: #003655;background-repeat: repeat-x;background: -webkit-linear-gradient(top left,#003655 0,#0066a1 50%,#0096ee 100%);background: linear-gradient(to bottom right,#003655 0,#0066a1 50%,#0096ee 100%);*/}
+.THIS .pageContainer{max-width: 1060px;margin: 0 auto;position: relative;background-color: #fff;padding: 0;width: 100%;}
+.THIS .searchCatSec{width: 22%;padding-right: 2%;}
+.THIS .searchListSec{width:78%;}
+.THIS .searchCatUl{padding:2px;}
+.THIS .searchCatUl .searchCatUlLi{padding:0;}
+.THIS .searchCatUl .searchCatUlLi a{padding: 10px 7px;display: block;font-size: 15px;line-height: 17px;border-radius: 6px;color:#000;}
+.THIS .searchCatUl .searchCatUlLi a:hover,.THIS .searchCatUl .searchCatUlLi a.active{color:#fff;background-color: rgba(20,116,164,1);}
+.THIS .pHdngStyle{color:#000;font-size: 21px;line-height: 23px;padding-bottom: 14px;padding-top: 5px;}
+.THIS .searchBox{position:relative;max-width: 520px;width: 100%;}
+.THIS .searchBox .searchListBtn{position:absolute;top: 7px;right: 10px;background-color: transparent;text-align: center;width: 32px;height: 26px;padding: 0;border: 0;}
+.THIS .searchBox .searchListBtn img{width:auto;}
+.THIS .searchBox .searchListBtn:hover{opacity: 0.8;}
+.THIS .searchBox .searchListBtn:focus{box-shadow: none;;}
+.THIS .searchBox input{width: 100%;padding: 10px 45px 10px 10px;font-size: 16px;line-height: 17px;color: #000;border: 1px solid #ccc;border-radius: 35px;transition:all .3s cubic-bezier(0.25, 0.46, 0.45, 0.94);}
+.THIS .searchBox input:focus{outline:none;box-shadow: 4px 3px 4px #ccc;border-color:#ccc;}
+.THIS .searchList{padding-top: 18px;}
+.THIS .searchHeadingTxt{font-size:15px;line-height:17px;color:#000;padding-bottom: 8px;}
+.THIS .searchHeadingTxt a{color:#0066a1;}
+.THIS .searchDescTxt{font-size:13px;line-height:15px;color:#000;}
+.THIS .resultSec{padding:12px 0;border-bottom:1px solid #ccc;box-shadow: 0px -3px 5px -4px black;}
+.THIS .searchListIcon{width:30px;height:auto;}
+.THIS .searchListIconSec{width:7%;margin-right:1%;margin-left: 1%;}
+.THIS .searchListDetailSec{width:91%;}
+
+.THIS .tableBody{margin:0;display: flex;}
+.THIS .tableBody .tblCol{width: 19%;border-width: 1px 0 1px 1px;border-style: none;border-color: #ccc;}
+.THIS .tableBody .tblCol1{width: 24%;}
+.THIS .tableBody .tblCol:last-child{border-right-width: 1px;}
+.THIS .tableBody .tblRow:first-child{border-bottom: 1px solid #ccc;}
+.THIS .tableBody .tblRow{padding:5px;font-size: 14px;line-height:16px;}
+.THIS .tableBody .tblRowHdng{white-space: nowrap;overflow: hidden;text-overflow: ellipsis;font-weight: bold;text-shadow: none;}
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    .THIS .pageContainer{padding:0 10px;}
+    .THIS .searchCatSec{width: 100%;padding-right: 0%;}
+    .THIS .searchListSec{width:100%;}
+    .THIS .searchCatUl .searchCatUlLi {display: inline-block;}
+    .THIS .searchHeadingTxt{font-size:13px;line-height:15px;}
+	.THIS .searchDescTxt{font-size:11px;line-height:13px;}
+    
+    .THIS .searchListIconSec{width:14%;}
+	.THIS .searchListDetailSec{width:83%;}
+    
+    .THIS .floatMobLeft{float:left;}
+    .THIS .mobAfterCont:before{content: ": ";padding-right:5px;font-weight: bold;}
+    
+    .THIS .tableBody{margin:0;display: block;}
+    .THIS .tableBody .tblCol{width: auto;border:0;}
+    .THIS .tableBody .tblCol:last-child{border: 0;}
+    .THIS .tableBody .tblRow:first-child{border:0;}
+    .THIS .tableBody .tblRow{padding:0;font-size: 13px;line-height:15px;}
+    .THIS .tableBody .tblRowHdng{max-width: 119px;padding-bottom: 5px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;font-weight: bold;text-shadow: none;}
+
+}
+
+/*Mobile media block for landscape onlye*/
+@media only screen and (min-width : 320px) and (max-width : 767px) and (orientation : landscape){
+    .THIS .tableBody .tblRowHdng{max-width: none;}
+}
+
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+    .THIS .tableBody .tblRow {font-size: 13px;line-height: 15px;}
+    .THIS .tableBody .tblCol {width: 19%;}
+    .THIS .tableBody .tblCol1{width: 33%;}
+    .THIS .tableBody .tblCol2{width: 20.5%;}
+    .THIS .tableBody .tblRow {padding: 5px 2px;}
+    .THIS .searchCatSec {width: 18.5%;padding-right: 1%;}
+    .THIS .searchListSec {width: 81.5%;}
+    .THIS .searchListIconSec {width: 6%;margin-right: 0.5%;margin-left: 1%;}
+    
+}
+
+/*Tab/iPad media block for landscape only*/ 
+@media only screen and (min-width : 768px) and (max-width : 1024px) and (orientation : landscape){
+    .THIS .tableBody .tblRow {font-size: 14px;line-height: 16px;}
+}

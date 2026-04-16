@@ -1,0 +1,90 @@
+.comment-card {
+    border-left: 3px solid rgb(1, 118, 211);
+    transition: box-shadow 0.2s ease;
+}
+
+.comment-card:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.comment-body {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.comment-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.comments-container {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.slds-theme_shade {
+    background-color: rgb(247, 249, 251);
+    border: 1px solid rgb(221, 219, 218);
+}
+
+.slds-theme_error {
+    background-color: rgb(254, 247, 243);
+    border: 1px solid rgb(194, 57, 52);
+    color: rgb(194, 57, 52);
+}
+.nocomment{
+    padding-left: 1rem;
+}
+.notext{
+    padding-bottom: 1rem;
+}
+.toast {
+    /* position: fixed; */
+    /* top: 2rem; */
+    /* left: 50%; */
+    /* transform: translateX(-50%); */
+    /*padding: 1rem 1.5rem;*/
+    /* border-radius: 0.5rem; */
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    z-index: 9999;
+    /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); */
+    /* max-width: 90%; */
+    min-width: 280px;
+}
+ 
+.success {
+    background-color: #2e844a;
+}
+ 
+.error {
+    background-color: #b90c06;
+}
+ 
+.toast-icon {
+    margin-right: 3rem;
+    margin-left: 1rem;
+
+}
+.error-icon { 
+--slds-c-icon-color-foreground: #fdfcfc;
+--slds-c-icon-color-background:red;
+
+}
+.message {
+    flex-grow: 1;
+}
+ 
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    margin-left: 1rem;
+}

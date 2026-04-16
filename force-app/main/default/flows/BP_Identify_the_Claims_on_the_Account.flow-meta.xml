@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>This node is to check if any claims attached to the Business Account</description>
+        <name>Check_if_Claims_exists_for_the_OHC_Account</name>
+        <label>Check if Claims exists for the OHC Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_Account_with_Claims_Identification_with_No</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Claims Exists</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Claims_Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_claims_for_the_Account</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Account_with_Claims_Identification_with_Yes</targetReference>
+            </connector>
+            <label>Yes, Claims Exists</label>
+        </rules>
+    </decisions>
+    <description>This flow is incorporated to automate a process to update a boolean field on the Account whenever any claims attached to the Business OHC Account</description>
+    <environments>Default</environments>
+    <interviewLabel>BP Identify the Claims on the Account {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>BP Identify the Claims on the Account</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_OHC_Error_Log</name>
+        <label>Create OHC Error Log</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>BP_Error_Description__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_Object_Name__c</field>
+            <value>
+                <stringValue>BP_Identify_the_Claims_on_the_Account Flow Error</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BP_Record_Failure_Time__c</field>
+            <value>
+                <elementReference>$System.OriginDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <object>BP_OHC_Error_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>This node is to fetch the claims associated with the Account record.</description>
+        <name>Get_Related_claims_for_the_Account</name>
+        <label>Get Related claims for the Account</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_if_Claims_exists_for_the_OHC_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>WC_Claim__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>This node is to update the Boolean field on the Account when there is any claims attached to the OHC Business Account</description>
+        <name>Update_Account_with_Claims_Identification_with_No</name>
+        <label>Update Account with Claims Identification with No</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>BP_WCMS_Claims__c</field>
+            <value>
+                <stringValue>No</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>This node is to update the Boolean field on the Account when there is any claims attached to the OHC Business Account</description>
+        <name>Update_Account_with_Claims_Identification_with_Yes</name>
+        <label>Update Account with Claims Identification with Yes</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>Create_OHC_Error_Log</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>BP_WCMS_Claims__c</field>
+            <value>
+                <stringValue>Yes</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Related_claims_for_the_Account</targetReference>
+        </connector>
+        <filterFormula>AND (
+NOT(ISBLANK({!$Record.Account__c})),
+{!$Record.Account__r.RecordType.DeveloperName} = &quot;Business_Account&quot;,
+{!$Record.Account__r.BP_is_OHC_Account__c} = true
+)</filterFormula>
+        <object>WC_Claim__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

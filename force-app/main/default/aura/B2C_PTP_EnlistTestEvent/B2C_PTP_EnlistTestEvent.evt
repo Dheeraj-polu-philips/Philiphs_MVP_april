@@ -1,0 +1,8 @@
+<aura:event type="APPLICATION" description="Event template" >
+    <aura:attribute name="productTestId" type="String"/>
+    <aura:attribute name="compid" type="String"/> 
+    <aura:attribute name="enlistWrapper" type="Object"/> 
+	<aura:attribute name="ignoreTwice" type="Boolean"/> 
+    <aura:attribute name="rejectedEnlistment" type="Boolean"/> 
+    <aura:attribute name="oldLogin" type="Boolean"/>
+</aura:event>

@@ -1,0 +1,20 @@
+<!--
+ - Created by jevgenisa on 25.03.2021.
+ -->
+
+<!-- Case Account Form -->
+<template>
+    <div class="slds-box slds-theme_default">
+        <h3 slot="title">
+            <lightning-icon icon-name="standard:account" size="small" ></lightning-icon>
+            &nbsp;Account
+        </h3>
+        <br/>
+        <template if:true={loaded}>
+            <c-pd-edit-form if:false={accountId} onclose={onClose} object-api-name="Account" default-fields={fields}></c-pd-edit-form>
+            <c-field-set-view-form if:true={accountId} read-only onformedit={edit} object-api-name="Account" record-id={accountId}></c-field-set-view-form>
+        </template>
+
+    </div>
+
+</template>

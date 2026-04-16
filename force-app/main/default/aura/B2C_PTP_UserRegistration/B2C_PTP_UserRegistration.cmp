@@ -1,0 +1,292 @@
+<aura:component controller="B2C_PTP_JanRainRegistration" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    
+    <meta http-equiv="content-type" content="text/html;charset=utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="
+                                                        default-src 'self' data: gap: *;
+                                                        script-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+                                                        style-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+                                                        media-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+                                                        img-src 'self' 'unsafe-inline' 'unsafe-eval' *;
+                                                        connect-srv 'self' 'unsafe-inline' 'unsafe-eval' * " />
+    <!-- inclucded for omniture meta tages loading in head-->
+    <c:B2C_PTP_OmnitureTracking PageName = "{!v.PageName}" />
+    <!-- <ltng:require scripts="{!join(',','../resource/B2C_PTP_Janrain/janrain-init.js', '../resource/B2C_PTP_Janrain/janrain.js')}" /> -->
+    <ltng:require scripts="../resource/B2C_PTP_Janrain/janrain-init.js" afterScriptsLoaded="{!c.scriptsLoaded}" beforeLoadingResources="{!c.setlocale}" />
+    <aura:attribute name="locale" type="String" default="" />
+    <aura:attribute name="localeString" type="String" default="" />
+    <aura:attribute name="language" type="String" default="" />
+    <aura:attribute name="selectedProductTypes" type="String" default='' />
+    <aura:attribute name="localeObj" type="Locale__c" />
+    <!-- Attribute for pagename metatag -->
+    <aura:attribute name="Emailrequired" type="String" />
+    <aura:attribute name="PageName" type="String" default="registration_page"/>
+    <aura:attribute name="invitationOptIN" type="Boolean" default="" />
+
+    
+    <div id="main">
+        <div class="page page--registration">
+            <div class="image-header">
+                <div class="image-header__image" style="{!'background-image: url('+ '../resource/B2C_PTP_en_US/Images/profile-header.jpg' +')'}"></div>
+                <div id="create_Philips_Account" class="container container--inner image-header__content">
+                    <h1 class="image-header__title s-heading-01">{!$Label.c.B2C_PTP_CreatePhilipsAccount}</h1>
+                    
+                </div>
+            </div>
+            <div class="container container--inner page__v-space">
+                <!--<h4 class="p-heading-04 p-form-title">{!$Label.c.B2C_PTP_RegistrationPersonalInfo}</h4>-->
+                <div class="janrain-capture-ui">
+                    <div class="capture_tip_error capture_tip_error_my">{!v.Emailrequired}</div> <br /><br />
+                </div>
+                <aura:if isTrue="{!v.localeString == 'pl_PL'}">	
+                    <div class="column slds-m-bottom--medium">
+                        <div class="column__holder column__holder clearfix">
+                            <label for="privacyDescription">{!$Label.c.B2C_PTP_RegistrationPrivacyDescription1+' '}</label>
+                            <label for="privacyDescription1">{!$Label.c.B2C_PTP_RegistrationPrivacyDescription2+' '}</label>
+                            <a href="https://www.philips.pl/a-w/zasady-poufnosci.html" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_Title_PrivacyNotice+' '}</a>{!$Label.c.B2C_PTP_RegistrationPrivacyDescription3}        
+                        </div>
+                    </div>
+                </aura:if>
+                <div class="janrain registration" data-controller="RegistrationController">
+                    <div style="display:none;" class="clearfix" id="traditionalRegistrationBlank">
+                        
+                        {* #registrationFormBrowser *}
+                        <div class="column">
+                            <div class="column__holder column__holder clearfix">
+                                <aura:if isTrue="{!v.localeString == 'ja_JP'}">
+                                    {* registration_lastName *} {* registration_firstName *} 
+                                    <aura:set attribute="else">
+                                        {* registration_firstName *} {* registration_lastName *}
+                                    </aura:set>                            
+                                </aura:if>
+                                <div class="checkboxes clearfix">
+                                    {* registration_salutation *}
+                                </div>
+                                {* traditionalRegistration_emailAddressBlank *}
+                                {* registration_emailAddressOrMobile *}
+                                <!--<div id="passwordRating" style="float: right; font-weight: bold;"></div>-->
+                                <div class="passwords">
+                                    {* traditionalRegistration_passwordBlank *} {* traditionalRegistration_passwordConfirmBlank *}
+                                </div>
+                                <div class="page__interests" style="display:none;">
+                                    <h2 class="article__subtitle">{!$Label.c.B2C_PTP_ProductTypeTitle}</h2>
+                                    <div class="capture_checkbox page__category">
+                                        <label for="mother-and-child" class="clearfix">
+                                            <input id="mother-and-child" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Mother and child" />
+                                            {!$Label.c.B2C_PTP_Mother_and_child}
+                                        </label>
+                                    </div>                                                                                                                                                                      <div class="capture_checkbox page__category">
+                                    <label for="oral-healthcare" class="clearfix">
+                                        <input id="oral-healthcare" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Oral healthcare"/>
+                                        {!$Label.c.B2C_PTP_Oral_Healthcare}
+                                    </label>
+                                    </div>
+                                    <div class="capture_checkbox page__category">
+                                        <label for="male-grooming" class="clearfix">
+                                            <input id="male-grooming" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Male grooming"/>
+                                            {!$Label.c.B2C_PTP_Male_Grooming}
+                                        </label>
+                                    </div>
+                                    <div class="capture_checkbox page__category">
+                                        <label for="beauty" class="clearfix">
+                                            <input id="beauty" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Beauty"/>
+                                            {!$Label.c.B2C_PTP_Beauty}
+                                        </label>
+                                    </div>
+                                    <div class="capture_checkbox page__category">
+                                        <label for="coffee" class="clearfix">
+                                            <input id="coffee" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Coffee"/>
+                                            {!$Label.c.B2C_PTP_Coffee}
+                                        </label>
+                                    </div>
+                                    <div class="capture_checkbox page__category">
+                                        <label for="espresso" class="clearfix">
+                                            <input id="espresso" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Espresso"/>
+                                            {!$Label.c.B2C_PTP_Espresso}
+                                        </label>
+                                    </div>
+                                    <div class="capture_checkbox page__category">
+                                        <label for="household" class="clearfix">
+                                            <input id="household" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Household"/>
+                                            {!$Label.c.B2C_PTP_Household}
+                                        </label>
+                                    </div>
+                                    <div class="capture_checkbox page__category">
+                                        <label for="personal-health" class="clearfix">
+                                            <input id="personal-health" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Personal Health"/>
+                                            {!$Label.c.B2C_PTP_Personal_Health}
+                                        </label>
+                                    </div>
+                                    <div class="capture_checkbox page__category">
+                                        <label for="lighting" class="clearfix">
+                                            <input id="lighting" class="productInterestsPTP capture_input_checkbox" type="checkbox" name="categories[]" value="Lighting"/>
+                                            {!$Label.c.B2C_PTP_SelectSiteOpt3}
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <h2 class="profile-box__big-title">{!$Label.c.B2C_PTP_CommunicationPreferences}
+                                </h2> 
+                                
+                                <!--aura:if isTrue="{!v.localeString == 'it_IT'}">
+                                    
+                                    {* personalDataTransferAcceptance *}  
+
+                                    </aura:if>-->
+                                <aura:if isTrue="{!v.localeString == 'pl_PL'}">
+                                    <div class="cls1">{* personalDataUsageAcceptance *}</div>
+                                </aura:if>   
+                                
+                               <div class="cls2">{* informationOptIn *}</div>
+                                                                
+                                <aura:if isTrue="{!v.localeString == 'uk_UA'}">
+                                    <div class="capture_checkbox cls3" >
+                                        <label for="emails-check" class="clearfix">
+                                            <aura:unescapedHtml value="{!$Label.c.B2C_PTP_ConsentCheckbox+' '}"/>          
+                                            <a href="{!v.localeObj.Privacy_Notice_Link__c}" class="footer__link" target="_blank">{!v.localeObj.Privacy_Notice_Link__c}</a>
+                                        </label>
+                                    </div>
+                                    <br/>
+                                </aura:if>
+                                
+                                <!-- Below changes done to include in new opt in US222864 @Rahul Sharma 
+											316821 Removal of Checkbox for Private Mode test - Poland-->
+                                 <aura:if isTrue="{!v.localeString != 'pl_PL'}">
+                                <div class="capture_checkbox invitationOptInCls cls4">
+                                    <label for="invitationOptIn-check" class="clearfix">
+                                        <input id="invitationOptIn-check" type="checkbox" value="true" />{!$Label.c.B2C_PTP_NewOptIn}
+                                      <!--  <lightning:input type="checkbox" label="{!$Label.c.B2C_PTP_NewOptIn}" name="input1" value="true" onchange="{!c.onInvitationClick}"/>-->
+                                    </label>
+                                </div>
+                              </aura:if>
+                                <!-- Change end here -->
+                                <!-- 
+                                <aura:if isTrue="{!v.localeString == 'pl_PL'}">
+                                 <div class="capture_checkbox">
+                                        <label for="emails-check" class="clearfix">
+                                            <input id="emails-check" type="checkbox" name="emails" />{!$Label.c.B2C_PTP_ConsentCheckbox2+' '}
+                                            <a href="{!v.localeObj.Privacy_Notice_Link__c}" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_ConsentCheckbox2Link}</a>
+                                        </label>
+                                 </div>	
+                                </aura:if> -->   
+                                <!--<div class="capture_checkbox">
+                                    <label for="emails-check" class="clearfix">
+                                        <input id="emails-check" type="checkbox" name="emails" />{!$Label.c.B2C_PTP_ConsentCheckbox2}
+                                    </label>
+                                </div>-->
+                                <div class="cls5 capture_tip_error capture_tip_error--full registration__error-message">We need to be able to send emails to you.</div>
+                                <div class="g-recaptcha" >
+                                     {* captcha *} 
+                                </div>
+                                <div class="capture_left" >
+                                    {* createAccountButton *}
+                                </div>
+                                {* catalogLocaleItem *} {* country *} {* preferredLanguage *}
+                            </div>
+                        </div>
+                        {* /registrationFormBrowser *}
+                        
+                    </div>
+                    
+                    <div style="display:none;" id="dataCollection">
+                        <div class="capture_header">
+                            <h2 class="profile-box__big-title">You're Almost Done!</h2>
+                        </div>
+                        <p class="profile-box__description">Please confirm the information below before signing in.</p>
+                        {* #dataCollection *} {* dataCollection_dob *}
+                        <div class="capture_footer">
+                            <div class="capture_left">
+                                {* dataCollection_submitButton *}
+                            </div>
+                        </div>
+                        {* /dataCollection *}
+                    </div>
+                    <div style="display:none;" id="registrationSuccess">
+                        <h2 class="profile-box__big-title">You have successfully created a Philips account.</h2>
+                        <p class="profile-box__description">
+                            An activation email has been sent to {* data_emailAddress *}. Please click on the link in this email to activate your Philips account and verify your email address.
+                        </p>
+                    </div>
+                    <div style="display:none;" id="mergeAccounts">
+                        {* mergeAccounts *}
+                    </div>
+                    <div style="display:none;" id="traditionalAuthenticateMerge">
+                        <div class="profile-box__popup">
+                            <h2 class="profile-box__big-title">Sign in to complete account merge</h2>
+                            <div class="capture_signin">
+                                {* #tradAuthenticateMergeForm *} {* traditionalSignIn_emailAddress *} {* mergePassword *}
+                                <div class="capture_footer">
+                                    <div class="capture_left">
+                                        {* backButton *}
+                                    </div>
+                                    <div class="capture_right">
+                                        {* traditionalSignIn_signInButton *}
+                                    </div>
+                                </div>
+                                {* /tradAuthenticateMergeForm *}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:none;" id="resendVerification">
+                        <div class="profile-box__popup">
+                            {* #resendVerificationForm *}
+                         <!--   <a href="" onclick="janrain.capture.ui.modal.close()"></a> -->
+                            <a href="" onclick="{!c.janrainModelClose}"></a>
+                            <h2 class="profile-box__big-title">{!$Label.c.B2C_PTP_VerifyYourEmailAddress}</h2>
+                            <p class="profile-box__description">
+                                {!$Label.c.B2C_PTP_RegistrationSuccessful}
+                            </p>
+                            <div class="capture_signin">
+                            </div>
+                            {* /resendVerificationForm *}
+                        </div>
+                    </div>
+                    <div style="display:none;" id="resendVerificationSuccess">
+                        <div class="profile-box__popup">
+                            <h2 class="profile-box__big-title">We have sent a new verification code</h2>
+                            <div class="capture_footer">
+                             <!--   <a href="#" onclick="janrain.capture.ui.modal.close()" class="capture_btn capture_secondary">Close</a> -->
+                                <a href="#" onclick="{!c.janrainModelClose}" class="capture_btn capture_secondary">Close</a>
+                            </div>
+                        </div>
+                    </div>
+                </div><br/>
+                <aura:if isTrue="{!v.localeString == 'pl_PL'}">
+                    <div class="column slds-m-bottom--medium">
+                        <div class="column__holder column__holder clearfix">
+                            <label for="firstName">{!$Label.c.B2C_PTP_GDPRRegistrationPrivacyDescription1+' '}</label>
+                            <a href="{!v.localeObj.Privacy_Notice_Link__c}" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_GDPRPrivacyNotice1}</a>
+                        </div><br/>
+                        <div class="column__holder column__holder clearfix">
+                            <label for="firstName">{!$Label.c.B2C_PTP_GDPRRegistrationPrivacyDescription2+' '}</label>
+                            <a href="{!v.localeObj.Privacy_Notice_Link__c}" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_GDPRPrivacyNotice2}</a>
+                        </div>
+                    </div>
+                </aura:if>
+            </div>
+        </div>
+        
+        <div aura:id="modalContent" id="info-modal-content" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-close">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close"  onclick="{!c.modelClose}">
+                        <c:svgIcon svgPath="../resource/B2C_PTP/assets/icons/standard-sprite/svg/symbols.svg#close" category="standard" size="small" name="close" />
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="review-popup__title">{!$Label.c.B2C_PTP_WhatDoesitMeanTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around--medium">
+                    
+                    <p> <ui:outputrichtext value="{!$Label.c.B2C_PTP_WhatDoesitMeanContent1}"/>
+                        <ui:outputrichtext value="{!$Label.c.B2C_PTP_WhatDoesitMeanContent2}"/>
+                        <label for="firstName">{!$Label.c.B2C_PTP_WhatDoesitMeanContent3+' '}</label>   <a href="{!v.localeObj.Privacy_Notice_Link__c}" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_Title_PrivacyNotice+' '}</a>
+                        <label for="firstName">{!$Label.c.B2C_PTP_WhatDoesitMeanContent4+' '}</label><a href="{!v.localeObj.Cookie_policy_Link__c}" class="footer__link" target="_blank">{!$Label.c.B2C_PTP_CookiePolicy+' '}</a></p>
+                    
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="button review__button" onclick="{!c.modelClose}">{!$Label.c.B2C_PTP_CloseButton}</button>
+                </footer>
+            </div>
+        </div>
+        <div aura:id="modalBg" id="info-modal-bg" class="slds-backdrop slds-backdrop--close"></div>
+    </div>
+</aura:component>

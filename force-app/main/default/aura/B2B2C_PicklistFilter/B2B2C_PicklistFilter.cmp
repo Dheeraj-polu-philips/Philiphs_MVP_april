@@ -1,0 +1,54 @@
+<aura:component controller="B2B2C_Utility" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    
+    <aura:attribute name="fieldAPIName" type="String" default=""/> 
+    <aura:attribute name="objectAPIName" type="String" default=""/>
+    <aura:attribute name="fieldLabelName" type="String" default=""/> 
+    <aura:attribute name="filterPicklistText" type="String" default=""/>
+    <aura:attribute name="allValues" type="String" />
+    <aura:attribute name="allValuesFinal" type="String" />
+    <aura:attribute name="fieldValue" type="String" />
+    <aura:attribute name="first" type="Boolean" default="True" />
+    <aura:attribute name="valuesToSave" type="String" />
+    <aura:attribute name="selectedValues" type="String" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler event="c:B2B2C_RefreshMedicalConditionsEvent" action="{!c.RefreshMedicalConditionsEvent}" />
+    
+    <div>
+        <div class="border-bottom">
+            <div class="slds-size_1-of-1 slds-medium-size_5-of-12 ipad-wd1"> <!-- slds-size_1-of-1 slds-medium-size_1-of-2 -->
+                <div class="slds-m-around_x-small">
+                    <ui:inputText disabled="false" value="{!v.filterPicklistText}" required="false" keyup="{!c.onFilterValueChange}"	
+                                  updateOn="keyup"  label="{!'Enter text to filter '+ v.fieldLabelName}" />
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-1 slds-medium-size_5-of-12 ipad-wd1">
+                    <div class="slds-m-around_x-small">
+                        <ui:inputSelect disabled="false" aura:id="picklist" multiple="true" label="{!'Available values ' + v.fieldLabelName}" value="{!v.fieldValue}" class="slds-select" required="false">
+                        </ui:inputSelect>
+                        
+                    </div>
+                </div>
+                <div class="slds-size_1-of-1 slds-medium-size_2-of-12 slds-grid slds-wrap padding-top-63-dek ipad-wd2">
+                    <div class="slds-medium-size_1-of-1 slds-size_1-of-2">
+                        <div class="slds-m-around_x-small textAlignCenter saveBtnDivCls">
+                            <ui:Button label="&#62;"  class="slds-align--absolute-center slds-button_brand" press="{!c.addSelectedVal}"/>
+                        </div>
+                    </div>
+                    <div class="slds-medium-size_1-of-1 slds-size_1-of-2">
+                        <div class="slds-m-around_x-small textAlignCenter saveBtnDivCls">
+                            <ui:Button label="&#60;"  class="slds-align--absolute-center slds-button_brand" press="{!c.removeSelectedVal}"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-size_1-of-1 slds-medium-size_5-of-12 ipad-wd1">
+                    <div class="slds-m-around_x-small">
+                        <ui:inputSelect aura:id="selectedValuesBox" label="{!'Selected values ' + v.fieldLabelName}" value="{!v.selectedValues}" class="slds-select" required="false"  multiple="true" disabled="false" >
+                        </ui:inputSelect>
+                    </div>
+                </div>
+            </div>
+        </div>  
+    </div>
+</aura:component>

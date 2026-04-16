@@ -1,0 +1,85 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "595ec368-8a7e-4332-be4e-7e2c2fef6045",
+  "label" : "My Account",
+  "regions" : [ {
+    "id" : "4a4fcb9e-beb0-4dac-80a3-b8ef2dce8765",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "e497e9a6-8dbc-421a-98cf-5fa979678c8b",
+          "columns" : [ {
+            "UUID" : "5e84d9f3-d157-4600-839a-eff53ea2707b",
+            "columnKey" : "col1",
+            "columnName" : "column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ {
+              "attributes" : {
+                "recordId" : "{!CurrentUser.accountId}",
+                "sfdc:identifier" : "forceCommunity_recordHeadline"
+              },
+              "fqn" : "forceCommunity:recordHeadline"
+            }, {
+              "attributes" : {
+                "recordId" : "{!CurrentUser.accountId}",
+                "sfdc:identifier" : "forceCommunity_recordHomeTabs"
+              },
+              "fqn" : "forceCommunity:recordHomeTabs"
+            } ]
+          } ]
+        },
+        "sectionHeight" : 32
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "e497e9a6-8dbc-421a-98cf-5fa979678c8b",
+      "regions" : [ {
+        "components" : [ {
+          "componentAttributes" : {
+            "recordId" : "{!CurrentUser.accountId}"
+          },
+          "componentName" : "forceCommunity:recordDetail",
+          "id" : "15c284b7-6e99-418e-a761-42210d849fe8",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        }, {
+          "componentAttributes" : {
+            "flowArguments" : "[]",
+            "flowName" : "WC_Update_Safety_Quality_EmailIds_for_communication_on_Claimer"
+          },
+          "componentName" : "forceCommunity:flowCommunity",
+          "id" : "ffa473ed-2ce6-4270-8795-23d677f74423",
+          "renderPriority" : "NEUTRAL",
+          "renditionMap" : { },
+          "type" : "component"
+        } ],
+        "id" : "5e84d9f3-d157-4600-839a-eff53ea2707b",
+        "regionLabel" : "column 1",
+        "regionName" : "col1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "445ce95f-862a-457c-b8d3-daa0fe0e0a4b",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "9df718ff-77ec-4da4-b37b-a7a2c81b5d90",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "my-account"
+}

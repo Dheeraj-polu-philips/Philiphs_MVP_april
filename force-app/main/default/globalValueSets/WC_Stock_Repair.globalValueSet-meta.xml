@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>None</fullName>
+        <default>true</default>
+        <label>None</label>
+    </customValue>
+    <customValue>
+        <fullName>SR01</fullName>
+        <default>false</default>
+        <label>SR01 - Showroom model</label>
+    </customValue>
+    <customValue>
+        <fullName>SR02</fullName>
+        <default>false</default>
+        <label>SR02 - Manufacterer&apos;s stock</label>
+    </customValue>
+    <customValue>
+        <fullName>SR04</fullName>
+        <default>false</default>
+        <label>SR04 - Dead on Arrival</label>
+    </customValue>
+    <customValue>
+        <fullName>SR05</fullName>
+        <default>false</default>
+        <label>SR05 - Consumer DOA</label>
+    </customValue>
+    <masterLabel>Stock Repair</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

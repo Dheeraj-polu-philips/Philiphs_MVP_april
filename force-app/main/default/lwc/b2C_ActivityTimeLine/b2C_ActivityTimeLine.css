@@ -1,0 +1,34 @@
+/* Default icon styles  
+-webkit-transform: rotateX(180deg);
+          transform: rotateX(180deg);
+
+*/
+.my-icon {
+    /*
+    --slds-c-icon-color-foreground-default: rgb(248, 243, 246);
+    --slds-c-icon-color-background: rgba(33, 132, 71, 0.977);
+    */
+    --slds-c-icon-color-foreground-default: rgb(35, 45, 96);
+     --slds-c-icon-color-background: rgba(255, 255, 255, 1);    
+}
+
+.my-sicon {    
+
+     --slds-c-icon-color-background: rgb(3, 45, 96);
+    
+}
+
+
+.my-image{    
+    /*background-color: rgba(33, 132, 71, 0.977);    
+    background-color: rgba(225, 225, 225, 1);    
+    border-radius: 5px;    
+    */
+    background-color: rgb(255, 255, 255);
+    
+    padding:3px; 
+    
+}
+.slds-text-color_destructive {
+    color: #5f0497;
+}

@@ -1,0 +1,37 @@
+<template>
+    <div class="slds-card">
+        <header
+            class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+            aria-live="assertive">
+            <div class="slds-media slds-media_center slds-no-space">
+                <div class="slds-media__figure slds-m-right_x-small">
+                    <span class="slds-icon_container">
+						<lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+							size="x-small">
+						</lightning-icon>
+					</span>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-truncate" id="dialog-heading-id-1" title="Business Partner">{label.Contact_Us}
+                    </h2>
+                </div>
+            </div>
+        </header>
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-m-around_large">
+                {label.Contact_Us_Text}
+            </div>
+            <template for:each={contactList} for:item="rec">
+                <!-- Each card takes half the width for a 2-column layout -->
+                <div class="slds-col slds-size_1-of-4 slds-p-around_small" key={rec.Id}>
+                    <div class="slds-p-horizontal_small">
+                        <h1><strong>{rec.Contact_person_Name__c}</strong> </h1>
+                        <p>{rec.Country__c}</p>
+                        <p><a href="mailto:{rec.Email__c}">{rec.Email__c}</a></p>
+                        <p>{rec.Additional_Information__c}</p>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

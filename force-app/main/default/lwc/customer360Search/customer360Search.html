@@ -1,0 +1,97 @@
+<!--===================================================================================
+* LWC :           Customer360Search
+* Author :        Navdeep Pundeer
+* Version :       1.0
+* Description :   User Story 3485142: 360 degree search
+* Created Date :  24/Mar/2025
+* Iteration :     1
+/* ************************************************************************************************************************* -->
+
+<template>
+    <div class="slds-card">
+    <lightning-accordion class="search-accordion" active-section-name={activeSections} allow-multiple-sections-open>
+        <lightning-accordion-section name="Search" label={SearchF}>
+            </br>
+            <template if:true={showSelectOne}>
+                    <br/>
+                    <div class="slds-text-color_error slds-m-left_x-small">{searchMyPhilipsAssets}</div>
+                </template>
+               
+                    <lightning-layout size="12" class="slds-p-left_x-small">
+                        <lightning-layout-item size="3" alignment-bump="top" >          
+                            <lightning-input type="email" class="searchEmail" label={email1} value={email} onchange={handleEmailChange} placeholder={enterEmail}></lightning-input> 
+                        </lightning-layout-item>
+                    </lightning-layout> 
+                    <br/>
+            <lightning-button variant="brand" label={Search} onclick={handleSearch} class="slds-m-left_x-small"></lightning-button>
+            <br/>
+            <br/>
+            <template if:true={notRegisteredEmail}>
+                <div class="slds-text-color_error slds-m-left_x-small"> 
+                    {nRE}
+                </div>
+            </template>
+            <template if:true={systemDown}>
+                <div class="slds-text-color_error slds-m-left_x-small"> 
+                    {SysDown}
+                </div>
+            </template>
+            <template if:true={badRequest}>
+                <div class="slds-text-color_error slds-m-left_x-small"> 
+                    {BadRequest}
+                </div>
+            </template>
+            <template if:true={unauthorized}>
+                <div class="slds-text-color_error slds-m-left_x-small"> 
+                    {Unauthorized}
+                </div>
+            </template>
+        </lightning-accordion-section>
+    
+        <lightning-accordion-section name="SearchResults" label={SearchResults}>
+            </br>
+            <template if:true={isAvailable}> 
+                <div class="slds-m-left_x-small">
+                    <h1 class="slds-m-left_x-small">{CustInfo}</h1>
+                    <br/>
+                    <div class="slds-m-left_x-small">
+                        <lightning-datatable key-field="id"  data={consumerList}  columns={consumerColumn} hide-checkbox-column>
+                        </lightning-datatable>    
+                    </div>
+                </div>
+                <br/>
+                <br/>
+                <lightning-layout class="slds-p-left_x-small" size="12">
+                    <lightning-layout-item size="6" alignment-bump="top" class="slds-p-right_x-small">
+                        <h1 class="slds-m-left_x-small">{AstInfo}</h1><br/><br/>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3" alignment-bump="top" class="slds-p-right_x-small">
+                    </lightning-layout-item>
+                    <lightning-layout-item size="3" alignment-bump="top" class="slds-p-right_x-small">
+                        <div>
+                            <lightning-input type="search" onchange={handleSearch2} placeholder={Search}> </lightning-input>
+                        </div>
+                    </lightning-layout-item>
+                    </lightning-layout> 
+                    <br/>
+                <div class="slds-m-left_x-small">
+                    <lightning-datatable key-field="id"  data={visibleRecords}  columns={columns} hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+            </template>
+            <template if:true={noProductsError}>
+                <div class="slds-text-color_error slds-p-around_medium"> 
+                    <b>{NoProductsFound}</b> 
+                </div>
+            </template>
+        </lightning-accordion-section>
+    </lightning-accordion>    
+
+    <template if:true={showSpinner}>
+        <div class="exampleHolder">
+            <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+        </div>
+    </template>
+   
+</div>
+</template>

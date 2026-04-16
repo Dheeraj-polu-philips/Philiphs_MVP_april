@@ -1,0 +1,69 @@
+<template>
+    <template if:true={hasLabel}>
+        <div class="slds-card">
+        <lightning-layout size="12">
+        <lightning-layout-item size="6">
+            </lightning-layout-item>
+            <lightning-layout-item size="2" alignment-bump="top" class="SearchCls layoutItemCls">
+            </lightning-layout-item>
+            <lightning-layout-item size="4" alignment-bump="top" class="layoutItemCls searchField">
+                <lightning-input type="search" onchange={handleSearch}> </lightning-input>
+            </lightning-layout-item>
+          </lightning-layout>            
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-border_right slds-border_left slds-table_col-bordered" role="grid">
+            <!--Column Header start-->
+            <thead>
+                <tr class="slds-line-height_reset">
+                    <th class="mystles" scope="col">
+                        <div class="slds-truncate" title="Code Type">{claimname}</div>
+                    </th>
+                    <th class="mystles" scope="col">
+                        <div class="slds-truncate" title="Code">{ClaimntIdent}</div>
+                    </th>
+                    <th class="mystles" scope="col">
+                        <div class="slds-truncate" title="Description">{type}</div>
+                    </th>
+                    <th class="mystles" scope="col">
+                        <div class="slds-truncate" title="Description">{Product}</div>
+                    </th>
+                    <th class="mystles" scope="col">
+                        <div class="slds-truncate" title="Description">{lastmodfiedDate}</div>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <!--data is an array of record which is set in .js file-->
+                <template for:each={visibleRecords} for:item="clm">
+                    <tr key={clm.Id}>
+                       <th scope="col">
+                            <a href={clm.nameURL} target="_blank">{clm.claimValue}</a>
+                        </th>
+                        <th scope="col">
+                            <div class="">{clm.claimantVlaue}</div>
+                        </th>
+                        <th scope="col">
+                            <div class="">{clm.typeValue}</div>
+                        </th>
+                        <th scope="col">
+                            <div class="">{clm.ProductValue}</div>
+                        </th>
+                        <th scope="col">
+                            <div class="">{clm.lastModifiedValue}</div>
+                        </th>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+        <lightning-layout>
+            <lightning-layout-item flexibilty="auto" padding="around-small">
+                <lightning-button  icon-name ="utility:chevronleft" onclick={previousHandler} disabled={disablePrevious}></lightning-button>
+            </lightning-layout-item>
+            <lightning-layout-item flexibility="grow">
+            </lightning-layout-item>
+            <lightning-layout-item flexibilty="auto" padding="around-small">
+                <lightning-button  icon-name ="utility:chevronright" icon-position="right" onclick={nextHandler} disabled={disableNext}></lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,83 @@
+{
+  "appPageId" : "a920ac23-d290-4e2e-88f1-821a8f646bbb",
+  "componentName" : "siteforce:sldsThreeCol363Layout",
+  "dataProviders" : [ ],
+  "id" : "96a96575-247b-4ae0-a17b-c06ead712db4",
+  "label" : "HomePageForRegisteredUser",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<h1 style=\"text-align: center;\"><span style=\"color: rgb(255, 255, 255);\">Welcome to Philips</span></h1><p style=\"text-align: center;\"><br></p><p style=\"text-align: center;\"><br></p><h3 style=\"text-align: center;\"><span style=\"color: rgb(255, 255, 255);\">You can access the Service and Product manuals by clicking the button below.</span></h3><p style=\"text-align: center;\"><br></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "2fd05dbf-e64a-4f8a-afe5-b917716b1a71",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : { },
+      "componentName" : "c:wcServiceNetworkSupportCmp",
+      "id" : "52f234da-2b92-4f30-82b9-0add7c566982",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "e6095967-6417-46ae-8062-c0eb2fd6b973",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><br></p><p style=\"text-align: center;\"><span style=\"background-color: rgb(255, 255, 0); font-size: 16px; color: rgb(0, 0, 0);\">Disclaimer : Access will be revoked if you don't&nbsp;&nbsp;log in within the next 60 days.</span></p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "cbefc2a2-9a53-4ec9-b2cb-7f6da2504fd7",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "4b068016-b665-42c1-8285-7c590574e45a",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<p style=\"text-align: center;\"><br></p>\n<p style=\"text-align: center;\"><img class=\"sfdcCbImage\" alt=\"\" src=\"{!contentAsset.DLS_PhilipsShield_48.1}\"></p>\n<p style=\"text-align: center;\"><br></p>\n<p style=\"text-align: center;\"><a href=\"http://www.philips.com/\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: rgb(255, 255, 255);\">Philips</a><span style=\"color: rgb(255, 255, 255);\"> | </span><a href=\"http://www.philips.com/privacypolicy\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: rgb(255, 255, 255);\">Privacy policy</a><span style=\"color: rgb(255, 255, 255);\"> | </span><a href=\"http://www.philips.com/terms\" rel=\"noopener noreferrer\" target=\"_blank\" style=\"color: rgb(255, 255, 255);\">Terms of use</a></p>\n<p style=\"text-align: center;\"><span style=\"color: rgb(255, 255, 255);\">©2000-2025&nbsp;Koninklijke Philips N.V. All rights reserved.&nbsp;</span></p>\n<p style=\"text-align: center;\"><br></p>\n<p style=\"text-align: center;\">&nbsp;</p>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "3bacc171-f54e-4ba4-8fa1-216ecf453a98",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "3d240ac5-79dd-4ae2-8127-f8df6b342672",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "9a26ff47-0d91-45cc-9173-7da3cccf9ed0",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d4944c4b-abf8-4df8-891a-ac514840ec9a",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  }, {
+    "id" : "ab4ce537-83a1-4930-80b2-7d3fd723e678",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "b83a0e75-2451-4f1c-879a-50b582f96e4b",
+    "regionName" : "sidebarAlt",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Home",
+  "type" : "view",
+  "viewType" : "home"
+}

@@ -1,0 +1,93 @@
+<aura:component  controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.callgetlocale}" />
+    <aura:registerEvent name="NewTestEvent" type="c:B2C_PTP_NewTestCompEvent" />
+    <aura:registerEvent name="HowItWorksEvent" type="c:B2C_PTP_HowItWorksComponentEvent" />
+    <aura:registerEvent name="RegistrationEvent" type="c:B2C_PTP_RegistrationEvent" />
+    <aura:attribute name="locale" type="String" default=""/>
+    <aura:attribute name="language" type="String" default=""/>
+    <aura:attribute name="userObj" type="User" />
+    <aura:attribute name="isLoggedIn" type="Boolean" default="false"/>
+    <aura:attribute name="dummyUserName" type="String" />
+    <aura:attribute name="oldLogin" type="Boolean"/>
+    <aura:attribute name="url" type="String"/>
+    <aura:attribute name="Regurl" type="String"/>
+    <!-- Added page name for omniture tracking-->
+    <aura:attribute name="PageName" type="String" default="home_page"/>
+    <aura:attribute name="WarningMessage" type="Boolean" default="false"/>
+    <div class="page page--home" data-controller="HomeController">
+        <div class="image-header image-header--big">
+            <div class="image-header__image" style="{!'background-image: url('+ '../resource/B2C_PTP_' + v.locale + '/Images/temp/home-header-us.jpg' +')'}" />
+            <div class="container container--inner image-header__content">
+                <h1 class="image-header__title s-heading-01">{!$Label.c.B2C_PTP_LandingPage}</h1>
+                <p class="image-header__description">{!$Label.c.B2C_PTP_HomePage_OverView}</p>
+                <aura:if  isTrue="{!v.WarningMessage}">
+                    <p class="image-header__description test">
+                        <b>{!$Label.c.B2C_PTP_HomePage_Warning}&nbsp;</b>
+                        {!$Label.c.B2C_PTP_HomePage_Warning_Text}
+                    </p>
+                </aura:if>
+                <aura:If isTrue="{!v.isLoggedIn == false}">
+                     <aura:If isTrue="{!v.locale == 'ru_RU' || v.oldLogin}">
+                	<a class="button image-header__button" href=""  data-compid="c:B2C_PTP_UserRegistration" onclick="{!c.openRegistrationComponent}" >{!$Label.c.B2C_PTP_BecomeaTester}</a>
+                <aura:set attribute="else">  
+                	<a class="button image-header__button" href=""  data-compid="c:B2C_PTP_UserRegistration" onclick="{!c.handleLogin}" >{!$Label.c.B2C_PTP_BecomeaTester}</a>
+                   </aura:set>
+                            </aura:If>
+                    </aura:If>
+                <a id="find-how-it-works" class="button button--white" href="" onclick="{!c.openHowItWorksComponent}">{!$Label.c.B2C_PTP_FindHowitWorks}</a>
+            </div>
+        </div>
+        <div class="container clearfix page__content">
+            <a class="image-link" href="" onclick="{!c.openNewTestsComponent}">
+                <span class="image-link__gutter new-tests">
+                    <h3 class="image-link__title">{!$Label.c.B2C_PTP_Button_NewTests}</h3>
+                    <span class="image-link__image"  style="{!'background-image: url('+ '../resource/B2C_PTP_' + v.locale + '/Images/temp/new-test-main.jpg' +')'}">
+                    </span>
+                </span>
+            </a>
+            <a class="image-link" href="" onclick="{!c.openArchiveTestsComponent}">
+                <span class="image-link__gutter test-archive">
+                    <h3 class="image-link__title">{!$Label.c.B2C_PTP_TestArchive}</h3>                     
+                    <span class="image-link__image" style="{!'background-image: url('+ '../resource/B2C_PTP_' + v.locale + '/Images/temp/shaving.jpg' +')'}" >
+                    </span>
+                </span>
+            </a>
+        </div>
+        <div class="container container--inner">
+            <div class="page__v-space clearfix">
+                <h2 class="article__title article__title--bold">{!$Label.c.B2C_PTP_AboutPTP}</h2>
+                <p class="article__description">
+                    <ui:outputrichtext value="{!$Label.c.B2C_PTP_AboutPTPDetails}" />
+                </p>
+            </div>
+        </div>
+        <div class="bottom-module">
+            <div class="container clearfix">
+                <div class="column column--half bottom-module__column" data-controller="BottomModuleController">
+                    <div class="article__content-holder">
+                        <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_Become_a_Philips_tester}</h2>
+                        <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_BecomeaTesterDetails}</p>
+                        <aura:If isTrue="{!v.isLoggedIn == false}">
+                             <aura:If isTrue="{!v.locale == 'ru_RU' || v.oldLogin}">
+                        	<a id="login-or-register" class="button article__button" href=""  onclick="{!c.openLoginComponent}">{!$Label.c.B2C_PTP_Button_LogInOrRegister}</a>
+                            <aura:set attribute="else">  
+                             <a id="login-or-register" class="button article__button"  data-compid="c:B2C_PTP_LoginForm" href=""  onclick="{!c.handleLogin}">{!$Label.c.B2C_PTP_Button_LogInOrRegister}</a>
+
+                                 </aura:set>
+                            </aura:If>
+                            </aura:If>
+                        <img class="article__image" style=" max-width:40%;max-height:100%; height: 175px; width: 200px;" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/become-a-tester.png?gghh'}" alt="airfryer" />
+                    </div>
+                </div>
+                <div class="column column--half bottom-module__column" data-controller="BottomModuleController">
+                    <div class="article__content-holder">
+                        <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_RulesofEngagement}</h2>
+                        <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_RulesofEngagementDetails}</p>
+                        <a id="read-more" class="button article__button" href="" onclick="{!c.openHowItWorksComponent}">{!$Label.c.B2C_PTP_ReadMore}</a>
+                        <img class="article__image" style="max-width:40%;max-height:100%; height: 200px; width: 200px;" src="{!'../resource/B2C_PTP_' + v.locale + '/Images/rules-of-engagement.png?abcd'}"  alt="shaver" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</aura:component>

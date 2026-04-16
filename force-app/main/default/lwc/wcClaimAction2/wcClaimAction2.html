@@ -1,0 +1,165 @@
+<template>
+	<template if:true={isLoading}>
+		<div class="full-screen-spinner">
+			<lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+		</div>
+	</template>
+	<template if:true={claimentry}>
+		<div class="back" style="background:white">
+			<header
+				class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+				aria-live="assertive">
+				<div class="slds-media slds-media_center slds-no-space">
+					<div class="slds-media__figure slds-m-right_x-small">
+						<span class="slds-icon_container">
+                        <lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected" size="x-small">
+                        </lightning-icon>
+                    </span>
+					</div>
+					<div class="slds-media__body">
+						<h2 class="slds-truncate" id="dialog-heading-id-1" title="Safety Identification">{claimEntryLabel}
+						</h2>
+					</div>
+				</div>
+			</header>
+			<div class="slds-form-element slds-size_1-of-1 slds-m-left_large slds-m-top_medium">
+				<lightning-radio-group name="radioGroup" label={selectClaimTypeLabel} options={claimOptions}
+					value={claimtypevalue} onchange={handleClaimType} type="radio"></lightning-radio-group>
+			</div>
+			<div class="slds-size_1-of-1">
+				<div class="slds-form-element slds-align_absolute-center slds-p-bottom_medium">
+					<div class="slds-m-right_medium">
+						<lightning-button variant="Brand" label={create}  title={create} class="primaryDefaultButton"
+							onclick={handleCreate}>
+						</lightning-button>
+					</div>
+					<div class="slds-m-right_medium">
+						<lightning-button variant="neutral" label={cancel} title={cancel} class="primaryDefaultButton"
+							onclick={handleCancel}></lightning-button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</template>
+	<template if:true={claimscreen}>
+		<div class="slds-grid slds-wrap">
+			<div class="slds-size_9-of-12">
+				<template if:true={showBusiness}>
+					<div class="slds-p-around_xx-small">
+						<c-wc-claim-business-partner-2 fetch-selected-values={claimtypevalue} selected-account={acctId} business-partner={businessPartner}
+							edit-claim={editClaimScreen} act-wrapper={actInfo} onbusinessinfo={handlebusiness} is-community-user={isCommunityUser}
+							record-type={recordType} businessshiptolabel={businessshiptolabel}>
+						</c-wc-claim-business-partner-2>
+					</div>
+				</template>
+				<template if:true={isCommunityUser}>
+					<div class="slds-p-around_xx-small">
+						<c-wc-claim-sellig-dealer onsellingdealerinfo={handlesellingdealer} edit-claim={editClaimScreen} selling-dealer={sellingDealer} shiptolabel={shiptolabel}>
+						</c-wc-claim-sellig-dealer>
+					</div>
+				</template>
+				<div class="slds-p-around_xx-small">
+					<c-wc-claim-claimed-product-2 claimtypo={claim} is-community-user={isCommunityUser} fetch-selected-values={claimtypevalue} show-voucher ={showVoucher} proav={Proav} msppriceerror={msppriceerror}
+						onmodelnumberchange={handleModelNumberChange} edit-claim={editClaimScreen} logged-in-user ={userInfo} show-exchange-model ={showExchangeModel} shiptoerror={shiptoerror}
+						onclaimedproduct={handleClaimproduct} business-info={claim} onloading={loadspinner} claimed-product={claimedProduct} dateerror ={dateerror}>
+					</c-wc-claim-claimed-product-2>
+				</div>
+				<div class="slds-p-around_xx-small">
+					<c-wc-claim-consumer-2 fetch-selected-values={claimtypevalue} model-number={modelNumber}  is-community-user={isCommunityUser} consumer-section={consumerSection}
+						model-name={modelName} edit-claim={editClaimScreen} claim-type={claim.typeofClaim} show-symp-codes={showSympCodes} checkwarranty={checkwarranty} max-ch={maxCh}
+						onconsumer={handleconsumer} onconsumerapi={handleconsumerAPI} onloading={loadspinner} country-options={countryOptions} click-check ={clickCheck}
+						email-not-found={emailNotFound} product-not-regi={productNotRegi} product-req={productReq} unable-exten={unableExten} is-refund={isRefund} is-country-mand ={isCountryMand}>
+					</c-wc-claim-consumer-2>
+				</div>
+				<template if:false={isCommunityUser}>
+					<div class="slds-p-around_xx-small">
+						<c-wc-claim-symptom-code model-number={modelNumber} symptomlabel={symptomLabel}
+							model-name={modelName} edit-claim={editClaimScreen} show-symp-codes={showSympCodes}
+							onsymptom={handlesymptom} onloading={loadspinner}>
+						</c-wc-claim-symptom-code>
+					</div>
+				</template>
+				<template if:true={isCommunityUser}>
+					<template if:false={isTransport}>
+						<template if:true={showIris}>
+							<div class="slds-p-around_xx-small">
+								<c-wc_-i-r-i-s-coding-cmp ongetiriscode={handleGetIRISCode} claim-type={claim.typeofClaim} edit-claim={editClaimScreen} 
+								i-r-i-s-codes ={IRISCodes} iris-code-section={irisCodeSection}>
+								</c-wc_-i-r-i-s-coding-cmp>
+							</div> 
+						</template>
+					</template>
+				</template>
+				<template if:true={isCommunityUser}>
+					<div class="slds-p-around_xx-small">
+						<template lwc:if={isRepair}>
+						<c-wc-claim-repair-spare-part-details-2 claim-type={claim.typeofClaim} claimer-country={claimerCountry} i-r-i-s-codes ={IRISCodes} 
+							onloading={loadspinner} onlistofsparesarts={handlespareparts} edit-claim={editClaimScreen} con-country={claim.ConCountry}
+							selling-country={claim.SellingShipToCountry} repair-section={repairSection}>
+						</c-wc-claim-repair-spare-part-details-2>
+						</template>
+					</div> 
+				</template>
+				<!-- <template if:true={isCommunityUser}> -->
+					<div class="slds-p-around_xx-small">
+						<!-- <template if:true={associatedgp}> -->
+							<c-wc-additional-cost-category acct-id={prdgpId} edit-claim={editClaimScreen} onlistofcategory={handlecostcategory}
+							user-info = {userInfo} is-community-user={isCommunityUser} additional-section={additionalSection} acc-error={accError}>
+							</c-wc-additional-cost-category>
+						<!-- </template> -->
+					</div> 
+				<!-- </template> -->
+				<div class="slds-p-around_xx-small" style="height: 88px;">
+				</div>
+
+			</div>
+			<div class="slds-size_3-of-12">
+				<template if:true={isCommunityUser}>
+					<div class="slds-p-around_xx-small">
+						<c-wc-claim-claimant-identification claimername={claimername} claimerid={claimerid} claimeraddress={claimeraddress}
+						claimer={claimer}>
+						</c-wc-claim-claimant-identification>
+					</div>
+				</template>
+				<div class="slds-p-around_xx-small">
+					<c-wc-claim-claim-identification-2 fetch-selected-values={claimOptions} is-community-user={isCommunityUser}
+						selected-option={claimtypevalue} onclaimidentification={handleCI} claim-id={claimID}
+						edit-claim={editClaimScreen} actinfo={actInfo} claimant-ide={claimantIde}>
+					</c-wc-claim-claim-identification-2>
+				</div>
+				<div class="slds-p-around_xx-small">
+					<template lwc:if={isReturn}>
+						<c-wc-Return-Shipment oncallreturn={handleReturnShipment} edit-claim={editClaimScreen} return-shipment={returnShipment} dateerror ={dateerror}>
+						</c-wc-Return-Shipment>
+					</template>
+				</div>
+
+			</div>
+		</div>
+		<div class="slds-size_1-of-1">
+			<!-- #########            Action Items       ##########    -->
+			<div class="actionSection slds-box">
+				<div class="slds-form-element slds-align_absolute-center">
+					<template lwc:if={removeSave}>
+						<div class="slds-m-right_medium">
+							<lightning-button variant="Brand" label={save} title={save} disabled={isSave}
+								class="primaryDefaultButton" onclick={callSave}></lightning-button>
+						</div>
+					</template>
+
+					<div class="slds-m-right_medium">
+						<lightning-button variant="Brand" label={submit} title={submit} disabled={isSubmit}
+							class="primaryDefaultButton" onclick={handleSubmit}>
+						</lightning-button>
+					</div>
+					<div class="slds-m-right_medium">
+						<lightning-button variant="neutral" label={cancel} title={cancel} disabled={isCancel}
+							class="primaryDefaultButton" onclick={handleClaimCancel}></lightning-button>
+					</div>
+				</div>
+			</div>
+			<!-- #########      End   Action Items       ##########    -->
+		</div>
+	</template>
+
+</template>

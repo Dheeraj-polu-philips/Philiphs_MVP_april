@@ -1,0 +1,193 @@
+<!--***************************************************************************************************************************
+Name: HybrisOrderSimplification
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display hybris order information.
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Nithin Vemula       25/02/2024          Initial Creation (US-3008500)
+ 
+***************************************************************************************************************************-->
+
+<template>    
+  
+    <lightning-accordion active-section-name={activeSections} allow-multiple-sections-open> 
+               
+        <lightning-accordion-section name="Search" label="Search">
+            <template if:true={showSpinner}>
+                <div class="exampleHolder">
+                    <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                </div>
+            </template>
+            <template if:true={showSelectOne}>
+                <br/>
+                <div class="slds-text-color_error"> Enter Email or Order Number to search Hybris Orders </div>
+            </template>
+            <template if:true={systemDown}>
+            <br/>
+                <div class="slds-text-color_error"> {SysDown}</div>
+            </template>
+                <div class="slds-grid slds-grid_gutter slds-p-around_medium lgc-bg">
+                    <div class="slds-col"><lightning-input type="email" value= {email} label="Email" onchange = {handleEmailChange} onkeypress={handleEnter} placeholder="Enter Email..."></lightning-input></div>
+                    <div class="slds-col slds-align_absolute-center"><strong> OR </strong></div>
+                    <div class="slds-col"><lightning-input type="text" label="Order Number" onchange = {handleOrderChange} onkeypress={handleEnter} placeholder="Enter Order Number..."></lightning-input></div>
+                </div>
+                <lightning-button variant="brand" label="Search Hybris" onclick={handleSearchHybris} class="slds-align_absolute-center slds-m-left_x-small"></lightning-button>
+        </lightning-accordion-section>
+               
+        <lightning-accordion-section name="SearchResults" label="Search Result">
+            <template if:true={showSpinner}>
+                <div class="exampleHolder">
+                    <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                </div>
+            </template>
+            <template if:true={displayNoOrderError}>
+                <div class="slds-text-color_error slds-p-around_medium"> <b> No Orders Found!</b> </div>
+            </template>
+            <template if:true={showOrderDataTable}>
+                <template if:true={showSpinner}>
+                    <div class="exampleHolder">
+                        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                    </div>
+                </template>
+                <div>
+                    <lightning-datatable
+                        max-row-selection="1"
+                        key-field="id"
+                        data={data}
+                        onrowselection={handleRowSelection}
+                        columns={columns}>
+                    </lightning-datatable>
+                </div>
+            </template>
+        </lightning-accordion-section>
+
+       <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-accordion-section name="OrderDetails" label="Order Details">
+                    <template if:true={showOrderDelProdSec}>
+                        <template if:true={showSpinner}>
+                            <div class="exampleHolder">
+                                <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                            </div>
+                        </template>
+                                <div class="demo-only slds-p-right_small" style="width:32rem">
+                                    <article class="slds-tile">
+                                      
+                                      <div class="slds-tile__detail">
+                                        <dl class="slds-list_horizontal slds-wrap">
+                                          <dt class="slds-item_label slds-text-color_weak" title="Order No"><b>Order No:</b></dt>
+                                          <dd class="slds-item_detail" title={orderNumber}>{orderNumber}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Placed"><b>Placed: </b></dt>
+                                          <dd class="slds-item_detail" title={datePlaced}>{datePlaced}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Status"><b>Status: </b></dt>
+                                          <dd class="slds-item_detail" title={orderStatus}>{orderStatus}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Store"><b>Store: </b></dt>
+                                          <dd class="slds-item_detail" title={store}>{store}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Site"><b>Site: </b></dt>
+                                          <dd class="slds-item_detail" title={site}>{site}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Total Amount"><b>Total Amount: </b></dt>
+                                          <dd class="slds-item_detail" title={orderAmount}>{orderAmount}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Total Discounts"><b>Total Discounts: </b></dt>
+                                          <dd class="slds-item_detail" title={orderDiscount}>{orderDiscount}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Detailed Order Status"><b>Detailed Order Status: </b></dt>
+                                          <dd class="slds-item_detail" title={delStatusNew}>{delStatusNew}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Discounts"><b>Discounts: </b></dt>
+                                          <dd class="slds-item_detail" title={discountValues}>{discountValues}</dd>
+                                          <dt class="slds-item_label slds-text-color_weak" title="Vouchers"><b>Vouchers: </b></dt>
+                                          <dd class="slds-item_detail" title={voucherValues}>{voucherValues}</dd>
+                                        </dl>
+                                      </div>
+                                    </article>
+                                  </div>
+                           
+                    </template>
+                </lightning-accordion-section>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <lightning-accordion-section name="DeliveryDetails" label="Delivery Details">
+                    <template if:true={showOrderDelProdSec}>
+                        <template if:true={showSpinner}>
+                            <div class="exampleHolder">
+                                <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                            </div>
+                        </template>
+
+                        <div class="demo-only slds-p-right_small" style="width:100%">
+                            <article class="slds-tile">
+                              
+                              <div class="slds-tile__detail">
+                                <dl class="slds-list_horizontal slds-wrap">
+                                  <dt class="slds-item_label slds-text-color_weak" title="Name"><b>Name:</b></dt>
+                                  <dd class="slds-item_detail" title={delName}>{delName}</dd>
+                                  <dt class="slds-item_label slds-text-color_weak" title="Address"><b>Address: </b></dt>
+                                  <dd class="slds-item_detail" title={delAddress}>{delAddress}</dd>
+                                  <dt class="slds-item_label slds-text-color_weak" title="Postal Code"><b>Postal Code: </b></dt>
+                                  <dd class="slds-item_detail" title={delCode}>{delCode}</dd>
+                                  <dt class="slds-item_label slds-text-color_weak" title="City"><b>City: </b></dt>
+                                  <dd class="slds-item_detail" title={delCity}>{delCity}</dd>
+                                  <dt class="slds-item_label slds-text-color_weak" title="Email"><b>Email: </b></dt>
+                                  <dd class="slds-item_detail" title={uEmail}>{uEmail}</dd>
+                                  <dt class="slds-item_label slds-text-color_weak" title="UUID"><b>UUID: </b></dt>
+                                  <dd class="slds-item_detail" title={delUUID}>{delUUID}</dd>
+                                  <dt class="slds-item_label slds-text-color_weak" title="Phone Number"><b>Phone Number: </b></dt>
+                                  <dd class="slds-item_detail" title={delPhone}>{delPhone}</dd>
+                                  <dt class="slds-item_label slds-text-color_weak" title="Country"><b>Country: </b></dt>
+                                  <dd class="slds-item_detail" title={delCountry}>{delCountry}</dd>
+                                  <dt class="slds-item_label slds-text-color_weak" title="Delivery Mode"><b>Delivery Mode: </b></dt>
+                                  <dd class="slds-item_detail" title={delMode}>{delMode}</dd>
+                                </dl>
+                              </div>
+                            </article>
+                          </div>
+                    </template>
+                </lightning-accordion-section>
+            </div>
+        </div>
+
+        <lightning-accordion-section name="ProductDetails" label="Product Details">
+            <template if:true={showOrderDelProdSec}>  
+                <template if:true={showSpinner}>
+                    <div class="exampleHolder">
+                        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                    </div>
+                </template>  
+                <div>
+                    <lightning-datatable
+                        max-row-selection="1"
+                        key-field="prodName"
+                        data={products}
+                        onrowselection={handleProductRowSelection}
+                        columns={productColumns}>
+                    </lightning-datatable>
+                </div>
+                </br>
+                <!-- for scorll -->
+                <div data-id="redDiv" class="container_1"> </div>
+
+                <template if:true={showAssociateToCase}> <!--Display Associate Order to Case when coming from Case-->
+                    <lightning-button variant="brand" label="Associate Order To Case" onclick = {handleOrderToCase}></lightning-button>
+                </template>
+                <template if:true={showAssociateToAccount}> <!--Display Create Case & Associate Order when coming from account customer recognisation-->
+                    <lightning-button variant="brand" label="Create Case & Associate Order" onclick = {handleCreateCase} class="slds-p-around_medium"></lightning-button>
+                </template>
+                <template if:true={showSpinner}>
+                    <div class="exampleHolder">
+                        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                    </div>
+                </template>
+                <template if:true={showError}>
+                    <div>
+                        </br>
+                        <img src="/resource/B2C_Warning" height="20" width="20"/>
+                        <lightning-formatted-text value={errormessage} ></lightning-formatted-text>
+                    </div>
+                </template>
+            </template>
+        </lightning-accordion-section>
+      <!-- </template> -->
+    </lightning-accordion>
+
+</template>

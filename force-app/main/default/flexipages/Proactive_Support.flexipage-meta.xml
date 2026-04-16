@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>buttonName</name>
+                    <value>Send Mail</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>fields</name>
+                    <value>Name,Scenario_Name1__c,Email_ID__c,CreatedDate</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>isPagination</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>isQuickAction</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>isSearchable</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>mainColumn</name>
+                    <value>Scenario_Name1__c</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>object</name>
+                    <value>Consumer__c</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>recLimit</name>
+                    <value>50</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showRowNumberColumn</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>titleForComponent</name>
+                    <value>Consumer Records</value>
+                </componentInstanceProperties>
+                <componentName>MultiSelectRecordsComponent</componentName>
+                <identifier>MultiSelectRecordsComponent</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Proactive Support</masterLabel>
+    <template>
+        <name>flexipage:defaultAppHomeTemplate</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>

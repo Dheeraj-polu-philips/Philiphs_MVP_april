@@ -1,0 +1,84 @@
+<aura:component implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes,force:appHostable" access="global" controller = "B2C_WhatsappDashboard_Controller">
+    <aura:attribute name="ActiveTime" type="String" default='00:00:00'/>
+    <aura:attribute name="NumberOfActiveMsgs" type="Integer" default='0'/>   
+    <aura:attribute name="countryList" type="List"/>
+    <aura:attribute name="defaultCountry" type="String"/> 
+    
+    <aura:attribute name="AgentCntrCare" type="Integer" default='0'/>
+    <aura:attribute name="NumberOfUnansweredMsgsCare" type="Integer" default='0'/>
+    <aura:attribute name="LongestUnansweredMessageCare" type="String" default='00:00:00'/>
+    <aura:attribute name="AverageResponseTimeCare" type="String" default='00:00:00'/>
+     <aura:attribute name="ServiceLevelCare" type="Integer" default='0'/>
+    
+     <aura:attribute name="AgentCntrOS" type="Integer" default='0'/>
+    <aura:attribute name="NumberOfUnansweredMsgsOS" type="Integer" default='0'/>
+    <aura:attribute name="LongestUnansweredMessageOS" type="String" default='00:00:00'/>
+    <aura:attribute name="AverageResponseTimeOS" type="String" default='00:00:00'/>
+     <aura:attribute name="ServiceLevelOS" type="Integer" default='0'/>
+    <lightning:workspaceAPI aura:id="workspace"/>
+    
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    
+    <div class="c-container">
+        <lightning:layout multipleRows="true">
+            <lightning:layoutItem size="12" padding="around-small">
+                <div class="custom-box">
+  				<lightning:select aura:id="comboCountry1" name="comboCountry1" label="Select a Country" required="true" value="{!v.defaultCountry}" onchange="{!c.handleCountryChange}">
+            			<option text="--None--" value="none"/>
+            			<aura:iteration items="{!v.countryList}" var="country">
+                			<option text="{!country.label}" value="{!country.value}" selected="{!country.value==v.defaultCountry}"></option>
+            			</aura:iteration>
+    			</lightning:select>
+				</div>
+            </lightning:layoutItem>
+         </lightning:layout>
+        <lightning:layout multipleRows="true">
+            <lightning:layoutItem size="6" flexibility="auto"  padding="around-small">
+                   <div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+            			<h1><b><center>Whatsapp Care Dashboard</center></b></h1>
+        			</div> 
+                <div class="custom-box">
+                	<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h3><center>Number of Active Agents </center> </h3><h3 style="color:lime;"><center>{!v.AgentCntrCare}</center></h3>
+            		</div>
+            		<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h2><center>Number of Waiting Incoming Messages</center> </h2><h2 style="color:lime;"><center>{!v.NumberOfUnansweredMsgsCare}</center></h2>
+            		</div>
+            		<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h3><center>Longest unanswered Message</center> </h3><h3 style="color:lime;"><center>{!v.LongestUnansweredMessageCare}<br/></center></h3>
+            		</div>
+            		<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h3><center>Average response time</center> </h3><h3 style="color:lime;"><center>{!v.AverageResponseTimeCare}<br/></center></h3>
+            		</div>
+            		<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h2><center>Service Level (%)</center> </h2><h2 style="color:lime;"><center>{!v.ServiceLevelCare} %</center></h2>
+            		</div>
+                </div>
+            </lightning:layoutItem>
+            <lightning:layoutItem size="6" flexibility="auto"  padding="around-small">
+                    <div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+            			<h1><b><center>Whatsapp OS Dashboard</center></b></h1>
+        			</div> 
+                <div class="custom-box">
+                	<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h3><center>Number of Active Agents </center> </h3><h3 style="color:lime;"><center>{!v.AgentCntrOS}</center></h3>
+            		</div>
+            		<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h2><center>Number of Waiting Incoming Messages</center> </h2><h2 style="color:lime;"><center>{!v.NumberOfUnansweredMsgsOS}</center></h2>
+            		</div>
+            		<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h3><center>Longest unanswered Message</center> </h3><h3 style="color:lime;"><center>{!v.LongestUnansweredMessageOS}<br/></center></h3>
+            		</div>
+            		<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h3><center>Average response time</center> </h3><h3 style="color:lime;"><center>{!v.AverageResponseTimeOS}<br/></center></h3>
+            		</div>
+            		<div style="width:400px;border:1px solid white; " class="slds-col  slds-size_6-of-2 slds-text-color_inverse slds-text-heading_medium">
+                		<h2><center>Service Level (%)</center> </h2><h2 style="color:lime;"><center>{!v.ServiceLevelOS} %</center></h2>
+            		</div>                
+                </div> 
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+    
+     
+</aura:component>

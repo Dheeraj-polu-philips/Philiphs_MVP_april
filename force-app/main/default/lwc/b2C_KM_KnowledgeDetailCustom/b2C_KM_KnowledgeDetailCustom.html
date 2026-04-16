@@ -1,0 +1,868 @@
+<!--
+  @description  : This is a custom LWC component, used to display values in business required manner.
+  @author       : Piyush Sharma - 25/05/2022
+-->
+
+<template>
+    <!--Record Edit Form for other than Media - START-->
+    <template if:true={isModalOpen}>
+        <!-- Modal/Popup Box LWC starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Edit {Title1}</h2>
+                </header>
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <lightning-record-edit-form object-api-name="Knowledge_Article__kav" record-id={recordId}
+                        onsubmit={submitDetails} onsuccess={handleSuccessOther} onerror={handlerror}>
+
+                        <lightning-accordion allow-multiple-sections-open active-section-name={activeOtherSections}>
+                            <div class="slds-var-p-top_small" style="text-align-last: end;">
+                                <lightning-button variant="brand" type="submit" label="Save"
+                                    class="slds-m-right_x-small"> </lightning-button>
+                                <lightning-button variant="brand-outline" label="Cancel" onclick={closeModal}>
+                                </lightning-button>
+                            </div>
+                            <lightning-accordion-section name="O1" label="Business Information">
+                                <lightning-input-field field-name="Controlled_Content_Ref_No__c">
+                                </lightning-input-field>
+                                <!-- <lightning-input-field field-name="Main_Article_Group_Code__c">
+                                </lightning-input-field> 
+                                 <lightning-input-field field-name="Issue_Type__c"> </lightning-input-field> -->
+                                <!-- <lightning-input-field field-name="SDL_Status__c"> </lightning-input-field> -->
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="O2" label="Article Quality">
+                                <lightning-input-field field-name="Article_Readability__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="O3" label="Article Reading Time">
+                                <lightning-input-field field-name="Minutes__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Seconds__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="O4" label="Related Articles">
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <lightning-output-field field-name="Article_Number_1__c">
+                                        </lightning-output-field>
+                                        <lightning-output-field field-name="Article_Number_2__c">
+                                        </lightning-output-field>
+                                        <lightning-output-field field-name="Article_Number_3__c">
+                                        </lightning-output-field>
+                                        <lightning-output-field field-name="Article_Number_4__c">
+                                        </lightning-output-field>
+                                        <lightning-output-field field-name="Article_Number_5__c">
+                                        </lightning-output-field>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <lightning-input-field field-name="Related_Title_1__c">
+                                        </lightning-input-field>
+                                        <lightning-input-field field-name="Related_Title_2__c">
+                                        </lightning-input-field>
+                                        <lightning-input-field field-name="Related_Title_3__c">
+                                        </lightning-input-field>
+                                        <lightning-input-field field-name="Related_Title_4__c">
+                                        </lightning-input-field>
+                                        <lightning-input-field field-name="Related_Title_5__c">
+                                        </lightning-input-field>
+                                    </div>
+                                </div>
+                            </lightning-accordion-section>
+
+                            <div class="slds-var-p-top_small" style="text-align-last: end;">
+                                <lightning-button variant="brand" type="submit" label="Save"
+                                    class="slds-m-right_x-small"> </lightning-button>
+                                <lightning-button variant="brand-outline" label="Cancel" onclick={closeModal}>
+                                </lightning-button>
+                            </div>
+                        </lightning-accordion>
+                    </lightning-record-edit-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- Record Edit Form for other than Media - END -->
+
+    <!-- Record Edit Form for Article and Media sections - START -->
+    <template if:true={isArticleAndMediaModalOpen}>
+        <!-- Modal/Popup Box LWC starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeArticleAndMediaModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Edit {Title1}</h2>
+                </header>
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-record-edit-form object-api-name="Knowledge_Article__kav" record-id={recordId}
+                        onsubmit={submitArticleAndMediaDetails} onsuccess={handleSuccessArticleandMedia}
+                        onerror={handlerror}>
+
+                        <lightning-accordion allow-multiple-sections-open
+                            active-section-name={activeArticleAndMediaSections}>
+                            <div class="slds-var-p-top_small" style="text-align-last: end;">
+                                <lightning-button variant="brand" type="submit" label="Save"
+                                    class="slds-m-right_x-small"> </lightning-button>
+                                <lightning-button variant="brand-outline" label="Cancel"
+                                    onclick={closeArticleAndMediaModal}> </lightning-button>
+                            </div>
+
+                            <lightning-accordion-section name="AM0" label="Main Article and Media Section">
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body0__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-rich-text value={myVal} onchange={handleChange} formats={formats}>
+                                </lightning-input-rich-text>
+                                <lightning-input-field field-name="Main_Body__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Internal_Comments__c">
+                                    </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="Internal_Comments_Rich__c">
+                                </lightning-input-field>
+
+                                <lightning-input-field field-name="Main_Image__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Video__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Atachment__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment__c"> </lightning-input-field>
+                                <lightning-input-field field-name="YouTube_Video_Main__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Image1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Alt_Tag_Image1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Image2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Alt_Tag_Image2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Image3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Alt_Tag_Image3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Image4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Alt_Tag_Image4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Image5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Main_Alt_Tag_Image5__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM1" label="Article and Media Section 1">
+                                <lightning-input-field field-name="Title1__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body1__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich1__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="YouTube_Video1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image1_1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image1_1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image1_2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image1_2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image1_3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image1_3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image1_4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image1_4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image1_5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image1_5__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM2" label="Article and Media Section 2">
+                                <lightning-input-field field-name="Title2__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body2__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich2__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="YouTube_Video2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image2_1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image2_1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image2_2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image2_2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image2_3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image2_3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image2_4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image2_4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image2_5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image2_5__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM3" label="Article and Media Section 3">
+                                <lightning-input-field field-name="Title3__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body3__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich3__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="YouTube_Video3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image3_1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image3_1__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image3_2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image3_2__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image3_3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image3_3__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image3_4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image3_4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Image3_5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image3_5__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM4" label="Article and Media Section 4">
+                                <lightning-input-field field-name="Title4__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body4__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich4__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment4__c"> </lightning-input-field>
+                                <lightning-input-field field-name="YouTube_Video4__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM5" label="Article and Media Section 5">
+                                <lightning-input-field field-name="Title5__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body5__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich5__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment5__c"> </lightning-input-field>
+                                <lightning-input-field field-name="YouTube_Video5__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM6" label="Article and Media Section 6">
+                                <lightning-input-field field-name="Title6__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body6__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich6__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image6__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image6__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video6__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment6__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment6__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM7" label="Article and Media Section 7">
+                                <lightning-input-field field-name="Title7__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body7__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich7__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image7__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image7__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video7__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment7__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment7__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM8" label="Article and Media Section 8">
+                                <lightning-input-field field-name="Title8__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body8__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich8__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image8__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image8__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video8__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment8__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment8__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM9" label="Article and Media Section 9">
+                                <lightning-input-field field-name="Title9__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body9__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich9__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image9__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image9__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video9__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment9__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment9__c"> </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <lightning-accordion-section name="AM10" label="Article and Media Section 10">
+                                <lightning-input-field field-name="Title10__c"> </lightning-input-field>
+                                <template if:false={isSupportArticle}>
+                                    <lightning-input-field field-name="Body10__c"> </lightning-input-field>
+                                </template>
+                                <lightning-input-field field-name="BodyRich10__c"> </lightning-input-field>
+
+                                <lightning-input-field field-name="Image10__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Image10__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Video10__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Attachment10__c"> </lightning-input-field>
+                                <lightning-input-field field-name="Alt_Tag_Attachment10__c">
+                                </lightning-input-field>
+                            </lightning-accordion-section>
+
+                            <!-- Below 11-20 sections will be displayed on Master / blank record type -->
+                            <template if:false={isSupportArticle}>
+                                <lightning-accordion-section name="AM11" label="Article and Media Section 11">
+                                    <lightning-input-field field-name="Title11__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body11__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image11__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image11__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video11__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment11__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment11__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM12" label="Article and Media Section 12">
+                                    <lightning-input-field field-name="Title12__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body12__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image12__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image12__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video12__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment12__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment12__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM13" label="Article and Media Section 13">
+                                    <lightning-input-field field-name="Title13__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body13__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image13__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image13__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video13__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment13__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment13__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM14" label="Article and Media Section 14">
+                                    <lightning-input-field field-name="Title14__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body14__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image14__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image14__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video14__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment14__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment14__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM15" label="Article and Media Section 15">
+                                    <lightning-input-field field-name="Title15__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body15__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image15__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image15__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video15__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment15__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment15__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM16" label="Article and Media Section 16">
+                                    <lightning-input-field field-name="Title16__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body16__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image16__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image16__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video16__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment16__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment16__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM17" label="Article and Media Section 17">
+                                    <lightning-input-field field-name="Title17__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body17__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image17__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image17__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video17__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment17__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment17__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM18" label="Article and Media Section 18">
+                                    <lightning-input-field field-name="Title18__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body18__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image18__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image18__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video18__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment18__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment18__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM19" label="Article and Media Section 19">
+                                    <lightning-input-field field-name="Title19__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body19__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image19__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image19__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video19__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment19__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment19__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+
+                                <lightning-accordion-section name="AM20" label="Article and Media Section 20">
+                                    <lightning-input-field field-name="Title20__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Body20__c"> </lightning-input-field>
+
+                                    <lightning-input-field field-name="Image20__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Image20__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Video20__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Attachment20__c"> </lightning-input-field>
+                                    <lightning-input-field field-name="Alt_Tag_Attachment20__c">
+                                    </lightning-input-field>
+                                </lightning-accordion-section>
+                            </template>
+
+                            <div class="slds-var-p-top_small" style="text-align-last: end;">
+                                <lightning-button variant="brand" type="submit" label="Save"
+                                    class="slds-m-right_x-small"> </lightning-button>
+                                <lightning-button variant="brand-outline" label="Cancel"
+                                    onclick={closeArticleAndMediaModal}>
+                                </lightning-button>
+                            </div>
+                        </lightning-accordion>
+                    </lightning-record-edit-form>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- Record Edit Form for Article and Media sections - END -->
+
+
+
+    <!--Record View Form START................................................... -->
+    <!-- {isDraft} {isDraftch} {Title1} -->
+
+
+    <template if:true={isDraft}>
+        <div style="text-align-last: end;">
+            <lightning-button-icon icon-name="utility:refresh" alternative-text="Refresh" class="slds-p-around_xx-small"
+                onclick={SoftRefresh}></lightning-button-icon>
+            <lightning-button variant="Neutral" label="Edit" onclick={openModal}></lightning-button>
+        </div>
+    </template>
+
+    <lightning-record-view-form object-api-name="Knowledge_Article__kav" record-id={recordId}>
+        <lightning-accordion allow-multiple-sections-open active-section-name={activeOtherSections}>
+
+            <lightning-accordion-section name="O1" label="Business Information">
+                <lightning-output-field field-name="Controlled_Content_Ref_No__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Article_Group_Code__c">{magName} </lightning-output-field>
+                <lightning-output-field field-name="Business_Group_Code__c"> </lightning-output-field>
+                <lightning-output-field field-name="Business_Unit_Code__c"> </lightning-output-field>
+                <lightning-output-field field-name="SDL_Status__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="O2" label="Assigned Products">
+                <lightning-output-field field-name="Assigned_Products_Count__c"></lightning-output-field>
+                <lightning-output-field field-name="All_CTN_Information__c"></lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="O3" label="Article Quality">
+                <lightning-output-field field-name="Article_Readability__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="O4" label="Article Reading Time">
+                <lightning-output-field field-name="Minutes__c"> </lightning-output-field>
+                <lightning-output-field field-name="Seconds__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="O5" label="Related Articles">
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-output-field field-name="Article_Number_1__c"> </lightning-output-field>
+                        <lightning-output-field field-name="Article_Number_2__c"> </lightning-output-field>
+                        <lightning-output-field field-name="Article_Number_3__c"> </lightning-output-field>
+                        <lightning-output-field field-name="Article_Number_4__c"> </lightning-output-field>
+                        <lightning-output-field field-name="Article_Number_5__c"> </lightning-output-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-output-field field-name="Related_Title_1__c"> </lightning-output-field>
+                        <lightning-output-field field-name="Related_Title_2__c"> </lightning-output-field>
+                        <lightning-output-field field-name="Related_Title_3__c"> </lightning-output-field>
+                        <lightning-output-field field-name="Related_Title_4__c"> </lightning-output-field>
+                        <lightning-output-field field-name="Related_Title_5__c"> </lightning-output-field>
+                    </div>
+                </div>
+            </lightning-accordion-section>
+        </lightning-accordion>
+    </lightning-record-view-form>
+
+    <!-- Edit button for Article and Medai Section - Start -->
+    <!--<template if:true={isDraft}>
+        <div style="text-align-last: end;">
+            <lightning-button variant="Neutral" label="Edit" onclick={openArticleAndMediaModal}>
+            </lightning-button>
+        </div>
+    </template>-->
+    <!-- Edit button for Article and Medai Section - End -->
+
+
+    <!--<lightning-record-view-form object-api-name="Knowledge_Article__kav" record-id={recordId}>
+        <lightning-accordion allow-multiple-sections-open active-section-name={activeArticleAndMediaSections}>
+
+            <lightning-accordion-section name="AM0" label="Main Article and Media Section">
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body0__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="Main_Body__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Internal_Comments__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="Internal_Comments_Rich__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Main_Image__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Video__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Atachment__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment__c"> </lightning-output-field>
+                <lightning-output-field field-name="YouTube_Video_Main__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Image1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Alt_Tag_Image1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Image2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Alt_Tag_Image2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Image3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Alt_Tag_Image3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Image4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Alt_Tag_Image4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Image5__c"> </lightning-output-field>
+                <lightning-output-field field-name="Main_Alt_Tag_Image5__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM1" label="Article and Media Section 1">
+                <lightning-output-field field-name="Title1__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body1__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich1__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment1__c"> </lightning-output-field>
+                <lightning-output-field field-name="YouTube_Video1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image1_1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image1_1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image1_2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image1_2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image1_3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image1_3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image1_4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image1_4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image1_5__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image1_5__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM2" label="Article and Media Section 2">
+                <lightning-output-field field-name="Title2__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body2__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich2__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment2__c"> </lightning-output-field>
+                <lightning-output-field field-name="YouTube_Video2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image2_1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image2_1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image2_2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image2_2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image2_3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image2_3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image2_4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image2_4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image2_5__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image2_5__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM3" label="Article and Media Section 3">
+                <lightning-output-field field-name="Title3__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body3__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich3__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment3__c"> </lightning-output-field>
+                <lightning-output-field field-name="YouTube_Video3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image3_1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image3_1__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image3_2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image3_2__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image3_3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image3_3__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image3_4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image3_4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Image3_5__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image3_5__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM4" label="Article and Media Section 4">
+                <lightning-output-field field-name="Title4__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body4__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich4__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment4__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment4__c"> </lightning-output-field>
+                <lightning-output-field field-name="YouTube_Video4__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM5" label="Article and Media Section 5">
+                <lightning-output-field field-name="Title5__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body5__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich5__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image5__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image5__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video5__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment5__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment5__c"> </lightning-output-field>
+                <lightning-output-field field-name="YouTube_Video5__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM6" label="Article and Media Section 6">
+                <lightning-output-field field-name="Title6__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body6__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich6__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image6__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image6__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video6__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment6__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment6__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM7" label="Article and Media Section 7">
+                <lightning-output-field field-name="Title7__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body7__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich7__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image7__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image7__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video7__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment7__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment7__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM8" label="Article and Media Section 8">
+                <lightning-output-field field-name="Title8__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body8__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich8__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image8__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image8__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video8__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment8__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment8__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM9" label="Article and Media Section 9">
+                <lightning-output-field field-name="Title9__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body9__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich9__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image9__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image9__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video9__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment9__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment9__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+            <lightning-accordion-section name="AM10" label="Article and Media Section 10">
+                <lightning-output-field field-name="Title10__c"> </lightning-output-field>
+                <template if:false={isSupportArticle}>
+                    <lightning-output-field field-name="Body10__c"> </lightning-output-field>
+                </template>
+                <lightning-output-field field-name="BodyRich10__c"> </lightning-output-field>
+
+                <lightning-output-field field-name="Image10__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Image10__c"> </lightning-output-field>
+                <lightning-output-field field-name="Video10__c"> </lightning-output-field>
+                <lightning-output-field field-name="Attachment10__c"> </lightning-output-field>
+                <lightning-output-field field-name="Alt_Tag_Attachment10__c"> </lightning-output-field>
+            </lightning-accordion-section>
+
+
+            //  This will diplay if Record type is not support / Old  
+            <template if:false={isSupportArticle}>
+                <lightning-accordion-section name="AM11" label="Article and Media Section 11">
+                    <lightning-output-field field-name="Title11__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body11__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image11__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image11__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video11__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment11__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment11__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM12" label="Article and Media Section 12">
+                    <lightning-output-field field-name="Title12__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body12__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image12__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image12__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video12__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment12__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment12__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM13" label="Article and Media Section 13">
+                    <lightning-output-field field-name="Title13__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body13__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image13__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image13__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video13__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment13__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment13__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM14" label="Article and Media Section 14">
+                    <lightning-output-field field-name="Title14__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body14__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image14__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image14__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video14__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment14__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment14__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM15" label="Article and Media Section 15">
+                    <lightning-output-field field-name="Title15__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body15__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image15__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image15__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video15__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment15__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment15__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM16" label="Article and Media Section 16">
+                    <lightning-output-field field-name="Title16__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body16__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image16__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image16__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video16__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment16__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment16__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM17" label="Article and Media Section 17">
+                    <lightning-output-field field-name="Title17__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body17__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image17__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image17__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video17__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment17__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment17__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM18" label="Article and Media Section 18">
+                    <lightning-output-field field-name="Title18__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body18__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image18__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image18__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video18__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment18__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment18__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM19" label="Article and Media Section 19">
+                    <lightning-output-field field-name="Title19__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body19__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image19__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image19__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video19__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment19__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment19__c"> </lightning-output-field>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="AM20" label="Article and Media Section 20">
+                    <lightning-output-field field-name="Title20__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Body20__c"> </lightning-output-field>
+
+                    <lightning-output-field field-name="Image20__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Image20__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Video20__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Attachment20__c"> </lightning-output-field>
+                    <lightning-output-field field-name="Alt_Tag_Attachment20__c"> </lightning-output-field>
+                </lightning-accordion-section>
+            </template>
+
+        </lightning-accordion>
+    </lightning-record-view-form>-->
+    <!--Record View Form END-->
+</template>

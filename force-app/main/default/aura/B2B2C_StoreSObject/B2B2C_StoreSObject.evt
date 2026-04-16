@@ -1,0 +1,13 @@
+<!--
+ Decription: An Even used for Enrollment process
+ Component Name : B2B2C_StoreSObject
+-->
+<aura:event type="APPLICATION" description="Event template">
+	<aura:attribute name="consumerRecord" type="Account" />
+    <aura:attribute name="serviceRoleAccountId" type="String" />
+    <aura:attribute name="serviceRoleAccountType" type="String" />
+    <aura:attribute name="serviceContractRecord" type="ServiceContract" />
+    <aura:attribute name="sObjectName" type="String" />
+    <aura:attribute name="isNew" type="Boolean" /> 
+	<aura:attribute name="moveToRole" type="Boolean" default="true"/>     
+</aura:event>

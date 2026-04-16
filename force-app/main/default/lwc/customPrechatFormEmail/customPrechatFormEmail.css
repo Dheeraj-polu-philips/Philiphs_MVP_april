@@ -1,0 +1,43 @@
+:host {
+    --toppadding : 0em;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    overflow: hidden;
+    background-color: #F5F2F2;
+    padding: var(--toppadding) 1.5em 1.5em 1.5em;
+    --slds-c-button-text-color : black;
+    /* overflow: scroll; */
+    /*overflow-x: hidden */
+}
+.containerArea {
+    justify-content: space-evenly;
+}
+.arrow-next {
+    box-shadow: none;
+    float: right;
+}
+.arrow-btn {
+    display: inline-block;
+    margin-top: 5%;
+}
+.msgtextarea {
+    --sds-c-textarea-sizing-min-height:120px;
+}
+.submitbtn{
+    margin-top: 8%;
+}
+.spins::after {
+    position: absolute;
+    content: 'Please wait, we are creating your case';
+    width: 100%;
+    text-align: center;
+    top: calc(50% + 3em);
+    font-weight: bold;
+    font-size:medium;
+    color:#808080;
+}
+.done {
+    display: block;
+    text-align: center;
+}

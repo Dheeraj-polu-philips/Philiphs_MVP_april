@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AssignmentRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <assignmentRule>
+        <fullName>AssignTo_SRC_Digital_Leads</fullName>
+        <active>true</active>
+        <ruleEntry>
+            <assignedTo>SRC_Digital_Leads</assignedTo>
+            <assignedToType>Queue</assignedToType>
+            <booleanFilter>1 AND 2 AND 3</booleanFilter>
+            <criteriaItems>
+                <field>Lead.LeadSource</field>
+                <operation>equals</operation>
+                <value>Inbound Call,UMG Lead,Webform,Voicemail,Web</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.Status</field>
+                <operation>equals</operation>
+                <value>New Lead</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.BP_Is_OHC_Lead__c</field>
+                <operation>notEqual</operation>
+                <value>True</value>
+            </criteriaItems>
+            <template>unfiled$public/LeadsNewassignmentnotificationSAMPLE</template>
+        </ruleEntry>
+        <ruleEntry>
+            <criteriaItems>
+                <field>Lead.Status</field>
+                <operation>equals</operation>
+                <value>New Lead</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Lead.BP_Is_OHC_Lead__c</field>
+                <operation>notEqual</operation>
+                <value>True</value>
+            </criteriaItems>
+        </ruleEntry>
+    </assignmentRule>
+</AssignmentRules>

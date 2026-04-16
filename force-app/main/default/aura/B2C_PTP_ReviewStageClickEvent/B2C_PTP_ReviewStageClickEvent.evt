@@ -1,0 +1,8 @@
+<aura:event type="APPLICATION" description="Event template" >
+    <aura:attribute name="compid" type="String"/> 
+    <aura:attribute name="productTestId" type="String"/> 
+    <aura:attribute name="PTRStatus" type="String"/>
+    <aura:attribute name="StatusProductTesting" type="Boolean"  />
+  	<aura:attribute name="StatusProductSent" type="Boolean"  />  
+    <aura:attribute name="StatusReturnProduct" type="Boolean"  />  
+</aura:event>

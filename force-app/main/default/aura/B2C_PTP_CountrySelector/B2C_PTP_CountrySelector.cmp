@@ -1,0 +1,44 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <!-- Attribute for pagename metatag -->
+    <aura:attribute name="PageName" type="String" default="countrySelector_page"/>
+    <aura:registerEvent name="CountrySelectorEvent" type="c:B2C_PTP_CountrySelectorEvent" />
+    <aura:handler name="init" value="{!this}" action="{!c.callgetlocale}" />
+    <aura:attribute name="locRecords" type="Locale__c[]" />
+    <aura:attribute name="locRecordsUK" type="Locale__c[]" />
+    <div class="page page--country-selector">
+        <div class="image-header" style="background-image: url(../resource/B2C_PTP/Images/country-selector-worldmap.jpg)">
+            <div class="container container--inner image-header__content">
+                <h1 class="image-header__title s-heading-01">{!$Label.c.B2C_PTP_Select_your_location_and_language}</h1>
+            </div>
+        </div>
+        <div class="container page__v-space clearfix">
+            <aura:iteration items="{!v.locRecords}" var="column">
+                <div class="column column--third slds-m-bottom--x-large">                    
+                <aura:iteration items="{!column.regions}" var="region">
+                    <div class="region slds-m-bottom--large">
+                        <p class="region__header">
+                            <h2 class="s-heading-02">{!region.name}</h2>
+                        </p>
+                        <ul class="countries">
+                            <aura:iteration items="{!region.values}" var="country">
+                            <li class="country-row">
+                                <div class="country-row__name"> {!country.Translated_Country__c} </div>
+                                <div class="country-row__language">
+                                    <!--a href="{!'/Philips/s/?language='+country.SFDC_Language_ID__c +'&amp;locale='+country.Loacle_ID__c}"> {!country.Translated_Language__c} </a> -->
+                                    <aura:If isTrue="{!country.PTP_Unique_Langauge_ID__c != null}">
+                                       	<a href="{!'/s/?language='+country.PTP_Unique_Langauge_ID__c +'&amp;locale='+country.Loacle_ID__c}"> {!country.Translated_Language__c} </a>
+                                        <aura:set attribute="else">
+                                            <a href="{!'/s/?language='+country.SFDC_Language_ID__c +'&amp;locale='+country.Loacle_ID__c}"> {!country.Translated_Language__c} </a>
+                                        </aura:set>
+                                    </aura:If>
+                              </div>
+                            </li>
+                            </aura:iteration>
+                        </ul>
+                    </div>
+                </aura:iteration>
+                </div>
+            </aura:iteration>
+        </div>
+    </div>
+</aura:component>

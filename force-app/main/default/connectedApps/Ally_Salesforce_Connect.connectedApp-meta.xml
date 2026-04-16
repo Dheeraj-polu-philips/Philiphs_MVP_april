@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnectedApp xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>rohan.rajendra@philips.com</contactEmail>
+    <label>B2C_SRC_Ally_Salesforce_Connect</label>
+    <oauthConfig>
+        <callbackUrl>http://localhost:1717/OauthRedirect</callbackUrl>
+        <certificate>MIIDaDCCAlACCQDaiGvTnpLMyzANBgkqhkiG9w0BAQsFADB2MQswCQYDVQQGEwJVUzEQMA4GA1UECAwHR2VvcmdpYTEQMA4GA1UEBwwHQXRsYW50YTEWMBQGA1UECgwNQWxseSBDb21tZXJjZTErMCkGCSqGSIb3DQEJARYcZW5naW5lZXJpbmdAYWxseWNvbW1lcmNlLmNvbTAeFw0yMDAzMDQxNTUzMDZaFw0zMDAzMDIxNTUzMDZaMHYxCzAJBgNVBAYTAlVTMRAwDgYDVQQIDAdHZW9yZ2lhMRAwDgYDVQQHDAdBdGxhbnRhMRYwFAYDVQQKDA1BbGx5IENvbW1lcmNlMSswKQYJKoZIhvcNAQkBFhxlbmdpbmVlcmluZ0BhbGx5Y29tbWVyY2UuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqH6bST4mP+jirMwy1uqyV4L8OfU9WHX7mWJvkdiExhR5/Rn3bAW8H0CE6yCD4AvnsPiWOSjnkDPIDvtJukKTlBwMg+9yB0fBobhgf+5MceIUdIYSYsk5kM6mbt2rAZ0YU0lFTdffl0CXczdr0dwXa2jrz/jzIrJO0qa2agthR/g3OgJcqgUPJhMfJ1krYMes+UDHs4ARcpNaZCkP6g4LLDukFBxcbNnBR5UhbTNKL+fLx1nMw/VxMP6hrPGg5szxKemqUPWePGGq2W5qa0i9L361Z4sgXGRewctw5nGAjNAXrIDcR28zWVf7NipMLN9KQNPx0EA2yZMoOOV+myYy1QIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQAA4Fb78U+OSC3VyyTpbuqI/vukU8wUxs3vr10DlY0nZlSC6+udXuDdZLUMfXE/esK8ve9/d6eWHECgm4UsJK868I8BYE3YojLLRsOp0RP8zmsSjHJiPldz5k3Caa9BdoAiLhBit7uI879RRI4G+1kS94VGsPBxi8OQN5Hx2zgd/sVZ9T41iGaK7u64pLmQLeW5ljadAIHKsSRWuDfVpKFn6eoufBvfLMzrmZ/lWFrI+J+vqtArMtBKT6QuM7Ebw8IY+UuHF1QcS0xC6ekpZzHLvMAPT7k+lY3D5VRlW2f1s5OcQfnNQJPno1hB/B07EeBkuwvjQKmLGE2Lcl1l6Mxw</certificate>
+        <consumerKey>3MVG9A_f29uWoVQvxYhtkQvQpcChQvbAZ2G3iboGZgw80EK3lyjyLtjmnCFIBdSU3aHYzQ2VccXvurBVtd7Yh</consumerKey>
+        <isAdminApproved>true</isAdminApproved>
+        <isClientCredentialEnabled>false</isClientCredentialEnabled>
+        <isCodeCredentialEnabled>false</isCodeCredentialEnabled>
+        <isCodeCredentialPostOnly>false</isCodeCredentialPostOnly>
+        <isConsumerSecretOptional>false</isConsumerSecretOptional>
+        <isIntrospectAllTokens>false</isIntrospectAllTokens>
+        <isNamedUserJwtEnabled>false</isNamedUserJwtEnabled>
+        <isPkceRequired>false</isPkceRequired>
+        <isRefreshTokenRotationEnabled>false</isRefreshTokenRotationEnabled>
+        <isSecretRequiredForRefreshToken>false</isSecretRequiredForRefreshToken>
+        <isSecretRequiredForTokenExchange>false</isSecretRequiredForTokenExchange>
+        <isTokenExchangeEnabled>false</isTokenExchangeEnabled>
+        <scopes>Api</scopes>
+        <scopes>Web</scopes>
+        <scopes>RefreshToken</scopes>
+    </oauthConfig>
+    <oauthPolicy>
+        <ipRelaxation>ENFORCE</ipRelaxation>
+        <isTokenExchangeFlowEnabled>false</isTokenExchangeFlowEnabled>
+        <refreshTokenPolicy>infinite</refreshTokenPolicy>
+    </oauthPolicy>
+    <permissionSetName>SRC sfdx travis ci</permissionSetName>
+</ConnectedApp>

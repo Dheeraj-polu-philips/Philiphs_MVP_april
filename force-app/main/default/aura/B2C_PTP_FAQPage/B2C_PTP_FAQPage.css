@@ -1,0 +1,77 @@
+.THIS .faqMainSec{width:99%;margin:20px auto;max-width: 1200px;scroll-behavior: smooth;}
+.THIS .faqQuestSec{float:left;float: left;width: 23%;}
+.THIS .faqQuestAnsSec{float:left;width: 77%;padding-left: 2%;}
+.THIS .faqQuestAnsSec a{color: #0b5ed7;text-decoration:underline;}
+.THIS .clear {clear:both!important;font-size:0px !important;line-height:0px !important;}
+.THIS .faqQuestSec ul li{list-style-type: disc;color: #000;color: #000;list-style-position: inside;}
+.THIS .faqQuestSec ul li a{color: #0b5ed7;}
+.THIS .scrollTop{display: none!important;width: 40px;height: 40px;text-indent: -99999px;position: fixed;right: 20px;bottom: 20px;z-index: 1;border-color: transparent transparent #1d4c84 transparent;border-width: 0 20px 26px 20px;border-style: solid;}
+.THIS .faqQuestAnsSec .uiOutputRichText ul li{margin-left: 25px;list-style: disc;list-style-position: initial;}
+.THIS .faqQuestAnsSec .uiOutputRichText ol li{margin-left: 25px;list-style: decimal;list-style-position: initial;}
+
+.THIS .faqAns h3{padding-top: 13px;}
+
+/*New Layout*//*
+.THIS .faqQuestSec{display:none;}
+.THIS .faqQuestAnsSec {float: none;width: 96%;padding: 15px 2%;max-width: 1024px;margin: 0 auto;}
+.THIS .faqQuestion{position: relative;margin-top: 2px;background: #d3deed;cursor: pointer;color: #0066a1;font-size: 14px;line-height: 21px;border-radius: 2px;padding: 7px 40px 7px 12px;}
+.THIS .faqQuestion::after{content: "\e201";font-family:philips-global-icon-font;position: absolute;right: 14px;top: 50%;transform: translateY(-50%);}
+.THIS .open .faqQuestion::after{content: "\e200";}
+.THIS .faqAns{padding:10px;display:none;}
+.THIS .expandCollapse{text-align:right;padding-bottom:10px;}
+*/
+
+
+.THIS .faqQuestSec{display:none;}
+.THIS .faqQuestAnsSec {float: none;width: 96%;padding: 15px 2%;max-width: 1024px;margin: 0 auto;}
+.THIS .faqQuestion .slds-accordion__summary{position: relative;margin-top: 2px;background: #d3deed;cursor: pointer;display: block;border-radius: 2px;padding:0;margin-bottom: 0;}
+.THIS .faqQuestion .slds-accordion__summary .slds-truncate{color: #0066a1;font-size: 14px;line-height: 21px;}
+.THIS .faqAns{padding:20px 10px 10px 10px;opacity:0;transition-delay: 0.5s}
+.THIS .faqQuestion .slds-accordion__section ,.THIS .faqQuestion .slds-accordion__section .slds-accordion__summary-heading{padding: 0;}
+.THIS .faqQuestion .slds-accordion__summary .slds-accordion__summary-action:focus{text-decoration:none}
+.THIS .faqQuestion .slds-accordion__summary button.slds-accordion__summary-action{padding:7px 40px 7px 12px;}
+.THIS .faqQuestion .slds-accordion__summary button.slds-accordion__summary-action lightning-primitive-icon{position: absolute;right: 0;}
+.THIS .slds-is-open .faqAns{opacity:1;}
+
+.THIS.ar_RW .faqQuestion .slds-accordion__summary button.slds-accordion__summary-action,
+.THIS.ar_AE .faqQuestion .slds-accordion__summary button.slds-accordion__summary-action{padding: 7px 12px 7px 40px;}
+.THIS.ar_RW .faqQuestion .slds-accordion__summary button.slds-accordion__summary-action lightning-primitive-icon,
+.THIS.ar_AE .faqQuestion .slds-accordion__summary button.slds-accordion__summary-action lightning-primitive-icon{right: unset;left: 9px;}
+.THIS .faqQuestion .slds-accordion__summary button.slds-accordion__summary-action{width: 100%;margin: 0;}
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    .THIS .faqQuestSec{float:none;width: 100%;border-bottom: 1px solid #ccc;padding-bottom: 10px;margin-bottom: 10px;}
+    .THIS .faqQuestAnsSec{float:none;width: 100%;padding-left:0;}
+    .THIS .faqMainSec {width: 94%;}
+}
+
+/*Mobile media block for landscape onlye*/
+@media only screen and (min-width : 320px) and (max-width : 767px) and (orientation : landscape){
+    .THIS{}
+}
+/*Tab/iPad media block*/
+@media only screen and (min-width : 768px) and (max-width : 1024px){
+   .THIS .faqMainSec {width: 94%;}
+   .THIS .faqQuestAnsSec {width: 75%;padding-left: 4%;}
+}
+
+/*Tab/iPad media block for landscape only*/ 
+@media only screen and (min-width : 768px) and (max-width : 1024px) and (orientation : landscape){
+    
+    .THIS{}
+}
+
+
+
+
+
+/*.THIS label.uiLabel {
+padding-right: 12px;
+}
+
+.THIS .field{
+padding: 5px;
+border: 1px solid #dce4ec;
+border-radius: 2px;
+}*/

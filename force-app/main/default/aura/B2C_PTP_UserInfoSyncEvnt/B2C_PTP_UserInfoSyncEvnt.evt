@@ -1,0 +1,9 @@
+<aura:event type="COMPONENT" description="B2C PTP Dynamic component for Update main component after first Enlistment if Lastname null" >
+    <aura:attribute name="LastNull" type="Boolean"/>
+    <aura:attribute name="LastName" type="String"/>
+    <aura:attribute name="FirstNull" type="Boolean"/>
+    <aura:attribute name="FirstName" type="String"/>
+    <aura:attribute name="UserName" type="String"/>
+    <aura:attribute name="OGUserName" type="String"/>
+    <aura:attribute name="japanLocale" type="Boolean"/>
+</aura:event>

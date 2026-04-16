@@ -1,0 +1,78 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" controller ="B2C_AccountSearchControllerLtngNew1">
+	<aura:attribute name="RecordId" type="String"/>  
+    <aura:attribute name="ObjectName" type="String"/>
+    <aura:attribute name="accountFieldSet" type="List" access="public"/>
+    <lightning:navigation aura:id="navService"/>
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <lightning:workspaceAPI aura:id="workspace"/>
+	<!--<lightning:spinner aura:id="spinner" variant="brand" class="slds-hide"/>-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+     <aura:attribute name="isSaveclickedonce" type="Boolean"/><!--US 2374803 PIL : Health Index - Prevention of New Account duplication (Dev Only) # 2-->
+    
+    <lightning:recordEditForm objectApiName="Account" aura:id="accountDetails" recordId="{!v.recordId}" onsuccess="{!c.handleSuccess}" onerror="{!c.handleError}" onload="{!c.handleLoad}">
+           <!--<lightning:messages />-->
+        <div class="slds-modal__container slds-p-around_none slds-scrollable" style="height:26rem;width:200rem" >
+            <lightning:messages />
+                <lightning:spinner aura:id="spinner" variant="brand" class="slds-hide"/>
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-text-heading_medium">New Account : Person Account</h1>
+                </div>
+            <div class="slds-modal__content ">
+                <div class="slds-modal__content slds-p-around_small" id="modal-content-id-1">
+                    <div class="slds-box slds-box_x-small accountHeader">
+                        <h1 id="modal-heading-01" class="slds-text-heading_small">Account Information</h1>
+                    </div>
+                    <br></br>
+                    <div class="header-column">
+                        <div class="slds-m-left_x-large leftSide">
+                            <p><lightning:inputField fieldName="FirstName" /></p>
+                            <p><lightning:inputField fieldName="LastName" aura:id ="lastNameId"/></p>
+                            <p><lightning:inputField fieldName="Gender__c" /></p>
+                            <p><lightning:inputField fieldName="PersonMobilePhone" /></p>
+                            <p><lightning:inputField fieldName="Mobile_Phone_Status__pc" /></p>
+                            <p><lightning:inputField fieldName="Language__c" /></p>
+                        </div>
+                        <div class="slds-m-right_x-large rightSide">
+                            <p><lightning:inputField fieldName="PersonEmail" /></p>
+                            <p><lightning:inputField fieldName="Other_Email__c" /></p>
+                            <br></br><br></br><br></br>
+                            <p><lightning:inputField fieldName="PersonHomePhone" /></p>
+                            <p><lightning:inputField fieldName="Home_Phone_Status__pc" /></p>
+                            <p><lightning:inputField fieldName="Permission_Granted__c" /></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-modal__content slds-p-around_small" id="modal-content-id-1">
+                    <div class="slds-box slds-box_x-small accountHeader">
+                        <h1 id="modal-heading-01" class="slds-text-heading_small">Address Information</h1>
+                    </div>
+                    <br></br>
+                    <div class="header-column">
+                        <div class="slds-m-left_x-large leftSide">
+                            <!--<label class="slds-form-element__label">Home Country</label>
+                         <p class="slds-form-element_stacked slds-form-element"><lightning:inputField fieldName="PersonOtherCountryCode" variant="label-hidden"/></p>-->
+                            <p><lightning:inputField fieldName="PersonOtherCountryCode" aura:id ="HomeCountryId"/></p>
+                            <p><lightning:inputField fieldName="PersonOtherStateCode"/></p>
+                            <p><lightning:inputField fieldName="PersonOtherStreet"/></p>
+                            <p><lightning:inputField fieldName="Home_House_Number__c"/></p>
+                            <p><lightning:inputField fieldName="PersonOtherCity"/></p>
+                            <p><lightning:inputField fieldName="PersonOtherPostalCode"/></p>
+                            <!-- <aura:iteration items="{!v.accountFieldSet}" var="field" >
+                            <lightning:inputField aura:id="field" class="{!field.fieldName}" required="{!field.isRequired}" fieldName="{!field.fieldName}"/>
+                        </aura:iteration>-->
+                        </div>
+                        <div class="slds-m-right_x-large rightSide">
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="slds-modal__footer">
+                    <div class="slds-grid slds-grid_align-center">
+                        <lightning:button type="Button" label="Cancel" variant="neutral" onclick="{!c.handleCancel}"/>
+                        <lightning:button type="Button" label="Save &amp; Attach" variant="brand" onclick="{!c.onSaveAction}" disabled="{!v.isSaveclickedonce}"/><!--Added disabled as a part of US 2374803 PIL : Health Index - Prevention of New Account duplication-->
+                    </div>
+                </div>
+        </div>
+    </lightning:recordEditForm>
+</aura:component>

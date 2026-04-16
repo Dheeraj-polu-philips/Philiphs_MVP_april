@@ -1,0 +1,21 @@
+@isTest
+global class B2C_PTP_MockHttpResJanRainForgotPwd1 implements HttpCalloutMock {
+    // Implement this interface method
+    global HTTPResponse respond(HTTPRequest req) {
+    
+    system.debug('***In Test Class B2C_PTP_MockHttpResJanRainForgotPassword****');
+        // Optionally, only send a mock response for a specific endpoint
+        // and method.
+        String strResBody = '{\n' +
+        '  "stat" : "ok"\n' +
+        '}';
+        system.debug('***strResBody****' +strResBody);
+        System.assertEquals('GET', req.getMethod());
+        
+        // Create a fake response
+        HttpResponse res = new HttpResponse();
+        res.setHeader('Content-Type', 'application/json');
+        res.setBody(strResBody);
+        return res;
+    }
+}

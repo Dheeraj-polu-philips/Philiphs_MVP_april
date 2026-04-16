@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Draft</fullName>
+        <default>true</default>
+        <label>Draft</label>
+    </customValue>
+    <customValue>
+        <fullName>Wait</fullName>
+        <default>false</default>
+        <label>Wait</label>
+    </customValue>
+    <customValue>
+        <fullName>Submission on-hold</fullName>
+        <default>false</default>
+        <label>Submission on-hold</label>
+    </customValue>
+    <customValue>
+        <fullName>Submitted</fullName>
+        <default>false</default>
+        <label>Submitted</label>
+    </customValue>
+    <customValue>
+        <fullName>To be Reviewed</fullName>
+        <default>false</default>
+        <label>To be Reviewed</label>
+    </customValue>
+    <customValue>
+        <fullName>Accepted</fullName>
+        <default>false</default>
+        <label>Accepted</label>
+    </customValue>
+    <customValue>
+        <fullName>Approved</fullName>
+        <default>false</default>
+        <label>Approved</label>
+    </customValue>
+    <customValue>
+        <fullName>Valorization on-hold</fullName>
+        <default>false</default>
+        <label>Valorization on-hold</label>
+    </customValue>
+    <customValue>
+        <fullName>Valorised</fullName>
+        <default>false</default>
+        <label>Valorised</label>
+    </customValue>
+    <customValue>
+        <fullName>Escalated</fullName>
+        <default>false</default>
+        <label>Escalated</label>
+    </customValue>
+    <customValue>
+        <fullName>Closed</fullName>
+        <default>false</default>
+        <label>Closed</label>
+    </customValue>
+    <customValue>
+        <fullName>Rejected</fullName>
+        <default>false</default>
+        <label>Rejected</label>
+    </customValue>
+    <customValue>
+        <fullName>Refused</fullName>
+        <default>false</default>
+        <label>Refused</label>
+    </customValue>
+    <masterLabel>Claim Status</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

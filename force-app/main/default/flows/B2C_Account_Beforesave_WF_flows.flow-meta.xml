@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>isPermissionGranted</name>
+        <label>isPermissionGranted</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Timestamp</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Update_TS</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Opt_In_Out_TimeStamp_Update</targetReference>
+            </connector>
+            <label>Update TimeStanp</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Populate_Preferred_name</name>
+        <label>Populate Preferred name</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>isPermissionGranted</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Populate_Preferred_FirstName</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Populate_FN_Preferred</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_FN_Preferred</targetReference>
+            </connector>
+            <label>Populate Preferred FirstName</label>
+        </rules>
+    </decisions>
+    <description>All the before Save flows which are migrated from Workflow rules</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CheckUnderAge</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(FLOOR((TODAY() - {!$Record.PersonBirthdate})/365.2425) &lt; 14.00, true, false)</expression>
+    </formulas>
+    <formulas>
+        <name>Populate_FN_Preferred</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISBLANK( {!$Record.First_Name_Preferred__c} ), NOT( {!$Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c} ) , {!$Record.RecordType.Name} = &apos;Person Account&apos; , !ISBLANK( {!$Record.FirstName} ))</expression>
+    </formulas>
+    <formulas>
+        <name>Update_TS</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(ISCHANGED( {!$Record.Permission_Granted__c} ),
+NOT( {!$Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c} ))</expression>
+    </formulas>
+    <interviewLabel>Account_Beforesave_WF_flows {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account_Beforesave_WF_flows</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Opt_In_Out_TimeStamp_Update</name>
+        <label>Opt_In/Out_TimeStamp_Update</label>
+        <locationX>50</locationX>
+        <locationY>803</locationY>
+        <inputAssignments>
+            <field>opt_in_opt_out_Timestamp__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_FN_Preferred</name>
+        <label>Update_FN_Preferred</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <connector>
+            <targetReference>isPermissionGranted</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>First_Name_Preferred__c</field>
+            <value>
+                <elementReference>$Record.FirstName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Underage_Checkbox</name>
+        <label>Update Underage Checkbox</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <connector>
+            <targetReference>Populate_Preferred_name</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Under_Age__c</field>
+            <value>
+                <elementReference>CheckUnderAge</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Underage_Checkbox</targetReference>
+        </connector>
+        <filterFormula>OR(
+FLOOR((TODAY() - {!$Record.PersonBirthdate})/365.2425) &lt; 14.00,
+AND(ISBLANK( {!$Record.First_Name_Preferred__c} ), NOT( {!$Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c} ) , {!$Record.RecordType.Name} = &apos;Person Account&apos; , !ISBLANK( {!$Record.FirstName} )),
+AND (FLOOR((TODAY() - {!$Record.PersonBirthdate})/365.2425) &gt; 14.00 , {!$Record.Under_Age__c} = True),
+AND(ISCHANGED( {!$Record.Permission_Granted__c} ),NOT( {!$Setup.B2C_PTP_ByPassSetting__c.Workflow_ByPass__c} ))
+)</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

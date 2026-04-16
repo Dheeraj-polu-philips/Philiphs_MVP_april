@@ -1,0 +1,261 @@
+<!--
+ User Story : US266243:Custom Components into XCellentCare Partner Portal - Search
+ Decription: Used on community  page to handle Custom Global Search functionality 
+ Component Name : B2B2C_GlobalSearchComponent
+ Created By :Preeti/Raju 
+ Change History : US270598: extended search functionality for objects Contacts,Articles and Assets
+-->
+<aura:component controller="B2B2C_GlobalSearchController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes">
+    <!-- <aura:handler name="init" value="{!this}" action="{!c.init}" />-->
+    <style>
+        *, *:before, *:after{box-sizing: border-box!important;}
+    </style>
+    <ltng:require styles="{!$Resource.B2B2C_Resources + '/styleCSSFile.css'}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:attribute name="SearchResultItems" type="Object" />
+    <aura:attribute name="SearchResponse" type="Object" default='' />
+    <aura:attribute name="errorString" type="String[]" default=''/>
+    <aura:attribute name="ShowAccountList" type="Boolean" />
+    <aura:attribute name="ShowCaseList" type="Boolean" />
+    <aura:attribute name="ShowArticleList" type="Boolean" />
+    <aura:attribute name="ShowAssetList" type="Boolean" />
+    <aura:attribute name="ShowContactList" type="Boolean" />
+    <aura:attribute name="searchText" type="String" default=''/>
+    <aura:attribute name="globalSearchUrl" type="String"/>
+    
+    <!-- Start --> 
+    <div class="pageBg">
+        <div class="pageContainer">
+            <div class="floatContainer">
+                <div class="floatDeskLeft searchCatSec">
+                    <div class="pHdngStyle"><p>{!$Label.c.B2B2C_GlobalSearchRefiner_Header}</p></div>
+                    <ul class="searchCatUl">
+                        <aura:iteration items="{!v.SearchResultItems}" var="searchResult" >
+                            <aura:if isTrue="{!and(searchResult.objectName =='Account',searchResult.recordsCount !=null)}">                
+                                <li class="searchCatUlLi"><a class="active" href="javascript:void(0);" data-compid="Accounts" data-id="Accounts" aura:id="accountRefiner" id="accountRefiner" onclick="{!c.refineData}">{!$Label.c.B2B2C_GlobalSearchRefinerType_Account}&nbsp;<span>({!(searchResult.recordsCount>50)?'50+':searchResult.recordsCount})</span></a></li>                   	
+                            </aura:if>
+                            <aura:if isTrue="{!and(searchResult.objectName =='Case',searchResult.recordsCount !=null)}">                                 
+                                <li class="searchCatUlLi"><a href="javascript:void(0);" data-compid="Cases" data-id="Cases" aura:id="caseRefiner" id="caseRefiner" onclick="{!c.refineData}">{!$Label.c.B2B2C_GlobalSearchRefinerType_Case}&nbsp;<span>({!(searchResult.recordsCount>50)?'50+':searchResult.recordsCount})</span></a></li>
+                            </aura:if>
+                            <aura:if isTrue="{!and(searchResult.objectName =='Article',searchResult.recordsCount !=null)}">                               
+                                <li class="searchCatUlLi"><a href="javascript:void(0);" data-compid="Articles" data-id="Articles" aura:id="articleRefiner" id="articleRefiner" onclick="{!c.refineData}">{!$Label.c.B2B2C_GlobalSearchRefinerType_Articles}&nbsp;<span>({!(searchResult.recordsCount>50)?'50+':searchResult.recordsCount})</span></a></li>
+                            </aura:if>
+                            <aura:if isTrue="{!and(searchResult.objectName =='Asset',searchResult.recordsCount !=null)}">                               
+                                <li class="searchCatUlLi"><a href="javascript:void(0);" data-compid="Assets" data-id="Assets" aura:id="assetRefiner" id="assetRefiner" onclick="{!c.refineData}">{!$Label.c.	B2B2C_GlobalSearchRefinerType_Asset}&nbsp;<span>({!(searchResult.recordsCount>50)?'50+':searchResult.recordsCount})</span></a></li>
+                            </aura:if>
+                            <aura:if isTrue="{!and(searchResult.objectName =='Contact',searchResult.recordsCount !=null)}">                               
+                                <li class="searchCatUlLi"><a href="javascript:void(0);" data-compid="Contacts" data-id="Contacts" aura:id="contactRefiner" id="contactRefiner" onclick="{!c.refineData}">{!$Label.c.B2B2C_GlobalSearchRefinerType_Contact}&nbsp;<span>({!(searchResult.recordsCount>50)?'50+':searchResult.recordsCount})</span></a></li>
+                            </aura:if>
+                        </aura:iteration>
+                    </ul>
+                </div>
+                <div class="floatDeskLeft searchListSec">
+                    <div class="pHdngStyle"><p>{!$Label.c.B2B2C_GlobalSearch_ResultList_Header}</p></div>
+                    <div class="searchBox">
+                        <ui:inputText value="{!v.searchText}" aura:id="search-page-text"  updateOn="keyup"  keyup="{!c.searchContent}" />
+                        <!--<ui:button class="searchListBtn" label="" press="{!c.searchContent}">
+                            <img alt="Search" src="{!$Resource.B2B2C_Resources + '/images/searchInputIco.png'}"/>
+                        </ui:button>-->
+                        <a href="{!v.globalSearchUrl}" class="searchListBtn"><img alt="Search" src="{!$Resource.B2B2C_Resources + '/images/searchInputIco.png'}" onclick="{!c.searchContent}" id="search-page-text-anchor"/></a>
+                    </div>
+                    <div>
+                        <ui:inputDefaultError aura:id="errorStr" value="{!v.errorString}"/>
+                    </div>
+                    <div class="searchList">
+                        <aura:iteration items="{!v.SearchResultItems}" var="searchResult" >
+                            <!-- Show result list for Accounts-->
+                            <aura:if isTrue="{!v.ShowAccountList}">
+                                <aura:if isTrue="{!searchResult.objectName =='Account'}">
+                                    <aura:if isTrue="{!searchResult.recordId != null}">
+                                        <div class="resultSec">
+                                            <div class="floatLeft searchListIconSec">
+                                                <!--Account image section Start-->
+                                                <aura:if isTrue="{!searchResult.recordTypeName =='Person Account'}">
+                                                    <!--<p class="personAccountImage"></p>-->
+                                                    <img class="searchListIcon" alt="" src="{!$Resource.B2B2C_Resources + '/images/perAccountsIcon.png'}" />
+                                                    <aura:set attribute="else">
+                                                        <!--<p class="businessAccountImage"></p>-->
+                                                        <img class="searchListIcon" alt="" src="{!$Resource.B2B2C_Resources + '/images/busAccountIcon.png'}" />
+                                                    </aura:set>
+                                                </aura:if> 
+                                                <!--End -->
+                                            </div>
+                                            <div class="floatLeft searchListDetailSec">
+                                                <p class="searchHeadingTxt"><a href="{!$Label.c.B2B2C_CommunityURL+'detail/'+searchResult.recordId}">{!searchResult.displayField2}</a></p>
+                                                <aura:if isTrue="{!searchResult.recordTypeName =='Business Account'}">
+                                                    <div class="tableCont">
+                                                        <div class="tableBody floatContainer">
+                                                            <div class="floatDeskLeft floatContainer tblCol">
+                                                                <div class="floatMobLeft tblRow tblRowHdng">Customer ID</div>
+                                                                <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField1}</div>
+                                                            </div>
+                                                            <div class="floatDeskLeft floatContainer tblCol">
+                                                                <div class="floatMobLeft tblRow tblRowHdng">Phone</div>
+                                                                <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField3}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </aura:if>
+                                                <aura:if isTrue="{!searchResult.recordTypeName =='Person Account'}">
+                                                    <div class="tableCont">
+                                                        <div class="tableBody floatContainer">
+                                                            <div class="floatDeskLeft floatContainer tblCol">
+                                                                <div class="floatMobLeft tblRow tblRowHdng">Customer ID</div>
+                                                                <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField1}</div>
+                                                            </div>
+                                                            <div class="floatDeskLeft floatContainer tblCol">
+                                                                <div class="floatMobLeft tblRow tblRowHdng">Home Phone</div>
+                                                                <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField4}</div>
+                                                            </div>
+                                                            <div class="floatDeskLeft floatContainer tblCol">
+                                                                <div class="floatMobLeft tblRow tblRowHdng">Mobile</div>
+                                                                <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField5}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </aura:if>
+                                            </div>
+                                            <div class="clear"></div>  
+                                        </div>
+                                    </aura:if> 
+                                    <aura:if isTrue="{!and(searchResult.searchExceedNotification != '',searchResult.searchExceedNotification != null)}">
+                                        <div class="resultSec"><ui:outputText class="successMessageCls infoMessagefSize " value="{!searchResult.searchExceedNotification}" /></div>
+                                    </aura:if>                           
+                                </aura:if>
+                            </aura:if>
+                            <!-- Show result list for Cases-->
+                            <aura:if isTrue="{!v.ShowCaseList}">
+                                <aura:if isTrue="{!searchResult.objectName =='Case'}">
+                                    <aura:if isTrue="{!searchResult.recordId != null}">
+                                        <div class="resultSec">
+                                            <div class="floatLeft searchListIconSec">
+                                                <!--<p class="caseImage"></p>-->
+                                                <img class="searchListIcon" alt="" src="{!$Resource.B2B2C_Resources + '/images/casesIcon.png'}" />
+                                            </div>
+                                            <div class="floatLeft searchListDetailSec">
+                                                <p class="searchHeadingTxt"><a href="{!$Label.c.B2B2C_CommunityURL+'case/'+searchResult.recordId+'/detail'}">{!searchResult.displayField1}</a></p> 
+                                                <div class="tableCont">
+                                                    <div class="tableBody floatContainer">
+                                                        <div class="floatDeskLeft floatContainer tblCol tblCol2">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Account Name</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField2}</div>
+                                                        </div>
+                                                        <div class="floatDeskLeft floatContainer tblCol">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Case Type</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField3}</div>
+                                                        </div>
+                                                        <div class="floatDeskLeft floatContainer tblCol">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Case Reason</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField4}</div>
+                                                        </div>
+                                                        <div class="floatDeskLeft floatContainer tblCol">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Case Detail</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField5}</div>
+                                                        </div>
+                                                        <div class="floatDeskLeft floatContainer tblCol tblCol1">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Case Action Resolution</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField6}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clear"></div>
+                                        </div>
+                                    </aura:if>
+                                    <aura:if isTrue="{!and(searchResult.searchExceedNotification != '',searchResult.searchExceedNotification != null)}">
+                                        <div class="resultSec"><ui:outputText class="successMessageCls infoMessagefSize " value="{!searchResult.searchExceedNotification}" /></div>
+                                    </aura:if> 
+                                </aura:if>
+                            </aura:if>
+                            <!-- Show result list for Articles-->
+                            <aura:if isTrue="{!v.ShowArticleList}">
+                                <aura:if isTrue="{!searchResult.objectName =='Article'}">
+                                    <aura:if isTrue="{!searchResult.recordId != null}">
+                                        <div class="resultSec">
+                                            <div class="floatLeft searchListIconSec">
+                                                <!--<p class="caseImage"></p>-->
+                                                <img class="searchListIcon" alt="" src="{!$Resource.B2B2C_Resources + '/images/articleIcon.png'}" />
+                                            </div>
+                                            <div class="floatLeft searchListDetailSec">
+                                                <p class="searchHeadingTxt"><a href="{!$Label.c.B2B2C_CommunityURL+'article/'+searchResult.recordId}">{!searchResult.displayField1}</a></p>
+                                            </div>
+                                            <div class="clear"></div>
+                                        </div>
+                                    </aura:if>
+                                    <aura:if isTrue="{!and(searchResult.searchExceedNotification != '',searchResult.searchExceedNotification != null)}">
+                                        <div class="resultSec"><ui:outputText class="successMessageCls infoMessagefSize " value="{!searchResult.searchExceedNotification}" /></div>
+                                    </aura:if> 
+                                </aura:if>
+                            </aura:if>
+                            <!-- Show result list for Asset-->
+                            <aura:if isTrue="{!v.ShowAssetList}">
+                                <aura:if isTrue="{!searchResult.objectName =='Asset'}">
+                                    <aura:if isTrue="{!searchResult.recordId != null}">
+                                        <div class="resultSec">
+                                            <div class="floatLeft searchListIconSec">
+                                                <img class="searchListIcon" alt="" src="{!$Resource.B2B2C_Resources + '/images/assetsIcon.png'}" />
+                                            </div>
+                                            <div class="floatLeft searchListDetailSec">
+                                                <p class="searchHeadingTxt"><a href="{!$Label.c.B2B2C_CommunityURL+'detail/'+searchResult.recordId}">{!searchResult.displayField1}</a></p>
+                                                <div class="tableCont">
+                                                    <div class="tableBody floatContainer">
+                                                        <div class="floatDeskLeft floatContainer tblCol">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Serial Number</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField2}</div>
+                                                        </div>
+                                                        <div class="floatDeskLeft floatContainer tblCol">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Status</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField3}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clear"></div>
+                                        </div>
+                                    </aura:if>
+                                    <aura:if isTrue="{!and(searchResult.searchExceedNotification != '',searchResult.searchExceedNotification != null)}">
+                                        <div class="resultSec"><ui:outputText class="successMessageCls infoMessagefSize " value="{!searchResult.searchExceedNotification}" /></div>
+                                    </aura:if>  
+                                </aura:if>
+                            </aura:if>
+                            <!-- Show result list for Contact-->
+                            <aura:if isTrue="{!v.ShowContactList}">
+                                <aura:if isTrue="{!searchResult.objectName =='Contact'}">
+                                    <aura:if isTrue="{!searchResult.recordId != null}">
+                                        <div class="resultSec">
+                                            <div class="floatLeft searchListIconSec">
+                                                <!--<p class="caseImage"></p>-->
+                                                <img class="searchListIcon" alt="" src="{!$Resource.B2B2C_Resources + '/images/contactIcon.png'}" />
+                                            </div>
+                                            <div class="floatLeft searchListDetailSec">
+                                                <p class="searchHeadingTxt"><a href="{!$Label.c.B2B2C_CommunityURL+'detail/'+searchResult.recordId}">{!searchResult.displayField1}</a></p>
+                                                <div class="tableCont">
+                                                    <div class="tableBody floatContainer">
+                                                        <div class="floatDeskLeft floatContainer tblCol">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Home Phone</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField2}</div>
+                                                        </div>
+                                                        <div class="floatDeskLeft floatContainer tblCol">
+                                                            <div class="floatMobLeft tblRow tblRowHdng">Mobile</div>
+                                                            <div class="floatMobLeft mobAfterCont tblRow">{!searchResult.displayField3}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clear"></div>
+                                        </div>
+                                    </aura:if>
+                                    <aura:if isTrue="{!and(searchResult.searchExceedNotification != '',searchResult.searchExceedNotification != null)}">
+                                        <div class="resultSec"><ui:outputText class="successMessageCls infoMessagefSize " value="{!searchResult.searchExceedNotification}" /></div>
+                                    </aura:if>
+                                </aura:if>
+                            </aura:if>
+                        </aura:iteration>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!-- End -->
+    
+</aura:component>

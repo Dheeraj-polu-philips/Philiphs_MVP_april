@@ -1,0 +1,17 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+	<aura:registerEvent name="NewTestEvent" type="c:B2C_PTP_NewTestCompEvent" />
+    <div class="bottom-module">
+            <div class="container clearfix">
+                <div class="column column--half bottom-module__column">
+                    <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_Title_NewProductTests}</h2>
+                    <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_Para_WeAreLookingFor}</p>
+                    <a id="new-tests" class="button article__button" href=""  onclick="{!c.openNewTestsComponent}">{!$Label.c.B2C_PTP_NewTestBtn}</a>
+                </div>
+                <div class="column column--half bottom-module__column">
+                    <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_Title_ConnectWithUs}</h2>
+                    <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_Para_IfYouWish}</p>
+                    <a id="contact-us" class="button article__button" href="" onclick="{!c.openContactSupportComponent}">{!$Label.c.B2C_PTP_Button_ContactUs}</a>
+                </div>
+            </div>
+        </div>
+</aura:component>

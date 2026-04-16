@@ -1,0 +1,183 @@
+<!--****************************************************************************************
+* Create By     :   Cognizant
+* Create Date   :   19-Jul-2018
+* Description   :   Component to display WorkForceMgmt tab in contact center console App
+* Modification Log:
+*    
+*   Developer           Date          Description
+*    
+*    Vishal Kumar         19-Jul-2018       Created  
+*****************************************************************************************-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" 
+                controller="workforcemgmtController">
+    <aura:attribute name="rightopt" type="Boolean" default="false" />
+    <aura:attribute name="message" type="String" default="false"/>
+    <aura:attribute name="message1" type="String"/>
+    <aura:attribute name="leftopt" type="Boolean" default="false" />
+    <aura:attribute name="group" type="group[]" />
+    <aura:attribute name="selectedRecord" type="string"   />   
+    <aura:attribute name="selectedRecordQueue" type="string"   />   
+    <aura:attribute name="allContacts" type="List"/>
+    <aura:attribute name="selectedContacts" type="List"/>    
+    <aura:attribute name="grptobeupdated" type="Id[]"/>
+    <!--<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>-->
+    <!--<aura:attribute name="chatRecords" type="LiveChatTranscript[]" />-->
+    <aura:attribute name="chatRecords" type="object[]" />
+    <!--<ltng:require styles="/resource/SDLC213/assets/styles/salesforce-lightning-design-system.css" />-->
+    <aura:handler name="oSelectedAccountEvent" event="c:SelectedUserEvent" action="{!c.handleComponentEvent}"/>
+    <aura:attribute name="chatqueue" type="Boolean" default="false"/>
+    <aura:attribute name="wrkfrce" type="Boolean" default="false"/>
+    <aura:attribute name="showtable" type="Boolean" default="false"/>
+    <!-- Button for displaying or hide components -->
+    <div class="slds-align--absolute-center">
+        <lightning:button label="WorkForce Mgmt" onclick="{!c.toggle}" />
+        <lightning:button label="Chat Queue" onclick="{!c.toggle1}" />
+    </div>
+    <aura:if isTrue="{!v.message}" > Error Message :<ui:outputText value="{!v.message1}"/></aura:if>
+   
+    <aura:if isTrue="{!v.wrkfrce}" >
+        <div  role="dialog" aura:id="searchModal" tabindex="-1"  aria-labelledby="header43" class="slds-modal slds-fade-in-open">
+            
+            <div class="slds-modal__container" >
+                <div class="slds-modal__header">
+                    <h2 id="header43" class="slds-text-heading--medium">Add/Search Queues</h2>
+                </div>
+                <div class="slds-modal__content slds-p-around--medium">
+                    
+                    <form class="slds-form--inline">
+                        <div>
+                            <div class="slds-form-element">
+                                <!--<label class="slds-form-element__label" for="textarea-input-01">Contact</label>-->
+                                <div class="slds-form-element__control">
+                                    <!-- <ui:inputText aura:id="searchText" class="slds-textarea" placeholder="Enter search criteria" ></ui:inputText>
+                            -->
+                                    <c:Userlookupcmp aura:id="searchText" />
+                                </div>
+                            </div>
+                            <div class="slds-form-element">
+                                <button class="slds-button slds-button--brand" type="button" onclick="{!c.searchqueue}">Search</button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    
+                    <div class="slds-grid slds-wrap slds-grid--pull-padded">
+                        <div class="slds-p-horizontal--small slds-size--1-of-2 slds-medium-size--2-of-6 slds-large-size--5-of-12">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="select-01">Available Queues</label>
+                                <div class="slds-form-element__control">
+                                    <ui:inputSelect aura:id="leftOptions" class="slds-select select--height " multiple="true">                                 
+                                    </ui:inputSelect> 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-align-middle slds-size--1-of-2 slds-medium-size--1-of-6 slds-large-size--1-of-12">
+                             
+                            <img class="image" src="/resource/AddPicklist" onclick="{!c.moveRight}"/>
+                            <br></br>
+                            <button class="slds-button slds-button--icon" onclick="{!c.moveRight}">
+                               Add  </button>
+                              <br></br>
+                               <img class="image" src="/resource/RemovePicklist" onclick="{!c.moveLeft}"/>
+                            <button class="slds-button slds-button--icon" onclick="{!c.moveLeft}" >
+                                Remove   
+                            </button>
+                            
+                        </div>
+                        <div class="slds-p-horizontal--small slds-size--1-of-2 slds-medium-size--2-of-6 slds-large-size--5-of-12">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="select-01">Selected Queues</label>
+                                <div class="slds-form-element__control">
+                                    <ui:inputSelect aura:id="rightOptions"  class="slds-select select--height" multiple="true">                                    
+                                    </ui:inputSelect>
+                                </div>
+                            </div>
+                        </div>                    
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button--neutral" onclick="{!c.closeModal}">Cancel</button>
+                    <button class="slds-button slds-button--neutral slds-button--brand" onclick="{!c.save}">Save</button>
+                </div>
+            </div>
+            
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>
+    </aura:if>
+    
+    
+    <aura:if isTrue="{!v.chatqueue}" >
+        <div  aura:id="searchModal" tabindex="-1"  aria-labelledby="header43">
+            
+            <div class="slds-modal__container">
+                <div class="slds-modal__header" style="Min-Width: 850px;">
+                    <h2 id="header43" class="slds-text-heading--medium">View Chat in Queue</h2>
+                </div>
+                <div class="slds-modal__content slds-p-around--large" style="Min-height:275px;Min-Width: 850px;">
+                    
+                    <form class="slds-form--inline">
+                        <div>
+                            <div class="slds-form-element">
+                                <!--<label class="slds-form-element__label" for="textarea-input-01">Contact</label>-->
+                                <div class="slds-form-element__control">
+                                    <!-- <ui:inputText aura:id="searchText" class="slds-textarea" placeholder="Enter search criteria" ></ui:inputText>
+                            -->
+                                    <c:Queuelookupcmp aura:id="queueText"  />
+                                </div>
+                            </div>
+                            <div class="slds-form-element">
+                                <button class="slds-button slds-button--brand" type="button" onclick="{!c.searchChat}">Search</button>
+                            </div>
+                            <div>
+                            Example: Care_"Country_Name"_General OR Online_"Country_Name"_General
+                            </div>
+                        </div>
+                    </form>
+                
+                
+                <aura:if isTrue="{!v.showtable}" >
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr class="slds-text-title_caps">
+                            <th scope="col">
+                                <div class="slds-truncate" title="Opportunity Name">#</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Opportunity Name">Created Date</div>
+                            </th>
+                            <th scope="col">
+                                <div class="slds-truncate" title="Opportunity Name">Created Time</div>
+                            </th>
+                            <th scope="col">
+                            <div class="slds-truncate" title="Opportunity Name">Live chat Name</div>
+                            </th><th scope="col">
+                            <div class="slds-truncate" title="Opportunity Name">Chat Status</div>
+                            </th>
+                            <th scope="col">
+                            <div class="slds-truncate" title="Opportunity Name">Time Difference</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <aura:iteration items="{!v.chatRecords}" var="singleRec">
+                            <tr>
+                                <!--<td><div class="slds-truncate" title="Cloudhub"><ui:outputDate format="dd/MM/yyyy" value="{!singleRec.CreatedDate}"/></div></td>
+                                <td><div class="slds-truncate" title="Cloudhub"><lightning:formattedDateTime value="{!singleRec.CreatedDate}" timezone="{! $Locale.timezone}" hour="2-digit" minute="2-digit" second="2-digit" /></div></td>
+                                <td><div class="slds-truncate" title="Cloudhub">{!singleRec.Name}</div></td>
+                                <td><div class="slds-truncate" title="Cloudhub">{!singleRec.Status}</div></td>-->
+                                <td><div class="slds-truncate" title="Cloudhub">{!singleRec.slNum}</div></td>
+                                <td><div class="slds-truncate" title="Cloudhub"><ui:outputDate format="dd/MM/yyyy" value="{!singleRec.createddate}"/></div></td>
+                                <td><div class="slds-truncate" title="Cloudhub"><lightning:formattedDateTime value="{!singleRec.createddate}" timezone="{! $Locale.timezone}" hour="2-digit" minute="2-digit" second="2-digit" /></div></td>
+                                <td><div class="slds-truncate" title="Cloudhub">{!singleRec.LivechatName}</div></td>
+                                <td><div class="slds-truncate" title="Cloudhub">{!singleRec.LivechatStatus}</div></td>
+                                <td><div class="slds-truncate" title="Cloudhub">{!singleRec.timediff}</div></td>
+                            </tr>
+                        </aura:iteration>
+                    </tbody>
+                </table>
+                </aura:if>
+                    </div>
+            </div>
+        </div>
+    </aura:if>
+</aura:component>

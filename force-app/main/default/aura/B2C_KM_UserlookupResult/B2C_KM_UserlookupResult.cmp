@@ -1,0 +1,27 @@
+<!--****************************************************************************************
+* Create By     :   Cognizant
+* Create Date   :   24-May-2019
+* Description   :   Component to display autocomplete user name when user start typing character.
+* Modification Log:
+*    
+*   Developer           Date          Description
+*    
+*    SKundu         24-May-2019       Created  
+*****************************************************************************************-->
+
+
+<aura:component implements="lightning:availableForFlowScreens,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global">
+    <aura:attribute name="oUser" type="User" />
+    <!--Register the component level event-->
+    <aura:registerEvent name="oSelectedUserEvent" type="c:SelectedUserEvent"/>
+    <li role="presentation">
+        <span class="slds-lookup__item-action slds-media slds-media--center" id="lookup-option-350" role="option">
+         <div class="slds-media__body">
+          <div class="slds-input-has-icon slds-input-has-icon--right">
+              <div class="slds-lookup__result-text"><a onclick="{!c.selectUser}" >{!v.oUser.Name}</a></div>
+          </div>
+        </div>    
+        </span>
+    </li>
+    
+</aura:component>

@@ -1,0 +1,24 @@
+<aura:component controller="B2C_KM_Content_Writer_Checklist" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+	<aura:attribute name="checkLists" type="List" default="[]"/>
+    <aura:attribute name="errorMsg" type="String" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <div class="slds slds-card slds-box slds-theme_default">
+        <div class="slds-align_absolute-center">
+            <lightning:spinner variant="brand" size="small" aura:id="spinner" />
+        </div>
+        <div>
+            <div class="slds-text-heading_small">
+                Complete the below tasks to have this article created only for internal use:
+            </div>
+            <div id="showError" class="slds-text-heading_small">
+                {!v.errorMsg}
+            </div>
+            <aura:iteration items="{!v.checkLists}" var="item" indexVar="index">
+                <div>
+                    {!index+1} - {!item.Check_List__c}
+                </div>
+            </aura:iteration>
+        </div>
+    </div>
+</aura:component>

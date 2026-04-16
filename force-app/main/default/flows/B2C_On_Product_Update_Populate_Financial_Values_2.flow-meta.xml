@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: B2C_On_Product_Update_Populate_Financial_Values workflow rule
+Workflow rule description: B2C R1: US75886
+This workflow rule explain that on updating product on Case object, the values of sector, Business Group, Article Group, Business unit, Main Article Group and Product division will be populated.&quot;</description>
+    <environments>Default</environments>
+    <label>B2C_On_Product_Update_Populate_Financial_Values_2</label>
+    <migratedFromWorkflowRuleName>B2C_On_Product_Update_Populate_Financial_Values</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>B2C R1: US75886
+This field update explain that on updating product on Case object, the value of  Article Group will be populated.
+B2C R1: US75886
+This field update explain that on updating product on Case object, the value of  Business Group will be populated.
+B2C R1: US75886
+This field update explain that on updating product on Case object, the value of Business unit will be populated.
+B2C R1: US75886
+This field update explain that  on updating product on Case object, the value of Main Article Group will be populated.
+B2C R1: US75886
+This field update explain that  on updating product on Case object, the value Product division will be populated.
+B2C R1 US51734 
+This field update explain that on updating product on Case object, the value of sector will be populated.</description>
+        <name>mainUpdate</name>
+        <label>mainUpdate</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Article_Group_Code__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Article_Group_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Article_Group__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Article_Group__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Business_Group_Code__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Business_Group_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Business_Group__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Business_Group__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Business_Unit_Code__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Business_Unit_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Business_Unit__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Business_Unit__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Main_Article_Group_Code__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Main_Article_Group_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Main_Article_Group__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Main_Article_Group__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Product_Division_Code__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Product_Division_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Product_Division__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Product_Division__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sector_Code__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Sector_Code__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sector__c</field>
+            <value>
+                <elementReference>$Record.Product__r.Sector__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>mainUpdate</targetReference>
+        </connector>
+        <filterFormula>OR(AND(ISNEW(), NOT(ISBLANK({!$Record.Product__c}))), ISCHANGED({!$Record.Product__c}))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

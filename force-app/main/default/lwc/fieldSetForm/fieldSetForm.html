@@ -1,0 +1,49 @@
+<!--
+ - Created by jevgenisa on 23.07.2021.
+ -->
+
+<!-- Field Set Form -->
+<template>
+    <div class="slds-box slds-theme_default">
+        <template if:true={showLoading}>
+            <div
+                    role="status"
+                    class="slds-spinner slds-spinner_brand slds-spinner_medium"
+            >
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </template>
+        <lightning-record-edit-form record-id={recordId} onload={setDefaultFields} if:true={formReady} object-api-name={objectApiName} onsuccess={handleSuccess} onsubmit={handleSubmit} onerror={handleError}>
+            <lightning-messages></lightning-messages>
+            <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+                <template for:each={sectionDefinitions} for:item="s">
+                    <lightning-accordion-section name={s.name} label={s.label} key={s.name}>
+                        <div class="slds-grid slds-wrap" >
+                            <template for:each={s.fields} for:item="f">
+                                <div class={columnStyle} key={f.name}>
+                                    <lightning-input-field field-name={f.name} data-id={f.name} class="form-field" onchange={handleFieldOnChange}></lightning-input-field>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+
+
+            <div class="slds-m-top_medium slds-align--absolute-center">
+                <ul class="slds-button-group-row">
+                    <li class="slds-button-group-item">
+                        <lightning-button label={label.cancel} onclick={cancel} disabled={showLoading} ></lightning-button>
+                    </li>
+                    <li class="slds-button-group-item">
+                        <lightning-button label={label.save} variant="brand" type="submit" disabled={showLoading} ></lightning-button>
+                    </li>
+                </ul>
+
+            </div>
+        </lightning-record-edit-form>
+
+    </div>
+</template>

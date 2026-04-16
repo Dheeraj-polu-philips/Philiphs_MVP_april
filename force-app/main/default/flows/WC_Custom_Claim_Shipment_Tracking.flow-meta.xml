@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>This will assign FOCs Shipment Tracking Records to Shipment Tracking Records Collection</description>
+        <name>Assign_FOCs_Shipment_Tracking_Records_to_Collection</name>
+        <label>Assign FOCs Shipment Tracking Records to Collection</label>
+        <locationX>248</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>ShipmentTrackingRecords</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ShipmentTracking</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Shipment_Tracking_Records_Shipment_Label</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>This will assign Shipment Label 1 Shipment Tracking Records to Shipment Tracking Records Collection</description>
+        <name>Assign_Shipment_Label_1_Shipment_Tracking_Records_to_Collection</name>
+        <label>Assign Shipment Label 1 Shipment Tracking Records to Collection</label>
+        <locationX>512</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>ShipmentTrackingRecords</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ShipmentTracking</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Shipment_Tracking_Record_2_For_Shipment_Label</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>This will assign Shipment Label 1 Shipment Tracking Records to Shipment Tracking Records Collection</description>
+        <name>Assign_Shipment_Label_2_Shipment_Tracking_Records_to_Collection</name>
+        <label>Assign Shipment Label 2 Shipment Tracking Records to Collection</label>
+        <locationX>512</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>ShipmentTrackingRecords</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>ShipmentTracking</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Shipment_Tracking_Records_Shipment_Label</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>This will assign Shipment Tracking Records For Shipment Tracking</description>
+        <name>Assign_Shipment_Tracking_Record_1_For_Shipment_Label</name>
+        <label>Assign Shipment Tracking Record 1 For Shipment Label</label>
+        <locationX>512</locationX>
+        <locationY>587</locationY>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.wc_Claims__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Tracking_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.WC_Shipment_Label_Tracking__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Field_API_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>WC_Shipment_Actual_Delivery_Date__c</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Tracking_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>D</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Logistician_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ShipmentLogisticianName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Unique_Identifier__c</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>D</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Unique_Identifier__c</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$Record.WC_Shipment_Label_Tracking__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Shipment_Label_1_Shipment_Tracking_Records_to_Collection</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assign Shipment Tracking Record 2 For Shipment Label</description>
+        <name>Assign_Shipment_Tracking_Record_2_For_Shipment_Label</name>
+        <label>Assign Shipment Tracking Record 2 For Shipment Label</label>
+        <locationX>512</locationX>
+        <locationY>803</locationY>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.wc_Claims__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Tracking_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.WC_Shipment_Label_Tracking__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Field_API_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>WC_Ship_Received_Dt_DO__c</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Tracking_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>P</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Logistician_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ShipmentLogisticianName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Unique_Identifier__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Unique_Identifier__c</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>P</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Unique_Identifier__c</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$Record.WC_Shipment_Label_Tracking__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Shipment_Label_2_Shipment_Tracking_Records_to_Collection</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>This will assign Shipment Tracking Records For FOCs Track Info</description>
+        <name>Assign_Shipment_Tracking_Records_For_FOCs</name>
+        <label>Assign Shipment Tracking Records For FOCs</label>
+        <locationX>248</locationX>
+        <locationY>587</locationY>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.wc_Claims__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Tracking_Number__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.WC_FOC_Track_Info__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Field_API_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>WC_FOC_Actual_Delivery_Date__c</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Tracking_Type__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>D</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Logistician_Name__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>FOCLogisticianName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Unique_Identifier__c</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>D</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>ShipmentTracking.WC_Unique_Identifier__c</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$Record.WC_FOC_Track_Info__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_FOCs_Shipment_Tracking_Records_to_Collection</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>This will check below conditions:
+1. Claim. WC_FOC_Track_Info__c != null and PRIORVALUE(Claim. WC_FOC_Track_Info__c) = null
+2. Claim. WC_Shipment_Label_Tracking != null and PRIORVALUE(Claim. WC_Shipment_Label_Tracking) = null</description>
+        <name>Check_Claim_FOC_Track_Info_and_Shipment_Label_Tracking</name>
+        <label>Check Claim FOC Track Info and Shipment Label Tracking</label>
+        <locationX>512</locationX>
+        <locationY>479</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>FOC_Track_Info_is_Not_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WC_FOC_Track_Info__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.WC_FOC_Track_Info__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Shipment_Tracking_Records_For_FOCs</targetReference>
+            </connector>
+            <label>FOC Track Info is Not Blank</label>
+        </rules>
+        <rules>
+            <name>Shipment_Label_Tracking_is_Not_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.WC_Shipment_Label_Tracking__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.WC_Shipment_Label_Tracking__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Shipment_Tracking_Record_1_For_Shipment_Label</targetReference>
+            </connector>
+            <label>Shipment Label Tracking is Not Blank</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>A decision block to check the custom setting of BP_OHC_ByPassSetting__c switch to execute the record triggered flows. Next logic should work only if the output of decision block is true</description>
+        <name>Is_Flow_By_Pass_Disabled</name>
+        <label>Is Flow By Pass Disabled</label>
+        <locationX>776</locationX>
+        <locationY>371</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Setup.BP_OHC_ByPassSetting__c.WC_Claim_FlowByPass__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Claim_FOC_Track_Info_and_Shipment_Label_Tracking</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Added SevenSenders logistician for FOC</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Determine the value of Shipment Logistician Name (WC_Logistician_Name__c) field based on Claim.WC_FOC_Carrier_Name__c  field.
+
+If field Claim.WC_FOC_Carrier_Name__c CONTAINS value “FedEx” then populate “WC_Logistician_Name”=“FedEx” else populate “UPS”.</description>
+        <name>FOCLogisticianName</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS(LOWER({!$Record.WC_FOC_Carrier_Name__c}),&apos;fedex&apos;), &apos;FedEx&apos;, IF(CONTAINS(LOWER({!$Record.WC_FOC_Carrier_Name__c}),&apos;united parcel service&apos;),&apos;UPS&apos;,
+IF(CONTAINS(LOWER({!$Record.WC_FOC_Carrier_Name__c}),&apos;seven senders gmbh&apos;),&apos;SevenSenders&apos;,&apos;&apos;)
+))</expression>
+    </formulas>
+    <formulas>
+        <description>Determine the value of Shipment Logistician Name (WC_Logistician_Name__c) field based on Claim.WC_Shipment_Inbound_Carrier_Name__c  field.
+
+If field Claim.WC_Shipment_Inbound_Carrier_Name__c CONTAINS value “FedEx” then populate “WC_Logistician_Name”=“FedEx” else populate “UPS”.</description>
+        <name>ShipmentLogisticianName</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS(LOWER({!$Record.WC_Shipment_Inbound_Carrier_Name__c}),&apos;fedex&apos;), &apos;FedEx&apos;, IF(CONTAINS(LOWER({!$Record.WC_Shipment_Inbound_Carrier_Name__c}),&apos;united parcel service&apos;),&apos;UPS&apos;,&apos;&apos;))</expression>
+    </formulas>
+    <interviewLabel>WC Claim Shipment Tracking {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>WC Claim Shipment Tracking</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>This is use to create Shipment Tracking Records for Shipment Label</description>
+        <name>Create_Shipment_Tracking_Records_Shipment_Label</name>
+        <label>Create Shipment Tracking Records Shipment Label</label>
+        <locationX>512</locationX>
+        <locationY>1103</locationY>
+        <inputReference>ShipmentTrackingRecords</inputReference>
+    </recordCreates>
+    <start>
+        <locationX>650</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Is_Flow_By_Pass_Disabled</targetReference>
+        </connector>
+        <filterFormula>OR(
+	AND(
+		({!$Record.WC_FOC_Track_Info__c}  != null),({!$Record__Prior.WC_FOC_Track_Info__c}  == null),
+                ({!$Record.WC_FOC_Carrier_Name__c} != null), ({!$Record__Prior.WC_FOC_Carrier_Name__c} == null)
+	),
+	AND(
+		({!$Record.WC_Shipment_Label_Tracking__c} != null),({!$Record__Prior.WC_Shipment_Label_Tracking__c} == null),
+                ({!$Record.WC_Shipment_Inbound_Carrier_Name__c} != null), ({!$Record__Prior.WC_Shipment_Inbound_Carrier_Name__c} == null)
+	)
+)</filterFormula>
+        <object>WC_Claim__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>This will store Shipment Tracking Record</description>
+        <name>ShipmentTracking</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WC_Shipment_Tracking__c</objectType>
+    </variables>
+    <variables>
+        <description>This is use to store the Shipment Tracking Records to be inserted</description>
+        <name>ShipmentTrackingRecords</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>WC_Shipment_Tracking__c</objectType>
+    </variables>
+</Flow>

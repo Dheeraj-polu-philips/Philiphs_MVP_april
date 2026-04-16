@@ -1,0 +1,125 @@
+<template>
+	<div class="slds-card">
+
+		<!-- Header -->
+		<header
+			class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+			aria-live="assertive">
+			<div class="slds-media slds-media_center slds-no-space">
+				<div class="slds-media__figure slds-m-right_x-small">
+					<span class="slds-icon_container">
+						<lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+							size="x-small">
+						</lightning-icon>
+					</span>
+				</div>
+				<div class="slds-media__body">
+					<h2 class="slds-truncate" id="dialog-heading-id-1" title="Claim Identification">{claimantIde}
+					</h2>
+				</div>
+			</div>
+		</header>
+
+		<div class="slds-docked-composer__body slds-docked-composer__body_form"
+			id="dialog-content-id-ClaimIdentification">
+			<fieldset class="slds-form-element slds-form_compound">
+				<legend class="slds-assistive-text">{claimantIde}</legend>
+				<div class="slds-form-element__control">
+					<div class="slds-form-element__group">
+						<template lwc:if={isCommunityUser}>
+							<div class="slds-form-element__row">
+								<div class="slds-form-element slds-size_1-of-1">
+									<lightning-input type="text" value={batchIdentificationValue} required=true name="BatchIdentification" onchange={handleFieldChange} label={label.Batch_Identification}></lightning-input>
+								</div>
+							</div>
+							<div class="slds-form-element__row">
+								<div class="slds-form-element slds-size_1-of-1">
+                                	<lightning-input type="text"  value={claimIdentificationValue} required=true name="ClaimIdentification" onchange={handleFieldChange} label={label.ClaimIdentification} maxlength="13"></lightning-input>
+								</div>
+							</div>
+						</template>
+						
+						<template lwc:if={cifield}>
+							<div class="slds-form-element__row">
+								<div class="slds-form-element slds-size_1-of-1">
+									<lightning-input type="text" id="txtClaimIdentification" required="true" disabled
+										label={label.ClaimNumber} value={claimnumber} onchange={handleClaimIdentification}
+										max-length="13">
+									</lightning-input>
+								</div>
+							</div>
+						</template>
+						<template lwc:if={yourReference}>
+							<div class="slds-form-element__row">
+								<div class="slds-form-element slds-size_1-of-1">
+									<lightning-input type="text" id="txtYourReference" required=true label={label.Your_Reference} 
+										onchange={handleYourReference} max-length="35" value={yourReferenceValue}>
+									</lightning-input>
+								</div>
+							</div>
+						</template>
+
+						<template lwc:if={kindOfClaim}>
+							<div class="slds-form-element__row">
+								<div class="slds-form-element slds-size_1-of-1">
+									<lightning-combobox id="txtKindofClaim"
+										label={label.Type_of_Claim} data-field="ConsumerProduct" required="true"  dropdown-alignment="auto" onblur={handleClaimTypeBlur} onfocus={handleClaimTypeClick}
+										options={options} onchange={handleClaimtype} value={fetchSelectedValue}>
+									</lightning-combobox>
+								</div>
+							</div>
+						</template>
+						<template if:false={isCommunityUser}>
+							<div class="slds-form-element__row slds-p-top_x-small">
+								<template lwc:if={consentProductQuality}>
+									<div class="checkboxheight">
+										<lightning-input type="checkbox" required={consentRequire} checked disabled
+											id="chkConsentProductQualty" label= {label.Consent_for_Product_Quality}></lightning-input>
+									</div>
+									<br>
+								</template>
+							</div>
+							<div class="slds-form-element__row slds-p-top_x-small">
+								<template lwc:if={consentProductQuality}>
+									<div class="slds-size_1-of-1">
+										<lightning-textarea id="txtConsentdescriptionforProductQuality" disabled
+											value={productqualitystatictext} max-length	="60000" class="custom-textarea"
+											label={label.Consent_description_for_Product_Quality}></lightning-textarea>
+									</div>
+								</template>
+							</div>
+							<div class="slds-form-element__row slds-p-top_x-small">
+								<template lwc:if={consentService}>
+									<div class="slds-size_1-of-1">
+										<div class="checkboxheight">
+											<lightning-input type="checkbox" required={consentRequire} checked 
+												id="chkConsentforservice" label="Consent for Service survey" onchange={handleconsentSurvey}></lightning-input>
+										</div>
+									</div>
+								</template>
+							</div>
+							<div class="slds-form-element__row slds-p-top_x-small">
+								<template lwc:if={consentService}>
+									<div class="slds-size_1-of-1">
+										Consent description for Service Survey
+									</div>
+								</template>
+							</div>
+							<div class="slds-form-element__row ">
+								<div class="slds-size_1-of-1">
+									<div class="slds-box slds-box_x-small">
+										<a class='hyperlinkwidth' href="https://www.usa.philips.com/a-w/privacy-notice"
+											target="_blank"> {label.Privacy_notice} </a>
+									</div>
+								</div>
+							</div>
+							<br />
+							<br>
+						</template>
+						
+					</div>
+				</div>
+			</fieldset>
+		</div>
+	</div>
+</template>

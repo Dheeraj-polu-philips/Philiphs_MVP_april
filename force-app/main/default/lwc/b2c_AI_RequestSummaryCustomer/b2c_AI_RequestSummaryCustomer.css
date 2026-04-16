@@ -1,0 +1,79 @@
+.textarea-container {
+    max-width: 600px;
+    width: 100%;
+}
+
+.summary-textarea {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 100%;
+}
+
+.summary-textarea lightning-textarea {
+    --slds-c-textarea-color-background: #f8f9fa;
+    --slds-c-textarea-color-border: #d0d0d0;
+    --slds-c-textarea-sizing-height: 200px;
+    --slds-c-textarea-sizing-min-height: 200px;
+    --slds-c-textarea-sizing-max-height: 400px;
+}
+
+.summary-textarea textarea {
+    height: 200px !important;
+    min-height: 200px !important;
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    resize: vertical !important;
+    word-wrap: break-word !important;
+    white-space: pre-wrap !important;
+}
+
+.summary-textarea-fixed {
+    width: 500px; /* Set your desired width */
+    min-width: 500px;
+    max-width: 500px;
+}
+
+
+.custom-textarea  {
+    height: 200px;
+    width: 100%;
+    resize:vertical;
+}
+.toast {
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    z-index: 9999;
+    min-width: 280px;
+}
+ 
+.success {
+    background-color: #2e844a;
+}
+ 
+.error {
+    background-color:#b90c06;
+}
+ 
+.toast-icon {
+    margin-right: 3rem;
+    margin-left: 1rem;
+
+}
+.error-icon { 
+--slds-c-icon-color-foreground: #fdfcfc;
+--slds-c-icon-color-background: red;
+
+}
+.message {
+    flex-grow: 1;
+}
+ 
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    margin-left: 1rem;
+}

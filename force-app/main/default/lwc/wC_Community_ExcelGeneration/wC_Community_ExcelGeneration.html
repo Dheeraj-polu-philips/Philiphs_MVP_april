@@ -1,0 +1,8 @@
+<template>
+    <template if:true={isLabelLoaded}>
+        <div class="slds-p-around_small">
+            <lightning-button variant="brand" disabled={isDisabled} label={generateExcel} title={generateExcel} onclick={handleDownload}>
+            </lightning-button>
+        </div>
+    </template>
+</template>

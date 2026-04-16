@@ -1,0 +1,28 @@
+.THIS .slds-has-error{
+    color: rgb(194, 57, 52);
+    
+}
+.THIS.headerCampaign{   
+    font-size:2em;
+}
+.THIS .SuccessMsg{
+    color: green;
+    font-size: large;
+}
+.THIS .slds-datepicker
+{
+    position: absolute !important;
+    z-index: 9000 !important;
+    left: -1px !important;
+    right: auto !important;
+    top:0px !important;
+}
+.THIS .lookupIcon
+{
+    position: absolute;
+    top: 50%;
+    left: 90%;
+}
+
+.THIS .d-none{display:none;}
+.THIS .d-show {display:block;}

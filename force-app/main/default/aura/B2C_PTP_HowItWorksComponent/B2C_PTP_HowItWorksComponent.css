@@ -1,0 +1,10 @@
+.THIS .howitworksContainer{display: flex;flex-wrap: wrap;}
+.THIS .howitworksContainer .howitworksColumn{width: 31%;margin: 1%;border:1px solid rgb(204, 204, 204);}
+.THIS .howitworksContainer .howitworksColumn .howitworksContent{padding: 22px 22px 12px 22px;}
+.THIS .howitworksContainer .howitworksColumn .howitworksImage{background-color:#fff;}
+
+
+/*Mobile media block*/
+@media only screen and (min-width : 320px) and (max-width : 767px){
+    .THIS .howitworksContainer .howitworksColumn {width: 98%;margin: 1%;}
+}

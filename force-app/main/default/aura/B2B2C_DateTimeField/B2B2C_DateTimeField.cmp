@@ -1,0 +1,13 @@
+<!--
+ Decription: A General reusable component. This is to be used by other components for DateTime type fields
+ Component Name : B2B2C_DateTimeField
+-->
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<aura:attribute name="fieldValue" type="DateTime"/>
+    <aura:attribute name="fieldLabel" type="String" />    
+    <aura:attribute name="required" type="Boolean" default="false" />
+    
+	<ui:inputDateTime label="{!v.fieldLabel}" class="form-control"
+   		value="{!v.fieldValue}" displayDatePicker="true"  required="{!v.required}"/>
+    
+</aura:component>

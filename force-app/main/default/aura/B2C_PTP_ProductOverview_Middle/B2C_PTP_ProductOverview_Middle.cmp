@@ -1,0 +1,60 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global" >
+ 	<aura:registerEvent name="HowItWorksEvent" type="c:B2C_PTP_HowItWorksComponentEvent" />
+    <aura:attribute name="userObj" type="User" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="loginForEnlistWrap" type="Object" />
+    <aura:attribute name="locale" type="String" default=""/>
+    <!-- Adding locObj to get locale obj from its parent -->
+    <aura:attribute name="locObj" type="Locale__c" />
+   	<!-- Added page name for omniture tracking-->    
+    <aura:attribute name="PageName" type="String" default="testOverview_page"/>    
+    <div id="main" class="{!v.locale}">
+        <div class="page page--home" data-controller="HomeController">
+        <div class="image-header">
+            <!--<div class="image-header__image" style="background-image: url('../resource/1472155059000/B2C_PTP_ProdTestOverview');"></div>-->
+            <div class="image-header__image" style="{!'background-image: url('+ '../resource/B2C_PTP_' + v.locale + '/Images/current-tests.jpg' +')'}"  ></div>
+            <div class="container container--inner image-header__content">
+                <h1 class="image-header__title s-heading-01"><ui:outputRichText value="{!$Label.c.B2C_PTP_Current_Tests}"/></h1>
+                <p class="image-header__description">{!$Label.c.B2C_PTP_Current_TestsSubTitle}</p>
+            </div>
+        </div>
+        <div aura:id="breadCrumbDiv">
+    	</div>
+        <!-- Product Test Records -->
+           <!-- <c:B2C_PTP_ProductTestRecords /> -->
+        <!-- Product Test Records -->
+        <div aura:id="recordDiv" id="records-container">
+            
+        </div>    
+        <div class="bottom-module">
+            <div class="container clearfix">
+                <div class="column column--half bottom-module__column" data-controller="BottomModuleController">
+                    <div class="article__content-holder">
+                    <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_RulesofEngagement}</h2>
+                    <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_RulesofEngagementDetails}</p>
+                    <a id="read-more" class="button article__button" href="" onclick="{!c.openHowItWorksComponent}">{!$Label.c.B2C_PTP_ReadMore}</a>
+                    </div>
+                    </div>
+                <div class="column column--half bottom-module__column" data-controller="BottomModuleController">
+                    <div class="article__content-holder">
+                    <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_ConnectWithUs}</h2>
+                    <p class="article__description article__description--min-height">{!$Label.c.B2C_PTP_ConnectWithUsDescription}</p>
+                    <a id="contact-us" class="button article__button" href="" onclick="{!c.openContactUsComponent}">{!$Label.c.B2C_PTP_Button_ContactUs}</a> </div>
+                </div>
+                </div>
+        </div>
+    </div>	
+    </div>
+    <center>
+        <div aura:id="waitingPanel" class="slds-spinner--small">
+            <div role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <div>
+                        <img src="{!$Resource.LDS +  '/assets/images/spinners/slds_spinner_brand.gif'}" alt="Loading..." />
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>
+        </div>
+    </center>
+</aura:component>

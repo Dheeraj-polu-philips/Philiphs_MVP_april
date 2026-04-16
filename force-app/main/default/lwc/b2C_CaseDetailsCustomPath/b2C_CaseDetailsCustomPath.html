@@ -1,0 +1,64 @@
+<template>        
+    
+    <lightning-card  variant="Narrow" >
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-path">
+                <div class="slds-grid slds-path__track">
+                    <div class="slds-grid slds-path__scroller-container">
+                        <div class="slds-path__scroller" role="application">
+                            <div class="slds-path__scroller_inner">
+                                <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal">
+                                    
+                                    <template if:true={picklistValues}>
+                                        <template for:each={picklistValues} for:item="item">
+                                            
+                                            <li data-value={item.pItem} key={item.pItem} class={item.classList} role="presentation">                                                
+                                                <a data-value={item.pItem} onclick={handleSelect} aria-selected="false" class="slds-path__link" href="javascript:void(0);" id={item.pItem} role="option"
+                                                    tabindex="0">
+                                                        <!--
+                                                        <span class="slds-path__stage">
+                                                            <lightning-icon icon-name="utility:check" alternative-text="Warning!" variant="inverse" size="x-small"></lightning-icon>
+                                                            <span class="slds-assistive-text">Current Stage:</span>                                                            
+                                                        </span>
+                                                        -->                                                    
+                                                        <lightning-icon icon-name={item.iconName} size="x-small" alternative-text="Indicates approval"></lightning-icon>
+                                                    
+                                                    &nbsp;&nbsp;
+                                                        <span class="slds-path__title">{item.pItem}</span>
+                                                    </a>
+                                            </li>
+                                            
+                                        </template>
+                                    </template>
+    
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <template if:true={detailSection}>                        
+            <c-b2-c-case-details-cmp record-id={recordId} object-api-name={objectApiName} case-domain={caseDomain} onshowwarningonedit={handleshowwarning} ></c-b2-c-case-details-cmp>            
+        </template>
+        <template if:true={hybrisSection}>                        
+            <c-b2-c-case-hybris-cmp record-id={recordId} object-api-name={objectApiName} onshowwarningonedit={handleshowwarning} ></c-b2-c-case-hybris-cmp>            
+        </template>
+        
+        <template if:true={productSection}>
+            <c-b2-c-case-product-cmp record-id={recordId} object-api-name={objectApiName} onshowwarningonedit={handleshowwarning}></c-b2-c-case-product-cmp>            
+        </template>
+        
+        <template if:true={woSection}>  
+            <c-b2-c-case-w-o-cmp record-id={recordId} object-api-name={objectApiName} onshowwarningonedit={handleshowwarning} show-pin-code-matcher={showPinCodeMatcher} mag-code={magCode} pin-code={pinCode}></c-b2-c-case-w-o-cmp>  
+        </template>
+
+        <template if:true={wrapSection}>            
+            <c-b2-c-case-wrapup-cmp record-id={recordId} object-api-name={objectApiName} onshowwarningonedit={handleshowwarning} ></c-b2-c-case-wrapup-cmp>    
+        </template>       
+    </lightning-card>                                    
+
+    
+    
+</template>

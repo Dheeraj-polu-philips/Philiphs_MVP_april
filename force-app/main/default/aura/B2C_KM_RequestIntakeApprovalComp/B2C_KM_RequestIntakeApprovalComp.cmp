@@ -1,0 +1,11 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" controller="B2C_KM_RequestIntake" >
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}" />
+    <aura:attribute name="isError" type="boolean" />
+    <aura:attribute name="isTechnicalError" type="boolean" />
+    <aura:attribute name="isSuccess" type="boolean" />
+    <aura:attribute name="errorMsg" type="string" />
+    <aura:attribute name="message" type="string" />
+    <div class="slds-text-heading_medium slds-text-align_center">
+        {!v.message}
+    </div>
+</aura:component>

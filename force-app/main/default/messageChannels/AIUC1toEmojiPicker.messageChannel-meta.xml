@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Send record Id from UC1 to emoji picker</description>
+    <isExposed>true</isExposed>
+    <lightningMessageFields>
+        <description>record Id from UC1 to emoji picker</description>
+        <fieldName>recordId</fieldName>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <description>MS status from UC1 to emoji picker</description>
+        <fieldName>status</fieldName>
+    </lightningMessageFields>
+    <masterLabel>AI Emoji picker record ID</masterLabel>
+</LightningMessageChannel>

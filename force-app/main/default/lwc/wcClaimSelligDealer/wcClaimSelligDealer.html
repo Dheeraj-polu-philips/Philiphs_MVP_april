@@ -1,0 +1,174 @@
+<template>
+	<template if:true={isLoading}>
+		<div class="full-screen-spinner">
+			<lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+		</div>
+	</template>
+    <div class="slds-card">
+		<!-- Header -->
+		<header
+			class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+			aria-live="assertive">
+			<div class="slds-media slds-media_center slds-no-space">
+				<div class="slds-media__figure slds-m-right_x-small">
+					<span class="slds-icon_container">
+					<lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected"
+						size="x-small">
+					</lightning-icon>
+				</span>
+				</div>
+				<div class="slds-media__body">
+					<h2 class="slds-truncate" id="dialog-heading-id-1" title="Selling Dealer">{sellingDealer}</h2>
+				</div>
+			</div>
+
+		</header>
+		<div class="slds-docked-composer__body slds-docked-composer__body_form" id="dialog-content-id-Consumer"
+			style = "overflow:inital;" >
+			<fieldset class="slds-form-element slds-form_compound">
+				<legend class="slds-assistive-text">{sellingDealer}</legend>
+				<div class="slds-form-element__control">
+					<div class="slds-form-element__group">
+						<div class="slds-size_1-of-2">
+							<!-- <lightning-record-picker class="recordpicker" object-api-name="Account" label={label.ShipToSAP} 
+									value={selectedRecordId} required="true" >
+							</lightning-record-picker> -->
+							<lightning-input class="Ship-to" label={shiptolabel}
+								name="ShipTo" value={sellingdealer.ShipToSAP} onchange={search} type="search" 
+							></lightning-input>
+							<div class="slds-size_1-of-2">
+								<div if:true={showDropDown}>
+									<div if:true={dropDownShipTo}
+										class="slds-dropdown slds-dropdown_length-3 slds-dropdown_fluid"
+										role="listbox"
+										>
+										<ul class="slds-listbox slds-listbox_vertical slds-dropdown_scrollable" role="presentation">
+
+											<template for:each={dropDownShipTo} for:item="searchResult">
+
+												<li key={searchResult.Id} 
+													data-value={searchResult.Id} 
+													data-index ={index}
+													name="PartNumber"
+													role="presentation" 
+													onclick={selectSearchResult} 
+													class="slds-listbox__item">
+
+													<div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+														role="option">
+														<span class="slds-media__body">
+															<span class="slds-truncate" title={searchResult.WC_Ship_To_Partner__r.WC_SAP_Identification__c}><b>{searchResult.WC_Ship_To_Partner__r.WC_SAP_Identification__c}</b> - {searchResult.WC_Claimer_Id__c} - {searchResult.WC_Ship_To_Partner__r.Name}</span>
+														</span>
+													</div>
+												</li>
+											</template>
+										</ul>
+									</div> 
+								</div>
+							</div> 
+						</div>
+                        <div class="slds-grid slds-wrap">
+							<div class="slds-size_1-of-2">
+                                <!-- <lightning-input type="text" label="Selling Dealer Ship-to"></lightning-input> -->
+								<div class="slds-card">
+                                <!-- <lightning-input type="text" label="Selling Dealer Ship-to"></lightning-input> -->
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="ShipToName" label={label.ShipToName} value={name} onchange={handleFieldChange} disabled={isDisabled} onmouseover={handleMouseout}></lightning-input>
+										</div>
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="ShipToSAP1" label={label.ShipToSAP} value={sellingdealer.ShipToSAP1} onchange={handleFieldChange} disabled={isDisabled}></lightning-input>
+										</div>
+									</div>
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="ShipToAddress" label={label.ShipToAddress} value={sellingdealer.ShipToAddress} onchange={handleFieldChange} disabled={isDisabled} onmouseover={handleMouseout}></lightning-input>
+										</div>
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="ShipToCity" label={label.ShipToCity} value={sellingdealer.ShipToCity} onchange={handleFieldChange} disabled={isDisabled} onmouseover={handleMouseout}></lightning-input>
+										</div>
+									</div>
+									<div class="slds-form-element__row ">
+										<!-- <template if:false={ispicklist}>
+											<div class="slds-size_1-of-2">
+												<lightning-input type="text" name="ShipToCountry" label={label.ShipToCountry} value={sellingdealer.ShipToCountry} onchange={handleFieldChange} disabled={isDisabled}  onmouseover={handleMouseout}></lightning-input>
+											</div>
+										</template>
+										<template if:true={ispicklist}> -->
+											<div class="slds-size_1-of-2">
+												<!-- <lightning-input type="text" name="SoldToCountry" label="Selling Sold to Country" value={sellingdealer.SoldToCountry} onchange={handleFieldChange} disabled={isDisabled}  onmouseover={handleMouseout}></lightning-input> -->
+												<lightning-combobox 
+													name="ShipToCountry" 
+													label={label.ShipToCountry} 
+													value={sellingdealer.ShipToCountry} 
+													options={countryOptions} 
+													onchange={handleFieldChange} 
+													disabled={isDisabled} 
+													onmouseover={handleMouseout}>
+												</lightning-combobox>
+											</div>
+										<!-- </template> -->
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="ShipToZipCode" label={label.ShipToZipCode} value={sellingdealer.ShipToZipCode} onchange={handleFieldChange} disabled={isDisabled} onmouseover={handleMouseout}></lightning-input>
+										</div>
+									</div>
+									<!-- <div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" label="Selling Ship to Country" value={sellingdealer.ShipToCountry} disabled=true></lightning-input>
+										</div>
+									</div> -->
+								</div>
+                            </div>
+                            <div class="slds-size_1-of-2">
+								
+								<div class="slds-card" >
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="SoldToName" label={label.SoldToName} value={sellingdealer.SoldToName} onchange={handleFieldChange} disabled={isDisabled} onmouseover={handleMouseout}></lightning-input>
+										</div>
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="SoldToSAP" label={label.SoldToSAP} value={sellingdealer.SoldToSAP} onchange={handleFieldChange} disabled={isDisabled}  onmouseover={handleMouseout}></lightning-input>
+										</div>
+									</div>
+									<div class="slds-form-element__row ">
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="SoldToAddress" label={label.SoldToAddress} value={sellingdealer.SoldToAddress} onchange={handleFieldChange} disabled={isDisabled} onmouseover={handleMouseout}></lightning-input>
+										</div>
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="SoldToCity" label={label.SoldToCity} value={sellingdealer.SoldToCity} onchange={handleFieldChange} disabled={isDisabled} onmouseover={handleMouseout}></lightning-input>
+										</div>
+									</div>
+									<div class="slds-form-element__row ">
+										<!-- <template if:false={ispicklist}>
+											<div class="slds-size_1-of-2">
+												<lightning-input type="text" name="SoldToCountry" label={label.SoldToCountry} value={sellingdealer.SoldToCountry} onchange={handleFieldChange} disabled={isDisabled}  onmouseover={handleMouseout}></lightning-input>
+											</div>
+										</template>
+										<template if:true={ispicklist}> -->
+											<div class="slds-size_1-of-2">
+												<!-- <lightning-input type="text" name="SoldToCountry" label="Selling Sold to Country" value={sellingdealer.SoldToCountry} onchange={handleFieldChange} disabled={isDisabled}  onmouseover={handleMouseout}></lightning-input> -->
+												<lightning-combobox 
+													name="SoldToCountry" 
+													label={label.SoldToCountry} 
+													value={sellingdealer.SoldToCountry} 
+													options={countryOptions} 
+													onchange={handleFieldChange} 
+													disabled={isDisabled} 
+													onmouseover={handleMouseout}>
+												</lightning-combobox>
+											</div>
+										<!-- </template> -->
+										<div class="slds-size_1-of-2">
+											<lightning-input type="text" name="SoldToZipCode" label={label.SoldToZipCode} value={sellingdealer.SoldToZipCode} onchange={handleFieldChange} disabled={isDisabled} onmouseover={handleMouseout}></lightning-input>
+										</div>
+									</div>
+								</div>
+                            </div>
+                            
+                        </div>
+					</div>
+				</div>
+			</fieldset>
+		</div>		
+	</div>
+</template>

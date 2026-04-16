@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>WC_First_Name__c</field>
+        <field>WC_Last_Name__c</field>
+        <field>WC_Email_Address__c</field>
+        <field>WC_Language__c</field>
+        <field>WC_Name__c</field>
+        <field>WC_Phone_Number__c</field>
+        <field>WC_Address__c</field>
+        <field>WC_Reason__c</field>
+        <field>WC_Status__c</field>
+        <field>Owner</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <type>adhoc</type>
+            </approver>
+        </assignedApprover>
+        <label>WC UserRegistration Step</label>
+        <name>WC_UserRegistration_Step</name>
+    </approvalStep>
+    <description>Approval process for user registration approvals</description>
+    <emailTemplate>WCMS_Email_Template/WC_Registration_Approval</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <criteriaItems>
+            <field>WC_User_Registration__c.WC_Status__c</field>
+            <operation>equals</operation>
+            <value>Verified</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>WC_User_Reg_Approve_Update</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>true</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>WC_User_Reg_Reject_Update</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>WC_User_Registration_Rejection</name>
+            <type>Alert</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>WC User Registration Approval</label>
+    <processOrder>1</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

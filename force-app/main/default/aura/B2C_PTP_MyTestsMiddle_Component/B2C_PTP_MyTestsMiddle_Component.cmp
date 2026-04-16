@@ -1,0 +1,127 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" > 
+    <aura:registerEvent name="productTestEvt" type="c:B2C_PTP_MyTestCompEvent"/>
+    <aura:handler name="productTestEvt" event="c:B2C_PTP_MyTestCompEvent" action="{!c.retreiveMyTestsEvent}" />
+    <aura:handler name="init" value="{!this}" action="{!c.retreiveMyTests}" />   
+    <aura:attribute name="PTestApprovedRecords" type="Product_Test__c[]" /> 
+    <aura:attribute name="PTestClosedRecords" type="Product_Test__c[]" />
+    <aura:attribute name="limitVar" type="Integer" default="3" />
+    <!--aura:attribute name="totalProductTests" type="Integer" default="0" /-->
+    <aura:attribute name="totalProductTests" type="Integer" /><!-- removing unwanted message-->
+    <aura:attribute name="loadedProductTests" type="Integer" />
+    <aura:attribute name="disabledLoadMore" type="Boolean" default="false" />
+    <aura:attribute name="disabledLoadMoreClosed" type="Boolean" default="false" />
+    <aura:attribute name="totalProductTestsClosed" type="Integer" default="0"/>
+    <aura:attribute name="loadedProductTestsClosed" type="Integer" />
+    <aura:attribute name="testId" type="String"/>
+    <aura:attribute name="ptRecordType" type="String"/> 
+    <aura:attribute name="ptrStatus" type="String"/>
+    <aura:attribute name="reviewsLeft" type="String"/> 
+    <aura:attribute name="testid1" type="String"/> 
+    <aura:registerEvent name="testDetailClickEvent" type="c:B2C_PTP_ClosedTestDetailClickEvent"/>
+    <aura:registerEvent name="ReviewStageClickEvent" type="c:B2C_PTP_ReviewStageClickEvent"/>
+    <aura:registerEvent name="testDetailClickEvent2" type="c:B2C_PTP_TestDetailClickEvent"/>
+    <aura:attribute name="PageName" type="String"/>
+    
+    
+    <div class="page__v-space" >
+        <div class="container container--padding">
+            <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_CurrentlyParticipating}</h2>
+            <aura:if isTrue="{!lessthanorequal(v.totalProductTests,0)}">
+                <h3 class="article__description">{!$Label.c.B2C_PTP_CurrentlyParticipatingdescription}</h3>
+            </aura:if>    
+        </div>
+        <aura:if isTrue="{!v.totalProductTests > 0}"> 
+            <div class="container">
+                <div class="tests-container" data-controller="MyTestsController" status="open">
+                    <div class="test-overview__container">
+                        <div class="test-overview__tests clearfix">
+                            <aura:iteration var="ProdTest" items="{!v.PTestApprovedRecords}">
+                                <div class="d1 column column--third enlist-block" ><!-- removed onclick="{!c.getPTR}"-->
+                                    <div class="enlist-block__image-container" onclick="{!c.getPTR}" data-testid="{!ProdTest.Id}">
+                                        <!--<a class="enlist-block__image-link" href=""> -->
+                                        	<img  onclick="{!c.getPTR}" data-testid="{!ProdTest.Id}" class="enlist-block__image" src="{!ProdTest.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c}" alt="{!ProdTest.Name}"/>
+                                        	<!-- </a> -->
+                                    </div>
+                                    <div data-testid="{!ProdTest.Id}" class="column__holder enlist-block__content">
+                                        <div onclick="{!c.getPTR}" data-testid="{!ProdTest.Id}">
+                                        <h3 data-testid="{!ProdTest.Id}" class="enlist-block__title" data-reactid=".0.1.$0.1.0">{!ProdTest.Name}</h3>
+                                        <!--<p class="enlist-block__description">{!ProdTest.Test_Description__c}</p>-->
+                                        <p class="enlist-block__description" onclick="{!c.stopOnclickParentEvent}">
+                                            <ui:outputRichText class="enlist-block__description" value="{!ProdTest.Test_Description__c}"/>
+                                        </p></div>
+                                        <div data-testid="{!ProdTest.Id}" class="enlist-block__buttons-holder buttonHolder testCardBtn">
+                                            <a class="button enlist-block__button" href="" data-testid="{!ProdTest.Id}" onclick="{!c.getPTR}">{!$Label.c.B2C_PTP_CheckStatus1}</a>
+                                            <a class="button button--white enlist-block__button" onclick="{!c.openTestDetailComponent}" id="myTest" data-testid="{!ProdTest.Id}" data-testname="{!ProdTest.Name}"> {!$Label.c.B2C_PTP_Button_SeeMore}</a>
+                                        </div>
+                                    </div>
+                                   
+                                </div>
+                            </aura:iteration>
+                        </div>
+                        
+                        <div class="test-overview__load-more-container" data-reactid=".0.2">
+                            <!-- <button disabled="{!v.disabledLoadMore}" class="button test-overview__load-more" data-reactid=".0.2.0" onclick="{!c.loadMoreRecordsApproved}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button> -->
+                            
+                            <!-- if else added by Raju-->         
+                            <aura:if isTrue="{!v.disabledLoadMore}">
+                                <!-- content renders if true --> 
+                                <button disabled="{!v.disabledLoadMore}" class="button test-overview__load-more disabled" data-reactid=".0.2.0" onclick="{!c.loadMoreRecordsApproved}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button>
+                                <aura:set attribute="else">
+                                    <!-- content renders if false -->
+                                    <button disabled="{!v.disabledLoadMore}" class="button test-overview__load-more" data-reactid=".0.2.0" onclick="{!c.loadMoreRecordsApproved}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button>
+                                </aura:set>
+                            </aura:if> 
+                            
+                            
+                        </div>
+                    </div>            
+                </div>
+            </div>
+        </aura:if>
+    </div>
+    
+    <aura:if isTrue="{!v.totalProductTestsClosed > 0}">
+        <div aura:id="closedTopSpace" class="page__closed-tests">
+            <div class="container container--padding">
+                <h2 class="article__title article__title--blue">{!$Label.c.B2C_PTP_ClosedTests}</h2>
+            </div>
+            <div class="container" >
+                <div class="tests-container" data-controller="MyTestsController" status="closed">
+                    <div class="test-overview__container" data-reactid=".1">
+                        <div class="test-overview__tests clearfix" data-reactid=".1.1">
+                            <aura:iteration var="ProdTest" items="{!v.PTestClosedRecords}">
+                                <div class="d2 column column--third" data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}">
+                                    <div class="enlist-block__image-container" data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}">
+                                        <!-- <a class="enlist-block__image-link" href=""> -->
+                                        	
+                                            <img data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}" class="enlist-block__image" src="{!ProdTest.Product_Test_Registrations__r[0].Product_Image_URL_Assigned__c}" alt="{!ProdTest.Name}"/>    
+                                         <!-- </a> -->
+                                    </div>
+                                    <div class="column__holder enlist-block__content" data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}">
+                                        <h3 class="enlist-block__title" data-testid="{!ProdTest.Id}"  data-ProdCTN="{!ProdTest.Product__r.Name}">{!ProdTest.Name}</h3>
+                                        <p class="enlist-block__description" onclick="{!c.stopOnclickParentEvent}">
+                                            <ui:outputRichText class="enlist-block__description" value="{!ProdTest.Test_Description__c}"/>
+                                        </p>                                     
+                                    </div>
+                                </div>
+                            </aura:iteration>
+                        </div>
+                        <div class="test-overview__load-more-container" data-reactid=".0.2">
+                            <!--<button disabled="{!v.disabledLoadMoreClosed}" class="button test-overview__load-more" data-reactid=".0.2.0" onclick="{!c.loadMoreRecordsClosed}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button> -->
+                            
+                            <!-- if else added by Raju-->         
+                            <aura:if isTrue="{!v.disabledLoadMoreClosed}">
+                                <!-- content renders if true --> 
+                                <button disabled="{!v.disabledLoadMoreClosed}" class="button test-overview__load-more disabled" data-reactid=".0.2.0" onclick="{!c.loadMoreRecordsClosed}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button>
+                                <aura:set attribute="else">
+                                    <!-- content renders if false -->
+                                    <button disabled="{!v.disabledLoadMoreClosed}" class="button test-overview__load-more" data-reactid=".0.2.0" onclick="{!c.loadMoreRecordsClosed}">{!$Label.c.B2C_PTP_LoadMoreBtn}</button>
+                                </aura:set>
+                            </aura:if> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:if>
+</aura:component>

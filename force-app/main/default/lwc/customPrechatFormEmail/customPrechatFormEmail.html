@@ -1,0 +1,75 @@
+<template>
+    <template for:each={miawTranslationData} for:item="rec">
+        <template if:true = {rec.isEmailPage}>
+            <template if:true={emailpage1}>
+                <div class="btndiv" key={rec.id}>
+                    <lightning-button-icon icon-name="utility:chevronleft" size="x-small" alternative-text="back" class="arrow-btn" onclick={onBackButton1Click}></lightning-button-icon>
+                    <span style="margin-left: 35%">1/2</span>
+                    <lightning-button-icon icon-name="utility:chevronright" size="x-small" alternative-text="next" class="arrow-btn arrow-next" onclick={onNextButton1Click}></lightning-button-icon>
+                </div>
+                <br key={rec.id}>
+                <lightning-combobox label={rec.emailField1} value={reason} options={reasonForContactOptions} key={rec.id} onchange={handleReasonChange}></lightning-combobox>
+                <lightning-combobox label={rec.emailField2} value={domain} options={domainOptions} onchange={handleDomainChange} key={rec.id}></lightning-combobox>
+                <lightning-textarea class="msgtextarea" label={rec.emailField3} max-length="10000" name="description" value={description} onchange={handleMsgChange} key={rec.id}></lightning-textarea>
+                <br key={rec.id}>
+                <div class="slds-float_right" key={rec.id}>
+                    <lightning-button class="slds-float_right" label="Next" onclick={onNextButton1Click}></lightning-button>
+                </div>
+            </template>
+
+            <template if:true={emailpage2}>
+                <div class="btndiv" key={rec.id}>
+                    <lightning-button-icon icon-name="utility:chevronleft" size="x-small" alternative-text="back" class="arrow-btn" onclick={onBackButton2Click}></lightning-button-icon>
+                    <span style="margin-left:38%">2/2</span>
+                </div>
+                <br key={rec.id}>
+                <p key={rec.id}>{rec.emailField5}</p>
+                <br key={rec.id}>
+                <lightning-input label={rec.emailField6} type="email" name="email" data-id="input1" required=true onchange={compareEmail} value={email} key={rec.id}></lightning-input>
+                <lightning-input label={rec.emailField7} type="email" name="confirmemail" data-id="input2" required=true onchange={compareEmail} key={rec.id}></lightning-input>
+                <p if:false={areEqual} key={rec.id} style="color:red">{rec.emailerror}</p>
+                <lightning-input label={rec.emailField8} name="name" value={name} onchange={handleNameChange} key={rec.id}></lightning-input>
+                <p if:true={showerror} key={rec.id} style="color:red">{validationerror}</p>
+                <div class="slds-float_right" key={rec.id}>
+                    <lightning-button label={rec.emailField9} type="submit" class="slds-var-m-left_x-small slds-float_right submitbtn" onclick={handlesubmit}></lightning-button>
+                </div>
+                <lightning-spinner class="spins" if:true={isloading} alternative-text="Loading" size="medium" data-text={rec.waitMsg} key={rec.id}></lightning-spinner>   
+            </template>
+            
+            <template if:true={errorpage}>
+                <br key={rec.id}> <br key={rec.id}>
+                <div key={rec.id} style="text-align:center">
+                    <lightning-icon icon-name='action:close' alternative-text='error' size='small'></lightning-icon>
+                    <br><br>
+                    <template for:each={rec.errorMsgList} for:item="msg" for:index="i" key={rec.id}>
+                        <p key={msg.id}>{msg}</p>
+                    </template>
+                </div>
+                <br key={rec.id}><br key={rec.id}>
+                <div class="slds-float_right" key={rec.id}>
+                    <lightning-button class="done" label={rec.emailField10} onclick={onBackButton1Click}></lightning-button>
+                </div>
+            </template>
+
+            <template if:true={emailpage3}>
+                <template if:false={isloading}>
+                    <br key={rec.id}> <br key={rec.id}>
+                    <div key={rec.id} style="text-align:center">
+                    <lightning-icon icon-name='action:approval' alternative-text='submitted' size='small'></lightning-icon>
+                    <p style="font-size: large">{rec.emailField11}</p>
+                    <br>
+                    <p>{rec.emailField12}</p>
+                    <br>
+                    <p>{rec.emailField13} <b>{casenumber}</b></p>
+                    </div>
+            
+                    <br key={rec.id}><br key={rec.id}>
+                    <div class="slds-float_right" key={rec.id}>
+                        <lightning-button class="done" label={rec.emailField10} onclick={onBackButton1Click}></lightning-button>
+                    </div> 
+                </template>  
+            </template>
+
+        </template> 
+    </template>
+</template>

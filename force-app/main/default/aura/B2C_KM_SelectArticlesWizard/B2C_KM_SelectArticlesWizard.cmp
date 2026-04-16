@@ -1,0 +1,11 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global" >
+	 <aura:html tag="style">
+      .slds-modal__container{
+        max-width: 85rem !important;
+        width:85% !important;
+        
+         }
+    </aura:html>
+    <iframe src="{! '/apex/B2C_KM_Mass_Operation?id=' + v.recordId }" width="100%" height="800px" frameBorder="0"/>
+    
+</aura:component>

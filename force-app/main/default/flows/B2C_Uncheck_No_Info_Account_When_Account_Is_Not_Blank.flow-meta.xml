@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: B2C Uncheck No Info Account When Account Is Not Blank workflow rule
+Workflow rule description: B2C R1: US88028
+This is a workflow rule on Case to uncheck the No Info Account checkbox when Account is not blank.&quot;</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>iSAccountPresent</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(NOT(ISBLANK({!$Record.AccountId}))||NOT(ISBLANK({!$Record.ContactId})) )</expression>
+    </formulas>
+    <label>B2C Uncheck No Info Account When Account Is Not Blank</label>
+    <migratedFromWorkflowRuleName>B2C Uncheck No Info Account When Account Is Not Blank</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>B2C R1: US88028
+Uncheck the No Info Account checkbox when Account is not blank.</description>
+        <name>mainUpdate</name>
+        <label>mainUpdate</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>No_Info_Account__c</field>
+            <value>
+                <elementReference>iSAccountPresent</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>mainUpdate</targetReference>
+        </connector>
+        <filterFormula>OR(ISNEW() ,  and ( NOT(ISNEW()) , NOT(ISBLANK({!$Record.AccountId}))||NOT(ISBLANK({!$Record.ContactId})) ))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

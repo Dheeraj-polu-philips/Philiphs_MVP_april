@@ -1,0 +1,64 @@
+.slds-card
+{ 
+    margin-top: 0px;
+    border: 0.01rem solid #9d9a9a;
+    border-width: 0.01em;
+box-shadow: 0px -2px 2px 0px #4545451a;}
+
+.slds-border_bottom
+{border-bottom: 2px solid #0072DB; padding: 0.5rem 0.75rem; border-radius: 0 0 0 0; }
+
+h2{
+    font-size: 1.5em;
+}
+
+.checkstock{
+    margin-top: 21px;
+}
+.un{
+    color:red;
+}
+
+.av{
+    color :darkgreen;
+}
+
+.repairOpt{
+    height: 250px;
+}
+.voucherOpt{
+    height: 350px;
+}
+/*.slds-listbox.slds-listbox_vertical.slds-dropdown.slds-dropdown_fluid.slds-dropdown_left{
+    height: 100px !important;
+    position : relative !important;
+}*/
+.calender{
+    height:480px;
+}
+.slds-form-element__help, .slds-form-element__helper{
+   display: none;
+}
+
+.full-screen-spinner {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: 90%;
+    background-color: rgba(255, 255, 255, 0); /* Semi-transparent background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it is on top of other content */
+}
+
+.slds-dropdown_scrollable {
+    max-height: 150px;
+    /* z-index: 10; */
+    overflow-y: auto; 
+}
+.errorMsg{
+  color: red;
+  font-size: small;
+}

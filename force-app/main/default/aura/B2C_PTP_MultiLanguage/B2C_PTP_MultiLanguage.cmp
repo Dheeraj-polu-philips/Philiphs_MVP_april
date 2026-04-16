@@ -1,0 +1,25 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    
+    <aura:attribute name="localeRecords" type="Locale__c[]" />
+    <aura:attribute name="showMultiLanguage" type="Boolean" default="false"/>
+    <aura:attribute name="localeLang" type="String" />
+    <aura:handler name="init" value="{!this}" action="{!c.handleMultiLanguageOnload}"/>
+    <aura:If isTrue="{!v.showMultiLanguage}">
+        <li class="main-menu__item lagSelectorLi">
+            <ul class="lagSelectorUl">
+                <aura:iteration items="{!v.localeRecords}" var="country">
+                    <aura:If isTrue="{!(v.localeLang == country.Loacle_ID__c)}">
+                        <li class="main-menu__item lanSel">
+                            <a class="main-menu__link main-menu__link--active" href=""> {!country.Language__c } </a>
+                        </li>
+                        <aura:set attribute="else">
+                            <li class="main-menu__item lanSel">
+                                <a class="main-menu__link" href="{#'/s/?language='+country.SFDC_Language_ID__c +'&amp;locale='+country.Loacle_ID__c}"> {!country.Language__c } </a>
+                            </li>
+                        </aura:set>
+                    </aura:If>
+                </aura:iteration>
+            </ul>
+        </li>
+    </aura:If>
+</aura:component>

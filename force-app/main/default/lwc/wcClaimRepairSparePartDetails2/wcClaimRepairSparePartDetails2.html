@@ -1,0 +1,155 @@
+<template>
+
+	<div class="slds-card">
+
+		<!-- Header -->
+		<header
+			class="slds-media slds-media_center slds-has-flexi-truncate slds-grid slds-shrink-none slds-border_bottom"
+			aria-live="assertive">
+			<div class="slds-media slds-media_center slds-no-space">
+				<div class="slds-media__figure slds-m-right_x-small">
+					<span class="slds-icon_container">
+                        <lightning-icon icon-name="utility:fallback" alternative-text="Connected" title="Connected" size="x-small">
+                        </lightning-icon>
+                    </span>
+				</div>
+				<div class="slds-media__body">
+					<h2 class="slds-truncate" id="dialog-heading-id-1" title="Repair Spare Part Details">{repairSection}</h2>
+				</div>
+			</div>
+		</header>
+
+		<div class="slds-p-right_small slds-p-vertical_small"
+			style=" align-self:center; padding: 5px 5px 5px 7px;"> <!-- width:95% Changed to 100% -->
+			
+			<br>
+			<!-- Table -->
+			<table class="slds-table slds-no-row-hover slds-table_cell-buffer" role="grid">
+				<thead>
+					<tr>
+						<th scope="col" class='headerClass'>{label.Part_Number}</th>
+						<th scope="col" class='headerClass numberField'>{label.Quantity}</th>
+						<th scope="col" class='headerClass numberField'>{label.Position}</th>
+						<th scope="col" class='headerClass'>{label.RSection}</th>
+						<th scope="col" class='headerClass'>{label.RDefect}</th>
+						<th scope="col" class='headerClass'>{label.RRepair}</th>
+						<th scope="col" class='headerClassButton'></th>
+						<th scope="col" class='headerClassButton'></th>
+					</tr>
+				</thead>
+				<tbody>
+					<template for:each={listOfSpareParts} for:item="rec" for:index="index">
+						<tr key={rec.index} class="slds-hint-parent">
+							<td>
+									<lightning-input class="PartNumber"
+										name="PartNumber" data-index ={index} value={rec.PartNumber}
+										variant="label-hidden" onchange={search}
+										type="search" 
+									></lightning-input>
+									<template if:true={rec.lookupError1}>
+										<div if:false={rec.showDropDown}>
+											<p class='errorMsg'>{label.lookupError}</p>
+										</div>
+									</template>
+									<div if:true={rec.showDropDown}>
+										<div if:true={searchResults}
+											class="slds-dropdown slds-dropdown_length-3 slds-dropdown_fluid"
+											role="listbox"
+											>
+											<ul class="slds-listbox slds-listbox_vertical slds-dropdown_scrollable" role="presentation">
+
+												<template for:each={searchResults} for:item="searchResult">
+
+													<li key={searchResult.WC_Spare_Part__r.Name} 
+														data-value={searchResult.WC_Spare_Part__r.Name} 
+														data-index ={index}
+														name="PartNumber"
+														role="presentation" 
+														onclick={selectSearchResult} 
+														class="slds-listbox__item">
+
+														<div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+															role="option">
+															<span class="slds-media__body">
+																<span class="slds-truncate" title={searchResult.WC_Spare_Part__r.Name}>{searchResult.WC_Spare_Part__r.Name}</span>
+															</span>
+														</div>
+													</li>
+												</template>
+											</ul>
+										</div> 
+									</div>
+							</td>
+							<td>
+								<lightning-input type="number" min="0" data-id={rec.index} variant="label-hidden" required={rec.errorMessage} class ='numberField'
+									name="Quantity" onfocus={handleMouseout} onmouseover={handleMouseout} data-index ={index} value={rec.Quantity} onchange={handleInputChange}>
+								</lightning-input>
+							</td>
+							<td>
+								<lightning-input type="text" variant="label-hidden"  data-id={rec.index} required={rec.errorMessage} class ='numberField'
+									name="Position" onfocus={handleMouseout} onmouseover={handleMouseout} data-index ={index} value={rec.Position} onchange={handleInputChange}>
+								</lightning-input>
+							</td>
+							<td class="tooltip-container">
+								<lightning-combobox variant="label-hidden"  data-id={rec.index} required={rec.errorMessage} options={sectionCodeOptions} class="fixed-width-combobox"
+									name="Section" onfocus={handleMouseout} onmouseover={handleMouseout} data-index ={index} value={rec.sectionId} onchange={handleInputChange}>
+								</lightning-combobox>
+								<span if:true={rec.isSectionComment} class="tooltip"><b>{rec.sectionLabel}</b></br>
+								<!-- <i>{rec.sectionComment}</i> -->
+								</span>
+								<!-- <p if:true={rec.isSectionComment} data-id={rec.index} data-index ={index} class="defect-comment-container"><i>{rec.sectionComment}</i></p> -->
+							</td>
+							<td class="tooltip-container">
+								<lightning-combobox variant="label-hidden" data-id={rec.index} required={rec.errorMessage} options={defectCodeOptions} class="fixed-width-combobox"
+									name="Defect" onfocus={handleMouseout} onmouseover={handleMouseout} data-index ={index} value={rec.defectId} onchange={handleInputChange} >
+								</lightning-combobox>
+								<span if:true={rec.isDefectComment} class="tooltip"><b>{rec.defectLabel}</b></br>
+								<!-- <i>{rec.defectComment}</i> -->
+								</span>
+								<!-- <p if:true={rec.isDefectComment} data-id={rec.index} data-index ={index}  class="defect-comment-container"><i>{rec.defectComment}</i></p> -->
+							</td>
+							<td class="tooltip-container">
+								<lightning-combobox variant="label-hidden" data-id={rec.index} required={rec.errorMessage} options={repairCodeOptions} class="fixed-width-combobox"
+									name="Repair" onfocus={handleMouseout} onmouseover={handleMouseout} data-index ={index} value={rec.repairId} onchange={handleInputChange} >
+								</lightning-combobox>
+								<span if:true={rec.isRepairComment} class="tooltip"><b>{rec.repairLabel}</b></br>
+								<!-- <i>{rec.repairComment}</i> -->
+								</span>
+								<!-- <p if:true={rec.isRepairComment} data-id={rec.index} data-index ={index} class="defect-comment-container"><i>{rec.repairComment}</i></p> -->
+							</td>
+							<td class ='addButton'>
+								<lightning-button-icon icon-name="utility:add" alternative-text="Add"
+								class="secondaryDefaultButton" onfocus={handleMouseout} onmouseover={handleMouseout} name={rec.index} data-index ={index}  onclick={createRow}></lightning-button-icon>
+							</td>
+							<td class ='addButton'>
+								<lightning-button-icon icon-name="utility:delete" alternative-text="Remove" 
+									title="Remove" onfocus={handleMouseout} onmouseover={handleMouseout} name={rec.index} data-index ={index} onclick={removeRow}></lightning-button-icon>
+							</td>
+						</tr>
+						<tr key={rec.index} if:true={rec.showDescription}>
+							<td>
+								<p if:true={rec.isPartComment} data-id={rec.index} data-index ={index} class="defect-comment-container"><i>{rec.PartNumberDes}</i></p>
+							</td>
+							<td></td>
+							<td></td>
+							<td>
+								<p if:true={rec.isSectionComment} data-id={rec.index} data-index ={index} class="defect-comment-container"><i>{rec.sectionComment}</i></p>
+							</td>
+							<td>
+								<p if:true={rec.isDefectComment} data-id={rec.index} data-index ={index}  class="defect-comment-container"><i>{rec.defectComment}</i></p>
+						
+							</td>
+							<td>
+								<p if:true={rec.isRepairComment} data-id={rec.index} data-index ={index} class="defect-comment-container"><i>{rec.repairComment}</i></p>
+							</td>
+							<td></td>
+							<td></td>
+
+						</tr>
+					</template>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+</template>

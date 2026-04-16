@@ -1,0 +1,38 @@
+{
+  "appPageId" : "fa67f5a7-a6d1-44ba-a164-8f26e1f2ae24",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "c2eebf8b-9889-46c9-a0bb-70e75b36f4fd",
+  "label" : "Contact Support",
+  "regions" : [ {
+    "id" : "dd45bc6c-992b-4cfc-97e9-0522cfce158d",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "46a1c1eb-c465-421b-b674-ea5b18db63e4",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "a659648d-b1f8-41d2-93eb-ce670f64b53b",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Contact Support"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "f48a7c30-d25b-4311-8bef-cf2070894a75",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d483e4c6-42e6-4082-9b1d-c0b02b8bb480",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "contactsupport"
+}

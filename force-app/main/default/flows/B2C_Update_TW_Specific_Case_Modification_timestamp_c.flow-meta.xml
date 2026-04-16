@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Update_TW_Specific_Case_Modification_timestamp_c</name>
+        <label>Update TW_Specific_Case_Modification_timestamp__c</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.TW_Specific_Case_Modification_timestamp__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>now</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <formulas>
+        <name>now</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <interviewLabel>B2C Update TW_Specific_Case_Modification_timestamp__c {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>B2C Update TW_Specific_Case_Modification_timestamp__c</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_TW_Specific_Case_Modification_timestamp_c</targetReference>
+        </connector>
+        <filterFormula>( CONTAINS({!$Record.Account.LastName},&apos;SW_&apos;) &amp;&amp; ISPICKVAL({!$Record.Origin},&apos;Sedgwick&apos;) &amp;&amp; ({!$Record.TW_Translation_Priority__c} == &apos;High&apos; || {!$Record.TW_Translation_Priority__c} == &apos;Low&apos;) ) ||
+(  (ISCHANGED({!$Record.Product__c}) || ISCHANGED({!$Record.Symptom_Key__c})) &amp;&amp; ({!$Record.TW_Translation_Priority__c} == &apos;High&apos; || {!$Record.TW_Translation_Priority__c} == &apos;Low&apos;))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

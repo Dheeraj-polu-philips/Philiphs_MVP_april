@@ -1,0 +1,25 @@
+<!--
+ - Created by jevgenisa on 07.09.2021.
+ -->
+
+<aura:component description="NewPersonAccount" implements="lightning:actionOverride,lightning:hasPageReference,lightning:isUrlAddressable" extends="c:PopupBase" extensible="true">
+    <aura:set attribute="objectName" value="Account" />
+    <lightning:workspaceAPI aura:id="workspace"/>
+
+    <section role="dialog" tabindex="-1" aria-label="" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container" style="max-width: none; min-width: 800px">
+            <header class="slds-modal__header">
+                <h2 class="slds-modal__title slds-hyphenate">
+                    New Person Account
+                </h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <c:pdEditForm onclose="{!c.close}" objectApiName="{!v.objectName}" defaultFields="{!v.defaultFields}"/>
+            </div>
+
+
+        </div>
+
+    </section>
+
+</aura:component>

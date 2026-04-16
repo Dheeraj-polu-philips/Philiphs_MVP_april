@@ -1,0 +1,535 @@
+<aura:component controller="B2C_PTP_ProductTestController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="testId" type="String" />
+    <aura:attribute name="ProductRegTestRec" type="Product_Test_Registration__c" />
+    <aura:attribute name="ProductTestRec" type="Product_Test__c" />
+    <aura:attribute name="ReviewLink" type="B2C_PTP_ProductTestController.ReviewLinkWrapper[]" />
+    <aura:attribute name="QuestionWrapper" type="Object" />
+    <aura:attribute name="QuestionWrapper2" type="Object" />
+    <aura:attribute name="QuestionWrapper3" type="Object" />
+    <aura:attribute name="QuestionWrappermNumber" type="Integer" />
+    <aura:attribute name="QuestionWrappermNumber2" type="Integer" />
+    <aura:attribute name="QuestionWrappermNumber3" type="Integer" />
+    <aura:attribute name="PaginationSize" type="Integer" default="5"/>
+    <aura:attribute name="PaginationNumber" type="Integer" default="1"/>
+    <aura:attribute name="PaginationNumber2" type="Integer" default="1"/>
+    <aura:attribute name="PaginationNumber3" type="Integer" default="1"/>
+    <aura:attribute name="TotalPaginationNumber" type="Integer" default="1"/>
+    <aura:attribute name="TotalPaginationNumber2" type="Integer" default="1"/>
+    <aura:attribute name="TotalPaginationNumber3" type="Integer" default="1"/>
+    <aura:attribute name="QuestionWrapperPagination" type="boolean" default="false"/>
+    <aura:attribute name="QuestionWrapperPagination2" type="boolean" default="false"/>
+    <aura:attribute name="QuestionWrapperPagination3" type="boolean" default="false"/>
+    <aura:attribute name="ReviewTabShow" type="boolean" default="false"/>
+    <aura:attribute name="ModalPlatformName" type="String" />
+    <aura:attribute name="ModalPlatformURL" type="String" />
+    <aura:attribute name="PlatformNumber" type="Integer" />
+    <aura:attribute name="Testerreviewlink" type="String" />
+    <aura:attribute name="clickedButton" type="String" />
+    <aura:attribute name="CompLoad" type="boolean" default="true"/>
+    <aura:attribute name="errorMessage" type="boolean" default="false"/>
+    <aura:attribute name="reviewCompleted" type="boolean" default="false"/>
+    <aura:attribute name="errorMessage2" type="boolean" default="false"/>
+    <aura:attribute name="errorMessage3" type="boolean" default="false"/>
+    <aura:attribute name="showMessage" type="boolean" default="false"/>
+    <aura:attribute name="testStatus" type="String" />
+    <aura:attribute name="indexnum" type="Integer" />
+    <aura:attribute name="LoggedInUser" type="User" />
+    <aura:attribute name="ptRecordType" type="String"/> 
+    <aura:attribute name="isReturnProduct" type="Boolean"/>    
+    <aura:attribute name="fileName" type="String" default=""/>
+    <aura:attribute name="file" type="String" />
+    <aura:handler name="init" value="{!this}" action="{!c.fetchProductTestdetails}" />
+    <aura:handler name="render" value="{!this}" action="{!c.afterRender}"/>
+    <aura:attribute name="bringSecPopAttr" type="String" default="false" />
+    <!--<aura:attribute name="divOpen" type="String" />
+    <aura:attribute name="divclose" type="String" /> -->
+    <!--ltng:require scripts="../resource/B2C_PTP_JQP/bv.js"/-->
+    <aura:attribute name="locale" type="String" default=""/>
+    <aura:attribute name="uploadErrorMgs" type="String" default=""/>
+    <aura:attribute name="fileLength" type="Integer" default="0"/>
+    <aura:attribute name="Qtab1" type="String"/>
+    <aura:attribute name="ptrStatus" type="String"/>
+    <aura:attribute name="reviewsLeft" type="String"/> 
+    <aura:registerEvent name="testDetailClickEvent2" type="c:B2C_PTP_TestDetailClickEvent"/>
+    
+    <div id="main" class="{!v.locale}">
+        <div class="page page--review">
+            <div class="image-header">
+                <div class="image-header__image"></div>
+                <div class="container container--inner image-header__content">
+                    <h1 class="image-header__title">{!v.ProductTestRec.Name}</h1>
+                    <ui:outputRichText class="enlist-block__description" value="{!v.ProductTestRec.Test_Description__c}"/>
+                </div>
+            </div>
+            <div aura:id="breadCrumbDiv">
+            </div>
+            <div class="container page__top-space clearfix">
+                <ul class="status-bullets status-bullets--5 clearfix">
+                    <li class="status-bullets__item status-bullets__item--past">
+                        <div class="status-bullets__bullet"></div>
+                        <div class="status-bullets__line"></div>
+                        <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ApplicationApproved}</h3>
+                    </li>
+                    <li class="status-bullets__item status-bullets__item--past">
+                        <div class="status-bullets__bullet"></div>
+                        <div class="status-bullets__line"></div>
+                        <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_ProductTesting}</h3>
+                    </li>
+                    <li class="status-bullets__item status-bullets__item--active">
+                        <div class="status-bullets__bullet"></div>
+                        <div class="status-bullets__line"></div>
+                        <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Review}</h3>
+                    </li>
+                    <aura:if isTrue="{!v.isReturnProduct == true}">
+                        <li class="status-bullets__item">
+                            <div class="status-bullets__bullet"></div>
+                            <div class="status-bullets__line"></div>
+                            <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_Return_Product}</h3>
+                        </li>  
+                    </aura:if>
+                    <aura:if isTrue="{!v.isReturnProduct == false}">
+                        <li class="status-bullets__item">
+                            <div class="status-bullets__bullet"></div>
+                            <div class="status-bullets__line"></div>
+                            <h3 class="status-bullets__name">{!$Label.c.B2C_PTP_TestComplete}</h3>
+                        </li>
+                    </aura:if>
+                </ul>
+            </div>
+            
+            <div class="slds-tabs--scoped container container--padding clearfix">
+                <aura:if isTrue="{!v.showMessage}">
+                    <ui:message title="" severity="info" > {!$Label.c.B2C_PTP_QuestionnaireMessage}</ui:message>                            
+                </aura:if>  
+                <ul class="slds-tabs--scoped__nav" role="tablist">
+                    <!-- /* US#854262 */ -->
+                  <aura:if isTrue="{!v.ReviewTabShow}"> 
+                        <li aura:id="tabpage" class="slds-tabs--scoped__item " title="" role="presentation">
+                            <a class="slds-tabs--scoped__link" role="tab" tabindex="0" aria-selected="true" onclick="{!c.changeTab}" aria-controls="tab-scoped-1" id="tab-scoped-1__item">{!$Label.c.B2C_PTP_Reviews}</a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.QuestionWrapper.length>0}">
+                        <li aura:id="tabpage"  class="slds-tabs--scoped__item " title="" role="presentation">
+                            <a class="slds-tabs--scoped__link" role="tab" tabindex="-1" onclick="{!c.changeTab}" aria-selected="false" aria-controls="tab-scoped-2" id="tab-scoped-2__item">
+                                <aura:if isTrue="{!v.Qtab1}">{!$Label.c.B2C_PTP_Questionnaire1}
+                                    <aura:set attribute="else">{!$Label.c.B2C_PTP_TabQuestionnaire}</aura:set>
+                                </aura:if>
+                            </a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.QuestionWrapper2.length>0}">
+                        <li aura:id="tabpage" class="slds-tabs--scoped__item " title="" role="presentation">
+                            <a class="slds-tabs--scoped__link" role="tab" tabindex="-2" onclick="{!c.changeTab}" aria-selected="false" aria-controls="tab-scoped-3" id="tab-scoped-3__item">{!$Label.c.B2C_PTP_Questionnaire2}</a>
+                        </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.QuestionWrapper3.length>0}">
+                        <li aura:id="tabpage" class="slds-tabs--scoped__item " title="" role="presentation">
+                            <a class="slds-tabs--scoped__link" role="tab" tabindex="-3" onclick="{!c.changeTab}" aria-selected="false" aria-controls="tab-scoped-4" id="tab-scoped-4__item">{!$Label.c.B2C_PTP_Questionnaire3}</a>
+                        </li>
+                    </aura:if>
+                    <!--  <aura:if isTrue="{!and(v.ReviewTabShow==false, v.QuestionWrapper.length==0, v.QuestionWrapper2.length==0, v.QuestionWrapper3.length==0)}">
+                        <h2 class="article__title">{!$Label.c.B2C_PTP_Message_After_Pending_Questionnaire}</h2>   
+                    </aura:if>-->
+                </ul> 
+                <!-- /* US#854262 */ -->
+                <aura:if isTrue="{!v.ReviewTabShow}">
+                    <div aura:id="tab-scoped-1" class="slds-tabs--scoped__content slds-hide" role="tabpanel" aria-labelledby="tab-scoped-1__item">
+                        <div class="clearfix">
+                            <div class="">
+                                <h2 class="article__title reviewGuideHeadig">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_0}</h2>
+                                <p class="article__description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_1}&nbsp;<b>{!$Label.c.B2C_PTP_Review_Submittion_Accordion_2}</b>&nbsp;{!$Label.c.B2C_PTP_Review_Submittion_Accordion_3}</p>
+                                <p class="article__description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_4}</p>
+                                <a href="javaScript:Void(0);" class="p-link__blue mobOnly" onclick="{!c.openReviewMobPop}">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_5}</a>
+                                <div class="reviewGuideDiv" aura:id="reviewGuideId">
+                                    <div class="closeGuidePopup"><span class="mobOnly" onclick="{!c.closeReviewMobPop}"><lightning:icon iconName="utility:close" alternativeText="X" size="small" /></span></div>
+                                    <p class="article__description mobOnly"><b>{!$Label.c.B2C_PTP_Review_Submittion_Accordion_4}</b></p>
+                                    <ul class="reviewGuideUl">
+                                        <li class="article__description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_6}</li>
+                                        <li class="article__description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_7}</li>
+                                        <li class="article__description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_8}</li>
+                                        <li class="article__description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_9}</li>
+                                        <li class="article__description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_10}</li>
+                                        <li class="article__description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_11}</li>
+                                        <li class="article__description"><b>{!$Label.c.B2C_PTP_Review_Submittion_Accordion_12}</b></li>
+                                    </ul>
+                                </div>
+                                <div class="reviewAction">
+                                    <ul class="reviewActionUl">
+                                        <aura:iteration var="ReviewLinks" items="{!v.ReviewLink}" indexVar="i">
+                                            <li class="reviewActionLi">
+                                                <div class="reviewActionSec" id="{!'reviewActionId' + i}"> <!-- open -->
+                                                    <aura:if isTrue="{!ReviewLinks.Disablebutton}">
+                                                        <!-- content renders if true --> 
+                                                        <div data-reviewId="{!'reviewActionId' + i}" class="reviewActionSecHeading disabled" aura:id="{ReviewLinks.Linknumber}" onclick="{!c.modelOpen}" data-ModalPlatformName="{!ReviewLinks.PlatformName}" data-ModalPlatformURL="{!ReviewLinks.PlatformURL}" data-PlatformNumber="{!ReviewLinks.Linknumber}" data-index="{!i}" disabled="{!ReviewLinks.Disablebutton}"> 
+                                                            <span>{!i + 1}. {!$Label.c.B2C_PTP_WriteaReviewFor + ''}&nbsp;{!ReviewLinks.PlatformName}</span>
+                                                            <span class="confirmSubIcon"><lightning:icon iconName="action:approval" alternativeText="open" size="small" /></span>
+                                                            <!--<span class="iconreview">
+                                                                <span class="iconreview1"><lightning:icon iconName="utility:chevrondown" alternativeText="open" size="small" /></span>
+                                                                <span class="iconreview2"><lightning:icon iconName="utility:chevronup" alternativeText="close" size="small" /></span>
+                                                            </span> -->
+                                                        </div>
+                                                        <aura:set attribute="else">
+                                                            <div data-reviewId="{!'reviewActionId' + i}" class="reviewActionSecHeading headingIcon" aura:id="{ReviewLinks.Linknumber}" onclick="{!c.modelOpen}" data-ModalPlatformName="{!ReviewLinks.PlatformName}" data-ModalPlatformURL="{!ReviewLinks.PlatformURL}" data-PlatformNumber="{!ReviewLinks.Linknumber}" data-index="{!i}" disabled="{!ReviewLinks.Disablebutton}"> 
+                                                                {!i + 1}. {!$Label.c.B2C_PTP_WriteaReviewFor + ''}&nbsp;{!ReviewLinks.PlatformName}
+                                                                <!--<span class="iconreview">
+                                                                    <span class="iconreview1"><lightning:icon iconName="utility:chevrondown" alternativeText="open" size="small" /></span>
+                                                                    <span class="iconreview2"><lightning:icon iconName="utility:chevronup" alternativeText="close" size="small" /></span>
+                                                                </span> -->
+                                                            </div>
+                                                        </aura:set>
+                                                    </aura:if>
+                                                    <div class="reviewActionSecData">
+                                                        <div class="modalPop-up-data">
+                                                            <br/>
+                                                            <!-- <h2 class="review-popup__title">{!$Label.c.B2C_PTP_StepsToWriteaReviewOn +' '}{!v.ModalPlatformName}</h2>
+                                                            <p class="review-popup__description">{!$Label.c.B2C_PTP_FollowTheSteps+' '}{!v.ModalPlatformName}{!$Label.c.B2C_PTP_TipLeaveThis+''}&nbsp;{!v.ModalPlatformName}&nbsp;{!$Label.c.B2C_PTP_ToWrite}</p>
+                                                            <br /> -->
+                                                           <!-- <h3 class="review-popup__step1-title slds-p-bottom_none">{!$Label.c.B2C_PTP_Step1}</h3> -->
+                                                            <!-- <p class="review-popup__step1-description">
+                                                                {!$Label.c.B2C_PTP_GoToTheTestPageOn}&nbsp;
+                                                                <aura:If isTrue="{!v.ModalPlatformName == 'Philips'}">
+                                                                    <a href="javaScript:Void(0);" onclick="{!c.bvpopupshw}" class="p-link__blue p-link__bold newAnchor">{!v.ModalPlatformName}</a>
+                                                                </aura:If>
+                                                                <aura:If isTrue="{!v.ModalPlatformName != 'Philips'}">
+                                                                    <a href="{!v.ModalPlatformURL}" class="p-link__blue p-link__bold newAnchor" target="_blank">{!v.ModalPlatformName}</a>
+                                                                </aura:If>
+                                                                &nbsp;{!$Label.c.B2C_PTP_ToWriteYourReviews}
+                                                            </p> -->
+                                                            <aura:If isTrue="{!v.ModalPlatformName == 'Philips'}">
+                                                                <p class="review-popup__step1-description">
+                                                                    {!$Label.c.B2C_PTP_Click_Below_Writea_Review}&nbsp;{!$Label.c.B2C_PTP_Philips_Review_Notification}
+                                                                </p>
+                                                                <a href="javaScript:Void(0);" onclick="{!c.bvpopupshw}" class="slds-m-vertical_medium button review__button slds-m-bottom_medium">{!$Label.c.B2C_PTP_WriteaReview}</a>
+                                                         <!--        <p class="review-popup__step1-description">
+                                                                    {!$Label.c.B2C_PTP_Philips_Review_Notification}
+                                                                </p> -->
+																<br/>
+                                                            <!--    <h3 class="review-popup__step1-title slds-p-bottom_none">{!$Label.c.B2C_PTP_Step2}</h3> -->
+                                                              <!--  <p class="review-popup__step2-description">{!$Label.c.B2C_PTP_BVReviewLaterProcess}</p> -->
+                                                             <!--   <p class="review-popup__step2-description">{!$Label.c.B2C_PTP_BVReviewCancellation_Pop_Up}</p>
+                                                               <br /> -->
+                                                               <!-- <h3 class="review-popup__step1-title slds-text-color_error">{!$Label.c.B2C_PTP_BVReviewEmail}</h3> 
+                                                             <br/>
+                                                                <button data-reviewId="{!'reviewActionId' + i}" class="button review__button slds-m-bottom_medium" data-ModalPlatformName="{!v.ModalPlatformName}" onclick="{!c.updateTest}" >{!$Label.c.B2C_PTP_BVConfirmation}</button> 
+                                                           -->
+                                                            </aura:If>  
+                                                            <!-- Below if code added to render file selector expect for philips -->
+                                                            <aura:If isTrue="{!v.ModalPlatformName != 'Philips'}">
+                                                              <h3 class="review-popup__step1-title slds-p-bottom_none">{!$Label.c.B2C_PTP_Step1}</h3>
+                                                                <p class="review-popup__step1-description">
+                                                                    {!$Label.c.B2C_PTP_GoToTheTestPageOn}&nbsp;{!v.ModalPlatformName}&nbsp;{!$Label.c.B2C_PTP_ToWriteYourReviews}
+                                                                </p>
+                                                                <a href="{!v.ModalPlatformURL}" class="slds-m-vertical_medium button review__button slds-m-bottom_medium" target="_blank">{!$Label.c.B2C_PTP_WriteaReview}</a>
+                                                                <br />
+                                                                <h3 class="review-popup__step1-title slds-p-bottom_none">{!$Label.c.B2C_PTP_Step2}</h3>
+                                                                <p class="review-popup__step2-description">{!$Label.c.B2C_PTP_Review_Submittion_Accordion_Step2_Msg}</p> <!-- {!$Label.c.B2C_PTP_UploadReviewScreenShot} -->
+                                                                <div class="fileUpload">
+                                                                    <lightning:input aura:id="fileId" onchange="{!c.handleFilesChange}" type="file" accept=".png, .jpeg, .jpg" name="file" multiple="false"/>
+                                                                    <!-- <div class="slds-text-body_small slds-text-color_error">{!v.fileName}</div> -->
+                                                                </div>
+                                                                <div class="msgDsp">
+                                                                    <div class="">
+                                                                        <div class="{!v.fileLength == 0 ? 'slds-hide slds-text-color_success review-popup__step2-description' : 'slds-text-color_success review-popup__step2-description'}">
+                                                                            <lightning:icon iconName="doctype:image" alternativeText="open" size="small" />
+                                                                            &nbsp;{!v.fileName}
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="review-popup__step2-description slds-text-color_error">{!v.uploadErrorMgs}</div><!--Please upload a screenshot of your review in either PNG, JPG or JPEG format. -->
+                                                                </div>
+                                                                <br/>
+                                                                <button class="{!v.fileLength == 0 ? 'disabled button review__button slds-m-bottom_medium' : 'button review__button slds-m-bottom_medium'}" disabled="{!v.fileLength == 0 ? 'disabled' : ''}" data-reviewId="{!'reviewActionId' + i}" data-ModalPlatformName="{!v.ModalPlatformName}" onclick="{!c.updateTest}" >{!$Label.c.B2C_PTP_BVConfirmation}</button> <!-- disabled="disabled" -->
+                                                            </aura:If>
+                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </aura:iteration>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!--<div class="container page__bottom-space clearfix">-->
+                            <!--  <div class="column myColumn">
+                                <div class="column__holder column__holder-/-padding column__holder-/-border">
+                                    <aura:iteration var="ReviewLinks" items="{!v.ReviewLink}" indexVar="i">
+                                        <div class="page__top-space" aura:id="mydivid">
+                                            <h2 class="article__subtitle">{!$Label.c.B2C_PTP_WriteaReviewFor + ''}&nbsp;{!ReviewLinks.PlatformName}</h2>
+                                            <p class="article__description">{!$Label.c.B2C_PTP_TheBelowLink}</p>
+                                            <!-/- <button class="button review__button" aura:id="{ReviewLinks.Linknumber}" onclick="{!c.modelOpen}" data-ModalPlatformName="{!ReviewLinks.PlatformName}" data-ModalPlatformURL="{!ReviewLinks.PlatformURL}" data-PlatformNumber="{!ReviewLinks.Linknumber}" data-index="{!i}" disabled="{!ReviewLinks.Disablebutton}">{!$Label.c.B2C_PTP_WriteaReview}</button> -/->
+                                            <aura:if isTrue="{!ReviewLinks.Disablebutton}">
+                                                
+                                                <button class="button review__button disabled" aura:id="{ReviewLinks.Linknumber}" onclick="{!c.modelOpen}" data-ModalPlatformName="{!ReviewLinks.PlatformName}" data-ModalPlatformURL="{!ReviewLinks.PlatformURL}" data-PlatformNumber="{!ReviewLinks.Linknumber}" data-index="{!i}" disabled="{!ReviewLinks.Disablebutton}">{!$Label.c.B2C_PTP_WriteaReview}</button>
+                                                <aura:set attribute="else">
+                                                    <button class="button review__button" aura:id="{ReviewLinks.Linknumber}" onclick="{!c.modelOpen}" data-ModalPlatformName="{!ReviewLinks.PlatformName}" data-ModalPlatformURL="{!ReviewLinks.PlatformURL}" data-PlatformNumber="{!ReviewLinks.Linknumber}" data-index="{!i}" disabled="{!ReviewLinks.Disablebutton}">{!$Label.c.B2C_PTP_WriteaReview}</button>
+                                                </aura:set>
+                                            </aura:if>
+                                        </div>
+                                    </aura:iteration>
+                                </div>
+                            </div>
+                            <div class="column">
+                                <div class="column__holder-/-padding">
+                                    <h2 class="article__subtitle">{!$Label.c.B2C_PTP_WritingGuidelines}</h2>
+                                    <h3>{!$Label.c.B2C_PTP_WeWantToPublish}</h3>
+                                    <p class="slds-text-longform article__description">
+                                        <aura:unescapedHtml value="{!$Label.c.B2C_PTP_KeepYourReview}"/>
+                                    </p> 
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                </aura:if>
+                
+                
+                <aura:if isTrue="{!v.QuestionWrapper.length>0}">
+                    <div aura:id="tab-scoped-2" class="slds-tabs--scoped__content slds-hide" role="tabpanel" aria-labelledby="tab-scoped-2__item">
+                        <div class="clearfix">
+                            <div class="column column--half">
+                                <form accept-charset="UTF-8">
+                                    <h2 class="article__title">{!$Label.c.B2C_PTP_EvaluatingTheProduct}</h2>
+                                    <p class="article__description">{!$Label.c.B2C_PTP_NowThatYouHaveUsed}</p>
+                                    <div class="questionMainSec">
+                                        <aura:iteration items="{!v.QuestionWrapper}" var="QuestionWrapper">
+                                            
+                                            <aura:if isTrue="{!QuestionWrapper.paginationFlage == 'true'}">
+                                                
+                                                <div class="questionSec"> 
+                                                    <label for="questions"><b>{!QuestionWrapper.qNum}. {!QuestionWrapper.strQuestion} </b></label>
+                                                    <div aura:id="{!'question'+QuestionWrapper.qNum}" class="slds-m-bottom--small">
+                                                        <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Open-Ended'}">
+                                                            <ui:inputTextArea aura:id="openEndedAnswer+{!QuestionWrapper.qNum}" label="" value="{!QuestionWrapper.strTextVal}" rows="2" />
+                                                        </aura:If>
+                                                        <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Multiple Choice'}">
+                                                            <!--<aura:iteration items="{!QuestionWrapper.listofOptions}" var="chioces">
+                                            </aura:iteration>-->
+                                                            <ui:inputSelect aura:id="abc" value="{!QuestionWrapper.strTextVal}" class="slds-select">
+                                                                <aura:iteration items="{!QuestionWrapper.listofOptions}" var="chioces">
+                                                                    <ui:inputSelectOption text="{!chioces.strOption}" label="{!chioces.strOption}" />
+                                                                </aura:iteration>
+                                                            </ui:inputSelect>
+                                                        </aura:If>
+                                                        <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Multiple Response'}">
+                                                            <aura:iteration items="{!QuestionWrapper.listofOptions}" var="responses">
+                                                                <ui:inputCheckbox label="{!responses.strOption}" value="{!responses.optionVal}" />
+                                                            </aura:iteration>
+                                                        </aura:If>
+                                                    </div>
+                                                </div>
+                                            </aura:if>
+                                            
+                                        </aura:iteration>
+                                    </div>
+                                    <aura:if isTrue="{!v.errorMessage}">
+                                        <ui:message title="Error" severity="error" > {!$Label.c.B2C_PTP_QuestionnaireErrorMessage}</ui:message>
+                                    </aura:if>
+                                    <br></br>
+                                    <div class="btnCont">
+                                        <div class="txtCenter"><p>{!v.PaginationNumber}<span class="outOfSpace">{!$Label.c.B2C_PTP_OutOf}</span>{!v.TotalPaginationNumber}</p></div>
+                                        <div class="btnLeft">
+                                            <ui:button aura:id="previousButton" class="button review__button slds-hide" press="{!c.previousButtonMethod}">{!$Label.c.B2C_PTP_QuestionnairePrevious} </ui:button>
+                                        </div>
+                                        <div class="btnRight">
+                                            <aura:if isTrue="{!v.QuestionWrapperPagination}">
+                                                <ui:button aura:id="submitbutton" class="button review__button" press="{!c.submitanswer}">{!$Label.c.B2C_PTP_SubmitButton}</ui:button>
+                                                <aura:set attribute="else">
+                                                    <ui:button aura:id="nextButton" class="button review__button" press="{!c.nextButtonMethod}">{!$Label.c.B2C_PTP_QuestionnaireNext}</ui:button>
+                                                </aura:set>
+                                            </aura:if>
+                                            
+                                        </div>
+                                    </div>
+                                    <br></br>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!v.QuestionWrapper2.length>0}">
+                    <div aura:id="tab-scoped-3" class="slds-tabs--scoped__content slds-hide" role="tabpanel" aria-labelledby="tab-scoped-3__item">
+                        <div class="clearfix">
+                            <div class="column column--half">
+                                <form accept-charset="UTF-8">
+                                    
+                                    <h2 class="article__title">{!$Label.c.B2C_PTP_EvaluatingTheProduct}</h2>
+                                    <p class="article__description">{!$Label.c.B2C_PTP_NowThatYouHaveUsed}</p>
+                                    <aura:iteration items="{!v.QuestionWrapper2}" var="QuestionWrapper">
+                                        
+                                        <aura:if isTrue="{!QuestionWrapper.paginationFlage == 'true'}">
+                                            <label for="questions"><b>{!QuestionWrapper.qNum}. {!QuestionWrapper.strQuestion} </b></label>
+                                            <div aura:id="{!'question'+QuestionWrapper.qNum}" class="slds-m-bottom--small">
+                                                <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Open-Ended'}">
+                                                    <ui:inputTextArea aura:id="openEndedAnswer+{!QuestionWrapper.qNum}" label="" value="{!QuestionWrapper.strTextVal}" rows="2" />
+                                                </aura:If>
+                                                <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Multiple Choice'}">
+                                                    <!--<aura:iteration items="{!QuestionWrapper.listofOptions}" var="chioces">
+                                            </aura:iteration>-->
+                                                    <ui:inputSelect aura:id="abc" value="{!QuestionWrapper.strTextVal}" class="slds-select">
+                                                        <aura:iteration items="{!QuestionWrapper.listofOptions}" var="chioces">
+                                                            <ui:inputSelectOption text="{!chioces.strOption}" label="{!chioces.strOption}" />
+                                                        </aura:iteration>
+                                                    </ui:inputSelect>
+                                                </aura:If>
+                                                <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Multiple Response'}">
+                                                    <aura:iteration items="{!QuestionWrapper.listofOptions}" var="responses">
+                                                        <ui:inputCheckbox label="{!responses.strOption}" value="{!responses.optionVal}" />
+                                                    </aura:iteration>
+                                                </aura:If>
+                                            </div>
+                                        </aura:if>
+                                    </aura:iteration>
+                                    <aura:if isTrue="{!v.errorMessage2}">
+                                        <ui:message title="Error" severity="error"> {!$Label.c.B2C_PTP_QuestionnaireErrorMessage}</ui:message>
+                                    </aura:if>
+                                    <br></br>
+                                    <div class="btnCont">
+                                        <div class="txtCenter"><p>{!v.PaginationNumber2}<span class="outOfSpace">{!$Label.c.B2C_PTP_OutOf}</span>{!v.TotalPaginationNumber2}</p></div>
+                                        <div class="btnLeft">
+                                            <ui:button aura:id="previousButton2" class="button review__button slds-hide" press="{!c.previousButtonMethod}">{!$Label.c.B2C_PTP_QuestionnairePrevious} </ui:button>
+                                        </div>
+                                        <div class="btnRight">
+                                            <aura:if isTrue="{!v.QuestionWrapperPagination2}">
+                                                <ui:button aura:id="submitbutton2" class="button review__button" press="{!c.submitanswer}">{!$Label.c.B2C_PTP_SubmitButton}</ui:button>
+                                                <aura:set attribute="else">
+                                                    <ui:button aura:id="nextButton2" class="button review__button" press="{!c.nextButtonMethod}">{!$Label.c.B2C_PTP_QuestionnaireNext}</ui:button>
+                                                </aura:set>
+                                            </aura:if>
+                                        </div>
+                                    </div>
+                                    <br></br>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!v.QuestionWrapper3.length>0}">
+                    <div aura:id="tab-scoped-4" class="slds-tabs--scoped__content slds-hide" role="tabpanel" aria-labelledby="tab-scoped-4__item">
+                        <div class="clearfix">
+                            <div class="column column--half">
+                                <form accept-charset="UTF-8">
+                                    
+                                    <h2 class="article__title">{!$Label.c.B2C_PTP_EvaluatingTheProduct}</h2>
+                                    <p class="article__description">{!$Label.c.B2C_PTP_NowThatYouHaveUsed}</p>
+                                    <aura:iteration items="{!v.QuestionWrapper3}" var="QuestionWrapper">
+                                        <aura:if isTrue="{!QuestionWrapper.paginationFlage == 'true'}">
+                                            <label for="questions"><b>{!QuestionWrapper.qNum}. {!QuestionWrapper.strQuestion} </b></label>
+                                            <div aura:id="{!'question'+QuestionWrapper.qNum}" class="slds-m-bottom--small">
+                                                <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Open-Ended'}">
+                                                    <ui:inputTextArea aura:id="openEndedAnswer+{!QuestionWrapper.qNum}" label="" value="{!QuestionWrapper.strTextVal}" rows="2" />
+                                                </aura:If>
+                                                <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Multiple Choice'}">
+                                                    <!--<aura:iteration items="{!QuestionWrapper.listofOptions}" var="chioces">
+                                            </aura:iteration>-->
+                                                    <ui:inputSelect aura:id="abc" value="{!QuestionWrapper.strTextVal}" class="slds-select">
+                                                        <aura:iteration items="{!QuestionWrapper.listofOptions}" var="chioces">
+                                                            <ui:inputSelectOption text="{!chioces.strOption}" label="{!chioces.strOption}" />
+                                                        </aura:iteration>
+                                                    </ui:inputSelect>
+                                                </aura:If>
+                                                <aura:If isTrue="{!QuestionWrapper.strTypeOfQuestion == 'Multiple Response'}">
+                                                    <aura:iteration items="{!QuestionWrapper.listofOptions}" var="responses">
+                                                        <ui:inputCheckbox label="{!responses.strOption}" value="{!responses.optionVal}" />
+                                                    </aura:iteration>
+                                                </aura:If>
+                                            </div>
+                                        </aura:if>
+                                    </aura:iteration>
+                                    <aura:if isTrue="{!v.errorMessage3}">
+                                        <ui:message title="Error" severity="error" > {!$Label.c.B2C_PTP_QuestionnaireErrorMessage}</ui:message>
+                                    </aura:if>
+                                    <br></br>
+                                    <div class="btnCont">
+                                        <div class="txtCenter"><p>{!v.PaginationNumber3}<span class="outOfSpace">{!$Label.c.B2C_PTP_OutOf}</span>{!v.TotalPaginationNumber3}</p></div>
+                                        <div class="btnLeft">
+                                            <ui:button aura:id="previousButton3" class="button review__button slds-hide" press="{!c.previousButtonMethod}">{!$Label.c.B2C_PTP_QuestionnairePrevious}</ui:button>
+                                        </div>
+                                        <div class="btnRight">
+                                            <aura:if isTrue="{!v.QuestionWrapperPagination3}">
+                                                <ui:button aura:id="submitbutton3" class="button review__button " press="{!c.submitanswer}">{!$Label.c.B2C_PTP_SubmitButton}</ui:button>
+                                                <aura:set attribute="else">
+                                                    <ui:button aura:id="nextButton3" class="button review__button" press="{!c.nextButtonMethod}">{!$Label.c.B2C_PTP_QuestionnaireNext}</ui:button>
+                                                </aura:set>
+                                            </aura:if>
+                                            
+                                        </div>
+                                    </div>                                    
+                                    <br></br>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </aura:if>
+            </div>
+            <!--</div>-->
+            <div aura:id="modalContent" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-close"> <!-- openSecondPop-up -->
+                <div class="slds-modal__container">
+                    <div class="slds-modal__content slds-p-around--medium modalPop-up">
+                        <div class="modalPop-up-data">
+                            <!--  <h2 class="review-popup__title">{!$Label.c.B2C_PTP_StepsToWriteaReviewOn +' '}{!v.ModalPlatformName}</h2>
+                            <p class="review-popup__description">{!$Label.c.B2C_PTP_FollowTheSteps+' '}{!v.ModalPlatformName}{!$Label.c.B2C_PTP_TipLeaveThis+''}&nbsp;{!v.ModalPlatformName}&nbsp;{!$Label.c.B2C_PTP_ToWrite}</p> -->
+                            <h3 class="review-popup__step1-title slds-p-bottom_none">{!$Label.c.B2C_PTP_Step1}</h3>
+                            <p class="review-popup__step1-description">
+                                {!$Label.c.B2C_PTP_GoToTheTestPageOn}&nbsp;
+                                <aura:If isTrue="{!v.ModalPlatformName == 'Philips'}">
+                                    <a href="javaScript:Void(0);" onclick="{!c.bvpopupshw}" class="p-link__blue p-link__bold newAnchor">{!v.ModalPlatformName}</a>
+                                </aura:If>
+                                <aura:If isTrue="{!v.ModalPlatformName != 'Philips'}">
+                                    <a href="{!v.ModalPlatformURL}" class="p-link__blue p-link__bold newAnchor" target="_blank">{!v.ModalPlatformName}</a>
+                                </aura:If>
+                                &nbsp;{!$Label.c.B2C_PTP_ToWriteYourReviews}
+                            </p>
+                            <!-- <aura:If isTrue="{!v.ModalPlatformName == 'Philips'}">
+                               <iframe name="BVpopup" src="{!v.ModalPlatformURL}" width="100%;" height="500px;" />
+                            </aura:If>-->
+                            <!--<h3 class="review-popup__step2-title">{!$Label.c.B2C_PTP_Step2}</h3>
+                        <p class="review-popup__step2-description">
+                            {!$Label.c.B2C_PTP_PasteTheLink}&nbsp;<a href="{!v.ModalPlatformURL}" class="p-link__blue p-link__bold" target="_blank">{!v.ModalPlatformName}</a>
+                        </p>
+                        <ui:inputText aura:id="secret" placeholder="{!$Label.c.B2C_PTP_PasteTheLinkOfReview}" class="field" value="{!v.Testerreviewlink}" />
+      -->               <!-- US 625379 -->         
+                            <aura:If isTrue="{!v.ModalPlatformName == 'Philips'}">
+                                <br />
+                                <h3 class="review-popup__step1-title slds-p-bottom_none">{!$Label.c.B2C_PTP_Step2}</h3>
+                              <!--  <p class="review-popup__step2-description">{!$Label.c.B2C_PTP_BVReviewLaterProcess}</p> -->
+                                <p class="review-popup__step2-description">{!$Label.c.B2C_PTP_BVReviewCancellation_Pop_Up}</p>
+                                <br />
+                             <!--   <h3 class="review-popup__step1-title slds-text-color_error">{!$Label.c.B2C_PTP_BVReviewEmail}</h3>-->
+                            </aura:If>  
+                            <!-- Below if code added to render file selector expect for philips -->
+                            <aura:If isTrue="{!v.ModalPlatformName != 'Philips'}">
+                                <br />
+                                
+                                <h3 class="review-popup__step1-title slds-p-bottom_none">{!$Label.c.B2C_PTP_Step2}</h3>
+                                <p class="review-popup__step2-description">{!$Label.c.B2C_PTP_UploadReviewScreenShot}</p>
+                                <div class="fileUpload">
+                                    <lightning:input aura:id="fileId" onchange="{!c.handleFilesChange}" type="file" accept=".png, .jpeg, .jpg" name="file" multiple="false"/>
+                                    <div class="slds-text-body_small slds-text-color_error">{!v.fileName} </div>
+                                </div>
+                            </aura:If>
+                            <br/>
+                            <aura:If isTrue="{!v.ModalPlatformName != 'Philips'}">
+                                <br />
+                                <button class="button review__button slds-m-bottom_medium" data-ModalPlatformName="{!v.ModalPlatformName}" onclick="{!c.updateTest}" >{!$Label.c.B2C_PTP_SaveButton}</button> &nbsp; &nbsp; &nbsp;
+                                <button class="button review__button" data-ModalPlatformName="{!v.ModalPlatformName}" onclick="{!c.modelClose}">{!$Label.c.B2C_PTP_Cancel}</button>
+                            </aura:If>
+                        <!--    <aura:If isTrue="{!v.ModalPlatformName == 'Philips'}">
+                                <br />
+                                <button class="button review__button slds-m-bottom_medium" data-ModalPlatformName="{!v.ModalPlatformName}" onclick="{!c.updateTest}" >{!$Label.c.B2C_PTP_BVConfirmation}</button> &nbsp; &nbsp; &nbsp;
+                                <button class="button review__button" data-ModalPlatformName="{!v.ModalPlatformName}" onclick="{!c.modelClose}">{!$Label.c.B2C_PTP_Cancel}</button>
+                              <button class="button review__button closeModelC1" data-ModalPlatformName="{!v.ModalPlatformName}" onclick="{!c.modelClose}">{!$Label.c.B2C_PTP_Cancel}</button>
+                                <button class="button review__button closeModelC2" onclick="{!c.modelOpenNew}">{!$Label.c.B2C_PTP_Cancel}</button>
+                            </aura:If>
+                        -->
+                        </div>
+                        <div class="emailVerify" aura:id="emailVerify"> 
+                            <p class="review-popup__description">{!$Label.c.B2C_PTP_BVReviewCancellation_Pop_Up}</p>
+                            <br />
+                            <button class="button review__button" onclick="{!c.modelClose}">{!$Label.c.B2C_PTP_CloseButton}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div aura:id="modalBg" class="slds-backdrop slds-backdrop--close"></div>
+        </div>
+        <div class="PaddingBtmSeeMore slds-tabs--scoped container container--padding clearfix slds-p-bottom_medium"><a class="seemoreTest" href="javascript:void(0);" data-testid="{!v.ProductTestRec.Id}" data-testname="{!v.ProductTestRec.Name}" onclick="{!c.openTestDetailComponent}">{!$Label.c.B2C_PTP_SeeTestDetails}</a></div> <!--data-testid="{!ProductTestRec.Id}" data-testname="{!ProductTestRec.Name}" -->
+    </div>
+</aura:component>

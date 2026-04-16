@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ChannelObjectLinkingRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionForNoRecordFound>PromptAgent</actionForNoRecordFound>
+    <actionForSingleRecordFound>AutoLink</actionForSingleRecordFound>
+    <channelType>WhatsApp</channelType>
+    <isLinkedRecordOpenedAsSubTab>true</isLinkedRecordOpenedAsSubTab>
+    <isRuleActive>true</isRuleActive>
+    <masterLabel>WhatsApp_Contact</masterLabel>
+    <objectToLink>Contact</objectToLink>
+    <ruleName>WhatsApp Messaging Contact Linking</ruleName>
+</ChannelObjectLinkingRule>

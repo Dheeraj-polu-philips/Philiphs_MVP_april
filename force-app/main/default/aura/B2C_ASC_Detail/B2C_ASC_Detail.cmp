@@ -1,0 +1,34 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" access="global" controller="B2C_BSH_DetailController">
+    <lightning:workspaceAPI aura:id="workspace" />
+    <aura:attribute name="data" type="Object"/>
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="dataSize" type="Integer" default="0"/> 
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}"/>
+    
+    <div class="slds-m-around_xxx-large" style="font-size:12px">
+        
+        <div class="slds-clearfix">
+            <div class="slds-page-header" role="banner">
+                <p class="slds-page-header__title slds-align_absolute-center">ASC Master Data</p>
+            </div>
+        </div>
+         <div style ="height:350px" >
+        
+        <lightning:datatable aura:id = "ascDT"
+                             columns = "{!v.columns}"
+                             maxRowSelection="{!v.maxRowSelection}"
+                             data = "{!v.data}"
+                             keyField = "Id"
+                             hideCheckboxColumn ="true"
+                             selectedRows = "{!v.selectedRowList}"
+                             onrowaction="{!c.handleRowAction}"
+                             showRowNumberColumn="true"
+                             draftValues="{draftValues}"
+                             onsave="{!c.onSave}"
+                             class ="tableData slds-scrollable_y"
+                             minColumnWidth="20%"
+                             />
+         </div>				
+        
+    </div>
+</aura:component>

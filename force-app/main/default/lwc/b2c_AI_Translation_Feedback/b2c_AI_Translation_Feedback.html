@@ -1,0 +1,63 @@
+<template>
+    <div class="feedback-container">
+        <lightning-button-icon
+            icon-name="utility:like"
+            variant={thumbsUpVariant}
+            size="x-small"
+            alternative-text="Good translation"
+            title="Good translation"
+            onclick={handleThumbsUp}
+            disabled={isFeedbackGiven}
+            class="feedback-button">
+        </lightning-button-icon>
+        
+        <lightning-button-icon
+            icon-name="utility:dislike"
+            variant={thumbsDownVariant}
+            size="x-small"
+            alternative-text="Poor translation"
+            title="Poor translation"
+            onclick={handleThumbsDown}
+            disabled={isFeedbackGiven}
+            class="feedback-button">
+        </lightning-button-icon>
+        
+        <template if:true={isFeedbackGiven}>
+            <span class="feedback-thanks slds-text-body_small">
+                Thanks!
+            </span>
+        </template>
+    </div>
+    
+    <!-- Comment Modal -->
+    <template if:true={showCommentModal}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Translation Feedback</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p class="slds-m-bottom_small">Please share what was wrong with the translation (optional):</p>
+                    <lightning-textarea
+                        value={comment}
+                        onchange={handleCommentChange}
+                        placeholder="Enter your feedback here..."
+                        max-length="500">
+                    </lightning-textarea>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Skip"
+                        onclick={skipComment}>
+                    </lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="Submit"
+                        onclick={submitComment}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

@@ -1,0 +1,16 @@
+<aura:component implements= "force:hasRecordId,forceCommunity:availableForAllPageTypes,flexipage:availableForAllPageTypes,lightning:availableForFlowScreens" access="global">
+    <aura:attribute name="simpleRecord" type="Object"/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="recordError" type="String"/>
+    <lightning:messageChannel type="AccountChangeMessageChannel__c"
+                              aura:id="NBARefresh"
+                              onMessage="{!c.handleMessage}"
+                              scope="APPLICATION" />
+    <aura:registerEvent name="refreshEvent" type="markup://lightning:nextBestActionsRefresh"/>
+    <force:recordData aura:id="recordLoader"
+                      recordId="{!v.recordId}"
+                      fields="Symptom_code_required__c,Case_Domain__c ,Symptom_Key__c,AccountId,ContactId,AssetId,Troubleshoot_Resolution_Action__c,Executed_Local_Policy_Create_Work_order__c,Escalation_Type__c"
+                      targetFields="{!v.simpleRecord}"
+                      targetError="{!v.recordError}"
+                      recordUpdated="{!c.dataChangeFlow}" />
+</aura:component>

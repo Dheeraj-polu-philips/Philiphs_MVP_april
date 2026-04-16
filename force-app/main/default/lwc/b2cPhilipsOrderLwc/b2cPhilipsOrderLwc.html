@@ -1,0 +1,53 @@
+<!--***************************************************************************************************************************
+Name: B2cPhilipsOrderLwc
+Copyright © Philips
+============================================================================================================================
+Purpose: This component is used to display Asset details information on Case Page & Account page
+============================================================================================================================
+History
+ 
+VERSION     AUTHOR                  DATE             DETAIL
+1.0         Naresh                  11/03/2024          Initial Creation 
+ 
+***************************************************************************************************************************-->
+
+<template>
+    <template if:true={searchHybrisTab}>
+        <c-b2c-my-philips-asset-simplification account-id = {accountId} record-id = {recordId} email = {email} phone = {phone} object-api-name = {objectApiName} onclosewindow={handlerClose}> </c-b2c-my-philips-asset-simplification>
+
+    </template>
+
+    <template if:true={searchHybrisModel}>
+        <div tabindex="-1" class="modal-glass slds-backdrop fadein scoped slds-backdrop_open" style="Z-INDEX: 10;">
+        </div>
+        <div class="background">
+            <div class="popup-container">
+                <div class="popup" if:true={showPopup}>
+                    <div class="slds-docked-composer__header" style="font-size: 150%;text-align: center;">{header}
+                        <span style="font-size:30px;" class="close" onclick={closeModal}>&times;</span>
+                    </div>
+                    <div style="height:450px; overflow-y:auto">
+                        <div class="popup-content">            
+                            <template if:true={isitAssert}>
+                                <c-b2c-my-philips-asset-simplification account-id = {accountId} record-id = {recordId} email = {email} phone = {phone} object-api-name = {objectApiName} onclosewindow={handlerClose}> </c-b2c-my-philips-asset-simplification>
+                            </template>            
+                            
+                            <template if:true={isitJanrain}>
+                                <c-b2c-Janrain-accounts input-string={inputString} record-id ={recordId} object-api-name ={objectApiName} wrapper-data ={wrapperData} onclosewindow={handleraccountClose}> </c-b2c-Janrain-accounts>
+                            </template>            
+                            <template if:true={isitAccount}>
+                                <c-b2c-my-philips-asset-simplification account-id = {accountId} record-id = {recordId} email = {email} phone = {phone} object-api-name = {objectApiName} onclosewindow={handleraccountClose}> </c-b2c-my-philips-asset-simplification>
+                            </template> 
+                            
+                            <!--added by nithin to show account edit screen-->
+                            <template if:true={editAccount}>
+                                <c-b2c-create-person-account edit-account ={editAccount} salutation ={wrapperData.Salutation} first-name ={wrapperData.FirstName} last-name ={wrapperData.LastName} stremail ={wrapperData.PersonEmail} phone ={wrapperData.PersonMobilePhone}  home-phone={wrapperData.PersonHomePhone}  other-email={wrapperData.Other_Email__c}  perm-grant ={wrapperData.Permission_Granted__c} lang ={wrapperData.Language__c} gender ={wrapperData.Gender__c} record-id ={recordId} account-id ={accountId} object-api-name ={objectApiName} show-create-account = 'true'  onclosemodal={handlerClose}> </c-b2c-create-person-account>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       <!-- </div>-->
+    </template>
+</template>

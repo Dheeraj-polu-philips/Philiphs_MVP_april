@@ -1,0 +1,35 @@
+<design:component>
+    <design:attribute name="featureName" label="Enter the Feature Name"/>
+    
+	<design:attribute name="ratingText" label="1) Enter the rating Text" />
+    <design:attribute name="enableRatingQuestion" label="Enable rating text"/>
+    
+    <design:attribute name="optionQS1" label="2) Enter the option qustion1 Text" />
+    <design:attribute name="enableOptionQS1" label="Enable option question1 text"/>
+    <design:attribute name="options" label="Enter option1" />
+    <design:attribute name="enableOption1" label="Enable Option1"/>
+    <design:attribute name="option2" label="Enter option2" />
+    <design:attribute name="enableOption2" label="Enable Option2"/>
+    <design:attribute name="option3" label="Enter option3" />
+    <design:attribute name="enableOption3" label="Enable Option3"/>
+    <design:attribute name="option4" label="Enter option4" />
+    <design:attribute name="enableOption4" label="Enable Option4"/>
+    
+    <design:attribute name="optionQS2" label="3) Enter the option qustion2 Text" />
+    <design:attribute name="enableOptionQS2" label="Enable option question2 text"/>
+    <design:attribute name="option2_1" label="Enter option1" />
+    <design:attribute name="enableOption2_1" label="Enable Option1"/>
+    <design:attribute name="option2_2" label="Enter option2" />
+    <design:attribute name="enableOption2_2" label="Enable Option2"/>
+    <design:attribute name="option2_3" label="Enter option3" />
+    <design:attribute name="enableOption2_3" label="Enable Option3"/>
+    <design:attribute name="option2_4" label="Enter option4" />
+    <design:attribute name="enableOption2_4" label="Enable Option4"/>
+    
+    <design:attribute name="feedbackText" label="4) Enter long question1 Text" />
+    <design:attribute name="enableLongQS1" label="Enable long question1 Text"/>
+    
+    <design:attribute name="longQS2" label="5) Enter long question2 Text" />
+    <design:attribute name="enableLongQS2" label="Enable long question2 Text"/>
+    
+</design:component>

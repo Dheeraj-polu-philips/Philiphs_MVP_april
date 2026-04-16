@@ -1,0 +1,140 @@
+<!--
+*******************************************************************************************************
+*Name: bp_lnlSignUpForm																	  		      *
+*Copyright © Philips																			      *
+*=====================================================================================================*
+*Purpose: This lightning web component is used to display the Survey from Customer Sure               *
+*=====================================================================================================*
+*=====================================================================================================*
+*History															    							  *
+*															    									  *
+*VERSION        AUTHOR                  DATE      		DESCRIPTION         						  *
+*1.1            Hrishikesh Upadhye		02-Apr-2025	    Changes related US3661844 Link related to L&L SignUp  *                                                                                                    *
+*******************************************************************************************************
+-->
+<template>
+    <lightning-card>
+        <template if:true={showLoading}>
+            <div class="slds-var-p-around_x-large">
+                <lightning-spinner alternative-text="Loading" size="medium" class="spinnerClass"></lightning-spinner>
+            </div>
+        </template>
+        <div class="title">
+            <div class="m2 title1">
+                {label.lnlSignUpLabel}
+            </div>
+
+            <template if:true={sampleData}>
+                <div class="m1 len1">
+                    <p><strong>Email: </strong>{sampleData.BP_EmailAddress__c}</p>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Please input the Evaluation Lunch & Learn Event ID (Ask your Philips business manager)</p>
+                        <p>{sampleData.BP_Account_Powercerv_Id__c}</p>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Please input the HX model number of the evaluation sample you received today. See bottom of box for a model number (example: HX_ _ _ _/_ _ )</p>
+                    <template if:false={sampleData.BP_HXCodeCTN__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={sampleData.BP_HXCodeCTN__c}>
+                        <p>{sampleData.BP_HXCodeCTN__c}</p>
+                    </template>    
+                    
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>First Name</p>
+                        <p>{sampleData.BP_FirstName__c}</p>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Last Name</p>
+                        <p>{sampleData.BP_LastName__c}</p>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Primary Practice Name</p>
+                    <template if:false={sampleData.BP_PrimaryPracticeName__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={sampleData.BP_PrimaryPracticeName__c}>
+                        <p>{sampleData.BP_PrimaryPracticeName__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Role in Practice</p>
+                    <template if:false={sampleData.BP_RoleInPractice__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={sampleData.BP_RoleInPractice__c}>
+                        <p>{sampleData.BP_RoleInPractice__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Area of Speciality</p>
+                    <template if:false={sampleData.BP_AreaOfSpecialty__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={sampleData.BP_AreaOfSpecialty__c}>
+                        <p>{sampleData.BP_AreaOfSpecialty__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>What is your Dental Professional License number?</p>
+                        <template if:false={sampleData.BP_DentalProfessionalLicenseNumber__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={sampleData.BP_DentalProfessionalLicenseNumber__c}>
+                            <p>{sampleData.BP_DentalProfessionalLicenseNumber__c}</p>
+                        </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>State license was issued in</p>
+                        <template if:false={sampleData.BP_StateLicenseWasIssuedIn__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={sampleData.BP_StateLicenseWasIssuedIn__c}>
+                            <p>{sampleData.BP_StateLicenseWasIssuedIn__c}</p>
+                        </template>
+                </div>
+                <template if:true={territoryBMExists}>
+                    <div class="m1 len1">
+                        <p><strong>Q: </strong>Territory Business Manager</p>
+                        <template if:false={sampleData.BP_TerritoryBusinessManager__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={sampleData.BP_TerritoryBusinessManager__c}>
+                            <p>{sampleData.BP_TerritoryBusinessManager__c}</p>
+                        </template>
+                    </div>
+                </template>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>What type of toothbrush are you currently using?</p>
+                    <template if:false={sampleData.BP_PTBCurrentUsageType__c}>
+                        <p>-No Answer-</p>
+                    </template>
+                    <template if:true={sampleData.BP_PTBCurrentUsageType__c}>
+                        <p>{sampleData.BP_PTBCurrentUsageType__c}</p>
+                    </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Which electric toothbrush brand do you use most often?</p>
+                        <template if:false={sampleData.BP_PTBCurrentUsageBrand__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={sampleData.BP_PTBCurrentUsageBrand__c}>
+                            <p>{sampleData.BP_PTBCurrentUsageBrand__c}</p>
+                        </template>
+                </div>
+                <div class="m1 len1">
+                    <p><strong>Q: </strong>Which electric toothbrush brand do you recommend to your patients most often?</p>
+                        <template if:false={sampleData.BP_PTBCurrentMORBrand__c}>
+                            <p>-No Answer-</p>
+                        </template>
+                        <template if:true={sampleData.BP_PTBCurrentMORBrand__c}>
+                            <p>{sampleData.BP_PTBCurrentMORBrand__c}</p>
+                        </template>
+                </div>
+            </template>
+        </div>
+
+    </lightning-card>
+</template>

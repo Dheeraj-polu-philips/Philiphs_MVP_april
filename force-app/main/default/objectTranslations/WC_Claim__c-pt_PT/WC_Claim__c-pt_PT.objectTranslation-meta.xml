@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <plural>false</plural>
+        <value>Claim</value>
+    </caseValues>
+    <caseValues>
+        <plural>true</plural>
+        <value>Claims</value>
+    </caseValues>
+    <fieldSets>
+        <label><!-- Business Rule Field Set --></label>
+        <name>WC_BR_Field_Set</name>
+    </fieldSets>
+    <gender>Feminine</gender>
+    <layouts>
+        <layout>Claim Information</layout>
+        <sections>
+            <label>Parceiro de negócios</label>
+            <section>Business Partner</section>
+        </sections>
+        <sections>
+            <label>Identificação da Reivindicação</label>
+            <section>Claim Identification</section>
+        </sections>
+        <sections>
+            <label>Produto Reivindicado</label>
+            <section>Claimed Product</section>
+        </sections>
+        <sections>
+            <label>Consumidor</label>
+            <section>Consumer</section>
+        </sections>
+        <sections>
+            <label>Links Personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Remessa de Retorno</label>
+            <section>Return Shipment</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Claim Layout</layout>
+        <sections>
+            <label><!-- Claim Error Information --></label>
+            <section>Claim Error Information</section>
+        </sections>
+        <sections>
+            <label>Links Personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informações do Sistema</label>
+            <section>System Information</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>External user Claim Layout</layout>
+        <sections>
+            <label><!-- Business Partner --></label>
+            <section>Business Partner</section>
+        </sections>
+        <sections>
+            <label>Identificação da Reivindicação</label>
+            <section>Claim Identification</section>
+        </sections>
+        <sections>
+            <label>Produto Reivindicado</label>
+            <section>Claimed Product</section>
+        </sections>
+        <sections>
+            <label>Requerente</label>
+            <section>Claimer</section>
+        </sections>
+        <sections>
+            <label>Consumidor</label>
+            <section>Consumer</section>
+        </sections>
+        <sections>
+            <label>Links Personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Revendedor de Vendas</label>
+            <section>Selling Dealer</section>
+        </sections>
+    </layouts>
+    <layouts>
+        <layout>Sales Order Layout</layout>
+        <sections>
+            <label>Informações do Pedido de Crédito</label>
+            <section>Credit Order Information</section>
+        </sections>
+        <sections>
+            <label>Links Personalizados</label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label>Informações do Pedido FOC</label>
+            <section>FOC Order Information</section>
+        </sections>
+        <sections>
+            <label>Campos</label>
+            <section>Fields</section>
+        </sections>
+        <sections>
+            <label>Informações</label>
+            <section>Information</section>
+        </sections>
+        <sections>
+            <label>Informações do Pedido RIW</label>
+            <section>RIW Order Information</section>
+        </sections>
+    </layouts>
+    <nameFieldLabel>Número da reclamação</nameFieldLabel>
+</CustomObjectTranslation>
