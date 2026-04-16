@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- BE_NL</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_BE_NL</letterhead>
+    <name>B2C Closure Reminder BE_NL</name>
+    <style>freeForm</style>
+    <subject>PHILIPS: Uw vraag / Vous répond, dossier {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Beste meneer/mevrouw {!Account.LastName},
+
+Na uw contact met Philips Consumer Care over uw product {!Product2.SubCategory__c} {!Product2.ProductCode} hebben we geen reactie meer ontvangen. Wij vertrouwen er op dat uw vraag correct is opgelost en sluiten daarom uw dossier.
+
+We danken u voor het gebruik maken van onze service en uw vertrouwen in Philips. Mocht u meer informatie nodig hebben of als u een nieuw verzoek heeft, neem dan gerust contact met ons op. U kunt reageren door deze e-mail te beantwoorden. Wij zijn ook bereikbaar per telefoon 027 007 260 (lokaal tarief) of via chat (www.philips.be/contact). Indien u contact opneemt, vragen we u uw referentienummer {!Case.CaseNumber} bij de hand te houden voor een snelle service. Onze openingstijden zijn van maandag tot en met vrijdag van 08.00 tot 20.00 uur en op zaterdag van 09.00 tot 18.00 uur.
+
+Om onze service continue te verbeteren, is het belangrijk om te horen hoe u mijn bijdrage aan de service hebt ervaren. Binnen enkele werkdagen ontvangt u daarom een korte vragenlijst om onze service te beoordelen. Indien uw probleem is opgelost, zou ik het erg waarderen als u tijd kunt vrijmaken om deze vragenlijst in te vullen. Wanneer u in de toekomst weer een vraag hebt, staan wij voor u klaar!
+
+Met vriendelijke groet,
+
+{!Case.OwnerFirstName}
+Philips Consumer Care
+
+_____________________
+
+Cher monsieur/madame {!Account.LastName},
+
+Je fais suite à votre dernier échange avec notre service consommateurs Philips concernant votre produit {!Product2.SubCategory__c} {!Product2.ProductCode}. Vous n’avez pas donné suite à notre courriel envoyé il y a quatre jours. De ce fait, nous allons procéder à la fermeture de votre dossier. Nous vous remercions d&apos;avoir sollicité notre service et de la confiance que vous nous avez accordée.
+
+Si vous avez besoin de plus de précisions ou si vous avez une nouvelle demande à nous adresser, vous pouvez répondre directement à ce courriel. Nous sommes aussi joignable par téléphone au numéro 027 007 260 (tarif local) ou par le chat (www.philips.be/contact). Nous sommes ouverts su lundi au vendredi de 08.00 à 20.00 et le samedi de 09.00 à 18.00.
+
+Pour améliorer notre service il est très important de savoir ce que vous avez pensé de mes contributions au service. Vous recevrez d’ici quelques jours un questionnaire pour donner votre avis sur notre service. Si votre problème a été résolu je serais ravi que vous preniez le temps de remplir le questionnaire. Si vous avez des questions dans le future, nous sommes là pour vous!
+
+Cordialement,
+
+{!Case.OwnerFirstName}
+Philips Consumer Care
+
+
+
+
+
+
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

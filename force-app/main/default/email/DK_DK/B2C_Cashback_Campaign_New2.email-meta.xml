@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C Cashback Campaign_New with English header/footer</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_UK_UK</letterhead>
+    <name>B2C Cashback Campaign_New2</name>
+    <style>formalLetter</style>
+    <subject>Philips Tilfredshedsgaranti  {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

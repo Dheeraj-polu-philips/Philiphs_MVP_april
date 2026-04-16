@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 4 Day reminder- NL_NL</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_NL_NL</letterhead>
+    <name>B2C 4 Day Reminder NL_NL</name>
+    <style>freeForm</style>
+    <subject>PHILIPS: Uw vraag {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Beste meneer/mevrouw {!Account.LastName},
+
+Na ons recente contact over uw product {!Product2.SubCategory__c} {!Product2.ProductCode}, heb ik een persoonlijk dossier voor u aangemaakt met referentienummer {!Case.CaseNumber}. Helaas heb ik nog geen reactie van u ontvangen.
+
+Het kan zijn dat uw probleem inmiddels is opgelost, in dat geval kunt u dit bericht negeren. Mogelijk hebt u nog niet de tijd gehad om te reageren. Zodra ik uw reactie heb ontvangen help ik u graag verder.
+
+U kunt reageren door deze e-mail te beantwoorden. Indien u uw referentienummer vermeldt, kunnen we u het snelste verder helpen. Wij zijn ook bereikbaar per telefoon 0900 202 11 77 (lokaal tarief) of via chat (www.philips.nl/support). Onze openingstijden zijn van maandag tot en met vrijdag van 08.00 tot 20.00 uur en op zaterdag van 09.00 tot 18.00 uur.
+Met vriendelijke groet,
+
+{!Case.OwnerFirstName}
+Philips Consumer Care
+
+
+
+
+
+
+Heeft u nog vragen? Neem contact met ons op:
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

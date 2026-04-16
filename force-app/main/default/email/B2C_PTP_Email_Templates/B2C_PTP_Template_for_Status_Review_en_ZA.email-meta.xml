@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status Review en_ZA</name>
+    <style>none</style>
+    <subject>Review the {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Hello {!Product_Test_Registration__c.Person_Account__c},
+
+You have been using the {!Product_Test_Registration__c.Product_Test__c} for a while now, and it’s time to start reviewing! Please note that you should finish this evaluation within 7- 10 days in order to finish the Philips Product Tester process.
+
+
+
+
+Review {!Product_Test_Registration__c.Product_Test__c}  now!
+
+
+We look forward for your reviews!
+
+Philips Product Tester team
+
+
+Register your product
+
+Connect with Philips
+
+
+
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. You can always discontinue your participation in the program, please contact us via the “Contact” button on the Philips Product Tester website should you wish to stop your participation or if you have any questions or suggestions.
+
+http://www.philips.com.sa © Philips Middle East, 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_FSS_Webshop_Letterhead</letterhead>
+    <name>BE_NL_OSH_Onderdeel_niet_ontvangen</name>
+    <style>formalLetter</style>
+    <subject>Philips: antwoord op uw vraag {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

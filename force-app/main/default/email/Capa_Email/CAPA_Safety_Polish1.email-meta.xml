@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Polish_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Polish1</name>
+    <style>freeForm</style>
+    <subject>Przepraszamy – Twój czat został rozłączony i sądzimy, że możesz potrzebować naszego wsparcia!</subject>
+    <textOnly>Szanowny Panie/Szanowna Pani
+
+
+Dziękujemy za kontakt z Biurem Obsługi Klienta Philips.
+
+
+Zauważyliśmy, że Państwa czat z naszym Zespołem Obsługi Klienta został rozłączony. Przepraszamy za niedogodności. W opisanej przez Państwa sprawie zauważyliśmy słowa związane z bezpieczeństwiem i chcielibyśmy ją zweryfikować.
+
+Jeżeli Państwa zgłoszenie jest związane z bezpieczeństem produktu, to prosimy o jak najszybszy kontakt z naszym Działem Obsługi Klienta.
+
+Państwa czat został zapisany w naszym systemie pod następującym numerem referencyjnym {!Case.CaseNumber} . Prosimy o kontakt telefoniczny i podanie numery referecyjnego, aby sprawnie odnaleźć Państwa sprawę w systemie.
+
+Numer telefonu można znaleźć na naszej stronie: https://www.philips.pl/c-w/wsparcie-konsumenta/kontakt.html
+
+
+Mając na uwadze Państwa czas, podanie numeru referencyjnego pomoże nam szybciej odnaleźć zgłoszenie w naszym systemie.
+
+
+Z poważaniem,
+
+
+Dział Obsługi Klienta Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

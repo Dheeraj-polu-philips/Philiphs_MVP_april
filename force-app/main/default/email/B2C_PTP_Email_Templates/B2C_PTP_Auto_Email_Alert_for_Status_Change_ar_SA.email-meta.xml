@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This email template is used for Arabic Saudi Arabia</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change ar_SA</name>
+    <style>none</style>
+    <subject>!تم إرسال منتج {! Product_Test_Registration__c.Product_Test__c} Philips بك</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+مرحبا {!Product_Test_Registration__c.Person_Account__c}،
+
+خبر سار.
+تم إرسال {!Product_Test_Registration__c.Product_Test__c} من فيليبس وهو في طريقه إليك الآن. سيصلك المنتج في غضون 7-10 أيام عمل من {!Product_Test_Registration__c.Product_Test__c}.
+
+
+
+
+تتبع {! Product_Test_Registration__c.Product_Test__c}
+
+
+لى حين وصول المنتج، نرجو منك الحرص على مراجعة تفاصيل المنتج بحيث يكون بإمكانك اختباره على الفور. حمل دليل المنتج المتوفر على صفحة اختبار المنتج {!Product_Test_Registration__c.Product_Test__c}. ستجد في هذا الدليل الكثير من المعلومات المفيدة.
+
+تعرف على المزيد حول عملية اختبار المنتج.
+
+في حال لم يصلك المنتج في غضون 7-10 أيام عمل يرجى التواصل معنا وسنقدم لك المساعدة. استمتع بتجربة المنتج
+
+فريق اختبار منتجات فيليبس.
+تواصل مع فيليبس.
+سجل منتجك.
+
+تواصل مع Philips
+
+
+
+
+
+
+لقد تلقيت هذه الرسالة الإلكترونية لأنك وافقت على تلقي المعلومات من شركة فيليبس حيث قمت بتزويدنا بعنوان بريدك الإلكتروني. لضمان وصول رسائل البريد الإلكتروني إلى بريدك الوارد، أضف عنوان البريد الإلكتروني الموجود في &quot;من&quot; إلى قائمة اتصالاتك. يمكنك دائماً إيقاف مشاركتك في البرنامج، اتصل بنا “الاتصال” عبر زر &quot;الاتصال&quot; الموجود على الموقع الإلكتروني لمختبري منتجات فيليبس إذا كنت ترغب بوقف مشاركتك أو في حال كان لديك أية أسئلة أو اقتراحات.  http://www.philips.com.sa© Philips Middle East, 2018. جميع الحقوق محفوظة. مكتب فيليبس الرئيسي، ص.ب 77900،1096 أمستردام، هولندا. نحترم خصوصيتك ونقدرها في فيليبس. اقرأ المزيد حول  إشعار الخصوصية الخاص بفيليبس.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

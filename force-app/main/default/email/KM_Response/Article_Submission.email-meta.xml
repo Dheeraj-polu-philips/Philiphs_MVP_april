@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US167054: This Email template is used for Approval process.</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Article Submission</name>
+    <style>none</style>
+    <subject>Article {!Knowledge_Article__kav.ArticleNumber} is awaiting your approval</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

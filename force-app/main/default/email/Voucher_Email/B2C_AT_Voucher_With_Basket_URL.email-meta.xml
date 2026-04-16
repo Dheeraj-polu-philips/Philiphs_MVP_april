@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_AT_DE</letterhead>
+    <name>B2C_AT_Voucher_With_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Ihr Gutscheincode für den Philips Shop und Bestellnummer {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Sehr geehrte/r {!Voucher__c.Account_Last_Name__c},
+
+
+vielen Dank, dass Sie sich an den Philips Kundenservice gewandt haben. Ich hoffe, wir konnten Ihnen bei Ihrem Anliegen zu Ihrer Zufriedenheit weiterhelfen.
+
+
+Wie besprochen möchten wir Ihnen einen Gutschein für den Philips Shop unter www.philips-shop.de anbieten:
+
+
+Gutscheincode: {!Voucher__c.Name}
+
+Bestellnummer: {!Voucher__c.Basket_ID__c}
+
+Bearbeitungsnummer: {!Voucher__c.Case__c}
+
+Gültigkeit: {!Voucher__c.Subtype_of_voucher__c} auf den Warenkorb, gültig bis {!Voucher__c.End_Date__c}, nicht mit anderen Aktionen oder Gutscheinen kombinierbar
+
+
+Wenn Sie die Bestellung abschließen möchten, klicken Sie zunächst auf „Anmelden“ und geben Sie Ihre persönlichen Zugangsdaten ein. Klicken Sie anschließend auf „Einkaufswagen“ und gehen Sie zur Kasse, nachdem Sie die Bestellung überprüft haben. Dort geben Sie den Gutscheincode im Bereich „Warenkorb“ ein. Gern können Sie vorher weitere Produkte in den Einkaufwagen legen.
+
+
+Der angelegte Warenkorb ist 14 Tage aktiv. Wir bitten um Ihr Verständnis, dass wir die Ware nicht reservieren können und ein Produkt in seltenen Fällen zwischenzeitlich nicht mehr lieferbar sein könnte. Im Bereich „Hilfe“ können Sie sich u.a. über die Zahlungs- und Versandoptionen sowie die Allgemeinen Geschäftsbedingungen informieren.
+
+
+Für Fragen zur Bestellung stehen Ihnen meine Kollegen vom Philips Online-Shop gern unter der kostenfreien Rufnummer 0800 664 83 00 (Montag bis Freitag 08:00 bis 18:00 Uhr) zur Verfügung. Bitte nennen Sie uns bei Kontaktaufnahme Ihre Bearbeitungsnummer.
+
+
+Mit freundlichen Grüßen
+
+
+{!User.FirstName}
+
+Philips Kundenservice
+
+
+
+{!Voucher__c.Case_Link__c}
+Philips Kundendienst
+
+Tel. 01 - 546 325 103 (zum Festnetztarif)
+
+
+Sie können uns auch per E-Mail und Chat kontaktieren. Alle Kontaktinformationen finden Sie unter www.philips.at/support
+
+Finden Sie Tipps, Tricks und Lösungen online unter www.philips.at/tippsundtricks
+
+Philips Consumer Lifestyle BV, High Tech Campus 52, 5656 AG Eindhoven, Niederlande. |Geschäftsführung: Hos, A.T.P., Jongedijk, J., Khanna, D., Kuoper, M.A.P.| Sitz der Gesellschaft: Eindhoven| Registergericht Niederländische Handelskammer: 17066875
+
+
+Philips in sozialen Netzwerken</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

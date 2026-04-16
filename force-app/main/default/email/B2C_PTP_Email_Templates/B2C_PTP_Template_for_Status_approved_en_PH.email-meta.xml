@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status approved en_PH</name>
+    <style>none</style>
+    <subject>Congratulations! You’re now a Philips Product Tester</subject>
+    <textOnly>Hello {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Congratulations! Your application to be a Philips Product Tester for the {!Product_Test_Registration__c.Product_Test__c} has been approved!
+
+
+Share on Facebook ›
+
+
+Within a week the {!Product_Test_Registration__c.Product_Test__c} will be sent to the address you noted on your Philips Product Tester profile. After you’ve received the {!Product_Test_Registration__c.Product_Test__c}, the testing can begin.
+We encourage you to read the instructions prior to using. In the meantime, you can already learn more about the upcoming testing process and product you will soon receive.
+
+Please note that You will receive a few e-mails from us in the next few weeks regarding the test, so please be on the look out for those e-mails.
+
+
+
+View testing process
+
+
+Let the testing begin!
+
+Philips Product Tester team
+
+
+
+
+
+
+Connect with Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. You can always discontinue your participation in the program, please contact us via  the Contact button on the Philips Product Tester website should you wish to stop your participation or if you have any questions or suggestions. .
+
+http://www.philips.com.sa © Philips Middle East, 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy..</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

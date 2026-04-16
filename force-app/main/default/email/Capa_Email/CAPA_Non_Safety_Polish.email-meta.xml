@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Polish_NonSafety</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Non-Safety Polish</name>
+    <style>freeForm</style>
+    <subject>Przepraszamy – Twój czat został rozłączony!</subject>
+    <textOnly>Szanowny Panie/Szanowna Pani
+
+
+Dziękujemy za kontakt z Biurem Obsługi Klienta Philips.
+
+
+Zauważyliśmy, że Państwa czat z naszym Zespołem Obsługi Klienta został rozłączony. Przepraszamy za niedogodności.
+
+Chcielibyśmy się upewnić, czy w dalszym ciągu potrzebują Państwo naszego wsparcia?
+
+Jeżeli tak, to prosimy o ponowny kontakt z nami za pośrednictwem jednej z dostępnych metod kontaktu, które można znaleźć tutaj: https://www.philips.pl/c-w/wsparcie-konsumenta/kontakt.html
+
+Państwa czat został zapisany w naszym systemie pod następującym numerem referencyjnym: {!Case.CaseNumber}
+
+i został automatycznie zamknięty. Sprawa zostanie ponownie otwarta podczas kolejnego kontaktu z Państwa strony.
+
+
+Mając na uwadze Państwa czas, podanie numeru referencyjnego pomoże nam szybciej odnaleźć zgłoszenie w naszym systemie.
+
+
+Z poważaniem,
+
+
+Dział Obsługi Klienta Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

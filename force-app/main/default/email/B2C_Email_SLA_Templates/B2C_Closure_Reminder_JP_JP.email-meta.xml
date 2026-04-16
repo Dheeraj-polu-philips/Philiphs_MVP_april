@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- JP_JP</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_GB_GB</letterhead>
+    <name>B2C Closure Reminder JP_JP</name>
+    <style>freeForm</style>
+    <subject>フィリップスからのお知らせ {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>{!Account.LastName}　様
+
+
+平素よりフィリップス製品をご愛顧いただき、誠にありがとうございます。
+
+先日お問い合わせをいただいておりました件、お客様からその後のご連絡をいただいておりませんでした。
+こちらのメールを持ちまして、お問い合わせは一旦クローズとさせていただきます。
+こちらのメールにご返信もしくは下記サポートセンターまでお電話いただけましたら、
+改めて対応をさせていただきます。
+
+お問い合わせの際、お問い合わせ番号{!Case.CaseNumber}をお知らせいただけますとスムーズです。
+
+何かご不明な点がございましたら、ご遠慮なくお問い合わせくださいませ。
+今後とも変わらぬお引き立ての程、よろしくお願い申し上げます。
+
+
+フィリップスサポートセンター
+{!Case.OwnerLastName}
+
+電話番号：0120-944-859（営業時間9:00-18:00　年末年始除く）</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

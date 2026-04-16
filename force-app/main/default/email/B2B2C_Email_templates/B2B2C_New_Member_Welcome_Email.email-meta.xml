@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US240994 Email template for New Member welcome</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_Auto_Email_Notification_English</letterhead>
+    <name>B2B2C New Member Welcome Email</name>
+    <style>freeForm</style>
+    <subject>Welcome to {!Community_Name}</subject>
+    <textOnly>Hello {!Receiving_User.FirstName} {!Receiving_User.LastName},
+
+Thank you for completing your onboarding training for the XCellentCare Partner Portal! To get started, please log in by navigating to {!Community_Url}  to confirm your account has been created and to select your password.
+
+
+Username: {!Receiving_User.Username}
+
+
+
+If you have any difficulties, please reach out to our Contact Center Team at (800) 852-5433 x4 for Technical Assistance.
+
+
+
+
+Thanks,
+{!Organization.Name}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

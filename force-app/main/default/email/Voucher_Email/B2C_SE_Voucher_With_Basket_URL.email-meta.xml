@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C R7: US232151 : This template will be used to send email notification to customer.</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_SE_SE</letterhead>
+    <name>B2C_SE_Voucher_With_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Din rabattkod till Philips online shop {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Hej {!Voucher__c.Account_Last_Name__c},
+
+Tack för att du kontaktar Philips kundtjänst. Jag hoppas att vi har kunnat hjälpa dig med din förfrågan.
+
+Som jag nänmde tidigare skulle vi vilja erbjuda dig en rabattkod för Philips onlinebutik: {!Voucher__c.Basket_ID__c}
+
+Rabattkod: {!Voucher__c.Name}
+Ärendenummer {!Voucher__c.Case__c}
+Värde: {!Voucher__c.Subtype_of_voucher__c}% I din varukorg
+Giltlig till {!Voucher__c.End_Date__c}, kan inte kombineras med andra erbjudanden eller rabatter.
+
+Om du vill avsluta beställningen klickar du nu på ”Logga in” och fyller i dina användaruppgifter. Klicka därefter på ”Kundvagnen” och gå till kassan när du har kontrollerat beställningen. Ange sedan rabattkoden under avsnittet ”Kundvagn”. Dessförinnan får du gärna lägga fler artiklar i varukorgen.
+
+Den fyllda kundvagnen är aktiv i 14 dagar. Vi ber dig ha förståelse för att vi inte kan reservera valda produkter och att det därför i sällsynta fall kan hända att en produkt blir slutsåld och inte kan levereras. Under ”Vanliga frågor” kan du bl.a. läsa mer om alternativa betalnings- och leveranssätt samt om våra allmänna villkor.
+
+Om du har frågor angående onlinebutiken eller din beställning kan du kontakta oss genom att ringa 0200 159192 måndag till fredag 09.00-18.00.
+
+Med vänliga hälsningar,
+
+{!User.FirstName}
+Philips kundtjänst
+
+
+Kontakta oss:
+
+Du kan också kontakta oss via telefon, email eller chatt. All vår kontaktinformation finns tillgänglig på: www.philips.se/support
+
+Internet kommunikationen är ej säker, Philips tar därför inget ansvar för innehållet i detta meddelande.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Italian_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Italian1</name>
+    <style>freeForm</style>
+    <subject>Contatto via CHAT interrotto, riteniamo che lei necessiti ulteriore assistenza</subject>
+    <textOnly>Gentile Sig./ra
+
+
+Desideriamo ringraziarla per l’interesse mostrato verso la nostra azienda.
+
+
+Il nostro contatto via chat si è interrotto prima di riuscire ad offrirle tutto il supporto necessario
+
+
+Abbiamo identificato dei termini nella descrizione del problema da lei riportato che potrebbero far riferimento ad un problema di sicurezza del suo prodotto.
+
+
+La invitiamo a ricontattarci il prima possibile facendo riferimento al numero di pratica {!Case.CaseNumber} in modo facilitare la ricerca del suo precedente contatto.
+
+
+La invitiamo a mettersi in contatto con noi attraverso il nostro sito:
+
+
+https://www.philips.it/c-w/support-home/support-contact-page.html
+
+Cordiali Saluti,
+
+
+Servizio Consumatori Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

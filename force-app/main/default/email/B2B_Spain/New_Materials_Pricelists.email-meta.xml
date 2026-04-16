@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_Spain</letterhead>
+    <name>New Materials – Pricelists</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Vuestra investigación {!Case.CaseNumber}</subject>
+    <textOnly>Estimado Sr. / Sra. {!Account.Name},,
+
+Le enviamos anexas a este correo las nuevas listas de precios del mes de {!month}.
+
+Si tiene alguna duda o consulta puede contactarnos a través del número de teléfono 900 822 380 de lunes a viernes de 08.00 a 18.00.
+
+
+Gracias por ser cliente de Philips.
+
+
+Atentamente,
+
+{!User.FirstName}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

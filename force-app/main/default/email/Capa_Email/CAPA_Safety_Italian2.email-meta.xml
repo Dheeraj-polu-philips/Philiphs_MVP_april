@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Italian_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Italian2</name>
+    <style>freeForm</style>
+    <subject>Possiamo fornire ulteriore assistenza?</subject>
+    <textOnly>Gentile Sig./ra
+
+
+L’abbiamo contattata qualche settimana fa per chiederle se necesita di ulteriore assistenza per il suo prodotto Philips, ma non abbiamo ricevuto riscontro.
+
+Se ha un problema (di sicurezza) con il suo prodotto la invitiamo a contattarci al più presto, facendo riferimento al numero di pratica {!Case.CaseNumber} in modo facilitare la ricerca del suo precedente contatto.
+
+
+Può trovare il nostro numero di telefono su:
+
+
+https://www.philips.it/c-w/support-home/support-contact-page.html
+
+
+Le invieremo una ulteriore notifica tra 3 settimane. Se non riceveremo riscontro, la sua pratica sarà considerata risolta.
+
+
+Siamo lieti di aiutarla, non esiti a ricontattarci per qualunque domanda in merito ai nostri prodotti.
+
+
+
+
+Cordiali Saluti,
+
+
+Servizio Consumatori Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

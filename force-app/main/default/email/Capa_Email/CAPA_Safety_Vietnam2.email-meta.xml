@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Vietnamese_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Vietnam2</name>
+    <style>freeForm</style>
+    <subject>Không biết chúng tôi có thể tiếp tục hỗ trợ bạn không?</subject>
+    <textOnly>Thân gửi {!Account.Name},
+
+
+Liên quan đến yêu cầu hỗ trợ cho sản phẩm Philips, chúng tôi đã liên hệ với bạn tuần trước, tuy nhiên đến nay vẫn chưa nhận được phản hồi từ bạn. Nếu gặp vấn đề (an toàn) với sản phẩm, vui lòng liên hệ với chúng tôi sớm nhất có thể.
+
+Vui lòng gọi cho chúng tôi và đề cập mã số {!Case.CaseNumber} với nhân viên Chăm sóc khách hàng để được hỗ trợ thêm.
+
+Bạn cũng có thể tìm thấy tùy chọn liên hệ với chúng tôi tại Philips.com/contact.
+
+
+Chúng tôi xin phép sẽ gửi một thông báo nữa đến bạn. Trong trường hợp không nhận được phản hồi sau 3 tuần, chúng tôi sẽ hiểu rằng thắc mắc của bạn đã được giải quyết xong.
+
+
+Chúng tôi rất mong được hỗ trợ bạn. Nếu có bất kỳ câu hỏi nào về sản phẩm Philips, xin vui lòng liên hệ lại sớm.
+
+
+Trân trọng,
+Phòng Chăm sóc khách hàng</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

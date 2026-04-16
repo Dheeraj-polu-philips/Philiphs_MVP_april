@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Swedish_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Swedish1</name>
+    <style>freeForm</style>
+    <subject>Tyvärr – din chatt avbröts och vi tror att du kan behöva vår support</subject>
+    <textOnly>Bästa {!Account.Name}
+
+
+Tack för att du valde Philips!
+
+
+Vi märkte att din chatt avbröts med vårt kundtjänst, vi ber om ursäkt för detta.
+
+Vi har funnit ett säkerhetsnyckelord i problembeskrivningen du angav, och vi skulle vela hjälpa dig vidare med detta.
+
+Om du har ett (säkerhets)problem med din produkt, vänligen kontakta oss så snart som möjligt.
+
+Chatten lagrades i vårt system under referensnummer: {!Case.CaseNumber}. Vänligen ring oss och ange detta ärendenummer till vår konsumentombud för att få ytterligare stöd.
+
+Du hittar vårt kontaktnummer på philips.se/contact
+
+
+Vi upskattar din tid. Vänligen hänvisa till ditt ärendenummer för att påskynda eventuell uppföljning i denna fråga.
+
+
+Vänliga hälsningar,
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

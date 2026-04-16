@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ServiceContract$Name</field>
+    </columns>
+    <currency>USD</currency>
+    <description>This report shows all enrollments under UHC and Humana executed by Philips agents.</description>
+    <filter>
+        <criteriaItems>
+            <column>ServiceContract$Program_Code__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>KY735,KY825,AR904,CA985,CO955,FL458,FL479,FL888,FL942,FL946,GA913,GSD99,KS921,KY900,LA901,LA902,LA903,LA904,MO909,MS901,MS902,NC907,NC908,NC909,OK901,SC901,TN913,TN914,TN915,TN916,VA911,AZ908,AZ910,DE906,FR901,FR902,FR903,GSD98,IA915,IA916,IA918,IA919,IL948,IL949,IL951,IL952,KS923,LA905,MI913,MO912,MS903,NC910,NC911,NC912,NC913,NC914,NC915,NC916,NE908,NY840,OH910,OH911,OK902,PF904,TN917,TN920,TX907,X908,VA912,WA943,WI932,WI933</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract$CreatedBy.CompanyName</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>TelePerformance</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Day</dateGranularity>
+        <field>ServiceContract$CreatedDate</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ServiceContract$CreatedBy</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>HM - UHC and Humana Enrolls by Philips</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Service_Contracts_Home_Monitorng__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ServiceContract$CreatedDate</dateColumn>
+        <interval>INTERVAL_LAST7</interval>
+    </timeFrameFilter>
+</Report>

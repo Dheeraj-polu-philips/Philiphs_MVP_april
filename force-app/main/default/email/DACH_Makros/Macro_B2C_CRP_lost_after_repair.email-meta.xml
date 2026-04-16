@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This is Macro_B2C_CRP_lost_after_repair</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_DE_DE</letterhead>
+    <name>Macro_B2C_CRP_lost_after_repair</name>
+    <style>formalLetter</style>
+    <subject>Philips: Ihr Zubehör wird Ihnen nachgesendet {!Case.CaseNumber} {!Case.Thread_Token}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

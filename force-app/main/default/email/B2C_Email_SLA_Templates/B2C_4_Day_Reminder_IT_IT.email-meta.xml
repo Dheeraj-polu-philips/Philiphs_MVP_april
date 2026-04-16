@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 4 Day reminder- IT_IT</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_IT_IT</letterhead>
+    <name>B2C 4 Day Reminder IT_IT</name>
+    <style>freeForm</style>
+    <subject>Philips - Sollecito {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Gent. Sig./ Sig.ra {!Account.LastName},
+
+La informiamo che siamo in attesa di ricevere alcuni aggiornamenti in riferimento alla nostra ultima comunicazione.
+La invitiamo ad inviarci una mail o contattarci via telefono o via chat, indicandoci il seguente n° di pratica {!Case.CaseNumber} e i dettagli richiesti. Sarà per noi più semplice ed immediato risalire alla sua pratica e gestire la sua richiesta.
+
+Non appena riceveremo le sue indicazioni, sarà nostra premura gestire il tutto e darle un ritorno nel più breve tempo possibile.
+
+Cordiali Saluti,
+
+{!Case.OwnerFirstName}
+Servizio Consumatori Philips
+
+Contattaci:
+
+
+
+
+
+Siguenos en:
+
+{!Case.Case_link__c}
+
+Per ulteriori richieste sullo stesso argomento, può rispondere a questa e-mail nei prossimi 2 giorni.
+
+Se volesse scriverci successivamente, o avesse una nuova richiesta, la invitiamo ad utilizzare il contatto mail visitando il sito www.philips.it  nella sessione &quot;assistenza&quot; &quot;contattaci&quot;. In questo sito potrà anche trovare altri canali che le permetteranno di mettersi in contatto con Philips.
+
+Le comunicazioni via Internet non sono sicure, quindi Philips non accetta alcuna responsabilità legale per il contenuto di questo messaggio.
+
+La informiamo che i suoi dati personali saranno trattati nel rispetto della normativa sulla privacy. Tale informativa è disponibile sul sito www.philips.it</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

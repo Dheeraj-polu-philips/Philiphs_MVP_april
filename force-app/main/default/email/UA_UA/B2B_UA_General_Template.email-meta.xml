@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2B_UA_General_Template</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_UA_UA</letterhead>
+    <name>B2B_UA_General_Template</name>
+    <style>formalLetter</style>
+    <subject>Технічна Підтримка Philips {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_ES_ES</letterhead>
+    <name>B2C_ES_Voucher_With_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Su código de descuento para nuestra Tienda Online Philips {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Estimado/a {!Voucher__c.Account_Last_Name__c},
+
+
+Agradecemos su contacto con el servicio de Atención al Cliente de Philips. Esperamos haber proporcionado la ayuda y asistencia que necesitaba.
+
+Tal como le indicamos en su contacto, le remitimos el código de descuento  para nuestra Tienda Online Philips:
+
+
+Código de descuento:    {!Voucher__c.Name}
+
+Número de caso:            {!Voucher__c.Case__c}
+
+Validez:                           {!Voucher__c.Subtype_of_voucher__c} canjeable hasta el {!Voucher__c.End_Date__c}, no acumulable con otros descuentos u ofertas.
+
+
+Le adjuntamos  una guía con la información sobre cómo realizar una compra en nuestra Tienda Online y cómo utilizar su código.
+
+
+Si tiene alguna duda o consulta puede contactar con el servicio de atención de Tienda Online  en el teléfono gratuito 900.811.609 de lunes a viernes de 9:00 a 17:30.
+
+
+Atentamente,
+
+
+Servicio de Atención al Cliente PHILIPS
+
+
+
+
+
+{!Voucher__c.Case_Link__c}
+
+
+
+Contacta con nosotros:
+
+
+
+Recuerda que también puedes contactarnos a través de teléfono, enviándonos un email o vía Chat. Toda la información de contacto en www.philips.es.
+
+Las comunicaciones por Internet no son seguras. Por ello Philips no se hace responsable de los contenidos de este mensaje {!Case.Thread_Token}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

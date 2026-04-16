@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Finnish_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Finnish1</name>
+    <style>freeForm</style>
+    <subject>Anteeksi - keskustelusi keskeytyi ja uskomme, että saatat tarvita tukeamme.</subject>
+    <textOnly>Hyvä {!Account.Name}
+
+
+Kiitos, että valitsit Philipsin!
+
+
+Huomasimme, että keskustelusi keskeytyi asiakastukemme kanssa, pahoittelemme tätä.
+
+Löysimme antamastasi ongelman kuvauksesta tietoturva-avainsanan, ja autamme sinua mielellämme lisää.
+
+Jos tuotteessasi on (turvallisuus)ongelma, ota meihin yhteyttä mahdollisimman pian.
+
+Keskustelu tallennettiin järjestelmäämme viitenumerolla: {!Case.CaseNumber}. Soita meille ja ilmoita tämä tapausnumero kuluttaja-asiamiehellemme saadaksesi lisäapua.
+
+Löydät yhteystietomme osoitteesta philips.fi/contact.
+
+
+Arvostamme aikaanne. Viittaathan tapauksesi numeroon, jotta asian jatkokäsittelyä voidaan nopeuttaa.
+
+
+Ystävällisin terveisin,
+
+
+Philipsin kuluttajakokemusryhmä</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

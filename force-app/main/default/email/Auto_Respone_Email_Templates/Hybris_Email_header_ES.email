@@ -1,0 +1,39 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<table border="0" cellpadding="0" cellspacing="0" width="893" style="border-collapse:
+ collapse;width:670pt"><tbody><tr height="305" style="mso-height-source:userset;height:228.75pt">
+  <td height="305" class="xl66" width="893" style="height:228.75pt;width:670pt">Estimado
+  Sr. / Sra. {!Account.Name},<br>
+    &nbsp;Gracias por su correo electrónico.
+  Hemos recibido su solicitud y le responderemos lo antes posible. <br>
+    El número de referencia de su informe es&nbsp;
+  {! Case.CaseNumber}.<br>
+    <br>
+    &nbsp;Nuestro objetivo es proporcionarle
+  una respuesta en un plazo de 24 horas, dentro del horario de atención al
+  cliente. Dependiendo de la naturaleza de su solicitud, recibirá una respuesta
+  por teléfono o por correo electrónico. <br>
+    &nbsp;Estamos a su disposición para
+  ayudarle. <br>
+    <br>
+    Si su solicitud es urgente, comuníquese con el Servicio de atención al
+  cliente de Philips por teléfono. Puede encontrar nuestro número de teléfono y
+  horario de atención en https://www.b2bshop.philips.com.<br>
+    <br>
+    &nbsp;Si no recibe respuesta en unos días,
+  le sugerimos que compruebe su carpeta de correo no deseado. <br>
+    &nbsp; <br>
+    De qué quiere hablar: {!Case.Subject}<br>
+    De qué trata su pregunta: {!Case.Description}<br>
+    <br>Atentamente,&nbsp;<br>Servicio de atención al cliente de Philips&nbsp;<br><br></td></tr></tbody></table>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[]]></td>
+</tr>
+</table>

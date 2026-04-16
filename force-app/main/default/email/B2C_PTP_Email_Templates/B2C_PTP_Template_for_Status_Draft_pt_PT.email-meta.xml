@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status Draft pt_PT</name>
+    <style>none</style>
+    <subject>Obrigado por se inscrever no Programa de Teste de Produto de  {!Product_Test_Registration__c.Product_Test__c} !</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Olá {!Product_Test_Registration__c.Person_Account__c},
+
+Obrigado por se registar no teste de produto {!Product_Test_Registration__c.Product_Test__c}! A sua candidatura aguarda análise por parte da Philips.
+
+
+
+
+
+Dar-lhe-emos conhecimento se a sua inscrição foi aceite ou rejeitada para este teste em específico no prazo de 30 dias.  Melhores cumprimentos,
+
+Equipa Philips Product Tester
+
+
+Registe o seu produto
+
+Conecte-se à Philips
+
+
+
+
+
+
+Recebeu esta mensagem porque aceitou receber informações e forneceu-nos o endereço de correio electrónico. Para garantir que as nossas mensagens chegam à sua caixa de correio electrónico, adicione o endereço do remetente (&quot;De&quot;) ao seu livro de endereços. Pode terminar a sua participação no programa a qualquer momento; para tal contacte-nos através do botão &quot;contactar&quot; no website da plataforma Philips Product Tester.
+
+https://www.philips.pt A Philips valoriza e respeita a sua privacidade. Saiba mais sobre a nossa Politica de Privacidade.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C PL Otwarta sprawa</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_PL_PL</letterhead>
+    <name>Macro - B2C PL_Waiting on Consumer Reminder</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Otwarta Sprawa: {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Szanowny Panie/Szanowna Pani {!Account.LastName}
+
+
+Dziękujemy za kontakt z Biurem Obsługi Klienta Philips.
+
+Z przykrością stwierdzamy, że po ostatnim kontakcie Pana / -i z nami s sprawie urządzenia Philips {!Product2.Name} nie otrzymaliśmy informacji zwrotnej. Uprzejmie prosimy o informację, czy nadal i w jaki sposób możemy być pomocni.
+
+
+Prosimy o odpowiedź na tę wiadomość, kontakt poprzez chat lub pod numerem telefonu: 22 397 15 06.
+
+
+
+Podczas rozmowy prosimy podać numer referencyjny podany na początku wiadomości. Jest to najprostszy sposób, w jaki będziemy mogli zidentyfikować zgłoszenie bez dodatkowej weryfikacji.
+
+
+
+
+
+Z poważaniem,
+
+
+{!Case.OwnerFirstName}
+
+Biuro Obsługi Klienta
+Philips Polska
+Tel:  22 397 15 06
+Czynne od PN do PT w godzinach 8:00 – 18:00
+
+{!Case.Case_link__c}
+Zarejestruj swój produkt produkt i korzystaj z dodatkowych benefitów tylko dla Klientów Philips:
+
+www.philips.pl/welcome
+
+
+
+{!Case.Thread_Token}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

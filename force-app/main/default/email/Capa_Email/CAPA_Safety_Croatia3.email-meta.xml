@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Croatian_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Croatia3</name>
+    <style>freeForm</style>
+    <subject>Niste nas kontaktirali, trebate li još uvijek našu podršku?</subject>
+    <textOnly>Poštovani {!Account.Name},
+
+ 
+Poslali smo Vam dva e-maill-a, ali još uvijek nismo dobili odgovor od Vas. I dalje smo Vam na raspolaganju za podršku.
+
+ 
+Ako imate (sigurnosni) problem sa svojim proizvodom, obratite nam se što je prije moguće.
+
+Nazovite nas i spomenite ovaj broj slučaja {!Case.CaseNumber}  našem agentu za brigu o potrošačima kako bi ste dobili daljnju podršku.
+
+Naš kontakt broj možete pronaći na Philips.com/contact
+
+ 
+Ako Vam naša podrška više nije potrebna, zanemarite ovu e-poruku.
+
+ 
+Automatski ćemo zatvoriti Vaš slučaj za tjedan dana i više nećete primati nikakve podsjetnike od nas.
+
+
+Uvijek Vam rado možemo pomoći. Ako imate bilo kakvih pitanja o Philips proizvodima koje posjedujete, slobodno nas kontaktirajte.
+
+ 
+
+S poštovanjem,
+Philipsov tim za potrošačko iskustvo</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

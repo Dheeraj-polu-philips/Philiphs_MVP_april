@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Rejected sk_SK</name>
+    <style>none</style>
+    <subject>Ďakujeme za Váš záujem o program testovania produktov Philips</subject>
+    <textOnly>Thank you for your interest in the Philips Product Tester program
+
+Philips Product Tester
+
+
+Dobrý deň, {! Product_Test_Registration__c.Person_Account__c},
+
+Ďakujeme za žiadosť o testovanie produktu {! Product_Test_Registration__c.Product_Test__c}
+
+Aj keď si vážime Váš názor, bohužiaľ ste neboli vybraní do tohto testovacieho programu.
+
+Napriek tomu pravidelne kontrolujte nové testy, pretože aj naďalej inovujeme nové produkty a boli by sme radi, ak by ste sa zapojili do ich testovania!
+
+Zobraziť ďalšie testy.
+
+Ďakujeme ešte raz za podanie žiadosti. Dúfame, že vás budeme v budúcnosti privítať medzi našimi testermi výrobkov!
+
+Tím Tester produktov spoločnosti Philips
+
+Zaregistrujte svoj produkt
+
+Online Shop
+
+Spojte sa so spoločnosťou Philips
+
+Tento e-mail ste dostali, pretože ste súhlasili s prijímaním informácií a poskytli ste nám svoju e-mailovú adresu. Ak chcete zabezpečiť, aby sa naše e-maily dostali do doručenej pošty, pridajte našu adresu do svojho adresára. Vždy môžete ukončiť svoju účasť v programe, kontaktujte nás prostredníctvom tlačidla &quot;kontakt&quot; na webovej stránke Philips Tester produktov, ak chcete ukončiť svoju účasť, alebo máte akékoľvek otázky alebo návrhy.
+
+http://www.philips.sk © Philips Slovensko, 2018. Všetky práva vyhradené. Sídlo spoločnosti Philips, P.O. Box 77900, 1096 BC Amsterdam, Holandsko. Spoločnosť Philips oceňuje a rešpektuje vaše súkromie. Prečítajte si viac o našich pravidlách ochrany osobných údajov.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

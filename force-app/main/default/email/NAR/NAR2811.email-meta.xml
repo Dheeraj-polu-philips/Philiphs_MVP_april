@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>NAR Requesting Additional Information</name>
+    <style>formalLetter</style>
+    <subject>Reference Number: {!Case.CaseNumber}</subject>
+    <textOnly>Dear {!Contact.Name},
+
+
+Thank you for our recent conversation and for contacting Philips Customer Service.
+
+
+As discussed, I am sending you this email so you can reply and provide me with the additional information needed. Once your response is received, I will proceed with your case as soon as possible and update you accordingly.
+
+
+To ensure the successful delivery of your email, I would recommend following the guidelines below:
+
+· Reply without changing the email subject.
+
+· The attachment size should not exceed 25MB.
+
+· Avoid using special characters in the file name (e.g. &lt; \\ &gt; / @ $ % ^ &amp; * ~ ` ! : ;)
+
+
+· The file should have only 1 file type (e.g. “receipt.jpg”). Files with multiple types (e.g. “receipt.jpg.doc” or “file.pdf.png”) might be unreadable.
+
+
+If you need additional information about our contact options and opening hours, please visit our Philips website: United States: https://www.philips.com Canada: https://www.philips.ca For your convenience, you can provide your case reference number when you contact us: {!Case.CaseNumber}.
+
+I look forward to your reply and I wish you a great day!
+
+
+Best Regards,
+
+
+{!Case.OwnerFirstName}
+
+Philips Customer Service Advisor.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This is philips Macro: SFTY-Device received at HO-Replacement ordered</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_UK_UK</letterhead>
+    <name>Macro: SFTY-Device received at HO-Replacement ordered</name>
+    <style>formalLetter</style>
+    <subject>Philips Case Update Ref. {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210656 Description: Add Parcel Tracking Number to Product Test registration</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change de_AT</name>
+    <style>none</style>
+    <subject>Ihr Philips {!Product_Test_Registration__c.Product_Test__c} wurde versendet!</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c}, 
+
+gute Nachrichten! Ihr Testprodukt {!Product_Test_Registration__c.Product_Test__c} wurde versendet und sollte Ihnen innerhalb der nächsten Tage zugestellt werden. Haben Sie in der Zwischenzeit Fragen zum Ablauf oder Prozess, finden Sie unter folgendem Link weitere Informationen: Mehr zum Ablauf dieses Tests erfahren 
+Sollte Ihr Testprodukt nicht innerhalb von 10 Tagen eintreffen, könnte etwas mit dem Versand nicht geklappt haben. Bitte melden Sie sich per eMail bei produkt-test@philips.com.
+
+Viel Spaß beim Testen! 
+Ihr Philips Produkttester Team 
+
+Mit Philips verbinden
+Online shop 
+Produkt registrieren
+
+Sie erhalten dieses Email, da Sie uns Ihre Email Adresse für Informationen zur Verfügung gestellt haben. Sie können Ihre Teilnahme am Programm jederzeit beenden, kontaktieren Sie uns dazu bitte über das Kontakfeld in der Produkttesterplattform.  
+Um sicher zu stellen dass wir Ihren Posteingang erreichen, fügen Sie unseren Absender bitte Ihrem Adressbuch hinzu. 
+Bei Fragen, Vorschlägen, Anregungen, etc. kontaktieren Sie uns bitte über den Kontakt-Button auf www.philips.at 
+Philips schätzt und respektiert Ihre Daten, weitere Informationen dazu finden Sie unter &quot;Datenschutzbestimmungen&quot;
+© Koninklijke Philips N.V., 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

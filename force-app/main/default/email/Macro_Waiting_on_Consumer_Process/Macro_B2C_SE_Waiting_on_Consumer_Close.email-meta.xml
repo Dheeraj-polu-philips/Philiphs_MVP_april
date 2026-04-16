@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_SE_SE</letterhead>
+    <name>Macro - B2C SE_Waiting on Consumer Close</name>
+    <style>formalLetter</style>
+    <subject>Philips - Vi stänger din verksamhet: {Case.CaseNumber!} {!Case.Case_link__c}</subject>
+    <textOnly>Kära {!Account.LastName},
+Vi vill tacka dig för att du kontaktar Philips kundtjänst.
+
+Då vi inte har hört tillbaka från dig på ett tag utgår vi från att ditt ärende har blivit löst och vi kommer stänga ditt fall.
+Tack för att du kontaktar Philips.
+Om något är oklart eller om du har mer frågor kan du komtakta oss genom att svara på detta mejl, chat teller ringa oss på 08-5792 9067.
+Vi vill också påminna dig om att du kan få en kundundersökning inom de närmaste dagarna där du kan betygsätta service vi gett. Vi uppskattar din respons då din åsikt är viktig för att för att förbättra och underhålla kvaliten av supporten vi ger våra kunder.
+
+Vänligen,
+
+{!User.FirstName}
+Philips kundtjänst
+
+{!Case.Case_link__c}
+Kontakta oss:
+
+
+Du kan också kontakta oss via telefon, email eller chatt. All vår kontaktinformation finns tillgänglig på: www.philips.se/support
+
+Internet kommunikationen är ej säker, Philips tar därför inget ansvar för innehållet i detta meddelande.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

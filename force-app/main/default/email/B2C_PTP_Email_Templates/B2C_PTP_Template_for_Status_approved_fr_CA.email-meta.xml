@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status approved fr_CA</name>
+    <style>none</style>
+    <subject>Félicitations ! Vous êtes désormais un testeur Philips.</subject>
+    <textOnly>Bonjour {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Félicitations ! Vous avez été sélectionné pour tester le produit {!Product_Test_Registration__c.Product_Test__c} de Philips.
+
+
+Partager sur Facebook ›
+
+
+Vous allez recevoir le produit sous une semaine à l&apos;adresse précisée dans votre profil. Après avoir reçu le produit, le test commence ! Nous vous encourageons à lire la notice d&apos;utilisation avant de tester le produit.
+Vous pouvez également vous renseigner à propos des prochains tests à venir et sur le produit que vous allez recevoir.
+
+Vous allez recevoir plusieurs e-mails de notre part dans les prochaines semaines, concernant ce test produit, par conséquent gardez un oeuil sur votre boite e-mail.
+
+
+
+En savoir plus sur le fonctionnement d&apos;un test produit
+
+
+
+Que le test commence!
+
+L&apos;équipe de test produit Philips
+
+
+
+
+
+
+Connect with Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

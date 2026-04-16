@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>French_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety French3</name>
+    <style>freeForm</style>
+    <subject>Nous n&apos;avons pas eu de vos nouvelles, avez-vous toujours besoin de notre soutien ?</subject>
+    <textOnly>Cher(e) {!Account.Name},
+
+
+Nous vous avons envoyé deux e-mails mais nous n&apos;avons toujours pas eu de vos nouvelles. Nous sommes toujours disponibles pour vous soutenir.
+
+
+Si vous avez un problème (de sécurité) avec votre produit, veuillez nous contacter dès que possible.
+
+Veuillez nous appeler et mentionner ce numéro de dossier {!Case.CaseNumber} à notre agent du service à la clientèle pour obtenir une assistance supplémentaire.
+
+Vous trouverez notre numéro de contact sur Philips.com/contact
+
+
+Si vous n&apos;avez plus besoin d&apos;assistance, veuillez ne pas tenir compte de cet e-mail.
+
+
+Nous fermerons automatiquement votre dossier dans une semaine et vous ne recevrez plus de notifications de rappel de notre part.
+
+
+
+Nous sommes toujours heureux de vous aider. Si vous avez des questions sur un produit Philips que vous possédez, n&apos;hésitez pas à nous contacter.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

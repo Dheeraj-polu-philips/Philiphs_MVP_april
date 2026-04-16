@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- NL_NL</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_NL_NL</letterhead>
+    <name>B2C Closure Reminder NL_NL</name>
+    <style>freeForm</style>
+    <subject>PHILIPS: Uw vraag {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Beste meneer/mevrouw {!Account.LastName},
+
+Na uw contact met Philips Consumer Care over uw product {!Product2.SubCategory__c} {!Product2.ProductCode} hebben we geen reactie meer ontvangen. Wij vertrouwen er op dat uw vraag correct is opgelost en sluiten daarom uw dossier.
+
+We danken u voor het gebruik maken van onze service en uw vertrouwen in Philips. Mocht u meer informatie nodig hebben of als u een nieuw verzoek heeft, neem dan gerust contact met ons op. U kunt reageren door deze e-mail te beantwoorden. Ook zijn wij bereikbaar per telefoon 0900 202 11 77 (lokaal tarief) of via chat (www.philips.nl/contact). Indien u contact opneemt, vragen we u uw referentienummer {!Case.CaseNumber} bij de hand te houden voor een snelle service. Onze openingstijden zijn van maandag tot en met vrijdag van 08.00 tot 20.00 uur en op zaterdag van 09.00 tot 18.00 uur.
+
+Om onze service continue te verbeteren, is het belangrijk om te horen hoe u mijn bijdrage aan de service hebt ervaren. Binnen enkele werkdagen ontvangt u daarom een korte vragenlijst om onze service te beoordelen. Indien uw probleem is opgelost, zou ik het erg waarderen als u tijd kunt vrijmaken om deze vragenlijst in te vullen. Wanneer u in de toekomst weer een vraag hebt, staan wij voor u klaar!
+Met vriendelijke groet,
+
+{!Case.OwnerFirstName}
+Philips Consumer Care
+
+
+
+
+
+
+
+Heeft u nog vragen? Neem contact met ons op:
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

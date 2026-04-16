@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- AU_AU</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_AU_EN</letterhead>
+    <name>B2C Closure Reminder AU_AU</name>
+    <style>freeForm</style>
+    <subject>Philips Closing your Case {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Dear Mr. / Mrs. {!Account.LastName},
+
+Thank you for contacting us at Philips Consumer Care regarding your product {!Product2.Name}.
+
+Since we have not heard from you again we would like to close your case, in the understanding that your query has been resolved correctly.
+
+Thank you for using our service and your trust in Philips.
+
+Should your problem still be outstanding, we are still here to help and would love the opportunity to resolve any questions you may have. To get started, simply reply to this email, or contact us via chat, WhatsApp, or calling the Philips Consumer Care telephone number.
+I’d also like to mention that, in the next few days, you will receive a survey where you can evaluate the services that have been provided. Your response would be fully appreciated, as knowing your opinion is a valuable aid in maintaining and improving the quality of care we provide to you.
+
+Kind regards,
+
+{!Case.OwnerFirstName}
+Philips Customer Care
+
+Contact us:
+
+{!Case.Case_link__c}
+
+Remember that you can also contact us by phone, WhatsApp, send us an email or via web chat. All the information of contact can be found here. http://http//www.philips.co.uk/c-w/support-home/support-contact-page.html
+
+Internet communications are not secure and therefore Philips cannot accept legal responsibility for the contents</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

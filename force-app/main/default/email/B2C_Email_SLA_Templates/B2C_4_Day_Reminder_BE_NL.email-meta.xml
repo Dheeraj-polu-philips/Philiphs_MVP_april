@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 4 Day reminder- BE_NL</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_BE_NL</letterhead>
+    <name>B2C 4 Day Reminder BE_NL</name>
+    <style>freeForm</style>
+    <subject>PHILIPS: Uw vraag / Vous répond, dossier {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Beste meneer/mevrouw {!Account.LastName},
+
+Na ons recente contact over uw product {!Product2.SubCategory__c} {!Product2.ProductCode}, heb ik een persoonlijk dossier voor u aangemaakt met referentienummer {!Case.CaseNumber}. Helaas heb ik nog geen reactie van u ontvangen.
+
+Het kan zijn dat uw probleem inmiddels is opgelost, in dat geval kunt u dit bericht negeren. Mogelijk hebt u nog niet de tijd gehad om te reageren. Zodra ik uw reactie heb ontvangen help ik u graag verder.
+
+U kunt reageren door deze e-mail te beantwoorden. Indien u uw referentienummer vermeldt, kunnen we u het snelste verder helpen. Wij zijn ook bereikbaar per telefoon 027 007 260 (lokaal tarief) of via chat (www.philips.be/support). Onze openingstijden zijn van maandag tot en met vrijdag van 08.00 tot 20.00 uur en op zaterdag van 09.00 tot 18.00 uur.
+
+Met vriendelijke groet,
+
+{!Case.OwnerFirstName}
+Philips Consumer Care
+_____________________
+
+Cher monsieur/madame {!Account.LastName},
+
+Après nos récents échanges concernant votre produit {!Product2.SubCategory__c} {!Product2.ProductCode}, j’ai créé un dossier personnel pour vous avec le numéro de référence {!Case.CaseNumber}. Je n’ai malheureusement reçu aucune réaction depuis notre dernière échange.
+
+Il est possible que le problème soit réglé entre temps. Dans ce cas vous pouvez ignorer ce message. Il est aussi possible que vous n’ayez eu le temps de répondre. Si cela est le cas j’attends votre réponse et je vous aiderai quand je l’aurai reçu.
+
+Vous pouvez réagir en répondant à ce mail. Si vous indiquez votre numéro de référence il sera plus facile pour nous de vous aider. Nous sommes aussi joignable par téléphone au numéro 027 007 260 (tarif local) ou par le chat (www.philips.be/support). Nous sommes ouverts su lundi au vendredi de 08.00 à 20.00 et le samedi de 09.00 à 18.00.
+
+Cordialement,
+
+{!Case.OwnerFirstName}
+Philips Consumer Care
+
+
+
+
+
+
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- RU_RU</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_RU_RU</letterhead>
+    <name>B2C RU_Wait on Consumer Close</name>
+    <style>freeForm</style>
+    <subject>Philips: Обращение закрыто {!Case.CaseNumber}</subject>
+    <textOnly>Добрый день!
+
+Уважаемый Клиент, ранее мы запрашивали дополнительную информацию, необходимую для решения Вашего вопроса, в электронном письме с темой &quot;Philips: Запрос в информационный центр {!Case.CaseNumber}&quot;. К сожалению, от Вас не поступило обратной связи в течение длительного периода, в связи с чем Ваше обращение было переведено в статус «Закрыто». Если Ваш вопрос ещё актуален, просьба связаться с нами по бесплатному номеру горячей линии или направить ответное письмо. Мы обязательно Вам поможем!
+
+Благодарим Вас за Ваш выбор!
+Мы всегда рады ответить на Ваши вопросы 
+по телефонам 8-800-200-0880 (звонок бесплатный) и +7 495 961-11-11
+
+С уважением,
+Команда технической поддержки
+Philips Россия
+
+Свяжитесь с нами:
+  
+           
+
+Полная контактная информация:
+http://www.philips.ru/c-w/support-home/support-contact-page.html</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Let the Testing Begin ro_RO</name>
+    <style>none</style>
+    <subject>Testarea produsului {!Product_Test_Regi stration__c.Product_Test__c} poate începe!</subject>
+    <textOnly>Bună {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Până acum ar fi trebuit să primești produsul {!Product_Test_Registration__c.Product_Test__c} pentru testare. Așa că poți în sfârșit să începi testarea!
+
+
+
+Urmărește statusul testării
+
+
+
+Te rugăm să verifici manualul produsului, dar și instrucțiunile de folosire înainte de prima utilizare. Dacă vrei să afli mai multe despre {!Product_Test_Registration__c.Product_Test__c} și cum să-l folosești poți descărca manualul produsului. În acest manual vei găsi toate informații necesare.
+
+
+Descarcă manualul
+
+
+În cazul în care produsul {!Product_Test_Registration__c.Product_Test__c} nu a ajuns încă la tine, te rugăm să ne contactezi fie dând un reply la acest e-mail, fie pe pagina de contact.
+
+Bucură-te de testare și așteptăm cu nerăbdare părerea ta!
+
+Echipa Philips
+
+
+
+
+
+
+Rămâi în contact cu Philips
+
+
+
+
+
+
+
+
+
+
+
+Dezabonare
+
+
+Magazinul online Philips
+
+
+Înregistrează-ți produsul
+
+
+
+Ai primit acest e-mail deoarece ai acceptat să primești informaţii şi ne-ai furnizat adresa ta de e-mail. Pentru a fi siguri că e-mail-urile noastre ajung în căsuţa ta poştală, adaugă adresa noastră din câmpul &quot;De la&quot; în agenda ta de adrese. Pentru orice întrebări şi sugestii, contactează-ne prin secţiunea Contact şi asistenţă de pe site-ul nostru Web. 
+
+http://www.philips.ro © Koninklijke Philips N.V., (Current_Year1). Toate drepturile rezervate. Sediu central Philips P.O. Box 77900, 1096 BC Amsterdam, Olanda. Philips preţuieşte şi respectă confidenţialitatea dvs. Citiţi mai multe despre politica de confidențialitate aici.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- SE_SE</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_SE_SE</letterhead>
+    <name>B2C Closure Reminder SE_SE</name>
+    <style>freeForm</style>
+    <subject>Philips - Vi stänger din verksamhet: {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Kära {!Account.LastName},
+Vi vill tacka dig för att du kontaktar Philips kundtjänst.
+
+Då vi inte har hört tillbaka från dig på ett tag utgår vi från att ditt ärende har blivit löst och vi kommer stänga ditt fall.
+Tack för att du kontaktar Philips.
+Om något är oklart eller om du har mer frågor kan du komtakta oss genom att svara på detta mejl, chat teller ringa oss på 08-5792 9067.
+Vi vill också påminna dig om att du kan få en kundundersökning inom de närmaste dagarna där du kan betygsätta service vi gett. Vi uppskattar din respons då din åsikt är viktig för att för att förbättra och underhålla kvaliten av supporten vi ger våra kunder.
+Vänligen,
+
+Philips kundtjänst
+
+Kontakta oss:
+
+
+
+{!Case.Case_link__c}
+
+Kom ihåg att du kan också kontakta oss via telefon, skicka ett mejl eller via chatt. All information om hur du kontaktar Philips hittar du på in www.philips.es.
+
+Internetkommunikation är inte säkrad. Därför är Philips inte ansvariga för innehållet i detta mejl.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

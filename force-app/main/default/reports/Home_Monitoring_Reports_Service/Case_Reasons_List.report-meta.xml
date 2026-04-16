@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ServiceContract.Cases__r$CreatedDate</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Name</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r.Activities$Subject</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Reason</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Case_Type__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Case_Detail__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$RecordType</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Origin</field>
+    </columns>
+    <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>ServiceContract$Service_Contract_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Medical Alert Service</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Case Reasons_List</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Service_Contracts_with_Cases_and_Activities__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ServiceContract$CreatedDate</dateColumn>
+        <interval>INTERVAL_CURRENT</interval>
+    </timeFrameFilter>
+</Report>

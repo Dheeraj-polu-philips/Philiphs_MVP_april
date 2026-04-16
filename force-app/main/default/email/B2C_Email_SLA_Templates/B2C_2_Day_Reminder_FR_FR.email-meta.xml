@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 2 Day reminder- FR_FR</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_FR_FR</letterhead>
+    <name>B2C 2 Day Reminder FR_FR</name>
+    <style>freeForm</style>
+    <subject>Philips vous répond, dossier :{!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Madame, Monsieur {!Contact.FirstName} {!Contact.LastName},
+
+Je fais suite à votre dernier échange avec notre service consommateurs Philips concernant votre produit {!Product2.SubCategory__c} {!Product2.ProductCode}. A ce jour, nous sommes toujours en attente d’un retour de votre part. Avant de clôturer votre dossier, nous voudrions savoir si votre problème a bien été solutionné. Si ce n&apos;est pas le cas, vous pouvez répondre directement à ce courriel ou bien appeler le Service Consommateurs Philips au 01.57.32.40.51. ou encore nous contacter via chat.
+
+Votre numéro de dossier à rappeler dans tout contact avec Philips est : {!Case.CaseNumber}. Je vous informe que vous recevrez prochainement une enquête de satisfaction, à l’adresse email que vous nous avez communiquée. Vous pourrez évaluer l´assistance que je vous ai fournie. Je vous remercie d’y répondre, votre avis est très important pour me permettre d’améliorer ma prestation.
+
+Pour bénéficier en exclusivité d’informations, de promotions ou encore d’une surprise le jour de votre anniversaire, rendez-vous sur www.philips.fr/myphilips
+
+Cordialement,
+{!User.FirstName}
+Votre Conseiller Philips
+
+Vous pouvez nous joindre par téléphone au 0157324051 (prix d’un appel local) du lundi au vendredi de 8h à 20h, samedi de 9h à 18h ; ou par email/ chat via notre site philips.fr dans la rubrique « contactez-nous » ; ou encore par whatsapp au 0642699024 (ce numéro ne prend pas d’appels).
+
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

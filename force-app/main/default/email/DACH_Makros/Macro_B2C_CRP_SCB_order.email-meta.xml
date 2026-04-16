@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>This is Macro_B2C_CRP_SCB_order</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_DE_DE</letterhead>
+    <name>Macro_B2C_CRP_SCB_order</name>
+    <style>formalLetter</style>
+    <subject>Philips – Ihr Zubehör ist für Sie bestellt {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

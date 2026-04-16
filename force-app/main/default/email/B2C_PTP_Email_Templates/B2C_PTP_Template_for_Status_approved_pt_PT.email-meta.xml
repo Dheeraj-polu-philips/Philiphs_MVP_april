@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status approved pt_PT</name>
+    <style>none</style>
+    <subject>Parabéns! Agora é um Tester Oficial de Produtos Philips!</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Olá {!Product_Test_Registration__c.Person_Account__c},
+
+Parabéns! A sua candidatura ao teste do produto {!Product_Test_Registration__c.Product_Test__c} foi aprovada!
+
+
+
+
+Partilhar no Facebook ›
+
+
+
+Dentro de uma semana o produto {!Product_Test_Registration__c.Product_Test__c} será enviado para o domicílio que indicou no seu perfil de Product Tester da Philips. Depois de receber o produto {!Product_Test_Registration__c.Product_Test__c}, o teste terá início.
+Aconselhamos a que leia as instruções do produto antes de iniciar o teste. Entretanto, pode começar a saber mais sobre o processo de teste que aí vem e sobre o produto que irá receber.
+
+Note que durante as próximas semanas irá receber alguns emails nossos - por isso mantenha-se atento à sua caixa de email.
+
+Ver o processo de teste !
+
+Que o teste comece!
+
+Equipa Philips Product Tester
+
+
+Registe o seu produto
+
+Conecte-se à Philips
+
+
+
+
+
+
+Recebeu esta mensagem porque aceitou receber informações e forneceu-nos o endereço de correio electrónico. Para garantir que as nossas mensagens chegam à sua caixa de correio electrónico, adicione o endereço do remetente (&quot;De&quot;) ao seu livro de endereços. Pode terminar a sua participação no programa a qualquer momento; para tal contacte-nos através do botão &quot;contactar&quot; no website da plataforma Philips Product Tester.
+
+https://www.philips.pt A Philips valoriza e respeita a sua privacidade. Saiba mais sobre a nossa Politica de Privacidade.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

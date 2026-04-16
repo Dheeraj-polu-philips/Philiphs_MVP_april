@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Review cs_CZ</name>
+    <style>none</style>
+    <subject>Hodnocení přístroje {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>&quot;Dobrý den {!Product_Test_Registration__c.Person_Account__c}, 
+
+Nějaký čas již používáte přístroj {!Product_Test_Registration__c.Product_Test__c} a je čas začít jej hodnotit! Upozorňujeme, že byste produkt měli ohodnotit do 7 - 10 dnů, abyste proces testování produktů Philips dokončili. 
+
+Zhodnotit {!Product_Test_Registration__c.Product_Test__c} 
+
+Těšíme se na Vaši recenzi!
+
+Tým testování produktů 
+
+Spojte se s Philips 
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

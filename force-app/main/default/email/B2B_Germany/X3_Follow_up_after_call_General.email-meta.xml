@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_Germany</letterhead>
+    <name>3.	Follow up after call – General</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Ihre Anfrage {!Case.CaseNumber}</subject>
+    <textOnly>Sehr geehrte/er Frau/Herr {!Account.Name},
+
+
+Vielen Dank für Ihre Kontaktaufnahme bei unserem Kundenservice Ihrer Vorgangsnummer ist die: {!Case.CaseNumber}.
+
+
+Wie besprochen senden wir Ihnen per E-Mail die gewünschten Informationen bezüglich Ihres Falles
+
+&lt;case&gt;.
+
+
+Für weitere Fragen erreichen Sie uns während unserer Öffnungszeiten gerne per Telefon unter der: 08005892574, wir sind von Montag bis Freitag von 08:00 bis 16:00 Uhr für Sie da.
+
+
+
+Wir wünschen Ihnen einen angenehmen Tag.
+
+
+
+Mit freundlichen Grüßen,
+
+
+{!User.FirstName}
+
+Ihr Philips Store für Geschäftskunden
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

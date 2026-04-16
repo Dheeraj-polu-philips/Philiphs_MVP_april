@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210627 Description: Please Review reminders</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Review Reminder Alert for lt_LT</name>
+    <style>none</style>
+    <subject>Peržiūrėkite {! Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Sveiki {!Product_Test_Registration__c.Person_Account__c},
+
+Jūs jau kurį laiką naudojatės {!Product_Test_Registration__c.Product_Test__c} ir atėjo laikas parašyti atsiliepimą! Atkreipiame dėmesį, kad norint užbaigti „Philips“ produkto bandymų procesą, jūs turite įvykdyti šį vertinimą per 7–10 dienų.
+
+
+
+
+Sukurkite atsiliepimą apie {!Product_Test_Registration__c.Product_Test__c} dabar!
+
+
+Mes laukiame Jūsų atsiliepimų!
+
+„Philips“ produktų bandymų komanda
+
+
+Užsiregistruokite savo produktą
+
+Susisiekite su „Philips“
+
+
+
+
+
+
+Jūs gavote šį el. laišką, nes sutinkate gauti informaciją ir nurodėte mums savo el. pašto adresą. Norint įsitikinti, kad mūsų el. laiškai pasiektų jūsų „Gautieji“ pašto dėžutę, pridėkite mūsų el. pašto adresą („Iš“) į savo adresų knygą. Jūs visada galite nutraukti savo dalyvavimą programoje. Jei turite klausimų ar pasiūlymų ar norite nutraukti savo dalyvavimą, prašome susisiekti su mumis spustelėdami „Susisiekti“ mygtuką „Philips“ produktų bandymų svetainėje.
+
+http://www.philips.lt© Koninklijke Philips N.V. 2018. Visos teisės saugomos. Philips head office, P.O. Box 77900, 1096 BC Amsterdamas, Nyderlandai. „Philips“ vertina ir gerbia jūsų privatumą. Skaitykite daugiau apie mūsų Privatumo politiką..</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

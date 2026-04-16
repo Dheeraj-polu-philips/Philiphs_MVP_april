@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C:R4:US127791- Trigger an Email upon WO Closure for India Regions</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Auto_Response_LetterHead_English</letterhead>
+    <name>B2C Auto Email Alert for WO Closure IN</name>
+    <style>freeForm</style>
+    <subject>Closed Work Order# {!Case.Work_Order_No__c}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

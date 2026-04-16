@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_FI_FI</letterhead>
+    <name>B2C_FI_Voucher_No_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Alennuskoodi Philips Online kauppaan {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Hyvä asiakas,
+
+Kiitos, että käännyit Philipsin asiakaspalvelun puoleen. Toivottavasti osasimme auttaa sinua tyydyttävällä tavalla.
+
+Kuten jo mainitsimme, haluamme antaa sinulle alennuskoodin Philips-kauppaan osoitteessa: www.shop.philips.fi
+
+Alennuskoodi: {!Voucher__c.Name}
+
+Viitenumero: {!Voucher__c.Case__c}
+
+Arvo: {!Voucher__c.Subtype_of_voucher__c}%
+
+Voimassaolo: {!Voucher__c.End_Date__c} saakka, ei voi yhdistää muihin tarjouksiin tai alennuskoodeihin.
+
+Kun olet tarkastanut tilauksesi, syötä alennuskoodi kassalla sille tarkoitettuun kenttään. &quot;Tuki&quot;-osiosta saat tietoa muun muassa maksu- ja lähetysvaihtoehdoista sekä käyttöehdoista.
+
+Tilaamista koskevissa kysymyksissä voit ottaa yhteyttä Philips-kauppaan soittamalla numeroon 0-800-770-286 maanantaista perjantaihin klo 09.00-18.00.
+
+Ystävällisin terveisin
+
+{!User.FirstName}
+Philips-asiakaspalvelu
+
+Ota yhteyttä:
+
+Voit myös soittaa, lähettää sähköpostia tai ottaa yhteyttä chat-palvelun kautta. Kaikki yhteystiedot löydät osoitteesta: www.philips.fi/support
+
+Internetissä tietosuojaa ei ole turvattu ja siksi Philips ei vastaa tämän viestin sisällöstä</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

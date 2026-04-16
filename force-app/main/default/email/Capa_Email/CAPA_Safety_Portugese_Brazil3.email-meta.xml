@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>BR Portugese_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Portugese Brazil3</name>
+    <style>freeForm</style>
+    <subject>Não recebemos sua resposta. Você ainda precisa do nosso suporte?</subject>
+    <textOnly>Olá, {!Account.Name},
+
+Enviamos dois e-mails e não localizamos um novo contato seu conosco. Continuamos disponíveis para apoiá-lo.
+
+Se você está com um problema (de segurança) com seu produto, entre em contato o mais breve possível.
+
+
+Aguardamos pela sua comunicação. Por gentileza, mencione o número de caso {!Case.CaseNumber} para que o nosso representante possa realizar o suporte com agilidade.
+
+
+Você pode encontrar nosso número de contato em www.philips.com.br/suporte.
+
+
+Caso você não precise mais de auxílio, desconsidere esse e-mail.
+
+
+Seu caso será encerrado automaticamente em uma semana e você não receberá mais nossos lembretes.
+
+
+Estamos à sua disposição. Se você tiver alguma dúvida sobre seu produto Philips, sinta-se à vontade para entrar em contato conosco.
+
+
+Atenciosamente,
+CIC-Centro de Informação ao Consumidor</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

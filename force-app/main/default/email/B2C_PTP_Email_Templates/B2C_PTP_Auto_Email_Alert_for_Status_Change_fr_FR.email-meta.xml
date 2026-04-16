@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change fr_FR</name>
+    <style>none</style>
+    <subject>Votre produit {!Product_Test_Registration__c.Product_Test__c} a été expédié à votre domicile !</subject>
+    <textOnly>Bonjour {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Bonne nouvelle ! Dans le cadre de votre test {!Product_Test_Registration__c.Product_Test__c} , le produit a été envoyé à votre domicile. Dans quelques jours, vous allez donc pouvoir commencer votre test.
+
+En attendant, n&apos;hésitez pas à vous renseigner sur le produit, pour être à même de le tester dès sa réception ! Vous pouvez télécharger la notice d&apos;utilisation sur la plateforme de test produit dans la catégorie {!Product_Test_Registration__c.Product_Test__c}. Dans ce livret, vous trouverez des informations très utiles.
+
+
+
+En savoir plus sur la procédure de test
+
+
+
+Si vous n&apos;avez pas reçu votre colis sous 15 jours, merci de nous faire parvenir un e-mail à test.produit@philips.com Nous vous souhaitons un excellent test produit!
+
+
+
+
+
+L&apos;équipe de test produit Philips
+
+
+
+
+
+
+Se connecter avec Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

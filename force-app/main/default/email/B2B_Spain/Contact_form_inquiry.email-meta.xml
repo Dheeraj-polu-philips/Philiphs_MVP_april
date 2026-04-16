@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_Spain</letterhead>
+    <name>Contact form inquiry</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Vuestra investigación {!Case.CaseNumber}</subject>
+    <textOnly>Estimado Sr. / Sra. {!Account.Name},
+
+
+Gracias por contactar con la Tienda Online Philips para Empresa.
+
+Hemos recibido su consulta y le responderemos lo antes posible. Su número de caso es: {!Case.CaseNumber}.
+
+Puede esperar una respuesta dentro de las próximas 24 horas laborables.
+
+Dependiendo de su consulta, recibirá una llamada o un correo electrónico.
+
+Estamos aquí para ayudarle.
+Si su consulta es urgente, le aconsejamos contacte directamente con nuestra línea de atención al cliente
+
+para empresas llamando al 900 822 380.
+
+En caso de que no haya recibido una respuesta dentro del tiempo indicado,
+
+le rogamos revise la carpeta de correo no deseado en su correo electrónico.
+
+Atentamente,
+{!User.FirstName}
+
+Atención al cliente de Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

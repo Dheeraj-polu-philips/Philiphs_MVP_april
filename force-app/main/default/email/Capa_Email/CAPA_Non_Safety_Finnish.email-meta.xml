@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Finnish_NonSafety</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Non-Safety Finnish</name>
+    <style>freeForm</style>
+    <subject>Anteeksi - keskustelusi keskeytettiin!</subject>
+    <textOnly>Hyvä {!Account.Name}
+
+
+Kiitos, että valitsit Philipsin!
+
+
+Huomasimme, että keskustelusi keskeytyi asiakaspalvelumme kanssa, pahoittelemme tätä.
+
+Halusimme kysyä sinulta, tarvitsetko vielä apua tuotteesi kanssa?
+
+Jos tarvitset lisäapua tuotteesi kanssa, ota meihin yhteyttä jollakin seuraavista yhteystietovaihtoehdoista: philips.fi/contact.
+
+Tämä keskustelu tallennettiin järjestelmäämme viitenumerolla: {!Case.CaseNumber}, ja se suljettiin automaattisesti. Se avataan uudelleen, kun otat meihin yhteyttä.
+
+
+Arvostamme aikaanne. Viittaathan tapauksenne numeroon, jotta voitte nopeuttaa asian jatkokäsittelyä.
+
+
+Ystävällisin terveisin,
+
+
+Philipsin kuluttajakokemusryhmä</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

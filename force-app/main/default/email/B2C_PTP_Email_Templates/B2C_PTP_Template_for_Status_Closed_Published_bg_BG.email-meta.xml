@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Closed Published bg_BG</name>
+    <style>none</style>
+    <subject>Благодарим ви, че участвахте в теста {! Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+&quot;Здравейте {!Product_Test_Registration__c.Person_Account__c},
+
+Благодарим Ви, че участвахте в програмата Продуктов Тестер на Philips за {! Product_Test_Registration__c.Product_Test__c}!
+
+
+
+
+Завършихте процеса с оставяне на отзиви. Тъй като сте завършили теста, можете да запазите продукта!
+
+
+
+
+Следете нашия уебсайт, защото скоро ще публикуваме всички отзиви за {! Product_Test_Registration__c.Product_Test__c}.
+
+
+
+
+Бихте ли искали да тествате друг продукт? Вижте за кои продукти се нуждаем от тестери и  се запишете за тези, които ви интересуват! Надяваме се и в бъдеще да участвате в програмата като продуктов тестер!
+
+
+
+
+Екип Тестери на Продукти на Philips Свържете се с Philips Регистрирайте своя продукт
+
+
+Регистрирайте своя продукт
+
+Свържете се с Philips
+
+
+
+
+
+
+Получихте този имейл, защото сте се съгласили да получавате информация и сте ни предоставили имейл адреса си. За да се уверите, че имейлите ни достигат до входящата ви поща, добавете нашия имейл адрес в адресната ви книга. Винаги можете да преустановите участието си в програмата. Моля, свържете се с нас чрез бутона &quot;Контакт&quot; на уебсайта на Philips Product Tester, ако искате да спрете участието си или ако имате въпроси или предложения.
+
+http://www.philips.bg Philips South Balkans, 2018. Всички права запазени. Седалище на Philips, пощенска кутия 77900, 1096 Б.С. Амстердам, Холандия. Philips цени и уважава вашата поверителност. Прочетете повече за нашата Декларация за поверителност..</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

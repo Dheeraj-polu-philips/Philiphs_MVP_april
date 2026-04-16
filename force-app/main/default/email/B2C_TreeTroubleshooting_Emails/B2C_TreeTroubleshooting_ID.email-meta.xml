@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C TreeTroubleshooting ID</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_ID_EN</letterhead>
+    <name>B2C TreeTroubleshooting ID</name>
+    <style>freeForm</style>
+    <subject>Case troubleshoot - ID</subject>
+    <textOnly>{!Case.Thread_Token}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

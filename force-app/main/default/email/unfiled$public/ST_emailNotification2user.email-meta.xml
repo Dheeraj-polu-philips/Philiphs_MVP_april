@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Sending email to users 5 days before inactivation</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>ST_emailNotification2user</name>
+    <style>freeForm</style>
+    <subject>De-activation of your salesforce account</subject>
+    <textOnly>Dear {!Receiving_User.Name},
+
+
+
+You have not logged in for more than 40 days in Salesforce Xcellent Care application (https://philipsb2c.my.salesforce.com).
+
+To avoid de-activation of your user account, Kindly login to your salesforce account.
+
+
+
+
+
+Thanks,
+
+System Administrator</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

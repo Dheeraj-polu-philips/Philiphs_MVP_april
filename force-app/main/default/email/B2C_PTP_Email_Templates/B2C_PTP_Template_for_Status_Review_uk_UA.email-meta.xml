@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Review uk_UA</name>
+    <style>none</style>
+    <subject>Час ділитися вашими враженнями від тестування</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Вітаємо, {!Product_Test_Registration__c.Person_Account__c},
+
+Ви вже певний час користуєтесь {!Product_Test_Registration__c.Product_Test__c}, тож час його оцінювати! Будь ласка, завершіть оцінювання протягом 7-10 днів, аби успішно закінчити процес тестування продуктів Philips.
+
+
+
+
+Залишіть відгук на {!Product_Test_Registration__c.Product_Test__c}!
+
+
+Ми чекаємо на ваші відгуки!
+
+Команда тестування продуктів Philips
+
+зареєструй свій товар
+
+інтернет-магазин
+
+Зв&apos;яжіться з Philips
+
+
+
+
+
+
+Ви отримали цього листа, тому що дали згоду отримувати інформацію та надали нам свою електронну адресу. Щоб переконатися, що ви отримуєте всі наші листи, додайте адресу відправника з цього листа в свою адресну книгу. Ви можете у будь-який час припинити участь у програмі. Якщо ви хочете цього або маєте якісь запитання чи побажання, “зв&apos;яжіться” з нами за допомогою відповідної кнопки на сайті тестування продуктів Philips.
+
+http://www.philips.ua © Koninklijke Philips N.V., 2004–2017. Усі права захищені. Головний офіс Philips, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips цінує та поважає вашу конфіденційність. Дізнайтесь більше про нашу Політику конфіденційності..</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

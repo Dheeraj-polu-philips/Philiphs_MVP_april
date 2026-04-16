@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1>
+        <backgroundColor2>#FFFFFF</backgroundColor2>
+        <backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartSummaries>
+            <axisBinding>y</axisBinding>
+            <column>RowCount</column>
+        </chartSummaries>
+        <chartType>VerticalColumn</chartType>
+        <enableHoverLabels>false</enableHoverLabels>
+        <expandOthers>true</expandOthers>
+        <groupingColumn>CDF1</groupingColumn>
+        <location>CHART_BOTTOM</location>
+        <showAxisLabels>true</showAxisLabels>
+        <showPercentage>false</showPercentage>
+        <showTotal>false</showTotal>
+        <showValues>true</showValues>
+        <size>Medium</size>
+        <summaryAxisRange>Auto</summaryAxisRange>
+        <textColor>#000000</textColor>
+        <textSize>12</textSize>
+        <titleColor>#000000</titleColor>
+        <titleSize>18</titleSize>
+    </chart>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Business_Unit_Code__c</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Business_Group_Code__c</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka$ArticleNumber</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Title</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Owner_Name__c</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Article_category__c</field>
+    </columns>
+    <currency>USD</currency>
+    <customDetailFormulas>
+        <calculatedFormula>CASE(Knowledge_Article__kav.Business_Unit_Code__c, 
+&apos;0110&apos;,&apos;Other&apos;,
+&apos;0118&apos;,&apos;LED Lamps&apos;,
+&apos;0120&apos;,&apos;Digital Projection Lighting&apos;,
+&apos;0321&apos;,&apos;Male Grooming&apos;,
+&apos;0331&apos;,&apos;Power Toothbrushes&apos;,
+&apos;0341&apos;,&apos;Philips brand Kitchen Appliances&apos;,
+&apos;0349&apos;,&apos;Domestic Appliances Und&apos;,
+&apos;0351&apos;,&apos;Floor Care&apos;,
+&apos;0352&apos;,&apos;Garment Care&apos;,
+&apos;0353&apos;,&apos;Air&apos;,
+&apos;0361&apos;,&apos;Oral Health Care Und&apos;,
+&apos;0362&apos;,&apos;Mother &amp; Child Care&apos;,
+&apos;0418&apos;,&apos;Espresso&apos;,
+&apos;0624&apos;,&apos;Hospitality&apos;,
+&apos;0630&apos;,&apos;OEM Remote Controls&apos;,
+&apos;0655&apos;,&apos;Monitors&apos;,
+&apos;0661&apos;,&apos;TV Licenses&apos;,
+&apos;0664&apos;,&apos;Central Unallocated Undivided&apos;,
+&apos;0680&apos;,&apos;TV&apos;,
+&apos;0708&apos;,&apos;Communication&apos;,
+&apos;0713&apos;,&apos;Portioned Coffee&apos;,
+&apos;0998&apos;,&apos;Sleep Respiratory Care Und&apos;,
+&apos;1096&apos;,&apos;Aging and Caregiving&apos;,
+&apos;1481&apos;,&apos;PH Service MG&apos;,
+&apos;1614&apos;,&apos;IP n S&apos;,
+&apos;1619&apos;,&apos;Other Unallocated&apos;,
+&apos;2595&apos;,&apos;Home Undivided&apos;,
+&apos;3398&apos;,&apos;Healthy Sleep Solutions&apos;,
+&apos;3409&apos;,&apos;TV Undivided&apos;,
+&apos;3870&apos;,&apos;Optical Video&apos;,
+&apos;3873&apos;,&apos;Audio Multimedia&apos;,
+&apos;3995&apos;,&apos;Accessories&apos;,
+&apos;3996&apos;,&apos;Headphones&apos;,
+&apos;3999&apos;,&apos;LE Undivided&apos;,
+&apos;4035&apos;,&apos;Lamp Electronics&apos;,
+&apos;8035&apos;,&apos;Personal Mask&apos;,
+&apos;8077&apos;,&apos;Brand Licensing&apos;,
+&apos;9102&apos;,&apos;Automotive Lamps&apos;,
+&apos;9106&apos;,&apos;Auto Accessories&apos;,
+&apos;9112&apos;,&apos;General Illumination&apos;,
+&apos;9159&apos;,&apos;Consumer Luminaires / Home Luminaires&apos;,
+&apos;9174&apos;,&apos;Professional Products&apos;,
+&apos;9175&apos;,&apos;Consumer Products&apos;,
+&apos;9180&apos;,&apos;Lamps Undivided&apos;,
+&apos;9320&apos;,&apos;Brush Heads&apos;,
+&apos;9321&apos;,&apos;Inter dental&apos;,
+&apos;9325&apos;,&apos;PH Service MCC&apos;,
+&apos;9327&apos;,&apos;PH Service Beauty&apos;,
+&apos;9329&apos;,&apos;PH Service DA&apos;,
+&apos;9512&apos;,&apos;Beauty&apos;,
+&apos;9520&apos;,&apos;Prof Luminaires&apos;,
+&apos;9540&apos;,&apos;Home Systems&apos;,
+&apos;9564&apos;,&apos;BG EB Und&apos;,
+&apos;9601&apos;,&apos;Emerging Business Areas&apos;,
+&apos;9641&apos;,&apos;Automotive LxN&apos;,
+&apos;9643&apos;,&apos;Sleep&apos;,
+&apos;9644&apos;,&apos;Respiratory Care&apos;,
+&apos;9672&apos;,&apos;Alt Therapies / NightBalance&apos;,
+&apos;9674&apos;,&apos;Discontinued Products&apos;,
+&apos;9686&apos;,&apos;Whitening&apos;,
+&apos;9689&apos;,&apos;CCI Undivided / EMR and CM Undivided&apos;,
+&apos;9999&apos;,&apos;Unassigned BUS&apos;,
+&apos;ZZ1100&apos;,&apos;Philips General&apos;,
+&apos;NA&apos;)</calculatedFormula>
+        <dataType>Text</dataType>
+        <developerName>CDF1</developerName>
+        <label>BU Name</label>
+        <scale>2</scale>
+    </customDetailFormulas>
+    <description>Knowledge Articles - Business Unit
+This report is created agains the user story - 1801655: KM 360 Dashboard: See the number of articles that we have per business unit/product category</description>
+    <filter>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$IsMasterLanguage</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>1</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$PublishStatus</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>2</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$Business_Group_Code__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$Grant_Group__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$Grant_Group__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Philips</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <aggregateType>RowCount</aggregateType>
+        <dateGranularity>Day</dateGranularity>
+        <field>CDF1</field>
+        <sortByName>RowCount</sortByName>
+        <sortOrder>Desc</sortOrder>
+        <sortType>Aggregate</sortType>
+    </groupingsDown>
+    <name>Knowledge Articles - Business Unit</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Knowledge_Article_with_versions__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Knowledge_Article__ka$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

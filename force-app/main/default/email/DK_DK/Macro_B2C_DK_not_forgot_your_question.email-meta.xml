@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This is Macro_B2C_DK__not_forgot_your_question</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_DK_DK</letterhead>
+    <name>Macro_B2C_DK__not_forgot_your_question</name>
+    <style>formalLetter</style>
+    <subject>{!Account.FirstName}, vi har ikke glemt dig!</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

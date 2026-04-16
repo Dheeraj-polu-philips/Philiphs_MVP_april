@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status Rejected en_ID</name>
+    <style>none</style>
+    <subject>Thank you for your interest in testing {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Hello {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Thank you for applying to test {!Product_Test_Registration__c.Product_Test__c}
+
+While we value your opinion, you were unfortunately not selected for this test program.
+
+Despite that, please be sure to check back for new tests periodically as we continue to innovate new products and we welcome you to apply to their tests!
+
+
+
+View other tests
+
+
+Thanks once again for applying.
+We hope to welcome you in the future as one of our Product Testers!
+
+Philips Product Tester team
+
+
+
+
+
+
+Connect with Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. You can always discontinue your participation in the program, please contact us via  the Contact button on the Philips Product Tester website should you wish to stop your participation or if you have any questions or suggestions. .
+
+http://www.philips.com.sa © Philips Middle East, 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy..</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

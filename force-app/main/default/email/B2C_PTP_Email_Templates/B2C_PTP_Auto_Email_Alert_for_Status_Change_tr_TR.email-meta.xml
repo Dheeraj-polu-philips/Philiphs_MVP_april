@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change tr_TR</name>
+    <style>none</style>
+    <subject>Philips {!Product_Test_Registration__c.Product_Test__c}&apos;ınız gönderildi</subject>
+    <textOnly>Merhaba {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Harika haber! Philips {!Product_Test_Registration__c.Product_Test__c}&apos;ınız gönderildi.  {!Product_Test_Registration__c.Product_Test__c}&apos;ınız 7-10 iş günü içerisinde ulaşacak. - Beklemenin güç olduğunu biliyoruz, öyleyse bu zaman zarfında ürün detaylarını incelediğinizden emin olun, böylece teste başlamış sayılırsınız. Ürün testi platformunda {!Product_Test_Registration__c.Product_Test__c}&apos;ın altında bulunan ürün el kitabını indirin. Bu el kitabında bir sürü işe yarar bilgi bulacaksınız.
+
+
+
+Test işlemi hakkında daha çok bilgi edinin.
+
+
+
+Eğer 7-10 iş günü içerisinde ulaşmazsa lütfen NA_ProductTesterPlatform@Philips.com adresine mail atın ve size yardımcı olalım.İyi testler!
+
+
+
+
+
+Philips Ürün Testi Takımı
+
+
+
+
+
+
+Philips&apos;le iletişime geçin
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

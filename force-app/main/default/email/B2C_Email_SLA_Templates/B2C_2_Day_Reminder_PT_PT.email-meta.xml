@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 2 Day reminder- PT_PT</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_PT_PT</letterhead>
+    <name>B2C 2 Day Reminder PT_PT</name>
+    <style>freeForm</style>
+    <subject>PHILIPS: Confirmação de Resolução {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Estimado/a Sr./Sra  {!Contact.FirstName} {!Contact.LastName},
+
+Recentemente contatou com o serviço de Atenção ao Cliente de Philips em relação ao producto com modelo  {!Product2.Model_Number__c}.
+
+Na sequência da informação prestada, não temos conhecimento que nos tenha contactado novamente.
+
+Antes de encerrar o seu caso, gostariamos de confirmar que o seu problema foi resolvido. No caso de a sua incidência não tenha sido solucionada pode contatar para este e-mail, através de chat ou pelo telefone de apoio ao cliente Philips.
+
+Por favor não se esqueça de mencionar a seguinte referência:   {!Case.CaseNumber}.
+
+Atenciosamente,
+Serviço de Atenção ao Cliente Philips
+
+Contacta conosco:
+
+
+
+
+
+Siguenos en:
+
+
+{!Case.Case_link__c}
+
+Lembra que também podes contactar-nos através de telefone, enviando-nos um email ou vía Chat. Toda a informação de contacto em www.philips.pt
+
+As comunicações por Internet não são seguras. Por isso a Philips não é responsável dos conteúdos desta mensagem.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

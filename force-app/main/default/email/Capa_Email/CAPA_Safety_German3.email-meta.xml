@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>German_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety German3</name>
+    <style>freeForm</style>
+    <subject>Wir haben nichts von Ihnen gehört, brauchen Sie noch unsere Unterstützung?</subject>
+    <textOnly>Sehr geehrte/r Kunde/in,
+
+Wir haben Ihnen zwei E-Mails geschickt, aber noch nichts von Ihnen gehört. Wir sind weiterhin für Sie da.
+
+
+Wenn Sie ein (Sicherheits-)Problem mit Ihrem Produkt haben, wenden Sie sich bitte so schnell wie möglich an uns.
+
+Bitte rufen Sie uns an und nennen Sie diese Fallnummer {!Case.CaseNumber}. gegenüber unserem Kundendienstmitarbeiter, um weitere Unterstützung zu erhalten.
+
+
+Unsere Kontaktnummer finden Sie unter https://www.philips.de/c-w/support-home/support-contact-page.html
+
+
+Wenn Sie keine Unterstützung mehr benötigen, ignorieren Sie bitte diese E-Mail.
+
+
+Wir schließen Ihren Fall automatisch in einer Woche und Sie erhalten keine Erinnerungsbenachrichtigungen mehr von uns.
+
+
+Wir helfen Ihnen gerne weiter. Wenn Sie Fragen zu einem Philips Produkt haben, das Sie besitzen, können Sie sich gerne erneut an uns wenden.
+
+
+Mit freundlichen Grüßen
+
+Ihr Philips Kundenservice</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

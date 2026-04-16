@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Danish_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Danish2</name>
+    <style>freeForm</style>
+    <subject>Lad os vide, om vi stadig kan hjælpe.</subject>
+    <textOnly>Kære {!Account.Name},
+
+
+Vi kontaktede dig for en uge siden for at høre, om du stadig har brug for support til dit Philips-produkt. Vi har stadig ikke hørt fra dig. Hvis du har et (sikkerheds)problem med dit produkt, bedes du kontakte os så hurtigt som muligt.
+
+Ring venligst til os og anfør dette sagsnummer {!Case.CaseNumber}  til vores forbrugerrepræsentant for at få yderligere hjælp.
+
+Du kan finde vores kontaktnummer på philips.dk/contact
+
+
+Vi sender dig en ny påmindelse om en ny meddelelse. Hvis vi ikke har hørt fra dig inden for 3 uger, går vi ud fra, at du har løst dit problem.
+
+
+Vi er altid her for at hjælpe. Hvis du har yderligere spørgsmål om et Philips-produkt, du ejer, er du velkommen til at kontakte os.
+
+
+Med venlig hilsen,
+
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

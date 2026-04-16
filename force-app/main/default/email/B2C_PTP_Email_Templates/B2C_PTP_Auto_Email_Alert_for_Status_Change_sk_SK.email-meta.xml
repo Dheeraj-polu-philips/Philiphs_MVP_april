@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210656 Description: Add Parcel Tracking Number to Product Test registration</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change sk_SK</name>
+    <style>none</style>
+    <subject>Vaš prístroj {! Product Test Registration _c.Product Test _c} bol odoslaný</subject>
+    <textOnly>Your {!Product_Test_Registration__c.Product_Test__c} has been sent!
+
+Philips Product Tester
+
+
+Dobrý deň, {! Product_Test_Registration__c.Person_Account__c},
+
+Skvelá správa! Váš Philips produkt {! Product_Test_Registration__c.Product_Test__c} bol odoslaný a mal by byť na ceste za Vami. Mal by doraziť do 7-10 pracovných dní od {! Product_Test_Registration__c.Product_Test__c}.
+
+Vieme, že čakanie môže byť ťažké, takže sa medzitým môžete uistiť, že ste si prešli podrobnosti o produkte, aby ste mohli začať testovať správne! Stiahnite si príručku ku produktu, ktorá je k dispozícii na stránke Philips Tester produktov v časti {! Product_Test_Registration__c.Product_Test__c}. V tejto príručke nájdete veľa užitočných informácií.
+
+Získajte viac informácií o procese testovania
+
+Ak produkt nebude doručený do 7-10 pracovných dní, kontaktujte nás a my Vám pomôžeme. Užite si testovanie!
+
+Tím Tester produktov spoločnosti Philips
+
+Zaregistrujte svoj produkt
+
+Online Shop
+
+Spojte sa so spoločnosťou Philips
+
+Tento e-mail ste dostali, pretože ste súhlasili s prijímaním informácií a poskytli ste nám svoju e-mailovú adresu. Ak chcete zabezpečiť, aby sa naše e-maily dostali do doručenej pošty, pridajte našu adresu do svojho adresára. Vždy môžete ukončiť svoju účasť v programe, kontaktujte nás prostredníctvom tlačidla &quot;kontakt&quot; na webovej stránke Philips Tester produktov, ak chcete ukončiť svoju účasť, alebo máte akékoľvek otázky alebo návrhy.
+
+http://www.philips.sk© Philips Slovensko, 2018. Všetky práva vyhradené. Sídlo spoločnosti Philips, P.O. Box 77900, 1096 BC Amsterdam, Holandsko. Spoločnosť Philips oceňuje a rešpektuje vaše súkromie. Prečítajte si viac o našich pravidlách ochrany osobných údajov.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

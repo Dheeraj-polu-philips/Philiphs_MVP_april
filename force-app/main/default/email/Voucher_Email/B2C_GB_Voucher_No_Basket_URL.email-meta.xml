@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_UK_UK</letterhead>
+    <name>B2C_GB_Voucher_No_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS - Your discount voucher for our online store {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Dear Mr./Mrs. {!Voucher__c.Account_Last_Name__c},
+
+
+I am following up on your last contact with us at Philips Consumer Care regarding your product {! Product2.SubCategory__c} {! Product2.ProductCode}.
+
+
+Here is the promotional code of {! Voucher__c.Subtype_of_voucher__c} {! Voucher__c.Type_of_voucher__c} which I would like to offer you: {! Voucher__c.Name}
+
+
+Simply copy this code and put it in the &quot;promotional code&quot; field when finalising your shopping cart on the online shop.
+
+
+
+
+Your file number to call back in any contact with Philips is {!Voucher__c.CaseId__c}. Please do not forget to mention this when contacting us again.
+
+
+
+I would also like to inform you that you will soon receive a satisfaction survey, to the email address that you have communicated to us. You will be able to evaluate the assistance that I have provided to you there if you wish. Thank you in advance for your feedback, as your opinion is very important to allow me to improve my performance.
+
+
+To benefit exclusively from information, promotions or even a surprise on the day of your birthday, go to www.philips.co.uk/myphilips
+
+
+Should your problem still be outstanding, I are still here to help and would love the opportunity to resolve any questions you may have. To get started, simply reply to this email, or contact us via chat, WhatsApp, or calling the Philips Consumer Care telephone number.
+
+Kind regards,
+
+
+
+{!User.FirstName}
+
+Your Philips Care Advisor</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

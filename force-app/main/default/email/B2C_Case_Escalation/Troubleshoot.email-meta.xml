@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_CaseEscalation</letterhead>
+    <name>Troubleshoot</name>
+    <style>formalLetter</style>
+    <subject>Troubleshoot</subject>
+    <textOnly>Dear Consumer,
+
+Thank you for contacting Philips. This is with regard to your consumer complaint sent via e-mail dated ******.
+We apologise for the inconvenience caused to you.As per our conversation, your query regarding the trimmer has been resolved and your Service Request-{!Case_Escalation__c.Service_Request_Number__c} has been closed.
+Kindly retain the number for any future references.In case of any further assistance do not hesitate to write to us.
+
+We assure you that we are committed to providing you with the highest quality of products and services, at all times.
+
+
+Yours Sincerely,
+Philips Consumer Care,
+Toll Free: 1800-102-2929,
+Universal Access Number: 1860-180-1111.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

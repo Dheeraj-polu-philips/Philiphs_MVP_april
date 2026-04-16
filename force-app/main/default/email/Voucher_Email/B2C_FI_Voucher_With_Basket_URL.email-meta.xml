@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_FI_FI</letterhead>
+    <name>B2C_FI_Voucher_With_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Alennuskoodi Philips Online kauppaan {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Hyvä asiakas,
+
+
+
+Kiitos, että käännyit Philipsin asiakaspalvelun puoleen. Toivottavasti osasimme auttaa sinua tyydyttävällä tavalla.
+
+Kuten jo mainitsimme, haluamme antaa sinulle alennuskoodin Philips-kauppaan osoitteessa: {!Voucher__c.Basket_ID__c}
+
+Alennuskoodi: {!Voucher__c.Name}
+
+Viitenumero: {!Voucher__c.Case__c}
+
+Arvo: {!Voucher__c.Subtype_of_voucher__c}%
+
+Voimassaolo: {!Voucher__c.End_Date__c} saakka, ei voi yhdistää muihin tarjouksiin tai alennuskoodeihin.
+
+Kun haluat tehdä tilauksen, napsauta ensin &quot;Kirjaudu sisään&quot; ja syötä kirjautumistietosi. Napsauta sen jälkeen &quot;Ostoskori&quot;, tarkasta tilauksesi ja siirry kassalle. Syötä kassalla alennuskoodi sille tarkoitettuun kenttään. Voit tietenkin lisätä myös muita tuotteita ostoskoriin ennen tilauksen tekemistä.
+
+Lisätyt tuotteet pysyvät ostoskorissa 14 päivän ajan. Ymmärräthän, että me emme voi varata tuotteita. Jokin tuote saattaa harvinaisissa tapauksissa loppua ostoskoriin lisäämisen ja tilauksen tekemisen välisenä aikana.
+
+&quot;Tuki&quot;-osiosta saat tietoa muun muassa maksu- ja lähetysvaihtoehdoista sekä käyttöehdoista.Tilaamista koskevissa kysymyksissä voit ottaa yhteyttä Philips-kauppaan soittamalla numeroon 0800 770 286 maanantaista perjantaihin klo 09.00-18.00.
+
+Ystävällisin terveisin
+
+{!User.FirstName}
+Philips-asiakaspalvelu
+
+Ota yhteyttä:
+Voit myös soittaa, lähettää sähköpostia tai ottaa yhteyttä chat-palvelun kautta. Kaikki yhteystiedot löydät osoitteesta: www.philips.fi/support
+
+Internetissä tietosuojaa ei ole turvattu ja siksi Philips ei vastaa tämän viestin sisällöstä</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

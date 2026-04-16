@@ -1,0 +1,12 @@
+Dear Support,
+
+A new entry was generated in the error log.
+Please find the log by clicking the following link: {!Error_Log__c.Link}
+
+Error Short Description: {!Error_Log__c.Error_Description__c}
+
+WorkOrder Number: {!Error_Log__c.External_ID__c}
+
+Operation Type: {!Error_Log__c.Operation_Type__c}
+
+Please find the XML file below: {!Error_Log__c.Message_Body__c}

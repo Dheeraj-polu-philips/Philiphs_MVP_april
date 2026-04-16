@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>B2C R1 US70922 This is a New Spanish Email Template.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_ES_ES</letterhead>
+    <name>B2C ES_PRESALES_No disponible en lista precios_New</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Producto no disponible {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

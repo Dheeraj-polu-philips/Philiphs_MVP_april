@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>The Community User (Registered/Claimer User) receives a welcome email to log in to WCMS</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC Welcome Email</name>
+    <style>freeForm</style>
+    <subject>Welcome to Philips WCMS Website</subject>
+    <textOnly>Dear {!Receiving_User.FirstName},
+
+Welcome to Philips Warranty Claims Management System! Click below to set your password.
+
+{!Community_Url}
+
+To easily log in later, save these details
+
+Login URL : https://philipsb2c--sit.sandbox.my.site.com/philipsclaims/s/login/
+Username: {!Receiving_User.Username}
+
+{!IF(NOT(ISBLANK(Receiving_User.WC_Registered_User_Account__c)),&quot; &quot;,&quot;Claimer Id: &quot; &amp;Receiving_User.WC_Claimer_Id__c)}
+
+
+Best regards,
+
+Philips Customer Care.
+
+
+You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.
+
+
+Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.
+
+
+The information contained in this message may be confidential and legally protected under applicable law. The message is intended solely for the addressee(s). If you are not the intended recipient, you are hereby notified that any use, forwarding, dissemination, or reproduction of this message is strictly prohibited and may be unlawful. If you are not the intended recipient, please contact the sender by return e-mail and destroy all copies of the original message.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

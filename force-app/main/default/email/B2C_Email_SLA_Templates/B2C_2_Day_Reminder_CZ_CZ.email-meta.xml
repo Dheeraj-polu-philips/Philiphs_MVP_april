@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 2 Day reminder- CZ_CZ</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_CZ_CZ</letterhead>
+    <name>B2C 2 Day Reminder CZ_CZ</name>
+    <style>freeForm</style>
+    <subject>SLA Case 2 Day reminder- CZ_CZ {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

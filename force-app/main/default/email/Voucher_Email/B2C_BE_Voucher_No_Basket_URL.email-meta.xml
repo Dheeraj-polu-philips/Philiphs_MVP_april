@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US232151</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_NL_NL</letterhead>
+    <name>B2C_BE_Voucher_No_Basket_URL</name>
+    <style>freeForm</style>
+    <subject>Uw Philips Online Shop kortingscode {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Beste meneer/mevrouw {!Voucher__c.Account_Last_Name__c},
+
+Zoals afgesproken stuur ik u hierbij uw unieke voucher code op. Met deze voucher code krijgt u {!Voucher__c.Subtype_of_voucher__c}% korting op een vergelijkbaar product in onze Philips Online Shop. Op deze manier hoop ik u tegemoet te komen bij het vervangen van uw defecte product.
+
+In slechts enkele stappen kunt u al gebruik maken van dit aanbod:
+
+1. Ga naar de Philips webshop (https://www.shop.philips.be) en zoek een vervanging voor uw defecte {!Case.Product}
+2. Selecteer het gewenste product en plaats het in de winkelwagen
+3. Na bestellen voert u uw unieke code in bij “promotiecode”
+Uw unieke promotiecode: {!Voucher__c.Name}
+Let op: Deze code blijft 14 dagen actief
+4. U kiest nogmaals bestellen en kunt kiezen of u de betaling wilt afronden als gast of vaste klant.
+Waarna u de betaling afrond met één van onze betaalopties: Visa, Mastercard, Paypall, American express en Ideal
+
+Ik hoop dat u een mooi vervangend product vindt en hier weer met veel plezier gebruik van zult maken.
+
+Om onze service continue te verbeteren, is het belangrijk om te horen hoe u mijn bijdrage aan de service hebt ervaren. Binnen enkele werkdagen ontvangt u daarom een vragenlijst. Ik zou het erg waarderen als u tijd kunt vrijmaken om deze vragenlijst in te vullen.
+
+Mocht u nog vragen hebben, aarzel dan niet om contact met ons op te nemen. U kunt altijd reageren door deze e-mail te beantwoorden. Wanneer u reageert is het prettig als u uw telefoonnummer toevoegt, dan heb ik de mogelijkheid telefonisch contact met u op te nemen. Uiteraard kunt u ook contact opnemen per telefoon 027 007 260 (lokaal tarief) en via chat (gratis). Wij zijn te bereiken van maandag tot en met vrijdag van 08.00 tot 20.00 uur en op zaterdag van 09.00 tot 18.00 uur. Voor een snelle service vragen we u om uw referentienummer: {!Case.CaseNumber} te vermelden.
+
+Met vriendelijke groet,
+{!User.FirstName}
+
+
+Philips Consumer Care
+
+Heeft u nog vragen? Neem contact met ons op:
+
+
+
+
+
+
+{!Case.Thread_Token}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

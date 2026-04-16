@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>B2C Refer to Service Russia</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_RU_RU</letterhead>
+    <name>B2C Refer to Service Russia</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Диагностика в сервисной центре в РФ {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

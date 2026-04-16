@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C_TreeTroubleshooting_CA</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_CA_CA</letterhead>
+    <name>B2C TreeTroubleshooting CA</name>
+    <style>freeForm</style>
+    <subject>Case troubleshoot - CA</subject>
+    <textOnly>Dear Mr. / Ms. {!Account.LastName},
+
+Thank you for contacting Philips North America. We are following up with you, as we have not yet received the proof of purchase needed to process your request.
+
+So that we can proceed, please provide us with a valid proof of purchase in the form of an itemized receipt showing the date, product, and store or website where you purchased your item.  Please  mention the following Case reference number {!Case.CaseNumber}.
+
+Select one of the following methods for providing your proof of purchase:
+
+• Email the receipt to na_pop@philips.com
+OR
+• Fax the receipt to 1-773-398-2091
+
+Once we receive your proof of purchase, we will send you a confirmation email verifying that we have received it and are processing your request.
+
+If you have any further questions, please feel free to contact us for assistance.
+
+
+Kind regards,
+
+{!Case.OwnerFirstName}
+
+Consumer Experience Team
+Philips North America
+1-888-744-5477
+
+Our normal business hours* are:
+Monday – Saturday 09:00 AM – 09:00 PM EST
+Sunday 09:00 AM – 06:00 PM EST
+*Excluding major holidays.  Hours may vary by product type.
+
+US: https://www.usa.philips.com/c-m/consumer-support
+Canada: https://www.philips.ca/c-m/consumer-support
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

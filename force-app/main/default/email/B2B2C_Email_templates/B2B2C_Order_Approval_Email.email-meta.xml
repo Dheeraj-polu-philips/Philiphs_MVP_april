@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US274481 - Email template for order approval</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2B2C_Order Approval Email</name>
+    <style>none</style>
+    <subject>{!Order.OrderNumber} has been Approved.</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

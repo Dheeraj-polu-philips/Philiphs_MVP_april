@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- US_US</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_US_US</letterhead>
+    <name>B2C Closure  Reminder US_US</name>
+    <style>freeForm</style>
+    <subject>Philips Closing your Case {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Dear Mr. / Mrs. {!Account.LastName},
+
+This is a friendly reminder that we have not yet received your proof of purchase in order to process your request.
+
+If you would like to proceed, please provide us with a valid proof of purchase in the form of an itemized receipt showing the date, product, and store or website where you purchased your item.  Please  mention the following Case reference number {!Case.CaseNumber}.
+
+Select one of the following methods for providing your proof of purchase:
+
+• Email the receipt to na_pop@philips.com
+OR
+• Fax the receipt to 1-773-398-2091
+
+Once you have submitted your proof of purchase, look for a confirmation email letting you know we have received it, and are processing your request.
+
+We are closing your case and we will not proceed further regarding this matter unless we hear back from you.
+
+If you have any further questions, please feel free to contact us for assistance.
+
+We would also like to mention that, in the next few days, you may receive a survey where you can evaluate the services that have been provided. Your response would be fully appreciated, as knowing your opinion is valuable in maintaining and improving the quality of care we provide to you.
+
+
+Kind regards,
+
+{!Case.OwnerFirstName}
+
+Consumer Experience Team
+Philips North America
+1-888-744-5477
+
+Our normal business hours* are:
+Monday – Saturday 09:00 AM – 09:00 PM EST
+Sunday 09:00 AM – 06:00 PM EST
+*Excluding major holidays.  Hours may vary by product type.
+
+US: https://www.usa.philips.com/c-m/consumer-support
+Canada: https://www.philips.ca/c-m/consumer-support
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Thai_NonSafety</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Non-Safety Thailand</name>
+    <style>freeForm</style>
+    <subject>ขออภัย การสนทนาของคุณขัดข้อง</subject>
+    <textOnly>เรียนคุณ  {!Account.Name},
+
+
+
+ขอบคุณที่เลือกใช้ผลิตภัณฑ์ฟิลิปส์!
+
+
+
+ขอโทษกับเหตุการณ์ที่เกิดขึ้น เราสังเกตุเห็นว่าแชทของคุณได้ขาดการติดต่อกับเจ้าหน้าที่ดูแลลูกค้าของเรา
+
+ทางเราต้องการติดตามเพื่อดูว่าทางคุณยังต้องการความช่วยเหลือเกี่ยวกับสินค้าของคุณหรือไม่?
+
+หากคุณยังคงต้องการความช่วยเหลือ โปรดติดต่อเราผ่านช่องทางที่คุณสะดวก โดยสามารถดูได้จาก Philips.com/contact
+
+
+
+แชทของคุณถูกบันทึกไว้ในระบบของเราด้วยหมายเลขอ้างอิง: {!Case.CaseNumber} และเคสนี้ถูกปิดอัตโนมัติ เคสนี้สามารถกลับมาเปิดได้อีกครั้งเมื่อเราได้รับการติดต่อกลับจากคุณ
+
+
+
+เราให้ความสําคัญกับเวลาของคุณ โปรดอ้างอิงถึงหมายเลขเคสของคุณเพื่อช่วยเร่งการติดตามผลให้รวดเร็วยิ่งขึ้น
+
+
+
+
+ด้วยความนับถือ
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

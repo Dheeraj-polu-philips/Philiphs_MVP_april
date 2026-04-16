@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Je gebruikt deze template als je nog meer informatie nodig hebt van de consument om de juiste troubleshoot aan te bieden.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_NL_NL</letterhead>
+    <name>B2C_NL_NL_Care_Troubleshoot en diagnose</name>
+    <style>formalLetter</style>
+    <subject>Philips: Reactie op uw vraag {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

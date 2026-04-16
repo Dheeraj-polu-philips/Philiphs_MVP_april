@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_France</letterhead>
+    <name>3.	Nouveau matériel – Liste de prix</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Votre enquête {!Case.CaseNumber}</subject>
+    <textOnly>Cher Mr. / Mrs. {!Account.Name},
+
+
+
+Dans ce message, vous trouverez ci-joint les nouveaux tarifs de base du mois {! Month}.
+
+
+Si vous avez des questions, vous pouvez nous contacter (France : 0805543066 / Allemagne : 08005892574 / Espagne : 900822380) du lundi au vendredi de 08h00 à 18h00.
+
+
+Nous apprécions de vous compter parmi nos clients
+
+Cordialement,
+
+{!User.FirstName}
+
+Philips Service Client
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

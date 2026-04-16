@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Italian_NonSafety</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Non-Safety Italian</name>
+    <style>freeForm</style>
+    <subject>Contatto via CHAT interrotto</subject>
+    <textOnly>Gentile Sig./ra
+
+
+Desideriamo ringraziarla per l’interesse mostrato verso la nostra azienda.
+
+
+Il nostro contatto via chat si è interrotto prima di riuscire ad offrirle tutto il supporto necessario.
+
+.
+
+Se desidera ulteriore assistenza per il suo prodotto la invitiamo a mettersi in contatto con noi attraverso il nostro sito:
+
+
+https://www.philips.it/c-w/support-home/support-contact-page.html
+
+
+La chat è stata archiviata nel nostro sistema. Per facilitare la ricerca della sua precedente richiesta, la invitiamo a fornirci il seguente numero di pratica {!Case.CaseNumber}  che verrà riaperta automaticamente nel caso di un nuovo contatto da parte sua.
+
+
+Cordiali Saluti,
+
+
+Servizio Consumatori Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

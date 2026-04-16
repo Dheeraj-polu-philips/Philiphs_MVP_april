@@ -1,0 +1,25 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<font face="Arial, sans-serif" style="">Dear&nbsp;{!Account.Name},</font>]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<span style="font-size: 11pt; font-family: Calibri, sans-serif; color: rgb(0, 0, 0);">I</span><span style="color: rgb(0, 0, 0);"><font face="Arial, sans-serif" style="">
+would like to confirm that your refund has been approved and you should receive
+your money back within the next 10 days. <br>
+<br>
+If you have any further questions, please contact with us on 02079490240
+(Monday - Friday: 08:30 am - 08:00 pm / Saturday: 09:00 am - 06:00 pm) and
+provide us your reference number:</font></span><div style="color: rgb(0, 0, 0);"><font face="Arial, sans-serif">{!Case.CaseNumber}</font></div><div style="color: rgb(0, 0, 0);"><font face="Arial, sans-serif"><br></font></div><div style="color: rgb(0, 0, 0);"><font face="Arial, sans-serif">Thank
+you for being a valued Philips consumer.<br>
+<br>
+Best Regards,<br>
+<!--[if !supportLineBreakNewLine]--><br>
+<!--[endif]--></font></div><div style=""><font style="" face="Arial, sans-serif">{!Case.OwnerFirstName}</font></div>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="0" >
+<![CDATA[<font face="arial">{!Case.Case_link__c}</font>]]></td>
+</tr>
+</table>

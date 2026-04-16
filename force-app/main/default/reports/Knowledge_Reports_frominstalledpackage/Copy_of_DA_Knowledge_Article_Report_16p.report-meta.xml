@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Title</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$RecordType</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$Grant_Group__c</field>
+    </columns>
+    <columns>
+        <field>Knowledge_Article__ka.Knowledge_Article__kav$PublishStatus</field>
+    </columns>
+    <currency>USD</currency>
+    <description>Knowledge articles with domestic appliances</description>
+    <filter>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$RecordType</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Knowledge_Article__kav.B2C_KM_News,Knowledge_Article__kav.B2C_KM_Old,Knowledge_Article__kav.B2C_KM_Q_A,Knowledge_Article__kav.B2C_KM_Terminology,Knowledge_Article__kav.B2C_KM_Troubleshoot_Tree,Knowledge_Article__kav.B2C_KM_Work_Instructions</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Knowledge_Article__ka.Knowledge_Article__kav$Grant_Group__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Domestic Appliances</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Knowledge_Article__ka$ArticleNumber</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Copy of DA Knowledge Article Report</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Knowledge_Article_with_versions__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Knowledge_Article__ka$ArchivedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

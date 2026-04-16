@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status approved de_DE</name>
+    <style>none</style>
+    <subject>Glückwunsch! Sie werden Philips Produkt-Tester!</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Wir gratulieren! Ihre Bewerbung für den Produkttest {!Product_Test_Registration__c.Product_Test__c} wurde angenommen!
+
+
+Auf Facebook teilen ›
+
+
+Innerhalb der nächsten Wochen versenden wir das Produkt an Ihre postalische Adresse. Sobald Sie das Produkt erhalten haben, kann das Testen und Ausprobieren losgehen.
+
+Wenn Sie in der Zwischenzeit weitere Fragen zum Ablauf oder Prozess haben, finden Sie hier weitere Informationen:
+
+
+
+Testdetails ansehen
+
+
+
+Viel Spaß beim Testen!
+
+Ihr Philips Produkttester Team
+
+
+
+
+
+
+Connect with Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

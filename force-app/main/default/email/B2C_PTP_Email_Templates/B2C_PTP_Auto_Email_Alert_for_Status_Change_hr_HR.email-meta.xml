@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change hr_HR</name>
+    <style>none</style>
+    <subject>Vaš Philips {!Product_Test_Registration__c.Product_Test__c} poslan!</subject>
+    <textOnly>Hello {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Great news!
+Your Philips {!Product_Test_Registration__c.Product_Test__c} has been sent and should be on it&apos;s way to you. It should arrive within 7-10 business days from your {!Product_Test_Registration__c.Product_Test__c}.
+
+We know waiting can be tough, so in the meantime, make sure you have reviewed the product details so that you can begin testing right way! Download the product manual available in the product tester platform under {!Product_Test_Registration__c.Product_Test__c}. In this manual you will find a lot of useful information.
+
+Learn more about the testing process
+
+If the product does not arrive within 7-10 business days please contact us and we will assist you. Enjoy testing!
+
+
+Philips Product Tester team
+
+
+
+
+
+
+Connect with Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. You can always discontinue your participation in the program, please contact us via  the Contact button on the Philips Product Tester website should you wish to stop your participation or if you have any questions or suggestions. .
+
+http://www.philips.com.sa © Philips Middle East, 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy..</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

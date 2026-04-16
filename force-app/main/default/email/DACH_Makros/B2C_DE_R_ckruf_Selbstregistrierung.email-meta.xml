@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This is philips: B2C_DE_Rückruf-Selbstregistrierung</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_DE_DE</letterhead>
+    <name>B2C_DE_Rückruf-Selbstregistrierung</name>
+    <style>formalLetter</style>
+    <subject>Philips -Rückruf: Zugang zur online Überprüfung und Registrierung ref:{!Case.CaseNumber} {!Case.Thread_Token}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

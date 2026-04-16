@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status approved de_AT</name>
+    <style>none</style>
+    <subject>Glückwunsch! Sie werden Philips Produkt-Tester!</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c}, 
+
+wir gratulieren ganz herzlich, Ihre Bewerbung für den Produkttest {!Product_Test_Registration__c.Product_Test__c} wurde angenommen! Auf Facebook teilen › 
+Innerhalb der nächsten Wochen versenden wir das Produkt an Ihre postalische Adresse. Sobald Sie das Produkt erhalten haben, kann das Testen und Ausprobieren losgehen. 
+Wenn Sie in der Zwischenzeit weitere Fragen zum Ablauf oder Prozess haben, finden Sie hier weitere Informationen: Testdetails ansehen 
+
+Viel Spaß beim Testen! 
+Ihr Philips Produkttester Team 
+
+Mit Philips verbinden
+Online shop 
+Produkt registrieren
+
+Sie erhalten dieses Email, da Sie uns Ihre Email Adresse für Informationen zur Verfügung gestellt haben. Sie können Ihre Teilnahme am Programm jederzeit beenden, kontaktieren Sie uns dazu bitte über das Kontakfeld in der Produkttesterplattform. Um sicher zu stellen dass wir Ihren Posteingang erreichen, fügen Sie unseren Absender bitte Ihrem Adressbuch hinzu. Bei Fragen, Vorschlägen, Anregungen, etc. kontaktieren Sie uns bitte über den Kontakt-Button auf www.philips.at. Philips schätzt und respektiert Ihre Daten, weitere Informationen dazu finden Sie unter &quot;Datenschutzbestimmungen&quot;
+© Koninklijke Philips N.V., 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

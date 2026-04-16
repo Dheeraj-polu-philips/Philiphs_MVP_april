@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Danish_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Danish1</name>
+    <style>freeForm</style>
+    <subject>Beklager - din samtale blev afbrudt, og vi tror, at du måske har brug for vores hjælp.</subject>
+    <textOnly>Kære {!Account.Name}
+
+Tak, fordi du har valgt Philips!
+
+
+Vi har bemærket, at din samtale blev afbrudt med vores supportteam, og vi beklager dette.
+
+Vi har fundet et sikkerhedsnøgleord i den problembeskrivelse, du har angivet, og vi vil gerne hjælpe dig yderligere.
+
+Hvis der er et (sikkerheds)problem med dit produkt, bedes du kontakte os så hurtigt som muligt.
+
+Diskussionen blev indtastet i vores system med referencenummeret: {!Case.CaseNumber}. Du bedes ringe til os og oplyse dette sagsnummer til vores forbrugerombudsmand for at få yderligere hjælp.
+
+Du kan finde vores kontaktoplysninger på philips.dk/contact.
+
+
+Vi sætter pris på din tid. Du bedes henvise til dit sagsnummer for at fremskynde opfølgningsprocessen.
+
+
+Med venlig hilsen,
+
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

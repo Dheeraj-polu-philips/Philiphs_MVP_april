@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status Draft en_SG</name>
+    <style>none</style>
+    <subject>Thank you for applying to the Product Tester Program for {!Product_Test_Registration__c.Product_Test__c} !</subject>
+    <textOnly>Hello {!Product_Test_Registration__c.Person_Account__c}, 
+
+Thank you for enlisting in the {!Product_Test_Registration__c.Product_Test__c} test! Your application is now awaiting for its approval by Philips. Within 30 days we will let you know if your application is approved or denied for this specific test. Kind regards, Philips Product Tester team 
+
+Connect with Philips
+Online shop 
+Register your product 
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.For any question or suggestions contact us via Contact form on our website or reply to this email. http://www.philips.com.sg © Koninklijke Philips N.V., 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

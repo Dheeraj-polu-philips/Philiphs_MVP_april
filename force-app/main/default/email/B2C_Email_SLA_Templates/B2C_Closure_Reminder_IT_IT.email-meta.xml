@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- IT_IT</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_IT_IT</letterhead>
+    <name>B2C Closure Reminder IT_IT</name>
+    <style>freeForm</style>
+    <subject>Philips - Chiusura caso {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Gent. Sig./ Sig.ra {!Account.LastName},
+
+Nonostante il nostro sollecito inviato via email alcuni gg fa, non abbiamo ancora ricevuto le informazioni necessarie per poter seguire il suo caso {!Case.CaseNumber}.
+
+A questo  punto deduciamo che possiamo considerare la sua pratica chiusa, ma rimaniamo sempre a sua disposizione, qualora avesse di nuovo bisogno del nostro supporto.
+
+La informiamo che nei prossimi giorni potrebbe ricevere, da parte di Philips, un sondaggio. É estremamente semplice e veloce da compilare. Ci farebbe molto piacere conoscere il suo parere sul servizio che le è stato offerto oggi.
+
+Sempre nell’ottica di offrire ai nostri consumatori il massimo supporto, è con piacere che la informiamo che Philips ha messo a disposizione dei propri consumatori, un nuovo strumento online, presente all’interno del nostro sito, nella sezione assistenza, che la potrà aiutare, in modo autonomo, nella risoluzione di eventuali problemi riscontrati. Qui di seguito il link così da accedere direttamente alla pagina Guida online per la risoluzione dei problemi. https://philips_it.infotip-rts.com/Home.xhtml?Action=Home&amp;Page=FefPg1&amp;Producer=philips
+
+Se avesse bisogno di contattarci nuovamente sullo stesso argomento, per facilitare la ricerca della corrispondenza precedentemente inviata, la invitiamo a fornirci il seguente numero {!Case.CaseNumber}.
+
+
+Cordiali Saluti,
+
+{!Case.OwnerFirstName}
+Servizio Consumatori Philips
+
+Contattaci:
+
+
+
+
+
+Siguenos en:
+
+{!Case.Case_link__c}
+
+Se volesse scriverci successivamente, o avesse una nuova richiesta, la invitiamo ad utilizzare il contatto mail visitando il sito www.philips.it  nella sessione &quot;assistenza&quot; &quot;contattaci&quot;. In questo sito potrà anche trovare altri canali che le permetteranno di mettersi in contatto con Philips.
+
+Le comunicazioni via Internet non sono sicure, quindi Philips non accetta alcuna responsabilità legale per il contenuto di questo messaggio.
+
+La informiamo che i suoi dati personali saranno trattati nel rispetto della normativa sulla privacy. Tale informativa è disponibile sul sito www.philips.it</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

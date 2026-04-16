@@ -1,0 +1,14 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[Hello&nbsp;{!Lead.Name},]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<table width="600" height="400" border="0" cellspacing="5" cellpadding="5" style="color: rgb(0, 0, 0); font-size: 16px;"><tbody><tr height="300" valign="top"><td style="background-color: rgb(255, 255, 255); font-size: 12pt;" locked="0" aeditid="c1r2" teditid="c1r2"><div>We thank you for your recent inquiry and showing interest in our product.</div><div><br></div><div>Our sales team will contact you very soon.</div></td></tr></tbody></table>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="0" >
+<![CDATA[<div style="font-size: 12pt; font-variant-numeric: normal; font-variant-east-asian: normal;">Thanks,&nbsp;</div><div style="font-size: 12pt; font-variant-numeric: normal; font-variant-east-asian: normal;"><font face="arial">{!Lead.OwnerFullName}</font></div><div style="font-size: 12pt; font-variant-numeric: normal; font-variant-east-asian: normal;"><font face="arial">{!Lead.OwnerTitle}</font></div><div style="font-size: 12pt; font-variant-numeric: normal; font-variant-east-asian: normal;"><font face="arial">{!Lead.OwnerEmail}</font></div><div style="font-variant-numeric: normal; font-variant-east-asian: normal;"><font face="arial">{!Lead.OwnerPhone}</font></div>]]></td>
+</tr>
+</table>

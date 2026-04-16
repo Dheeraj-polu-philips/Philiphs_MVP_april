@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Closed Published nl_BE</name>
+    <style>none</style>
+    <subject>Bedankt voor het deelnemen aan de {!Product_Test_Registration__c.Product_Test__c} producttest!</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c}, Bedankt voor het deelnemen aan het Philips-producttester programma voor {!Product_Test_Registration__c.Product_Test__c}! Je hebt het hele reviewproces succesvol doorlopen, dit betekent dat je nu je product mag houden! Houd onze website in de gaten, hier zullen we binnenkort alle reviews over {!Product_Test_Registration__c.Product_Test__c} publiceren. Wil je nóg een product testen? Neem een kijkje op de site om erachter te komen voor welke producten we nog testers zoeken. Schrijf je in voor meer tests We hopen je in de toekomst weer te mogen verwelkomen als producttester. 
+Blijf op de hoogte van Philips Philips-Producttester Team  
+
+Connect with Philips 
+Online shop 
+Register your product
+
+Je ontvangt deze e-mail omdat je toestemming heeft gegeven voor het ontvangen van informatie en ons dit e-mailadres heeft gegeven. Voeg ons &apos;&apos;verzend&apos;&apos; adres toe aan je adresboek om er zeker van te zijn dat onze e-mails je inbox bereiken. Als je nog vragen of suggesties hebt, kan je via Contact op onze website contact met ons opnemen.
+
+http://www.philips.nl  © Koninklijke Philips N.V., 2018. Alle rechten voorbehouden. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips vindt uw privacy heel belangrijk. Lees meer over ons Privacybeleid.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

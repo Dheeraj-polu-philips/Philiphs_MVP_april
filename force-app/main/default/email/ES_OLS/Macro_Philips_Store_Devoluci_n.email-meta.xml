@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_ES_OLS</letterhead>
+    <name>Macro: Philips Store Devolución</name>
+    <style>formalLetter</style>
+    <subject>{!Case.CaseNumber} {!Case.Thread_Token}</subject>
+    <textOnly>Estimado {!Account.FirstName} {!Account.LastName},
+
+Te confirmamos que tu reembolso ha sido aprobado y que lo recibirás la devolución por transferencia en los próximos 10 días hábiles.
+
+
+Si tiene más preguntas puedes contactar con nosotros a través de Atención al Cliente. Rogamos nos facilites tu número de referencia para una gestión más ágil de tu caso: {!Case.CaseNumber}
+
+Gracias por ser un valioso consumidor de Philips.
+
+
+Atentamente,
+
+{! User.FirstName}
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

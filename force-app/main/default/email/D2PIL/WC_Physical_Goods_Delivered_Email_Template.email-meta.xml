@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC Physical Goods Delivered Email Template</name>
+    <style>freeForm</style>
+    <subject>Your Replacement Product Has Been Delivered - Philips</subject>
+    <textOnly>&lt;img src={!header}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+Dear {!claimCustomer}, &lt;br/&gt;
+&lt;br/&gt;
+We are pleased to inform you that your replacement product for the warranty claim has been successfully delivered. Here are the details of your delivery:&lt;br/&gt;
+&lt;br/&gt;
+Important Details:&lt;br/&gt;
+&lt;b&gt;Your Reference/Case Number:&lt;/b&gt; {!YourReference}&lt;br/&gt;
+&lt;b&gt;Claimed Product Model: &lt;/b&gt;{!ClaimedProductModel}&lt;br/&gt;
+&lt;b&gt;Replacement Product:&lt;/b&gt; {!ExchangebyProduct}&lt;br/&gt;
+&lt;b&gt;Quantity: &lt;/b&gt;{!Quantity}&lt;br/&gt;
+&lt;b&gt;Delivery Date:&lt;/b&gt; {!LogisticianDeliveryDate}&lt;br/&gt;
+&lt;br/&gt;
+
+For any further assistance, please contact our customer support team at &lt;a href={!ServiceDeskEmail}&gt;{!ServiceDeskEmail}&lt;/a&gt; or {!ServiceDeskPhoneNumber}.&lt;br/&gt;
+&lt;br/&gt;
+Thank you for your cooperation and for choosing Philips.&lt;br/&gt;
+&lt;br/&gt;
+Best regards,&lt;br/&gt;
+Philips Customer Care&lt;br/&gt;
+&lt;br/&gt;
+
+&lt;img src={!footer}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;hr&gt;
+The information contained in this message may be confidential and legally protected under applicable law. The message is intended solely for the addressee(s). If you are not the intended recipient, you are hereby notified that any use, forwarding, dissemination, or reproduction of this message is strictly prohibited and may be unlawful. If you are not the intended recipient, please contact the sender by return e-mail and destroy all copies of the original message.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

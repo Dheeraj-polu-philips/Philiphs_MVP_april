@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>#US: INC0587913 - B2C PTP Let the Testing Begin es_ES</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Let the Testing Begin es_ES</name>
+    <style>none</style>
+    <subject>Empecemos el testeo</subject>
+    <textOnly>Empecemos el testeo
+
+Philips Product Tester
+
+
+Hola {!Product_Test_Registration__c.Person_Account__c},
+
+Hace varios días que te enviamos el {!Product_Test_Registration__c.Product_Test__c} y ya debes haberlo recibido, lo que significa que por fin puedes empezar a probarlo.
+
+Te recomendamos que revises las instrucciones del producto antes de empezar a probarlo. Si quieres saber más sobre el {!Product_Test_Registration__c.Product_Test__c} y cómo utilizarlo, puedes descargar el manual de usuario, en el que encontraras toda la información.
+
+Descargar manual  &gt;
+
+Sobre el proceso del test
+
+Si tu {!Product_Test_Registration__c.Product_Test__c} aún no ha llegado o hay algún problema con la entrega comunícanoslo a producttesterplatform@philips.com.
+
+¡Disfruta del testeo! Estamos deseando recibir tus valoraciones del producto.
+
+Philips Product Tester Team
+
+Registra tu producto
+
+Tienda Online
+
+Conecta con Philips
+
+Has recibido este correo electrónico porque ha aceptado recibir comunicaciones comerciales de Philips y usted nos proporcionó su dirección de correo electrónico. Para asegurar que nuestros correos electrónicos lleguen a su bandeja de entrada, agregue nuestro correo a su libreta de direcciones. Para cualquier pregunta o sugerencia póngase en contacto con nosotros a través de &quot;contacto&quot; y soporte en nuestro sitio web.
+
+http://www.philips.es © Koninklijke Philips N.V., 2018.Todos los derechos reservados. Sede de Philips, P.O. Box 77900, 1096 BC Ámsterdam, Países Bajos. Los valores de Philips respetan su privacidad. Para obtener más información, por favor visite el Aviso de Privacidad de Philips.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

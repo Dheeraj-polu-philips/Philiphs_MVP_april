@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Vietnamese_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Vietnam1</name>
+    <style>freeForm</style>
+    <subject>Rất tiếc - Cuộc trò chuyện đã bị gián đoạn và chúng tôi nghĩ rằng bạn vẫn cần hỗ trợ thêm!</subject>
+    <textOnly>Thân gửi {!Account.Name},
+
+Cám ơn quý khách đã lựa chọn Philips!
+
+
+Chúng tôi rất lấy làm tiếc vì cuộc trò chuyện của bạn với nhân viên Chăm sóc khách hàng đã bị ngắt kết nối.
+
+Theo như mô tả vấn đề từ bạn, chúng tôi xác định được một vài từ khóa liên quan đến vấn đề an toàn và mong muốn được hỗ trợ thêm.
+
+Nếu bạn gặp vấn đề (an toàn) với sản phẩm, vui lòng liên hệ với chúng tôi sớm nhất có thể.
+
+Mã số của cuộc trò chuyện là : {!Case.CaseNumber} . Quý khách vui lòng gọi và đề cập mã số này với nhân viên Chăm sóc khách hàng để chúng tôi có thể tiếp tục hỗ trợ. Bạn cũng có thể tìm thấy tùy chọn liên hệ với chúng tôi tại Philips.com/contact.
+
+
+Rất cám ơn bạn đã dành thời gian. Vui lòng lưu ý mã số bên trên để chúng tôi có thể hỗ trợ bạn nhanh hơn.
+
+
+Trân trọng,
+Phòng Chăm sóc khách hàng</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

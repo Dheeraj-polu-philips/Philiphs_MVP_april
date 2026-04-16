@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Lithuanian_NonSafety</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Non-Safety Lithuanian</name>
+    <style>freeForm</style>
+    <subject>Atsiprašome, jūsų pokalbis nutrūko!</subject>
+    <textOnly>Gerb. {!Account.Name}
+
+
+Dėkojame, kad pasirinkote „Philips“!
+
+Pastebėjome, kad jūsų pokalbis nutrūko su mūsų klientų aptarnavimo komanda, todėl atsiprašome.
+
+Norėjome su jumis susisiekti ir išsiaiškinti, ar vis dar reikia jūsų produkto palaikymo?
+
+Jei jums reikia pagalbos dėl savo gaminio, susisiekite su mumis vienu iš galimų kontaktinių parinkčių, pateiktų čia: Philips.com/contact
+
+Šis pokalbis buvo saugomas mūsų sistemoje su nuorodos numeriu: {!Case.CaseNumber}
+
+ir buvo automatiškai uždarytas. Jį galima atidaryti iš naujo, jei iš jūsų sulauksime prašymo.
+
+Vertiname jūsų laiką. Nurodykite savo bylos numerį, kad paspartintumėte bet kokius tolimesnius veiksmus šiuo klausimu.
+
+
+Pagarbiai,
+Philips klientų aptarnavimas</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

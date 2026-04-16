@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC PO failures</name>
+    <style>freeForm</style>
+    <subject>PO failure notification</subject>
+    <textOnly>Dear Ops Team,
+
+
+This is to inform you that a Purchase Order creation has encountered an error in SAP. The details of the error are as follows:
+
+
+Purchase Order Number:{!WC_API_Logging__c.WC_PO_Number__c}
+
+Error Date:{!WC_API_Logging__c.CreatedDate}
+
+Error Code:{!WC_API_Logging__c.Status__c}
+
+Error Description: {!WC_API_Logging__c.WC_Response_Body__c}
+
+
+Please review and address this issue at your earliest convenience to ensure smooth operations.
+
+
+
+Best regards,
+
+Philips Customer Care.
+
+
+
+
+
+
+
+
+
+You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.
+
+
+Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.
+
+
+The information contained in this message may be confidential and legally protected under applicable law. The message is intended solely for the addressee(s). If you are not the intended recipient, you are hereby notified that any use, forwarding, dissemination, or reproduction of this message is strictly prohibited and may be unlawful. If you are not the intended recipient, please contact the sender by return e-mail and destroy all copies of the original message.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

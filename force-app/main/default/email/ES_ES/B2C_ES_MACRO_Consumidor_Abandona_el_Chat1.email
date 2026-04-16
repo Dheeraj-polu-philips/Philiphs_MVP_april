@@ -1,0 +1,14 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="1" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<div style=""><font face="arial">Estimado/a Sr./ Sra. {!Contact.FirstName} {!Contact.LastName},</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Me dirijo a usted en relación a la conversación relacionada con su {!Case.Product__c}.</font></div><div style=""><font face="arial">Como acordado, he intentado ponerme en contacto con usted por teléfono para proporcionarle más información.</font></div><div style=""><font face="arial">Por favor, póngase en contacto con nosotros en el 913 496 580 indicando su número de caso: {!Case.CaseNumber} y podremos darle toda la información a nuestra disposición.</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Atentamente,</font></div><div style=""><font face="arial">{!User.FirstName}</font></div><div style=""><font face="arial">Su embajador Philips</font></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><br></div>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[<div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><br></div><div style=""><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="arial">Contacta con nosotros:</font></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="arial"><br></font></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="arial"><br></font></div><div style=""><font face="arial">Recuerda que también puedes contactarnos a través de teléfono o vía Chat. Toda la información de contacto en www.philips.es/support.</font></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="arial"><br></font></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="arial">Las comunicaciones por Internet no son seguras. Por ello Philips no se hace responsable de los contenidos de este mensaje {!Case.Thread_Id}</font></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><font face="arial"><br></font></div></div>]]></td>
+</tr>
+</table>

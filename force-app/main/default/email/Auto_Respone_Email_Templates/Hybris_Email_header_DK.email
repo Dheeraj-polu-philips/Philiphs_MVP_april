@@ -1,0 +1,40 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<table border="0" cellpadding="0" cellspacing="0" width="893" style="border-collapse:
+ collapse;width:670pt"><tbody><tr height="329" style="height:247.0pt">
+  <td height="329" class="xl66" width="893" style="height:247.0pt;width:670pt">Kære
+  hr./fr. {!Account.Name}<br>
+    &nbsp; <br>
+    Tak for din e-mail. Vi har modtaget din henvendelse og vil besvare den
+  hurtigst muligt.<br>
+    &nbsp;<br>
+    Dit sagsnummer er: {!Case.CaseNumber}.<br>
+    &nbsp;<br>
+    I åbningstiden kan du forvente svar inden for 24 timer. Afhængigt af din
+  forespørgsel vil du modtage en reaktion via telefon eller e-mail.<br>
+    &nbsp;<br>
+    &nbsp;<br>
+    Vi vil gerne hjælpe dig<br>
+    &nbsp;<br>
+    Hvis din anmodning haster, bedes du kontakte Philips kundeservice over
+  telefonen. Du kan finde vores telefonnummer og åbningstider på
+  <a href="https://www.b2bshop.philips.com">https://www.b2bshop.philips.com</a><br>
+    <br>
+    Hvis du ikke har modtaget svar inden for få arbejdsdage, bedes du tjekke
+  din spammappe. <br>
+    Hvad vil du tale om:&nbsp;
+  {!Case.Subject}<br>Hvad er spørgsmålet om:
+  {!Case.Description}<br>
+    &nbsp;<br>
+    Med venlig hilsen<br>Philips kundeservice</td></tr></tbody></table>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[]]></td>
+</tr>
+</table>

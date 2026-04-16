@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Case$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>Case$CreatedDate</field>
+    </columns>
+    <columns>
+        <field>Case$Account</field>
+    </columns>
+    <columns>
+        <field>Case$Service_Contract__c.State_1__c</field>
+    </columns>
+    <columns>
+        <field>Case$Home_Phone__c</field>
+    </columns>
+    <columns>
+        <field>Case$CreatedBy</field>
+    </columns>
+    <columns>
+        <field>Case$Case_Reason__c</field>
+    </columns>
+    <columns>
+        <field>Case.CaseComments$CommentBody</field>
+    </columns>
+    <currency>USD</currency>
+    <description>A report to track complaints from UHC retiree members</description>
+    <filter>
+        <booleanFilter>3 AND (1 OR 2) AND 4</booleanFilter>
+        <criteriaItems>
+            <column>Case$Case_Reason__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>End of Service Process Complaint,Expectations Not Met,Fall Not Detected,Incorrect Devices Received,Long Wait Time,Negative Interaction with Agent</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Escalation_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Supervisor</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Service_Contract__c.Program_Code__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>CF917,CF918,CF919,CF920,CF921,CF922,CF923,CF924,CF925,CF926,CF927,CF928,CF936,CF937,CT921,GA875,GA876,GA878,NY548,NY549,NY551,NY552,NY572,NY573,NY574,NY575,NY576,NY577,TE922,TX923,TX952,TX953,TX954,TX955,VA937,TE930,TE931,NY562,NY559,FR914,FR915,FR916,FR917,NJ921,NV918</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case.CaseComments$CreatedDate</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>greaterOrEqual</operator>
+            <value>10/1/2018 12:00 AM</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>HM - UHC Retiree Complaints</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Cases_Home_Monitoring__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>Case$CreatedDate</sortColumn>
+    <sortOrder>Asc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>Case$CreatedDate</dateColumn>
+        <endDate>2022-07-19</endDate>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2022-07-16</startDate>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email template for wait consumer reminder 2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_FR_FR</letterhead>
+    <name>FR_CASE ON WAIT FOR CONSUMER 2EME CONTACT 2 JOURS_cloture</name>
+    <style>formalLetter</style>
+    <subject>Philips vous répond, dossier :{!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

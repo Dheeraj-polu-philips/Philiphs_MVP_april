@@ -1,0 +1,43 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><font face="Arial, sans-serif" style="" size="2"><span lang="EN-US" style="line-height: 150%;">Dear</span><span style="background-color: rgb(255, 255, 255);">&nbsp;</span><span style="background-color: rgb(255, 255, 255);"><b>{!claimCustomer}</b>,&nbsp;</span><span style="background-color: rgb(255, 255, 255);">&lt;br/&gt;</span></font></p><font face="Arial, sans-serif" style="" size="2"><span style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);">&lt;br/&gt;</span>
+
+</font><p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><span lang="EN-US" style="line-height: 150%;"><font face="Arial, sans-serif" size="2">We are pleased to inform you that your replacement product for the
+warranty claim has been shipped. Here are the details of your shipment:<b><o:p></o:p></b></font></span></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><b><span lang="EN-US" style="line-height: 150%;"><o:p><font face="Arial, sans-serif" size="2">&nbsp;</font></o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><span lang="EN-US" style="line-height: 150%;"><font face="Arial, sans-serif" size="2">Important Details:<o:p></o:p></font></span></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="line-height: 150%;">Your Reference/Case Number:<b>&nbsp;</b></span><span style="background-color: rgb(255, 255, 255);"><b>{!YourReference}</b></span></font></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="line-height: 150%;">Claimed Product Model:<b> {</b></span><span style="background-color: rgb(255, 255, 255);"><b>!ClaimedProductModel}</b></span></font></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="line-height: 150%;">Replacement Product:<b>&nbsp;</b></span><span style="background-color: rgb(255, 255, 255);"><b>{!ExchangebyProduct}</b></span></font></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><font face="Arial, sans-serif" size="2"><span style="background-color: rgb(255, 255, 255);">Quantity:<b> {</b></span><span style="background-color: rgb(255, 255, 255);"><b>!Quantity}</b></span></font></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="line-height: 150%;">Tracking Number:<b>&nbsp;</b></span><span style="background-color: rgb(255, 255, 255);"><b>{!TrackingNumberwithhyperlink}</b></span></font></p><p class="MsoNormalIndent" style="line-height: 150%;"><font face="Arial, sans-serif" size="2"><span style="color: rgb(0, 0, 0);">Carrier:<b>&nbsp;</b></span><b>{!FOCCarrierName}<span style="color: rgb(0, 0, 0);">&nbsp;</span></b></font></p><p class="MsoNormalIndent" style="line-height: 150%;"><span style="color: rgb(0, 0, 0);"><font face="Arial, sans-serif" size="2"><br></font></span></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><span lang="EN-US" style="line-height: 150%;"><font face="Arial, sans-serif" size="2">Shipping Information:<b><o:p></o:p></b></font></span></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="line-height: 150%;">Shipping Address:&nbsp;</span><span style="background-color: rgb(255, 255, 255);"><b>{!shipToAddress}</b></span></font></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="line-height: 150%;">Estimated Delivery Date:<b>&nbsp;</b></span><span style="background-color: rgb(255, 255, 255);"><b>{!reqDeliveryDate}</b></span></font></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><span lang="EN-US" style="line-height: 150%;"><o:p><font face="Arial, sans-serif" size="2">&nbsp;</font></o:p></span></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><span lang="EN-US" style="line-height: 150%;"><font face="Arial, sans-serif" size="2">You can track your shipment using the tracking number provided above.
+For any questions or further assistance, please contact our customer support
+team at&nbsp;<span style="background-color: rgb(255, 255, 255);"><b>{!ServiceDeskEmail}</b>&nbsp;</span>or&nbsp;<span style="background-color: rgb(255, 255, 255);"><b>{!ServiceDeskPhoneNumber}</b></span>.<b><o:p></o:p></b></font></span></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><b><span lang="EN-US" style="line-height: 150%;"><o:p><font face="Arial, sans-serif" size="2">&nbsp;</font></o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><span lang="EN-US" style="line-height: 150%;"><font face="Arial, sans-serif" size="2">Thank you for your patience and cooperation.<br><b><br></b></font></span></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><span lang="EN-US" style="line-height: 150%;"><font face="Arial, sans-serif" size="2">Best Regards, <o:p></o:p></font></span></p>
+
+<p class="MsoNormalIndent" style="color: rgb(0, 0, 0); line-height: 150%;"><span lang="EN-US" style="line-height: 150%;"><font face="Arial, sans-serif" style="" size="2">Philips Customer Care</font><font face="arial" style="font-size: 10pt;"><o:p></o:p></font></span></p>]]></td>
+</tr>
+</table>

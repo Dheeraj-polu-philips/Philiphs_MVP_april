@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Je gebruikt deze macro als je  instructies wilt delen over het inschrijven op MyPhilips</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_PhilipsLetterhead_NL</letterhead>
+    <name>MACRO: MyPhilips Registration NL</name>
+    <style>freeForm</style>
+    <subject>Philips: Instructie product registreren MyPhilips {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

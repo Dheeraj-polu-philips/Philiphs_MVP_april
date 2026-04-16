@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Latvian_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Latvian1</name>
+    <style>freeForm</style>
+    <subject>Atvainojamies – mūsu sarunai pārtrūka savienojums un, mūsuprāt, Jums vēl varētu būt nepieciešama palīdzība.</subject>
+    <textOnly>Cienījamais/ā, {!Account.Name} ,
+
+
+Paldies, ka izvēlējāties Philips!
+
+
+Pamanījām, ka Jūsu sarakstei ar mūsu klientu atbalsta centra komandu pārtrūka savienojums.
+
+Vēlamies atvainoties par radušos situāciju un informēt, ka Jūsu sniegtajā situācijas aprakstā esam identificējuši drošības atslēgvārdu, un vēlamies Jums atbilstoši palīdzēt.
+
+Ja Jums ir kādas (drošības) problēmas ar Philips produktu, lūdzu sazinieties ar mums cik drīz vien iespējams.
+
+Sarakstes kopija ir saglabāta sistēmā ar numuru {!Case.CaseNumber}  Lūdzu sazinieties ar mums un atsaucieties uz šo lietas numuru. Jūs varat atrast mūsu kontakttālruni mājaslapā Philips.com/contact
+
+
+Mēs augstu vērtējam Jūsu laiku, tāpēc lūdzam atsaukties uz minēto sarakstes numuru, lai paātrinātu jebkuru turpmāko darbību, saistībā ar Jūsu jautājumu.
+
+
+Ar cieņu,
+Philips klientu atbalsta centrs</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

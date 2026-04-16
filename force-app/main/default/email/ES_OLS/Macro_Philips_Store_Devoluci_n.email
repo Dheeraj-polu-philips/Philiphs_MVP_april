@@ -1,0 +1,29 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<font face="Arial, sans-serif" style=""><span style="color: rgb(0, 0, 0);">Estimado&nbsp;</span><font style="">{!Account.FirstName}&nbsp;{!Account.LastName},</font></font>]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<p class="MsoNormal" style=""><span lang="ES" style=""><font face="Arial, sans-serif" style="">Te
+confirmamos que tu reembolso ha sido aprobado y que lo recibirás la devolución
+por transferencia en los próximos 10 días hábiles.<o:p></o:p></font></span></p>
+
+<p class="MsoNormal" style=""><span lang="ES"><font face="Arial, sans-serif">&nbsp;</font></span></p>
+
+<span lang="ES" style=""><font face="Arial, sans-serif">Si
+tiene más preguntas puedes contactar con nosotros a través de Atención al
+Cliente. Rogamos nos facilites tu número de referencia para una gestión más
+ágil de tu caso:&nbsp;{!Case.CaseNumber}</font></span><div style=""><span lang="ES" style=""><font face="Arial, sans-serif"><br></font></span></div><div style=""><span lang="ES" style=""><font face="Arial, sans-serif" style=""><p class="MsoNormal" style=""><span lang="ES" style="color:black;mso-ansi-language:ES">Gracias
+por ser un valioso consumidor de Philips.<o:p></o:p></span></p>
+
+<p class="MsoNormal" style=""><span lang="ES" style="color:black;mso-ansi-language:ES"><o:p>&nbsp;</o:p></span></p>
+
+<p class="MsoNormal" style=""><span style="color:black">Atentamente,<o:p></o:p></span></p>{!
+User.FirstName}</font></span></div>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="0" >
+<![CDATA[<font face="arial">{!Case.Case_link__c}</font>]]></td>
+</tr>
+</table>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C R3 US102971 This is a New Estonian Email Template.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_EE_EE</letterhead>
+    <name>B2C_EE_TEENINDUS_New</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Teeninduskeskuste kontaktid {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

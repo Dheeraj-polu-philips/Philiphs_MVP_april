@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_NL_NL</letterhead>
+    <name>Macro - B2C NL_Waiting on Consumer Reminder</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: We sluiten binnenkort uw dossier {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Beste meneer/mevrouw {!Account.LastName},
+
+Na ons recente contact heb ik een persoonlijk dossier voor u aangemaakt met referentienummer {!Case.CaseNumber}. Na ons contact heb ik geen reactie meer van u ontvangen.
+
+Het kan zijn dat uw probleem inmiddels is opgelost. In dat geval mag u deze e-mail als onverzonden zien. Mogelijk hebt u nog niet de tijd gehad om te reageren. Dan wacht ik uw reactie af en help u verder, zodra ik uw reactie ontvang.
+
+U kunt reageren door deze e-mail te beantwoorden. Indien u uw referentienummer vermeldt, kunnen we u het beste verder helpen.
+
+Wij zijn ook bereikbaar per telefoon 0900 2021177 (lokaal tarief) of via chat (www.philips.nl/contact). Onze openingstijden zijn van maandag tot en met vrijdag van 08.00 tot 20.00 uur en op zaterdag van 09.00 tot 18.00 uur.
+Met vriendelijke groet,
+
+{!User.FirstName}
+Philips Consumer Care
+
+{!Case.Case_link__c}
+Heeft u nog vragen? Neem contact met ons op:
+
+
+
+
+
+
+{!Case.Thread_Token}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

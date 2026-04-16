@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Let the Testing Begin fr_BE</name>
+    <style>none</style>
+    <subject>Que le test commence!</subject>
+    <textOnly>Bonjour {!Product_Test_Registration__c.Person_Account__c}, Vous avez désormais reçu votre {!Product_Test_Registration__c.Product_Test__c}. Ce qui signifie que le test peut enfin commencer ! En savoir plus à propos du fonctionnement des tests produit N&apos;oubliez pas de lire la notice d&apos;utilisation du produit avant votre test. Je télécharge la notice d&apos;utilisation › Si votre {!Product_Test_Registration__c.Product_Test__c} n’est pas encore arrivé ou si vous avez rencontré des problèmes avec la livraison, faites-nous en part en nous envoyant un e-mail à test.produit@philips.com Bon test! Nous sommes pressés de connaitre votre avis. 
+
+L’équipe de test produit Philips 
+Connectez-vous à Philips
+Se désabonner 
+Boutique en ligne           
+Enregistrer votre produit                           
+
+Vous êtes l&apos;un des destinataires de cet e-mail car vous avez accepté de recevoir ces informations et vous nous avez fourni votre adresse e-mail. Afin d&apos;être sûr(e) de recevoir nos e-mails dans votre boîte de réception, ajoutez notre adresse à votre carnet d&apos;adresses. Pour toute question ou suggestion, contactez-nous via la rubrique Contact de notre site Web. http://www.philips.fr © Koninklijke Philips N.V., 2018 Tous droits réservés. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, Pays-Bas. Philips respecte la confidentialité de vos données. Lisez notrePolitique de confidentialité pour en savoir plus.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

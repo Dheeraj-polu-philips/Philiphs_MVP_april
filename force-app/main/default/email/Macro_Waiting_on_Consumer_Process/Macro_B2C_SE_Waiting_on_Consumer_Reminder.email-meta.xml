@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_SE_SE</letterhead>
+    <name>Macro - B2C SE_Waiting on Consumer Reminder</name>
+    <style>formalLetter</style>
+    <subject>Philips - Vi ser fram emot dina synpunkter på {Case.CaseNumber!} {!Case.Case_link__c}</subject>
+    <textOnly>Kära {!Account.LastName},
+
+Du har nyligen kontaktat Philips kundtjänst angående produkten {!Product2.ProductCode}.
+
+Efter den hjälp du fått, har vi ingen information om att du har kontaktat oss igen.
+
+Innan vi stänger ditt ärende skulle vi vilja att du bekräfta att ditt problem har blivit löst.
+Ifall ditt problem inte har blivit löst kan du kontakta oss via detta mejl, chatt eller ringa oss på 08-5792 9067.
+Vänligen nämn då din referens {Case.CaseNumber!}.
+
+Vänligen,
+
+{!User.FirstName}
+Philips kundtjänst
+
+{!Case.Case_link__c}
+Kontakta oss:
+
+
+Du kan också kontakta oss via telefon, email eller chatt. All vår kontaktinformation finns tillgänglig på: www.philips.se/support
+
+Internet kommunikationen är ej säker, Philips tar därför inget ansvar för innehållet i detta meddelande.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

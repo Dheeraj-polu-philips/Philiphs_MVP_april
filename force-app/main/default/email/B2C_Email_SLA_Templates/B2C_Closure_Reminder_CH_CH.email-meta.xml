@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- CH_CH</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_CH_CH</letterhead>
+    <name>B2C Closure Reminder CH_CH</name>
+    <style>freeForm</style>
+    <subject>Philips - Wir schließen Ihren Vorgang {!Case.CaseNumber} vorerst {!Case.Case_link__c}</subject>
+    <textOnly>Sehr geehrte / geehrter Frau / Herr {!Account.LastName},
+
+vielen Dank, dass Sie sich vor einiger Zeit an den Philips Kundenservice gewendet haben.
+
+Da wir bisher noch keine Rückmeldung zum Vorgang {!Case.CaseNumber} von Ihnen erhalten haben, gehen wir davon aus, dass wir Ihnen mit unserem Lösungsvorschlag helfen konnten. Sollte es Ihrerseits noch offene Fragen geben, dann stehen wir Ihnen jederzeit gerne telefonisch, per E-Mail oder Chat zur Verfügung. Weitere Informationen finden Sie auf unserer Internetseite https://philipsb2c--c.eu3.content.force.com/email/{!Product2.WebPDP__c}
+
+Wir werden Ihren Vorgang nun schließen und möchten Sie einladen, ein Feedback zu Ihrer Erfahrung mit unserem Service zu geben. Hierfür erhalten Sie in den nächsten Tagen eine E-Mail.
+
+Mit freundlichen Grüßen
+Ihr Philips Kundenservice
+
+Sie können uns auch per E-Mail und Chat kontaktieren. Alle Kontaktinformationen sowie Tipps, Tricks Lösungen finden Sie online unter www.philips.com/support.
+
+Philips AG
+Allmendstrasse 140, Postfach, CH-8027 Zürich, www.philips.ch
+
+Philips in sozialen Netzwerken
+
+_____________________
+
+Chère Madame, Cher Monsieur {!Account.LastName},
+Nous vous remercions d’avoir fait appel à notre Service Client Philips.
+Nous avons traité votre dossier {!Case.CaseNumber}. Sans retour de votre part, nous estimons avoir trouvé la solution pour vous satisfaire.
+Nous restons à votre disposition, pour toutes éventuelles questions, par téléphone, par mail ou par chat. Nous vous répondrons avec plaisir.
+Pour plus d’informations, rendez-vous sur notre site Web à la page. https://philipsb2c--c.eu3.content.force.com/email/{!Product2.WebPDP__c}
+Votre dossier étant traité, nous vous invitons à laisser un commentaire sur votre expérience avec notre Service Client Philips. Vous recevrez un mail dans quelques jours.
+
+Cordialement,
+Votre Service Client Philips
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_AT_DE</letterhead>
+    <name>B2C_AT_Voucher_No_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Ihr Gutscheincode für den Philips Shop {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Sehr geehrte/r {!Voucher__c.Account_Last_Name__c},
+
+
+vielen Dank, dass Sie sich an den Philips Kundenservice gewandt haben. Ich hoffe, wir konnten Ihnen bei Ihrem Anliegen zu Ihrer Zufriedenheit weiterhelfen.
+
+
+Wie besprochen möchten wir Ihnen einen Gutschein für den Philips Shop unter www.philips-shop.de anbieten:
+
+
+Gutscheincode: {!Voucher__c.Name}
+
+Bearbeitungsnummer: {!Voucher__c.Case__c}
+
+Gültigkeit: {!Voucher__c.Subtype_of_voucher__c} auf den Warenkorb, gültig bis {!Voucher__c.End_Date__c}, nicht mit anderen Aktionen oder Gutscheinen kombinierbar
+
+
+Bitte geben Sie den Gutscheincode nach Prüfung Ihrer Bestellung im Bereich „Warenkorb“ ein. Im Bereich „Hilfe“ können Sie sich u.a. über die Zahlungs- und Versandoptionen sowie die Allgemeinen Geschäftsbedingungen informieren.
+
+
+Für Fragen zur Bestellung stehen Ihnen meine Kollegen vom Philips Shop gern unter der kostenfreien Rufnummer 0800 664 83 00 (Montag bis Freitag 08:00 bis 18:00 Uhr) zur Verfügung. Bitte nennen Sie uns bei Kontaktaufnahme Ihre Bearbeitungsnummer.
+
+
+Mit freundlichen Grüßen
+
+
+
+Philips Kundendienst
+
+
+
+{!Voucher__c.Case_Link__c}
+Philips Kundendienst
+
+Tel. 01 - 546 325 103 (zum Festnetztarif)
+
+
+Sie können uns auch per E-Mail und Chat kontaktieren. Alle Kontaktinformationen finden Sie unter www.philips.at/support
+
+Finden Sie Tipps, Tricks und Lösungen online unter www.philips.at/tippsundtricks
+
+Philips Consumer Lifestyle BV, High Tech Campus 52, 5656 AG Eindhoven, Niederlande.
+|Geschäftsführung: Hos, A.T.P., Jongedijk, J., Khanna, D., Kuoper, M.A.P.| Sitz der Gesellschaft: Eindhoven| Registergericht Niederländische Handelskammer: 17066875
+
+
+Philips in sozialen Netzwerken</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

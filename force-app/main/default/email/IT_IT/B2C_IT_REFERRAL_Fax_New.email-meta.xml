@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>B2C R1 US92865 This is a New Italy Email Template.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_IT_IT</letterhead>
+    <name>B2C_IT_REFERRAL_Fax_New</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: referral FAX {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

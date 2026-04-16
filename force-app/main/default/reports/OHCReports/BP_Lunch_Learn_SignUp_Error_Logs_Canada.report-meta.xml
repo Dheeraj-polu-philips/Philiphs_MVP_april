@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>BP_OHC_Error_Log__c.BP_Error_Description__c</field>
+    </columns>
+    <columns>
+        <field>BP_OHC_Error_Log__c.BP_Comments__c</field>
+    </columns>
+    <columns>
+        <field>BP_OHC_Error_Log__c.BP_Record_External_Id__c</field>
+    </columns>
+    <columns>
+        <field>BP_OHC_Error_Log__c.BP_Survey_Id__c</field>
+    </columns>
+    <columns>
+        <field>BP_OHC_Error_Log__c.BP_Record_Failure_Time__c</field>
+    </columns>
+    <currency>EUR</currency>
+    <description>Used to get information related to Lunch &amp; Learn Sign Up records coming from CustomerSure but not created in OHC for Canada</description>
+    <filter>
+        <criteriaItems>
+            <column>BP_OHC_Error_Log__c.BP_Comments__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Evaluation Lunch &amp; Learn Sign-Up Error</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>BP_OHC_Error_Log__c.BP_Survey_Id__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>8479</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Lunch &amp; Learn SignUp Error Logs - Canada</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$BP_OHC_Error_Log__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>BP_OHC_Error_Log__c.BP_Record_Failure_Time__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

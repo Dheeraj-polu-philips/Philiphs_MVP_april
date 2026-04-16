@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>French_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety French1</name>
+    <style>freeForm</style>
+    <subject>Désolé - votre chat a été déconnecté et nous pensons que vous pourriez avoir besoin de notre assistance</subject>
+    <textOnly>Cher(e) {!Account.Name} ,    
+
+ 
+
+Merci d&apos;avoir choisi Philips !
+
+ 
+
+Nous avons remarqué que votre chat s&apos;est déconnecté de notre service client, nous nous en excusons.
+
+Nous avons identifié un mot-clé de sécurité dans la description du problème que vous avez fournie et nous aimerions vous aider en conséquence.
+
+Si vous avez un problème (de sécurité) avec votre produit, veuillez nous contacter dès que possible.
+
+Le chat a été enregistré dans notre système sous le numéro de référence : {!Case.CaseNumber}. Veuillez nous appeler et mentionner ce numéro de dossier à notre agent du service à la clientèle pour obtenir une assistance supplémentaire.
+
+Vous trouverez notre numéro de contact sur Philips.com/contact
+
+ 
+
+Nous apprécions votre temps. Veuillez-vous référer à votre numéro de dossier pour accélérer tout suivi que vous pourriez avoir à ce sujet. 
+
+ 
+
+Sincèrement,
+Équipe de l&apos;expérience client Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

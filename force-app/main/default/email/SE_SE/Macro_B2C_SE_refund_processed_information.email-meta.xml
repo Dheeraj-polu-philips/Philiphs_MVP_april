@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_SE_SE</letterhead>
+    <name>Macro_B2C_SE_refund_processed_information</name>
+    <style>formalLetter</style>
+    <subject>Philips - Återbetalning {!Case.CaseNumber} {!Case.Thread_Token}</subject>
+    <textOnly>Hej {!Account.Name},
+Jag vill bekräfta att din återbetalning har godkänts och du ska få tillbaka dina pengar inom de närmaste tio dagarna.
+
+Om du har övriga frågor är du alltid välkommen att kontakta oss igen på 08-5792 9067 (måndag - fredag: 08:00 - 16:00) eller via vår support sida https://www.philips.se/c-w/support-home/support-contact-page.html
+Vänliga hälsningar,
+
+{!User.FirstName}
+Philips Kundtjänst
+
+
+Kontakta oss:
+
+Kom ihåg att du också kan kontakta oss genom telefon, webformulär  eller via chatten. All information om hur du kan kontakta Philips finns på www.philips.se.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

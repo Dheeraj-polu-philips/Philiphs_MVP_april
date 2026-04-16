@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Swedish_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Swedish2</name>
+    <style>freeForm</style>
+    <subject>Vänligen meddela oss om vi fortfarande kan hjälpa till.</subject>
+    <textOnly>Bästa {!Account.Name},
+
+
+Vi kontaktade dig för en vecka sedan för att kontrollera om du fortfarande behöver support för din Philips-produkt. Vi har fortfarande inte hört från dig. Om du har ett (säkerhets)problem med din produkt, kontakta oss så snart som möjligt.
+
+Vänligen ring oss och ange detta ärendenummer {!Case.CaseNumber} till vår konsumentombud för att få ytterligare support.
+
+Du hittar vårt kontaktnummer på philips.se/contact
+
+
+Vi skickar dig ytterligare en aviseringspåminnelse. Om vi ​​inte har hört av dig inom 3 veckor antar vi att du har löst din fråga.
+
+
+Vi är alltid här för att hjälpa dig. Om du har yterligare frågor om en Philips-produkt som du äger är du alltid välkommen att kontakta oss.
+
+
+Vänliga hälsningar,
+
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Spanish_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Spanish1</name>
+    <style>freeForm</style>
+    <subject>Lo sentimos – ¡Su chat se ha desconectado y creemos que necesita soporte!</subject>
+    <textOnly>Querido/a {!Account.Name},
+
+
+¡Gracias por elegir Philips!
+
+
+Notamos que su chat con nuestro equipo de atención al cliente se desconectó, le pedimos disculpas por eso.
+
+Hemos identificado una palabra clave de seguridad en la descripción del problema que proporcionó y nos gustaría ayudarlo en consecuencia.
+
+Si tiene un problema (de seguridad) con su producto, comuníquese con nosotros lo antes posible.
+
+Este chat se almacenó en nuestro sistema con el número de referencia: {!Case.CaseNumber}. Llámenos y mencione este número de caso a nuestro agente de atención al cliente para obtener más ayuda.
+
+Puede encontrar nuestro número de contacto en www.philips.es/c-w/support-home/support-contact-page.html
+
+
+Valoramos su tiempo. Use su número de caso para ayudar a acelerar cualquier proceso de seguimiento que pueda haber sobre este asunto.
+
+
+Sinceramente,
+
+
+Equipo de atención al cliente de Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

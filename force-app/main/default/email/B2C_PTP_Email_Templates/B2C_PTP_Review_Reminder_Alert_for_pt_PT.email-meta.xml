@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Please Review reminders</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Review Reminder Alert for pt_PT</name>
+    <style>none</style>
+    <subject>Dê a sua opinião sobre {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Olá {!Product_Test_Registration__c.Person_Account__c},
+
+Tem estado a utilizar o produto {!Product_Test_Registration__c.Product_Test__c} desde há algum tempo, pelo que é altura de nos dar a sua opinião! Tenha em conta que a sua avaliação do produto deverá ser completada entre 7 a 10 dias úteis para que seja possível fechar o processo de teste.
+
+
+
+
+Dê-nos a sua opinião {!Product_Test_Registration__c.Product_Test__c} agora!
+
+
+Estamos ansiosos por ouvir a sua opinião!
+
+Equipa Philips Product Tester
+
+
+Registe o seu produto
+
+Conecte-se à Philips
+
+
+
+
+
+
+Recebeu esta mensagem porque aceitou receber informações e forneceu-nos o endereço de correio electrónico. Para garantir que as nossas mensagens chegam à sua caixa de correio electrónico, adicione o endereço do remetente (&quot;De&quot;) ao seu livro de endereços. Pode terminar a sua participação no programa a qualquer momento; para tal contacte-nos através do botão &quot;contactar&quot; no website da plataforma Philips Product Tester.
+
+https://www.philips.pt A Philips valoriza e respeita a sua privacidade. Saiba mais sobre a nossa Politica de Privacidade.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

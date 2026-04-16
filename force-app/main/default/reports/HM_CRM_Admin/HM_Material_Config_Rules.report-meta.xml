@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_LAST_UPDATE</field>
+    </columns>
+    <columns>
+        <field>CUST_LAST_UPDATE_ALIAS</field>
+    </columns>
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>B2C_Config_Table__c.Product_1__c</field>
+    </columns>
+    <columns>
+        <field>B2C_Config_Table__c.Product_2__c</field>
+    </columns>
+    <columns>
+        <field>B2C_Config_Table__c.Product_3__c</field>
+    </columns>
+    <columns>
+        <field>B2C_Config_Table__c.High_Level_BOM_No__c</field>
+    </columns>
+    <currency>USD</currency>
+    <description>This report shows all material configurations within XCellentCare.</description>
+    <filter>
+        <criteriaItems>
+            <column>B2C_Config_Table__c.High_Level_BOM_No__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value></value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>HM - Material Config Rules</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$B2C_Config_Table__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>CUST_LAST_UPDATE</sortColumn>
+    <sortOrder>Asc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>CUST_CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

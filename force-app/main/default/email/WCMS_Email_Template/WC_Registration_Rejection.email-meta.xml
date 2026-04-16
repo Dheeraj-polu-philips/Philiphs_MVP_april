@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>The Registered User receives an email notification that his WCMS access request has been rejected</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC Registration Rejection</name>
+    <style>freeForm</style>
+    <subject>Philips WCMS Website - Registration Rejected</subject>
+    <textOnly>Subject: Philips WCMS Website - Registration Rejected
+
+
+Dear [User&apos;s Name],
+
+
+We regret to inform you that your registration request for the Philips WCMS website has been rejected.
+
+
+Best regards,
+
+Philips Customer Care
+
+
+
+
+You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.
+
+
+Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

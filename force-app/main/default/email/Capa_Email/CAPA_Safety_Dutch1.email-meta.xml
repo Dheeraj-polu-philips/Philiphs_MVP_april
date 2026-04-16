@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Dutch_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Dutch1</name>
+    <style>freeForm</style>
+    <subject>Onze excuses – uw chat is verbroken en we denken dat u onze ondersteuning nodig heeft.</subject>
+    <textOnly>Beste {!Account.Name},
+
+
+Bedankt voor het kiezen van Philips!
+
+We hebben gemerkt dat de verbinding met onze klantenservice is verbroken, onze excuses daarvoor.
+
+We hebben een veiligheidssleutelwoord geïdentificeerd in de probleembeschrijving die u heeft opgegeven en we willen u dienovereenkomstig ondersteunen.
+
+Als u een (veiligheids) probleem heeft met uw product, neem dan zo snel mogelijk contact met ons op.
+
+De chat is in ons systeem opgeslagen onder referentienummer: {!Case.CaseNumber}. Bel ons en vermeld dit zaaknummer bij onze klantenservice voor verdere ondersteuning.
+
+U vindt ons contactnummer op Philips.com/contact
+
+
+Wij waarderen uw tijd. Raadpleeg uw zaaknummer om eventuele vervolging over deze kwestie te bespoedigen.
+
+
+
+Met vriendlijke groeten,
+Philips Klantensevice Experience-team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

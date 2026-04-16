@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_Germany</letterhead>
+    <name>2.	Case Delayed [Macro – after 24h]</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Ihre Anfrage {!Case.CaseNumber}</subject>
+    <textOnly>Sehr geehrte/er Frau/Herr {!Account.Name},
+
+
+Entschuldigen Sie die verspätete Rückmeldung; wir haben Sie nicht vergessen und versuchen Ihr Anliegen {!Case.CaseNumber} so schnell wie möglich zu bearbeiten. Sie erhalten von uns eine erneute Rückmeldung innerhalb der nächsten 2 Werktage.
+
+
+In dringenden Fragen stehen wir Ihnen gerne während unserer Öffnungszeiten per Telefon zur Verfügung. Bitte melden Sie sich mit Ihrer Vorgangsnummer: {!Case.CaseNumber}  Wir sind von Montag bis Freitag in der Zeit von 08:00 bis 16:00 Uhr für Sie unter der Telefonnummer 0800 589 2574 erreichbar.
+
+
+
+Mit freundlichen Grüßen,
+
+
+Ihr Philips Store für Geschäftskunden</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,40 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<table border="0" cellpadding="0" cellspacing="0" width="893" style="border-collapse:
+ collapse;width:670pt"><tbody><tr height="329" style="height:247.0pt">
+  <td height="329" class="xl66" width="893" style="height:247.0pt;width:670pt">Bäste
+  kund {! Account.Name},<br>
+    <br>
+    Tack för din e-post. Vi har fått din förfrågan och kommer att besvara detta
+  så snart som möjligt.<br>
+    <br>
+    Ditt ärendenummer är: {! Case.CaseNumber}.<br>
+    <br>
+    Under öppettiderna kan du förvänta dig ett svar inom 24 timmar.<br>
+    Beroende på din förfrågan får du en återkoppling via telefon eller
+  e-post.&nbsp;&nbsp; <br>
+    <br>
+    Vi älskar att hjälpa dig! <br>
+    Om din begäran är brådskande, vänligen kontakta Philips kundtjänst via
+  telefon. Du hittar vårt telefonnummer och öppettider på
+  https://www.b2bshop.philips.com.<br>
+    <br>
+    I fall du inte har fått svar inom några arbetsdagar, vänligen kontrollera
+  din spam-mapp.&nbsp;&nbsp; <br>
+    <br>
+    &nbsp;Vad skulle du vilja prata om:&nbsp; {!Case.Subject}<br>
+    &nbsp;Vad skulle du vilja fråga:
+  {!Case.Description} <br>
+    <br>
+    Med vänliga hälsning,<br>Philips Kundtjänst</td></tr></tbody></table>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[]]></td>
+</tr>
+</table>

@@ -1,0 +1,35 @@
+<table height="400" width="550" cellpadding="5" border="0" cellspacing="5" >
+<tr height="400" valign="top" >
+<td style=" color:#000000; font-size:12pt; background-color:#FFFFFF; font-family:arial; bLabel:main; bEditID:r3st1;" tEditID="c1r1" locked="0" aEditID="c1r1" >
+<![CDATA[<div align="center">
+<table width="660" class="MsoNormalTable" style="width: 495pt; border-collapse: collapse; mso-yfti-tbllook: 1184; mso-padding-alt: 0in 0in 0in 0in;" border="0" cellspacing="0" cellpadding="0">
+<tbody>
+<tr style="mso-yfti-irow: 0; mso-yfti-firstrow: yes;">
+<td width="660" valign="top" style="padding: 0in; border: rgb(240, 240, 240); width: 495pt; background-color: transparent;">
+<div align="center">
+<table width="660" class="MsoNormalTable" style="width: 495pt; border-collapse: collapse; mso-yfti-tbllook: 1184; mso-padding-alt: 0in 0in 0in 0in;" border="0" cellspacing="0" cellpadding="0">
+<tbody>
+<tr style="mso-yfti-irow: 0; mso-yfti-firstrow: yes;">
+<td valign="top" style="padding: 28.5pt 28.5pt 8.25pt; border: rgb(240, 240, 240); background-color: transparent;">
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 10.5pt;"><span style='color: black; font-family: "Tahoma","sans-serif"; font-size: 10.5pt; mso-fareast-font-family: "Times New Roman"; mso-themecolor: text1;'>{!Case.System_Date__c}</span></p></td></tr>
+<tr style="mso-yfti-irow: 1; mso-yfti-lastrow: yes;">
+<td valign="top" style="padding: 0in 28.5pt 18.75pt; border: rgb(240, 240, 240); background-color: transparent;">
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 33pt;"><strong><span style='color: rgb(50, 50, 50); font-family: "Arial","sans-serif"; font-size: 25.5pt; mso-fareast-font-family: "Times New Roman";'>Important information</span></strong><span style='color: rgb(50, 50, 50); font-family: "Arial","sans-serif"; font-size: 25.5pt; mso-fareast-font-family: "Times New Roman";'> <!--?xml:namespace prefix = o ns = "urn:schemas-microsoft-com:office:office" /--><o:p></o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 33pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-bidi-font-weight: bold;'>{!Case.Case_Type__c} Case# {!Case.CaseNumber}</span></p></td></tr></tbody></table></div></td></tr>
+<tr style="mso-yfti-irow: 1; mso-yfti-lastrow: yes;">
+<td width="660" valign="top" style="padding: 0in; border: rgb(240, 240, 240); width: 495pt; background-color: transparent;">
+<table width="662" align="right" class="MsoNormalTable" style="margin: auto -2.25pt; width: 496.5pt; border-collapse: collapse; mso-yfti-tbllook: 1184; mso-padding-alt: 0in 0in 0in 0in; mso-table-anchor-vertical: paragraph; mso-table-anchor-horizontal: column; mso-table-left: right; mso-table-top: middle;" border="0" cellspacing="0" cellpadding="0">
+<tbody>
+<tr style="height: 257.05pt; mso-yfti-irow: 0; mso-yfti-firstrow: yes; mso-yfti-lastrow: yes;">
+<td valign="top" style="padding: 9pt 28.5pt 0in; border: rgb(240, 240, 240); height: 257.05pt; background-color: transparent;">
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'>Dear&nbsp;{!Case.Account},<br style="mso-special-character: line-break;"><br style="mso-special-character: line-break;"><o:p></o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'>Thank you for contacting Philips Lifeline.<o:p></o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'>Your&nbsp;{!Case.Case_Type__c} case#&nbsp;{!Case.CaseNumber} has been processed with the following action:<o:p></o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'>- {!Case.Case_Action_Resolution__c}</span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 16.5pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'>If you have any questions, please <span style="background: white;">contact our Customer Service Center at<span class="apple-converted-space">&nbsp;<o:p></o:p></span></span></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 16.5pt;"><span><strong><span style='background: white; color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'>1-</span>800-635-6156</strong> referencing case# {!Case.CaseNumber}.<br></span><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1;'><br>With kind regards,<br>Philips Lifeline<o:p></o:p></span></p></td></tr></tbody></table></td></tr></tbody></table></div>]]></td>
+</tr>
+</table>

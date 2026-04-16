@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Review ro_RO</name>
+    <style>none</style>
+    <subject>Evaluează produsul {!Product_Test_Registration __c.Product_Test__c} și lasă-ne recenzile tale!</subject>
+    <textOnly>Bună {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Întrucât a trecut ceva timp de când folosești produsul {!Product_Test_Registration__c.Product_Test__c}, credem că ești în măsură să împărtășești cu noi experiența ta cu acesta și să îl evaluezi.
+
+Nu uita faptul că produsul trebuie evaluat în 7-10 zile pentru a finaliza Campania de Testare Produse Philips.
+
+
+
+Evaluează {!Product_Test_Registration__c.Product_Test__c}
+
+
+
+Așteptăm cu nerăbdare recenziile tale!
+
+Echipa Philips
+
+
+
+
+
+
+Rămâi în contact cu Philips
+
+
+
+
+
+
+
+
+
+
+
+Dezabonare
+
+
+Magazinul online Philips
+
+
+Înregistrează-ți produsul
+
+
+
+Ai primit acest e-mail deoarece ai acceptat să primești informaţii şi ne-ai furnizat adresa ta de e-mail. Pentru a fi siguri că e-mail-urile noastre ajung în căsuţa ta poştală, adaugă adresa noastră din câmpul &quot;De la&quot; în agenda ta de adrese. Pentru orice întrebări şi sugestii, contactează-ne prin secţiunea Contact şi asistenţă de pe site-ul nostru Web.
+
+http://www.philips.ro © Koninklijke Philips N.V., (Current_Year1). Toate drepturile rezervate. Sediu central Philips P.O. Box 77900, 1096 BC Amsterdam, Olanda. Philips preţuieşte şi respectă confidenţialitatea dvs. Citiţi mai multe despre politica de confidențialitate aici.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change ro_RO</name>
+    <style>none</style>
+    <subject>Produsul {!Product_Test_Registration__c.Product_Test__c} pentru testare a fost expediat.</subject>
+    <textOnly>Bună {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Vești minunate! {!Product_Test_Registration__c.Product_Test__c} a fost expediat și este în drum spre tine. Acesta va sosii în decurs de 7-10 zile lucrătoare.
+
+Știm că așteptarea poate fi dificilă, așa că între timp, asigură-te că ai verificat detaliile produsului pentru ca tu să începi testarea imediat! Descarcă manualul produsului disponibil pe platforma de testare sub {!Product_Test_Registration__c.Product_Test__c}.
+
+
+
+Urmărește statusul testării
+
+
+
+Atenție! Dacă produsul nu ajunge la tine în decurs de 7-10 zile lucrătoare, te rugăm să ne contactezi fie dând un reply la acest e-mail, fie pe pagina de contact. Toate cele bune,
+
+
+
+
+
+Echipa Philips
+
+
+
+
+
+
+Rămâi în contact cu Philips
+
+
+
+
+
+
+
+
+
+
+
+Dezabonare
+
+
+Magazinul online Philips
+
+
+Înregistrează-ți produsul
+
+
+
+Ai primit acest e-mail deoarece ai acceptat să primești informaţii şi ne-ai furnizat adresa ta de e-mail. Pentru a fi siguri că e-mail-urile noastre ajung în căsuţa ta poştală, adaugă adresa noastră din câmpul &quot;De la&quot; în agenda ta de adrese. Pentru orice întrebări şi sugestii, contactează-ne prin secţiunea Contact şi asistenţă de pe site-ul nostru Web.
+
+http://www.philips.ro © Koninklijke Philips N.V., (Current_Year1). Toate drepturile rezervate. Sediu central Philips P.O. Box 77900, 1096 BC Amsterdam, Olanda. Philips preţuieşte şi respectă confidenţialitatea dvs. Citiţi mai multe despre politica de confidențialitate aici.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

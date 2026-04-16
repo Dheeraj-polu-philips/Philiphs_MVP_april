@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>this is BE_FR_OSH_General</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_BE_FR</letterhead>
+    <name>BE_FR_OSH_General</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS Votre demande {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

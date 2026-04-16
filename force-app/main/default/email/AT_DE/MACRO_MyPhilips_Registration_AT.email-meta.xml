@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US240594 Email Template MyPhilips registration AT</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_PhilipsLetterhead_DE</letterhead>
+    <name>MACRO: MyPhilips Registration AT</name>
+    <style>formalLetter</style>
+    <subject>{!Case.Case_Type__c} Case# {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

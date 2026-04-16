@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Japanese_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Japanese2</name>
+    <style>freeForm</style>
+    <subject>サポートが必要な場合、ご連絡をお待ちしております。</subject>
+    <textOnly>{!Account.Name} 様
+
+先日、お問い合わせいただきましたフィリップス製品のサポートについてメールをお送りいたしましたが、あいにくご連絡をいただいておりません。
+
+万が一、製品に（安全性の）問題がある場合は、早急にご連絡をお願いできますでしょうか。
+
+
+今回のお問い合わせは次のお問い合わせ番号で記録されています。：{!Case.CaseNumber}
+
+ご連絡の際は、上記お問い合わせ番号をお伝えいただけますとスムーズです。
+
+ご連絡先は下記URLからご参照くださいませ。
+
+https://www.philips.co.jp/c-w/support-home/support-contact-page.html
+
+
+ご連絡がない場合、念のためもう一通リマインダーをお送りさせていただきますが、3週間経過後もご連絡がない場合は、お問い合わせが解決されたものと判断させていただきますのでご了承くださいませ。
+
+
+私どもでお役に立てることがございましたら、ご遠慮なくお知らせください。
+
+
+
+フィリップスサポートセンター</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Japanese_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Japanese1</name>
+    <style>freeForm</style>
+    <subject>チャットが切断されてしまい、申し訳ございません。この後のサポートにつきましてご案内いたします。</subject>
+    <textOnly>{!Account.Name} 様
+
+
+先ほどはフィリップスへお問い合わせをいただきまして、誠にありがとうございました。
+
+会話の途中でチャットが切断されてしまい、申し訳ございません。
+
+
+お問い合わせの中に、製品の安全性に関わる可能性のあるキーワードがございましたので、引き続きサポートをさせていただきたいと存じます。
+
+ご使用の製品に（安全性の）問題がある場合、お手数ですが早急にご連絡をいただけますでしょうか。
+
+
+今回のお問い合わせは次のお問い合わせ番号で記録されています。：{!Case.CaseNumber}
+
+ご連絡の際は、上記お問い合わせ番号をお伝えいただけますとスムーズです。
+
+ご連絡先は下記URLからご参照くださいませ。
+
+https://www.philips.co.jp/c-w/support-home/support-contact-page.html
+
+
+今後ともフィリップス製品のご愛顧をお願い申し上げます。
+
+
+
+フィリップスサポートセンター</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

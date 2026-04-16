@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_BE_NL</letterhead>
+    <name>Macro - B2C BE_Waiting on Consumer Reminder</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: We sluiten binnenkort uw dossier {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Beste meneer/mevrouw {!Account.LastName},
+
+
+
+Na ons recente contact heb ik een persoonlijk dossier voor u aangemaakt met referentienummer {!Case.CaseNumber}. Na ons contact heb ik geen reactie meer van u ontvangen.
+
+
+
+Het kan zijn dat uw probleem inmiddels is opgelost. In dat geval mag u deze e-mail als onverzonden zien. Mogelijk hebt u nog niet de tijd gehad om te reageren. Dan wacht ik uw reactie af en help u verder, zodra ik uw reactie ontvang.
+
+
+
+U kunt reageren door deze e-mail te beantwoorden. Indien u uw referentienummer vermeldt, kunnen we u het beste verder helpen.
+
+
+
+Wij zijn ook bereikbaar per telefoon 0900 2021177 (lokaal tarief) of via chat (www.philips.be/support). Onze openingstijden zijn van maandag tot en met vrijdag van 08.00 tot 20.00 uur en op zaterdag van 09.00 tot 18.00 uur.
+
+
+Met vriendelijke groet,
+
+
+
+{!User.FirstName}
+
+Philips Consumer Care
+
+
+
+
+
+
+
+Cher monsieur/madame {!Account.LastName},
+
+
+
+Après nos récents échanges j’ai créé un dossier personnel pour vous avec le numéro de référence  {!Case.CaseNumber}. Je n’ai malheureusement reçu aucune réaction depuis notre dernière échange.
+
+
+
+Il est possible que le problème soit réglé entre temps. Dans ce cas vous pouvez ignorer ce message. Il est aussi possible que vous n’ayez eu le temps de répondre. Si cela est le cas j’attends votre réponse et je vous aiderai quand je l’aurai reçu.
+
+
+
+Vous pouvez réagir en répondant à ce mail. Si vous indiquez votre numéro de référence il sera plus facile pour nous de vous aider.
+
+
+
+Nous sommes aussi joignable par téléphone au numéro 0900 2021177 (tarif local) ou par le chat (www.philips.be/support). Nous sommes ouverts su lundi au vendredi de 08.00 à 20.00 et le samedi de 09.00 à 18.00.
+
+
+
+Cordialement,
+
+
+
+{!User.FirstName}
+
+Philips Consumer Care
+
+
+{!Case.Case_link__c}
+Heeft u nog vragen? Neem contact met ons op:</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

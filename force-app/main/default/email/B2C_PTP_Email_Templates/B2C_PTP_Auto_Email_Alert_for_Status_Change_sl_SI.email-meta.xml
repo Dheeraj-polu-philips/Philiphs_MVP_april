@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This email template is used for slovenia</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change sl_SI</name>
+    <style>none</style>
+    <subject>Vaš Philips {! Product_Test_Registration__c.Product_Test__c} je bil poslan!</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Pozdravljeni {!Product_Test_Registration__c.Person_Account__c}!
+
+Odlične novice!
+Vaš Philips {!Product_Test_Registration__c.Product_Test__c} je poslan in bi moral biti na poti k vam. Moral bi prispeti k vam v roku 7-10 delovnih dni od vaše {!Product_Test_Registration__c.Product_Test__c}.
+
+
+
+
+Sledenje {!Product_Test_Registration__c.Product_Test__c}
+
+
+Ker vemo, da je težko čakati, si do takrat oglejte podrobnosti o izdelku, da bi lahko nemudoma začeli s testiranjem.  Prenesite priročnik o izdelku, ki je dostopen na platformi za testiranje izdelkov pod  {!Product_Test_Registration__c.Product_Test__c}. V tem priročniku boste našli veliko koristnih informacij.
+
+Izvedite več o postopku testiranja.!
+
+Če izdelek ne prispe v 7-10 delovnih dneh, se obrnite na nas in mi vam bomo pomagali. Uživajte v testiranju!
+
+Philipsova ekipa za testiranje izdelkov
+Povežite se s podjetjem Philips
+Registrirajte svoj izdelek
+
+Registrirajte svoj izdelek
+
+Povežite se s podjetjem Philips
+
+
+
+
+
+
+To sporočilo ste prejeli, ker ste se strinjali, da Vam pošiljamo informacije in ste nam posredovali svoj e-poštni naslov.  Da bi se prepričali, da boste prejeli naša e-sporočila, dodajte naš naslov v vaš imenik. Svoje sodelovanje v programu lahko kadarkoli prekinete. Če želite prekiniti sodelovanje ali imate kakršnakoli vprašanja in predloge, nas lahko kontaktirate preko gumba „Kontakti“  na spletni strani Philips platforme za testiranje izdelkov.
+
+https://www.philips.hr© Philips Middle East, 2018 Vse pravice pridržane. To e-poštno sporočilo pošilja Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Cenimo Vašo pravico do zasebnosti. Preberite več o naših Pravilih o zasebnosti.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

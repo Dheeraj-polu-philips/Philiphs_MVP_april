@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Finnish_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Finnish3</name>
+    <style>freeForm</style>
+    <subject>Emme ole kuulleet teistä, tarvitsetteko vielä apuamme?</subject>
+    <textOnly>Hyvä {!Account.Name},
+
+
+Olemme lähettäneet sinulle kaksi sähköpostiviestiä, mutta emme ole vieläkään kuulleet sinusta. Olemme edelleen käytettävissäsi auttamaan sinua.
+
+
+Jos tuotteessasi on (turvallisuus)ongelma, ota meihin yhteyttä mahdollisimman pian.
+
+Soita meille ja ilmoita tämä tapausnumero {!Case.CaseNumber} kuluttaja-asiamiehellemme saadaksesi lisäapua.
+
+Löydät yhteystietomme osoitteesta philips.fi/contact.
+
+
+Jos et enää tarvitse tukea, jätä tämä sähköposti huomiotta.
+
+
+Suljemme tapauksesi automaattisesti viikon kuluttua, etkä enää saa meiltä mitään muistutuksia.
+
+
+Olemme aina valmiita auttamaan sinua. Jos sinulla on lisäkysymyksiä omistamastasi Philips-tuotteesta, ota meihin yhteyttä.
+
+
+Ystävällisin terveisin,
+
+Philipsin kuluttajakokemusryhmä</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

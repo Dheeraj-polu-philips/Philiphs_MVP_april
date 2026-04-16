@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Reminder email for Product Test closure</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C_PTP_Remainder_Email_To_Country_Admin_For_Test_Closure</name>
+    <style>none</style>
+    <subject>Reminder email for Product Test closure</subject>
+    <textOnly>&lt;messaging:emailTemplate subject=&quot;Reminder email for Product Test closure&quot; recipientType=&quot;User&quot; relatedToType=&quot;Product_Test__c&quot;&gt;
+&lt;messaging:htmlEmailBody &gt;
+&lt;html xmlns=&quot;http://www.w3.org/1999/xhtml&quot; xmlns:v=&quot;urn:schemas-microsoft-com:vml&quot; xmlns:o=&quot;urn:schemas-microsoft-com:office:office&quot;&gt;
+
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=utf-8&quot; /&gt;
+
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;/&gt;
+    &lt;meta name=&quot;format-detection&quot; content=&quot;telephone=no&quot; /&gt;
+    &lt;link href=&quot;http://www.crsc.philips.com/crsc/images/favicon.ico&quot; rel=&quot;shortcut icon&quot; /&gt;
+
+    &lt;title&gt;Your subject line&lt;/title&gt;
+
+    &lt;style type=&quot;text/css&quot;&gt;
+
+    /*@import url(http://images.consumerproducts.philips.com/Web/PhilipsConsumerLifestyle/{7075dbba-c93e-4914-b10c-8691c562c148}_fonts_v3.css);*/
+
+    /*GENERAL*/
+    body{width:100% !important; Margin:0; margin:0; padding:0 !important; background-color:#efefef;}
+    table{border-collapse:separate; mso-table-lspace:0pt; mso-table-rspace:0pt;}
+    table td{border-collapse:collapse; line-height:0px; font-size:0px; padding:0; margin:0;}
+    .wrapper{Margin:0; padding:0; width:100% !important; max-width:660px; table-layout:fixed; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;}
+    .two-column, .three-column, .sidebar{text-align:center; font-size:0;}
+    .two-column .column, .three-column .column, .sidebar .column, .four-column .column {width:100%; display:inline-block; vertical-align:top;}
+
+    a, a:link, a:visited, a:hover{color:#013F7A; text-decoration:none;}
+    .whiteLink a, .whiteLink a:link, .whiteLink a:visited, .whiteLink a:hover{color:#ffffff;}
+    a img{border:none;}
+    sup {line-height: 5px;font-size: 60%;vertical-align: top;mso-text-raise:60%; }
+    .text sup {font-size: 70%;}
+
+    img{display:block; line-height:100%; outline:none; text-decoration:none; Margin:0; -ms-interpolation-mode:bicubic;}
+    .image{width:100% !important;}
+
+    .c-preHeader{display:none !important; visibility:hidden; opacity:0; color:#FFFFFF; height:0; width:0;}
+    .c-viewOnline{color:#8d8d8d; font-size:11px; font-weight:lighter; padding:0; Margin:0; text-align:right; line-height:150%; letter-spacing:0;}
+
+    /*LAYOUT - no media*/
+    .headerVerticalSpacer{width:4%;}
+    .headerContainerSpacer{width:90%;}
+
+    /*LAYOUT Mobile - with media */
+    @media only screen and (min-width:1px){
+        .smallHorizontalSpacer {height: 18px !important;}
+        .horizontalSpacer {height: 29px !important;}
+        .verticalSpacer{width:6%; min-width: 0 !important;}
+        .containerSpacer{width:88%; vertical-align:top;}
+
+        /*remove max-width used for hybrid spongy*/
+        .content{max-width:none !important; float:none !important;}
+        .two-column .column,.three-column .column,.four-column .column,.sidebar .large,.sidebar .large_60,.sidebar .p_small,.sidebar .p_small_40{max-width:none !important;}
+    }
+    
+    /*LAYOUT Desktop - with media */
+    @media only screen and (min-width:500px){
+        .smallHorizontalSpacer {height: 23px !important;}
+        .horizontalSpacer {height: 37px !important;}
+        
+        .extraSmallVerticalSpacer{width:6px !important; display:block !important; max-width:none !important;}
+        .smallVerticalSpacer{width:12px !important; display:block !important; max-width:none !important;}
+        .headerVerticalSpacer{width:4% !important;}
+        .headerContainerSpacer{width:91% !important;}
+        .verticalSpacer{width:5% !important;}
+        .containerSpacer{width:90% !important;}
+        .two-column .column .verticalSpacer{width:10% !important;}
+        .two-column .column .containerSpacer{width:80% !important;}
+        .two-column .column .headerContainerSpacer{width:72% !important;}
+        .two-column .column .headerVerticalSpacer{width:8% !important;}
+        .sidebar .large .verticalSpacer, .sidebar .large_60 .verticalSpacer{width:7.5% !important;}
+        .sidebar .large .containerSpacer, .sidebar .large_60 .containerSpacer{width:85% !important;}
+        .sidebar .p_small .verticalSpacer, .sidebar .p_small_40 .verticalSpacer{width:15% !important;}
+        .sidebar .p_small .containerSpacer, .sidebar .p_small_40 .containerSpacer{width:70% !important;}    
+
+        .four-column .column {max-width:25% !important;}
+        .three-column .column{max-width:33% !important;}
+        .two-column .column{max-width:50% !important;}
+        .one-column .column{max-width:100% !important;}
+        .sidebar .large{max-width:66% !important;}
+        .sidebar .large_60{max-width: 60% !important;}
+        .sidebar .p_small{max-width:34% !important;}
+        .sidebar .p_small_40{max-width:40% !important;}
+
+        #logo{height:auto; width:160px; width:24vw;}
+        #logoSpacer img{height:24vw !important;}
+
+        .hideDesktop{display:none !important;}
+        .showDesktop{display:block !important;}
+        .desktopFloatRight{float:right;}
+        .desktopFloatLeft{float:left;}
+
+        .largeTitle {font-size: 34px !important; line-height: 40px !important;}
+        .extraLargeTitle {font-size: 37px !important; line-height: 45px !important}
+
+        .footer td {display: table-cell !important;}
+        .footer td.left, .footer td.center, .footer td.right  {width: 30% !important;}
+        .footer td.left p {text-align: left !important;}
+        .footer td.right p {text-align: right !important;}
+    }
+
+    @media screen and (max-width:499px){
+        .flexibleHeight{height:auto !important;}
+    }
+
+    @media screen and (min-width:661px){
+        .container{width:660px !important;}
+    }
+
+    /*INTERACTIVE EMAIL*/
+    #checkbox-supported:checked ~ div .interActiveRequired {display: table-cell !important; }
+    #mobile-checkbox:checked + div #menu-wrapper{max-height:500px !important;}
+    #mobile-checkbox:checked + div #menu-table{display: table !important;}
+    #mobile-checkbox:checked + div .hideButton{display: none !important;}
+    #menu-wrapper{transition:max-height .25s linear;}
+
+    /*iOS + APPLE MAIL SPECIFIC*/
+    /*@media screen and (-webkit-min-device-pixel-ratio: 0) {}*/
+
+    /*Samsung android specific*/
+    /*#MessageViewBody .foo {}*/
+
+    /*GMAIL / INBOX SPECIFIC WEB+APP*/
+    /*u + .body .foo {}*/
+
+    /*OUTLOOK DESKTOP SPECIFIC */
+    .outlook .smallHorizontalSpacer {height: 23px !important;}
+    .outlook .horizontalSpacer {height: 37px !important;}
+
+    .outlook .extraSmallVerticalSpacer{width:6px !important; display:block !important; max-width:none !important;}
+    .outlook .smallVerticalSpacer{width:12px !important; display:block !important; max-width:none !important;}
+    .outlook .headerVerticalSpacer{width:4% !important;}
+    .outlook .headerContainerSpacer{width:91% !important;}
+    .outlook .verticalSpacer{width:5% !important;}
+    .outlook .containerSpacer{width:90% !important;}
+    .outlook .two-column .column .verticalSpacer{width:10% !important;}
+    .outlook .two-column .column .containerSpacer{width:80% !important;}
+    .outlook .two-column .column .headerContainerSpacer{width:72% !important;}
+    .outlook .two-column .column .headerVerticalSpacer{width:8% !important;}
+    .outlook .sidebar .large .verticalSpacer, .outlook .sidebar .large_60 .verticalSpacer{width:7% !important;}
+    .outlook .sidebar .large .containerSpacer, .outlook .sidebar .large_60 .containerSpacer{width:86% !important;}
+    .outlook .sidebar .p_small .verticalSpacer, .outlook .sidebar .p_small_40 .verticalSpacer{width:15% !important;}
+    .outlook .sidebar .p_small .containerSpacer, .outlook .sidebar .p_small_40 .containerSpacer{width:70% !important;}    
+    
+    .outlook #logo{width:160px !important; height:160px !important;}
+    .outlook #logoSpacer img{height:160px !important;}
+    
+    /*remove max-width used for hybrid spongy*/
+    .outlook .content{max-width:none !important;float:none !important;}
+    .outlook .two-column .column,.outlook .three-column .column,.outlook .four-column .column,.outlook .sidebar .large,.outlook .sidebar .large_60,.outlook .sidebar .p_small,.outlook .sidebar .p_small_40{max-width:none !important;}
+    
+    .outlook .showDesktop{display:block !important;}
+    .outlook .hideBorder{border:0 !important;}
+    .outlook .hideOutlook, .outlook .hideDesktop{height:0 !important; width:0 !important; display:none !important; mso-hide:all; overflow:hidden;}
+    .outlook .desktopFloatRight{float:right;}
+    .outlook .desktopFloatLeft{float:left}
+
+    .outlook .cta{height:30px;}
+    .outlook .largeTitle {font-size: 34px !important; line-height: 40px !important;}
+    .outlook .extraLargeTitle {font-size: 37px !important; line-height: 45px !important}
+
+    .outlook .footer td {display: table-cell !important;}
+    .outlook .footer td.left, .outlook .footer td.center, .outlook .footer td.right  {width: 30% !important;}
+    .outlook .footer td.left p {text-align: left !important;}
+    .outlook .footer td.right p {text-align: right !important;}
+
+    
+
+    /*OLD OUTLOOK.COM FIXES*/
+    .ReadMsgBody{width:100%;}/* Force hotmail/outlook.com to display at full width (outer div) */
+    .ExternalClass{width:100%;}
+    .ExternalClass *{line-height:100%;}
+    .ExternalClass a:link{text-decoration:none !important;}
+    .ExternalClass p{Margin-bottom:0 !important;}
+
+    /* YAHOO FIXES */
+    p{Margin:1em 0;}
+    span.yshortcuts, a span.yshortcuts{ color:#3c3c3c; background-color:none; border:none;} 
+    span.yshortcuts:hover, span.yshortcuts:active, span.yshortcuts:focus{ color:#3c3c3c; background-color:transparent; border:none;}
+    
+    /*Old component support*/
+    .footertd{line-height:14px !important;}
+    .outlook #footerLinks td{display:inline-block !important; width:32% !important;}
+    .outlook #footerLinks .left{text-align:left !important;}
+    .outlook #footerLinks .center{text-align:center !important;}
+    .outlook #footerLinks .right{text-align:right !important;}
+    @media screen and (max-width:499px){
+        .footergap{display:none !important;}
+        .footertd{padding:0 !important; display:block !important; width:100% !important; height:15px !important; text-align:center !important;}
+    }
+    @media screen and (min-width:661px){
+        .container{width:660px !important;}
+        #footerLinks td{display:inline-block !important; width:33% !important;}
+        #footerLinks .left{text-align:left !important;}
+        #footerLinks .center{text-align:center !important;}
+        #footerLinks .right{text-align:right !important;}
+    }/*END Old component support*/
+
+    &lt;/style&gt;
+    &lt;style&gt;
+    /* ATTRIBUTES */
+    a[href^=&quot;x-apple-data-detectors:&quot;]{color:inherit !important;}    
+    [style*=&quot;centrale_sans&quot;]{font-family:centrale_sans, Tahoma, Geneva, sans-serif !important;}
+    [style*=&quot;centrale_sans_book&quot;]{font-family:centrale_sans_book, Tahoma, Geneva, sans-serif !important; font-weight:normal !important;}
+
+    /*NEW OUTLOOK.COM FIXES*/
+    [owa] .verticalSpacer{width:5% !important;}
+    [owa] .containerSpacer{width:90% !important;}
+    [owa] .two-column .column .verticalSpacer{width:10% !important;}
+    [owa] .column .containerSpacer{width:80% !important;}
+    [owa] .headerVerticalSpacer{width:4% !important;}
+    [owa] .headerContainerSpacer{width:91% !important;}
+    [owa] .smallVerticalSpacer{width:12px !important; display:block !important; max-width:none !important;}
+    [owa] .extraSmallVerticalSpacer{width:6px !important; display:block !important; max-width:none !important;}
+    [owa] .sidebar .large .verticalSpacer, [owa] .sidebar .large_60 .verticalSpacer{width:7% !important;}
+    [owa] .sidebar .large .containerSpacer, [owa] .sidebar .large_60 .containerSpacer{width:86% !important;}
+    [owa] .sidebar .p_small .verticalSpacer, [owa] .sidebar .p_small_40 .verticalSpacer{width:15% !important;}
+    [owa] .sidebar .p_small .containerSpacer, [owa] .sidebar .p_small_40 .containerSpacer{width:70% !important;}    
+
+    [owa] .four-column .column{max-width:25% !important;}
+    [owa] .three-column .column{max-width:33% !important;}
+    [owa] .two-column .column{max-width:50% !important;}
+    [owa] .one-column .column{max-width:100% !important;}
+    [owa] .sidebar .large{max-width:66% !important;}
+    [owa] .sidebar .large_60{max-width: 60% !important;}
+    [owa] .sidebar .p_small{max-width:34% !important;}
+    [owa] .sidebar .p_small_40{max-width:40% !important;}
+    [owa] .content{max-width:none !important; float:none !important;}
+
+    [owa] .largeTitle {font-size: 34px !important; line-height: 40px !important;}
+    [owa] .extraLargeTitle {font-size: 37px !important; line-height: 45px !important}
+    &lt;/style&gt;
+
+    &lt;!--[if gte mso 15]&gt;
+    &lt;style type=&quot;text/css&quot;&gt;
+      table, td {
+        font-size: 1px;
+        mso-line-height-alt: 0;
+        mso-line-height-rule:exactly;
+        line-height: 0;
+        mso-Margin-top-alt: 1px;
+        border: none;
+      }
+    &lt;/style&gt;
+    &lt;![endif]--&gt;
+    
+    &lt;!--[if gte mso 9]&gt;&lt;xml&gt;
+     &lt;o:OfficeDocumentSettings&gt;
+      &lt;o:AllowPNG/&gt;
+      &lt;o:PixelsPerInch&gt;96&lt;/o:PixelsPerInch&gt;
+     &lt;/o:OfficeDocumentSettings&gt;
+    &lt;/xml&gt;&lt;![endif]--&gt;
+&lt;/head&gt;
+
+&lt;body class=&quot;body&quot;&gt;
+&lt;center&gt;
+&lt;!-- PREHEADER --&gt;
+&lt;!--[if !mso]&gt;&lt;!--&gt;
+&lt;div class=&quot;c-preHeader&quot; style=&quot;display: none !important; visibility: hidden; opacity: 0; color: #FFFFFF; height: 0; width: 0; font-size: 0; line-height: 0&quot;&gt;
+    &lt;!-- setting: pre-header --&gt;
+    Philips Product Tester
+&lt;/div&gt;
+&lt;!--&lt;![endif]--&gt; 
+&lt;!-- END PREHEADER --&gt;
+
+
+&lt;table class=&quot;wrapper&quot; width=&quot;100%&quot; border=&quot;0&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot;&gt;
+    &lt;tr&gt;
+        &lt;td align=&quot;center&quot; valign=&quot;top&quot;&gt;
+        &lt;!--[if (gte mso 9)|(IE)]&gt;
+        &lt;table class=&quot;outlook&quot; width=&quot;660&quot; align=&quot;center&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; style=&quot;width: 660px;&quot;&gt;
+        &lt;tr&gt;
+        &lt;td&gt;&lt;![endif]--&gt;
+            &lt;table width=&quot;100%&quot; border=&quot;0&quot; align=&quot;center&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; bgcolor=&quot;#ffffff&quot; class=&quot;container&quot; style=&quot;max-width: 660px;&quot;&gt;
+&lt;!-- ///////////////////////////////////////////// ADD YOUR COMPONENTS BELOW THIS LINE ///////////////////////////////////////////////////////////// --&gt;
+
+&lt;tr data-moduleID=&quot;0-1-0-0&quot;&gt;
+    &lt;td class=&quot;one-column&quot;&gt;
+        &lt;table width=&quot;100%&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;
+            &lt;tr&gt;
+                &lt;td height=&quot;30&quot; valign=&quot;middle&quot;&gt;
+                    &lt;p style=&quot;font-size:12px; line-height:22px; font-family:Tahoma, Geneva, sans-serif, centrale_sans; color:#3c3c3c; Margin:0; text-align: center;&quot;&gt;
+                        
+                    &lt;/p&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/td&gt;    
+&lt;/tr&gt;
+&lt;tr data-moduleID=&quot;2-2-4-1&quot;&gt;
+    &lt;td&gt;
+        &lt;table width=&quot;100%&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;
+            &lt;tr&gt;
+                &lt;!-- used to be containerspacer, but we don&apos;t need the spacing in this case --&gt;
+                &lt;td width=&quot;100%&quot;&gt;
+                    &lt;table width=&quot;100%&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; class=&quot;content&quot;&gt;
+                        &lt;tr&gt;
+                            &lt;td align=&quot;center&quot;&gt;                              
+                                    &lt;img class=&quot;image&quot; border=&quot;0&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005H3X0&amp;oid=00Dw0000000Cp29&quot; style=&quot;display:block; width:100%;&quot; width=&quot;660&quot; alt=&quot;hero image&quot;/&gt;
+                            &lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/table&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;!-- /////////////////////////////////////////////////////// START COMP 2.1.0 - TEXT  //////////////////////////////////////////////////////////////////--&gt;
+&lt;!-- 
+    component: 2.1 Text
+    version: 3.3
+--&gt;
+&lt;tr data-moduleID=&quot;2-1-0-1&quot;&gt;
+    &lt;td&gt;
+        &lt;table width=&quot;100%&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; bgcolor=&quot;&quot;&gt;
+            &lt;tr&gt;&lt;!-- note: spacing top component --&gt;
+                &lt;td colspan=&quot;3&quot; class=&quot;horizontalSpacer&quot; width=&quot;100%&quot; height=&quot;37&quot; style=&quot;height:37px;&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;!-- note: spacing left --&gt;
+                &lt;td class=&quot;verticalSpacer&quot; width=&quot;6%&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+                &lt;td class=&quot;containerSpacer one-column&quot; width=&quot;88%&quot;&gt;
+                    &lt;table width=&quot;100%&quot; border=&quot;0&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; class=&quot;column&quot;&gt;
+                        &lt;!-- SET CONTENT HERE --&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;
+                                &lt;p class=&quot;title&quot; style=&quot;font-size:17px; line-height:25px; font-family:Tahoma, Geneva, sans-serif, centrale_sans_bold; color:#013f7a; Margin:0; text-align: left;&quot;&gt;
+                                   &lt;span&gt;Hello {!Product_Test__c.CreatedBy}                                           
+                                   &lt;/span&gt;
+                                &lt;/p&gt;
+                            &lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td class=&quot;smallHorizontalSpacer&quot; width=&quot;100%&quot; height=&quot;23&quot; style=&quot;height:23px;&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+                        &lt;/tr&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;
+                                &lt;p class=&quot;text&quot; style=&quot;font-size:14px; line-height:22px; font-family:Tahoma, Geneva, sans-serif, centrale_sans; color:#3c3c3c; Margin:0; text-align: left;&quot;&gt;
+                                 &lt;span&gt;All the enlistments for the {!Product_Test__c.Name} test is either in closed or rejected status, but product test is still not closed.
+             &lt;/span&gt;
+                                &lt;/p&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;
+                                &lt;p class=&quot;text&quot; style=&quot;font-size:14px; line-height:22px; font-family:Tahoma, Geneva, sans-serif, centrale_sans; color:#3c3c3c; Margin:0; text-align: left;&quot;&gt;
+                                    &lt;br/&gt;&lt;span&gt; Can you please close the test? &lt;/span&gt;
+                                &lt;/p&gt;
+ 
+                            &lt;/td&gt;
+                        &lt;/tr&gt;
+						&lt;tr&gt;
+						 &lt;td&gt;
+                                &lt;p class=&quot;text&quot; style=&quot;font-size:14px; line-height:22px; font-family:Tahoma, Geneva, sans-serif, centrale_sans; color:#3c3c3c; Margin:0; text-align: left;&quot;&gt;
+                                    &lt;br/&gt;&lt;span&gt;Note: If not closed it will auto – “closed published” within 7 days from now.&lt;/span&gt;
+                                &lt;/p&gt;
+ 
+                            &lt;/td&gt;
+						&lt;/tr&gt;
+						&lt;tr&gt;
+                            &lt;td&gt;
+                                &lt;p class=&quot;text&quot; style=&quot;font-size:14px; line-height:22px; font-family:Tahoma, Geneva, sans-serif, centrale_sans; color:#3c3c3c; Margin:0; text-align: left;&quot;&gt;
+                                 &lt;br/&gt;   &lt;b&gt;Product Tester Team.&lt;/b&gt;
+                                &lt;/p&gt;
+                            &lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/table&gt;
+                &lt;/td&gt; 
+                &lt;!-- note: spacing right --&gt;
+                &lt;td class=&quot;verticalSpacer&quot; width=&quot;6%&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;&lt;!-- note: spacing bottom component --&gt;    
+                &lt;td colspan=&quot;3&quot; class=&quot;horizontalSpacer&quot; width=&quot;100%&quot; height=&quot;37&quot; style=&quot;height:37px;&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/td&gt;
+&lt;/tr&gt;
+&lt;!-- /////////////////////////////////////////////////////// END COMP 2.1.0 - TEXT  //////////////////////////////////////////////////////////////////--&gt;
+
+&lt;!-- /////////////////////////////////////////////// FOOTER BLUE ///////////////////////////////////////////////////////////// --&gt;
+&lt;!-- 
+version: 4.0
+--&gt; 
+    &lt;tr&gt;
+        &lt;td&gt;
+            &lt;table class=&quot;footer&quot; width=&quot;100%&quot; border=&quot;0&quot; align=&quot;center&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;
+                &lt;tr&gt;
+                    &lt;!-- setting: footer background color. Change image 2X and change bgcolor --&gt;
+                    &lt;td width=&quot;100%&quot; background=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsG&amp;oid=00Dw0000000Cp29&quot; bgcolor=&quot;#0450A1&quot; style=&quot;border-collapse:collapse; background-size: 100% 100%; background-repeat: no-repeat;&quot;&gt;
+                    &lt;!--[if gte mso 9]&gt;  
+                    &lt;img src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsG&amp;oid=00Dw0000000Cp29&quot; alt=&quot;replace&quot; height=&quot;279&quot; width=&quot;660&quot; border=&quot;0&quot; style=&quot;display: block;&quot; /&gt;  
+                    &lt;v:rect xmlns:v=&quot;urn:schemas-microsoft-com:vml&quot; fill=&quot;false&quot; stroke=&quot;false&quot; style=&quot;position:relative;top:0;left:0;width:660px; height: 279px;&quot;&gt;  
+                    &lt;v:textbox inset=&quot;0,0,0,0&quot;&gt;
+                    &lt;![endif]--&gt;
+                    &lt;div&gt;
+                        &lt;table width=&quot;100%&quot; border=&quot;0&quot; align=&quot;center&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;
+                            &lt;tr&gt;
+                                &lt;td&gt;
+                                    &lt;table class=&quot;footer&quot; width=&quot;100%&quot; border=&quot;0&quot; align=&quot;center&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot;&gt;
+                                        &lt;tr&gt;
+                                            &lt;td width=&quot;5%&quot; style=&quot;min-height:10px; max-width:0px;&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;                                       
+                                            
+                                            &lt;td width=&quot;5%&quot; style=&quot;min-height:10px; max-width:0px;&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+                                        &lt;/tr&gt;
+                                    &lt;/table&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                         
+                            &lt;tr&gt;
+                                &lt;td class=&quot;&quot; width=&quot;100%&quot; height=&quot;40&quot; style=&quot;height:40px;&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;td align=&quot;center&quot;&gt;                                  
+                                        &lt;img border=&quot;0&quot; style=&quot;display:block;&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005Ghsf&amp;oid=00Dw0000000Cp29&quot; alt=&quot;Philips&quot; width=&quot;79&quot; height=&quot;90&quot; hspace=&quot;0&quot; vspace=&quot;0&quot;/&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;td class=&quot;&quot; width=&quot;100%&quot; height=&quot;35&quot; style=&quot;height:35px;&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                                                                  
+                            &lt;tr&gt;
+                                &lt;td  width=&quot;100%&quot; height=&quot;18&quot; style=&quot;height:18px;&quot;&gt;&lt;img class=&quot;spacerOneByOne&quot; src=&quot;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000005GhsB&amp;oid=00Dw0000000Cp29&quot; width=&quot;0&quot; height=&quot;0&quot; alt=&quot;&quot;/&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/table&gt;     
+                    &lt;/div&gt;
+                    &lt;!--[if gte mso 9]&gt;  
+                    &lt;/v:textbox&gt;
+                    &lt;/v:rect&gt;  
+                    &lt;![endif]--&gt;  
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+               
+            &lt;/table&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;!-- /////////////////////////////////////////////// END FOOTER BLUE ///////////////////////////////////////////////////////////// --&gt;           
+
+&lt;!-- ///////////////////////////////////////////// ADD YOUR COMPONENTS ABOVE THIS LINE ///////////////////////////////////////////////////////////// --&gt;
+            &lt;/table&gt;
+        &lt;!--[if (gte mso 9)|(IE)]&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;/table&gt;
+        &lt;![endif]--&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;/center&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;/messaging:htmlEmailBody&gt;
+&lt;/messaging:emailTemplate&gt;</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

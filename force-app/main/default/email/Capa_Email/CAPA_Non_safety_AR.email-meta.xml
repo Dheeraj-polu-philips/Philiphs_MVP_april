@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Arabic_NonSafety</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_ME_AR</letterhead>
+    <name>CAPA Non-safety AR</name>
+    <style>freeForm</style>
+    <subject>نأسف لانقطاع الاتصال</subject>
+    <textOnly>{!Account.Name} عزيزي/عزيزتي
+
+
+شكرًا لاختيارك !Philips
+
+
+نعتذر عن انقطاع الاتصال بفريق خدمة عملاء Philips
+
+إذا كنتم بالحاجة للمساعدة بخصوص المنتج الخاص بكم، يرجى التواصل معنا عبر أحد الخيارات المتوفرة بهذا الرابط: Philips.com/contact
+
+تم حفظ وإغلاق المحادثة في نظامنا بالرقم المرجعي:  {!Case.CaseNumber}وسنقوم بإعادة فتح ملفكم عند معاودة الاتصال بنا.
+
+
+برجاء الاحتفاظ برقم الملف لنتمكن من مساعدتكم بشكل أفضل في المرة القادمة.
+
+
+مع أطيب التمنيات،
+
+فريق خدمة عملاء Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

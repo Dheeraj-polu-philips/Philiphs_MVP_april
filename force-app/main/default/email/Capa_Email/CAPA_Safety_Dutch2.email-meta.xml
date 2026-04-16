@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Dutch_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Dutch2</name>
+    <style>freeForm</style>
+    <subject>Laat het ons alstublieft weten als we u nog kunnen helpen?</subject>
+    <textOnly>Beste {!Account.Name},
+
+
+We hebben een week geleden contact met u opgenomen om te controleren of u nog steeds ondersteuning nodig heeft voor uw Philips-product. We hebben nog steeds niets van u vernomen. Als u een (veiligheids) probleem heeft met uw product, neem dan zo snel mogelijk contact met ons op.
+
+Bel ons en vermeld dit zaaknummer {!Case.CaseNumber} aan onze klantenservice voor verdere ondersteuning.
+
+U vindt ons contactnummer op Philips.com/contact
+
+We sturen u nog één herinnering voor een melding. Als we binnen 3 weken niets van u hebben vernomen, gaan we ervan uit dat uw vraag is beantwoord.
+
+We zijn altijd blij om u te helpen. Als u vragen heeft over een Philips-product dat u bezit, neem dan gerust contact met ons op.
+
+
+Met vriendlijke groeten,
+Philips Klantensevice Experience-team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

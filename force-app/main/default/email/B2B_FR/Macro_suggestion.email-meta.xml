@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_France</letterhead>
+    <name>***Macro suggestion:</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Votre enquête {!Case.CaseNumber}</subject>
+    <textOnly>Madame, Monsieur {!Contact.FirstName} {!Contact.LastName},
+
+
+
+
+Nous avons tenté de vous joindre pour vérifier si vous aviez besoin d&apos;assistance pour vous connecter ou pour naviguer sur l’interface de notre nouvelle boutique en ligne pour les professionnels.
+
+Malheureusement, nous ne sommes pas parvenus à vous avoir au téléphone après deux tentatives.
+
+
+Pour toute demande ou question, le service client Philips est disponible pour vous les jours de la semaine de 08H00 à 18H00 au 0805543066.
+
+
+Nous apprécions de vous compter parmi nos clients
+
+Nous vous souhaitons une agréable journée.
+
+
+
+
+Cordialement
+
+{!User.FirstName}
+
+Votre conseiller Philips.
+
+
+
+
+
+
+
+Pour bénéficier en exclusivité d’informations, de promotions et de produits de la meilleure qualité, rendez-vous sur www.b2bshop.philips.com.
+
+
+
+
+Vous pouvez nous joindre par téléphone au 0805543066 (appel gratuit) du lundi au vendredi de 8h à 18h</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

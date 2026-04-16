@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Draft ro_RO</name>
+    <style>none</style>
+    <subject>Îți mulțumim că ai aplicat pentru testarea  produsului {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Bună {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Îți mulțumim că ai aplicat pentru testarea produsului  {!Product_Test_Registration__c.Product_Test__c}!
+
+Momentan aplicația ta este analizată. În decurs de maximum 30 de zile te vom anunța dacă aceasta este aprobată sau respinsă.
+
+Toate cele bune,
+
+Echipa Philips
+
+
+
+
+
+
+Rămâi în contact cu Philips
+
+
+
+
+
+
+
+
+
+
+
+Dezabonare
+
+
+Magazinul online Philips
+
+Înregistrează-ți produsul
+
+
+
+Ai primit acest e-mail deoarece ai acceptat să primești informaţii şi ne-ai furnizat adresa ta de e-mail. Pentru a fi siguri că e-mail-urile noastre ajung în căsuţa ta poştală, adaugă adresa noastră din câmpul &quot;De la&quot; în agenda ta de adrese. Nu răspunde la acest e-mail. Pentru orice întrebări şi sugestii, contactează-ne prin secţiunea Contact şi asistenţă de pe site-ul nostru Web.
+
+http://www.philips.ro © Koninklijke Philips N.V., (Current_Year1). Toate drepturile rezervate. Sediu central Philips P.O. Box 77900, 1096 BC Amsterdam, Olanda. Philips preţuieşte şi respectă confidenţialitatea dvs. Citiţi mai multe despre politica de confidențialitate aici.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

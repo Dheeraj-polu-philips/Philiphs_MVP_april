@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_NO_NO</letterhead>
+    <name>B2C_NO_Voucher_With_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Din rabattkode til Philips nettbutikk {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Kjære kunde,
+
+Takk for at du  kontaket Philips kundetjeneste.  Vi håper at vi har vært i stand til å hjelpe deg med din henvendelsen.
+
+Som tidligere nevnt vil vi gjerne få tilby deg  en rabattkode som du kan bruke i  Philips nettbutikk: {!Voucher__c.Basket_ID__c}
+
+Rabattkode: {!Voucher__c.Name}
+Referansenummer: {!Voucher__c.Case__c}
+Verdi: {!Voucher__c.Subtype_of_voucher__c}% i din handlekurv
+Gyldig til {!Voucher__c.End_Date__c}, kan ikke brukes  i  kombinasjon med andre  tilbud eller rabatter.
+
+Når du vil fylle ut ordren, klikker du først på “Registrere“ og oppgir dine personopplysninger. Deretter klikker du på “handlevogn“, og etter at du har kontrollert ordren går du til kassen. Der angir du kupongkoden i området “Angi rabattkupongkoder“. Du kan godt legge flere produkter i handlevognen først.
+
+Den forberedte handlevognen er aktiv i 14 dager. Vi ber om forståelse for at vi ikke kan reservere varen eller hvis et produkt i sjeldne tilfeller ikke lenger kan leveres. I området “Hjelp“ finner du informasjon om betalings- og forsendelsesalternativer samt våre vilkår og betingelser.
+
+Om du har spørsmå om nettbutikken eller din ordre kan du kontakte oss ved å ringe 22 97 19 50 mandag til fredag 09.00-18.00.
+
+Vennlig hilsen,
+
+{!User.FirstName}
+Philips Kundetjeneste
+
+Kontakt oss:
+
+Du kan også kontakte oss på telefon, e-post eller chat. Kontaktinformasjonen er tilgjengelig på: www.philips.no/support
+
+Kommunikasjon via internet er ikke ansett som sikker, derfor tar Philips intet ansvar for innholdet i denne meldingen.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

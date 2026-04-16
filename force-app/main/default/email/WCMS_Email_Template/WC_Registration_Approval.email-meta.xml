@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>The Business Admin gets notification of new access request to be approved</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC Registration Approval</name>
+    <style>freeForm</style>
+    <subject>WCMS - New Registration Awaiting Approval</subject>
+    <textOnly>Subject: WCMS - New Registration Awaiting Approval
+
+
+Dear [User&apos;s Name],
+
+
+A useation request has been submitted on the WCMS website, and the user has already confirmed their email address. The next step is for you to approve or reject the registration.
+
+
+Please log in to WCMS with your credentials and navigate to the &quot;User Registration&quot; menu item.
+
+
+Summary of the Registration
+
+Name: [User’s name]
+
+Company Name: [Company name]
+
+Email: [email address]
+
+
+Best regards,
+
+Philips WCMS Team
+
+
+
+
+You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.
+
+
+Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

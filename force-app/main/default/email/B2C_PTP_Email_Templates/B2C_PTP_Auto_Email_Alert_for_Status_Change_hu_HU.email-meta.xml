@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change hu_HU</name>
+    <style>none</style>
+    <subject>Az Ön Philips {!Product_Test_Registration__c.Product_Test__c} el lett küldve!</subject>
+    <textOnly>Kedves  {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Nagyszerű hír! Az ön Philips {!Product_Test_Registration__c.Product_Test__c}   elküldésre került. 7-10 munkanapon belül az ön {!Product_Test_Registration__c.Product_Test__c}  terméke meg fog érkezni.
+
+Tudjuk, hogy már nagyon várja a terméket. Amíg megérkezik, győződjön meg róla, hogy megismerte a termék jellemzőit, hogy azonnal elkezdhesse a tesztelést. Töltse le a termék használati utasítását, amely elérhető a termék tesztelő platformban a  {!Product_Test_Registration__c.Product_Test__c} alatt. Ebben az útmutatóban rengeteg hasznos információt talál.
+
+
+
+Tudjon meg többet a tesztelés folyamatáról
+
+
+
+Kövesse a csomagját az alábbi gombra kattintva. Ha nem érkezik meg 7-10 munkanapon belül, kérjük küldjön emailt NA_ProductTesterPlatform@Philips.com és segítünk. Élvezetes tesztelést kívánunk!
+
+
+
+
+
+Philips Terméktesztelő csapat
+
+
+
+
+
+
+Kapcsolódás a Philipshez
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

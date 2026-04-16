@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_IT_IT</letterhead>
+    <name>B2C_IT_Voucher_With_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Il tuo un buono sconto da utilizzare presso il negozio online di Philips {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Gentile Sig. {!Voucher__c.Account_Last_Name__c}
+
+
+La ringraziamo per aver contattato il servizio consumatori Philips. Siamo felici di essere a sua completa disposizione per supportarla al meglio.
+Come comunicato, le offriamo un buono sconto da utilizzare presso il negozio online di Philips. Qui di seguito il link per accedere direttamente alla pagina https://www.shop.philips.it/
+
+
+Buono sconto : {!Voucher__c.Name}
+Richiesta n° : {!Voucher__c.Case__c}
+% di sconto : {!Voucher__c.Subtype_of_voucher__c}
+
+Scadenza {!Voucher__c.End_Date__c}.
+
+Il buono sconto non è cumulabile con altre promozioni, offerte o buoni.
+
+Se si desidera completare l&apos;ordine, è necessario, prima cliccare su &quot;Log In&quot; ed inserire i dati di accesso personali. Proseguire poi cliccando su &quot;carrello della spesa&quot; e procedere al pagamento, dopo aver controllato l&apos;ordine ed inserito il buono sconto nell’apposito spazio.
+
+Se interessati ad aggiungere nel carrello più prodotti, è necessario farlo prima della conferma.
+
+Il tutto rimarrà attivo per 14 giorni. Questo perché non è possibile riservare i prodotti per più tempo, in quanto, nel frattempo, potrebbero non essere più disponibili. Troverete anche una &quot;guida&quot; con le informazioni in merito alle diverse opzioni di pagamento e condizioni di spedizione.
+Per eventuali ulteriori informazioni o supporto riguardante il s​uo ordine, la invitiamo a rivolgersi al servizio clienti dedicato, contattando il numero gratuito 800 088772 (attivo dal Lunedi al Venerdì dalle ore 09:00 alle ore 17:30).
+
+P.S. E’ importante comunicare all’operatore il numero dell’ordine al quale si fa riferimento.
+
+Cordiali saluti
+
+{!User.FirstName}
+Servizio Consumatori Philips
+
+
+{!Voucher__c.Case_Link__c}
+Contattaci:
+
+
+
+
+Per ulteriori richieste sullo stesso argomento, può rispondere a questa e-mail nei prossimi 14 giorni.
+
+Se volesse scriverci successivamente, o avesse una nuova richiesta, la invitiamo ad utilizzare il contatto mail visitando il sito www.philips.it  nella sessione &quot;assistenza&quot; &quot;contattaci&quot;. In questo sito potrà anche trovare altri canali che le permetteranno di mettersi in contatto con Philips.
+
+Le comunicazioni via Internet non sono sicure, quindi Philips non accetta alcuna responsabilità legale per il contenuto di questo messaggio.
+
+La informiamo che i suoi dati personali saranno trattati nel rispetto della normativa sulla privacy. Tale informativa è disponibile sul sito www.philips.it  nella pagina assistenza.
+
+Le comunichiamo inoltre che i dati da lei forniti potranno essere utilizzati, previo suo consenso, per svolgere via mail un&apos;indagine a campione, mirata a monitorare e a migliorare la qualità del servizio prestato. Tali dati saranno trattati per la gestione del servizio di assistenza post vendita di Philips e per le relative comunicazioni.  {!Case.Thread_Token}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

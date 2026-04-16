@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Rejected ja_JP</name>
+    <style>none</style>
+    <subject>フィリップス製品モニターにご応募ありがとうございます {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>{!Product_Test_Registration__c.Person_Account__c} 様、
+
+
+
+この度は {!Product_Test_Registration__c.Product_Test__c} の製品モニターにご応募いただきありがとうございます。
+予想を超える多くの方にご応募いただいた結果、今回は残念ながらお試しいただく製品をご用意することができませんでした。
+サンプル数が限られているため、全員にお試しいただくことができず大変心苦しく感じております。
+
+フィリップスでは、今後も新製品や製品開発のためのモニターを予定しております。
+新規の製品モニター募集情報は以下にてご案内いたしております。不定期な募集となりますが、是非ご確認ください。
+
+
+
+他のモニターを見る
+
+
+
+ご応募ありがとうございました。今後ともフィリップス製品モニターへのご応募をお待ちしております。
+
+フィリップス製品モニター担当
+
+
+
+
+
+
+Connect with Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

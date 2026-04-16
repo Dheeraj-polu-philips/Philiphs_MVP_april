@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C OneContact: US268667:- This email template is used to send chat transcripts to Users</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_OneContactLetterHead</letterhead>
+    <name>B2C_OC_ChatTranscript_PL</name>
+    <style>formalLetter</style>
+    <subject>Chat Transcript</subject>
+    <textOnly>Thank you for chatting with Philips.
+As requested, please find the transcript of your chat attached to this email.
+You can open the attached transcript with your browser.
+
+
+With Kind Regards,
+Philips Consumer Care</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,14 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<div style=""><div style=""><div>Dear {!Contact.Name},</div><div> &nbsp;</div><div>Thank you for contacting Philips North America.&nbsp;</div><div> &nbsp;</div><div>We have registered your {!Product2.Model_Number__c}. You have been granted the additional six (6) months of warranty from your original purchase date of {!Asset.PurchaseDate}.</div><div> &nbsp;</div><div>As a way of saying thanks for registering your product we will be sending you an email that contains a code to save 15% off your next purchase on Philips.com.&nbsp;&nbsp;</div><div> &nbsp;</div><div>If you have any additional questions regarding this issue, please contact us at 1-888-744-5477 and provide reference number {!Case.CaseNumber}.</div><div> &nbsp;</div><div>Thank you for being a valued Philips consumer.&nbsp;</div><div> &nbsp;</div><div>Best Regards,&nbsp;</div><div> &nbsp;</div><div>{!User.FirstName}</div><div> &nbsp;</div><div>Our normal business hours* are: &nbsp;</div><div>Monday - Saturday: 9:00AM - 9:00PM EST&nbsp;</div><div>Sunday: 9:00AM - 6:00PM EST&nbsp;</div><div>*Excluding major Holidays; Hours may vary by product type.&nbsp;</div><div><br></div></div></div>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[]]></td>
+</tr>
+</table>

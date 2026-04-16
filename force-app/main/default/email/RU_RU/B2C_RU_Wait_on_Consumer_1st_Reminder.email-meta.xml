@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 2 Day reminder- RU_RU</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_RU_RU</letterhead>
+    <name>B2C RU_Wait on Consumer 1st Reminder</name>
+    <style>freeForm</style>
+    <subject>Philips: Напоминание {!Case.CaseNumber}</subject>
+    <textOnly>Добрый день!
+
+Уважаемый Клиент, ранее Вы обращались в службу информационной поддержки. Для решения вопроса потребовалось уточнить дополнительную информацию, которую мы запросили в отправленном Вам электронном письме с темой &quot;Philips: Запрос в информационный центр {!Case.CaseNumber}&quot;.
+
+Мы будем признательны, если Вы уделите несколько минут своего времени и направите в ответном сообщении всю информацию, необходимую для обработки Вашего обращения.
+
+В случае отсутствия обратной связи в течение 4-х дней, мы будем вынуждены перевести Ваше обращение в статус «Закрыто».
+
+Благодарим Вас за Ваш выбор!
+Мы всегда рады ответить на Ваши вопросы 
+по телефонам 8-800-200-0880 (звонок бесплатный) и +7 495 961-11-11
+
+С уважением,
+Команда технической поддержки
+Philips Россия
+
+Свяжитесь с нами:
+&lt;&lt;SOCIAL MEDIA ICONS &amp; LINKS&gt;&gt;           
+
+Полная контактная информация:
+http://www.philips.ru/c-w/support-home/support-contact-page.html</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

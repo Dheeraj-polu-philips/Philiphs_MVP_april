@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Indonesian_NonSafety</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Non-Safety Indonesia</name>
+    <style>freeForm</style>
+    <subject>Maaf – obrolan Anda terputus!</subject>
+    <textOnly>Pelanggan yang terhormat  {!Account.Name},
+ 
+
+Terima kasih telah memilih Philips!
+
+
+Kami melihat obrolan Anda terputus dengan tim layanan pelanggan kami, kami mohon maaf untuk itu.
+
+Kami ingin menindaklanjuti dengan Anda untuk melihat apakah Anda masih memerlukan dukungan untuk produk Anda?
+
+Jika Anda memerlukan dukungan untuk produk Anda, silakan hubungi kami melalui salah satu opsi kontak yang tersedia di sini: Philips.com/contact
+
+Obrolan ini disimpan di sistem kami dengan nomor referensi: {!Case.CaseNumber} dan ditutup secara otomatis. Itu dapat dibuka kembali jika kami mendapat kabar dari Anda.
+
+
+Kami menghargai waktu Anda. Silakan merujuk ke nomor kasus Anda untuk membantu mempercepat tindak lanjut yang mungkin Anda miliki tentang masalah ini.
+
+ 
+Sungguh-sungguh,
+
+Tim Pengalaman Konsumen Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

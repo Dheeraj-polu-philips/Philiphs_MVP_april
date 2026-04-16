@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status Review fr_BE</name>
+    <style>none</style>
+    <subject>Donnez-nous votre avis sur {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Bonjour {!Product_Test_Registration__c.Person_Account__c}, 
+
+Vous réalisez le test {!Product_Test_Registration__c.Product_Test__c} depuis un certain temps maintenant, qu&apos;il soit positif ou négatif, votre avis compte pour nous. Afin de valider votre statut de testeur Philips, il vous reste 5 jours pour déposer votre avis. Design, facilité d&apos;utilisation, première prise en main... en texte et en images, partagez votre opinion. Je dépose mon avis Nous sommes pressés de connaitre votre avis! 
+
+L’équipe de test produit Philips 
+Connectez-vous à Philips
+Boutique en ligne           
+Enregistrer votre produit                           
+
+Vous êtes l&apos;un des destinataires de cet e-mail car vous avez accepté de recevoir ces informations et vous nous avez fourni votre adresse e-mail. Afin d&apos;être sûr(e) de recevoir nos e-mails dans votre boîte de réception, ajoutez notre adresse à votre carnet d&apos;adresses. Pour toute question ou suggestion, contactez-nous via la rubrique Contact de notre site Web. http://www.philips.fr © Koninklijke Philips N.V., 2018 Tous droits réservés. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, Pays-Bas. Philips respecte la confidentialité de vos données. Lisez notrePolitique de confidentialité pour en savoir plus.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

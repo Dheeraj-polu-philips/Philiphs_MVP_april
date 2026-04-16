@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C PL Zamknięcie Sprawy</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_PL_PL</letterhead>
+    <name>Macro - B2C PL_Waiting on Consumer Close</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Zamknięcie Sprawy: {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Szanowny Panie/Szanowna Pani {!Account.LastName},
+
+
+Z uwagi na fakt, że nie skontaktował / -a się Pan /-i z nami ponownie, zakładamy, że sprawa została pomyślnie zakończona i możemy zamknąć sprawę w naszym systemie.
+
+
+Dziękujemy za zaufanie i uprzejmie prosimy o kontakt z nami w przypadku jakichkolwiek pytań czy wątpliwości poprzez chat, email lub pod numerem telefonu: 22 397 15 06.
+
+
+
+W ciągu kilku dni może Pan /-i otrzymać zaproszenie do oceny jakości naszych usług. Będziemy zobowiązani za podzielenie się opinią i zapewniamy, że wykorzystamy otrzymane oceny do dalszej poprawy jakości naszych usług i produktów.
+
+
+
+
+
+Z poważaniem,
+
+
+{!Case.OwnerFirstName}
+
+Biuro Obsługi Klienta
+Philips Polska
+Tel:  22 397 15 06
+Czynne od PN do PT w godzinach 8:00 – 18:00
+
+{!Case.Case_link__c}
+Zarejestruj swój produkt produkt i korzystaj z dodatkowych benefitów tylko dla Klientów Philips:
+
+www.philips.pl/welcome
+
+
+
+{!Case.Thread_Token}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

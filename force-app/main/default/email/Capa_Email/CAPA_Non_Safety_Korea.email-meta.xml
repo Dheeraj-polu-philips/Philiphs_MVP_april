@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Korean_NonSafety</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Non-Safety Korea</name>
+    <style>freeForm</style>
+    <subject>필립스 – 고객님의 채팅 서비스가 비정상적으로 종료되었습니다.</subject>
+    <textOnly>안녕하세요 {!Account.Name} 님,
+
+
+필립스 고객지원센터에 연락주셔서 감사합니다!
+
+필립스 고객센터의 채팅 서비스를 이용 중 연결이 비정상적으로 종료된 것으로 확인하였습니다. 서비스이용에 불편을드려 죄송합니다.
+필립스 제품 사용에 계속하여 지원이 필요하신지 확인 문의드리고자 연락드렸습니다.
+
+제품에 대한 지원이 필요한 경우 아래 페이지 링크의 연락처 옵션 중 하나를 통해 문의하십시오. https://www.philips.co.kr/c-w/support-home/support-contact-page
+
+이 채팅은 참조 번호인 {!Case.CaseNumber} 으로 시스템에 저장되었으며 자동으로 종료되었습니다. 고객님의 답장을 회신 후 다시 자동으로 생성됩니다.
+
+우리는 고객님의 시간을 소중하게 생각합니다. 이 문제에 대한 후속 조치를 신속하게 처리하는 데 도움이 될 수 있도록 케이스 번호를 참조하십시오.
+
+감사합니다.
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,71 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<p class="MsoNormal" style=""><font style="" face="Arial, sans-serif" size="2"><span lang="EN-US" style="">Dear&nbsp;<b style="">{!ClaimCustomer}</b>,</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><b><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;</span></b><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">This is a
+friendly reminder to return the defective&nbsp;<b>{!ProductModel}</b>&nbsp;as part of
+your warranty claim process. We appreciate your prompt attention to this matter
+to ensure a smooth exchange.</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><b><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;</span></b><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">Return
+Instructions:</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><b><span lang="EN-US" style="mso-ansi-language:EN-US">Pack the
+Product:</span></b><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;Securely
+pack the defective product in its original packaging or a suitable box to
+prevent any damage during transit.</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><b><span lang="EN-US" style="mso-ansi-language:EN-US">Attach
+the Shipping Label:</span></b><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;Print
+and attach the provided shipping label to the outside of the package.</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><b><span lang="EN-US" style="mso-ansi-language:EN-US">Drop Off
+the Package:</span></b><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;Take
+the package to your nearest <b>{!LogisticianName}</b> drop-off location.</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">Important
+Details:</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="">Your
+Reference/Case Number:&nbsp;</span><b>{!YourReference}<o:p></o:p></b></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="">Claimed
+Product Model:<b>&nbsp;{</b></span><b>!ClaimedProductModel}<o:p></o:p></b></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="">Replacement
+Product:<b>&nbsp;</b></span><b>{!ExchangebyProduct}<o:p></o:p></b></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="">Order
+Number:&nbsp;</span><b>{!FOCOrderNumber}</b><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">Please
+ensure the product is returned ASAP.</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><b><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;</span></b><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">If you have
+any questions or need further assistance, please do not hesitate to contact our
+customer support team at&nbsp;<b>{!ServiceDeskEmail}&nbsp;</b>or&nbsp;<b>{!ServiceDeskPhoneNumber}</b>.</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><b><span lang="EN-US" style="mso-ansi-language:EN-US">&nbsp;</span></b><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><span lang="EN-US" style="mso-ansi-language:EN-US"><font face="Arial, sans-serif" size="2">Thank you
+for your cooperation and understanding.<br><br></font></span></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">Best Regards,</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><font face="Arial, sans-serif" size="2"><span lang="EN-US" style="mso-ansi-language:EN-US">Philips
+Customer Care</span><o:p></o:p></font></p>
+
+<p class="MsoNormal" style=""><o:p style=""><font style="" face="Arial, sans-serif" size="2">&nbsp;</font></o:p></p>]]></td>
+</tr>
+</table>

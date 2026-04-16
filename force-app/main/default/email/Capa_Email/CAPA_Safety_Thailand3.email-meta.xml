@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Thai_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Thailand3</name>
+    <style>freeForm</style>
+    <subject>เราไม่ได้การติตด่อกลับจากคุณ คุณยังต้องการความช่วยเหลืออยู่หรือไม่?</subject>
+    <textOnly>เรียนคุณ {!Account.Name},
+
+เราได้ส่งอีเมล์ไปหาคุณก่อนหน้านี้ 2 อีเมล์ แต่ยังไม่ได้รับการติดต่อกลับจากทางคุณ เรายังพร้อมที่จะดูแลคุณอยู่เสมอ
+
+หากคุณมีปัญหาหรือกรณีด้านความปลอดภัยที่เกี่ยวข้องกันสินค้าของคุณ โปรดติดต่อมาที่เราโดยเร็วที่สุด
+แชทของคุณถูกบันทึกไว้ในระบบของเราด้วยหมายเลขอ้างอิงนี้: {!Case.CaseNumber} โปรดติดต่อกลับมายังเราและอ้างถึงหมายเลขอ้างอิงนี้เพื่อให้เจ้าหน้าที่ของเราดูแลคุณต่อไป คุณสามารถค้นหาหมายเลขติดต่อของเราได้ที่ Philips.com/contact
+
+หากคุณไม่ต้องการรับความช่วยเหลือ คุณสามารถข้ามอีเมล์ฉบับนี้ได้เลย
+ทางเราจะปิดเคสของคุณอัตโนมัติภายใน 1 สัปดาห์และคุณจะไม่ได้รับการแจ้งเตือนใดอื่นๆเพิ่มเติม
+
+เราพร้อมเสมอที่จะช่วยเหลือคุณ หากคุณมีคำถามเกี่ยวกับสินค้าฟิลิปส์ โปรดอย่าลังเลที่จะติดต่อกลับมายังเรา
+
+
+ด้วยความนับถือ
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

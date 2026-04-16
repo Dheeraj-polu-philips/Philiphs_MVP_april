@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC Physical Goods Shipped Email Template FR</name>
+    <style>freeForm</style>
+    <subject>Votre produit de remplacement est en route - Philips</subject>
+    <textOnly>&lt;img src={!header}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;Cher {!claimCustomer}, &lt;br/&gt;
+&lt;br/&gt;
+Nous sommes heureux de vous informer que votre produit de remplacement pour la réclamation de garantie a été expédié. Voici les détails de votre envoi :&lt;br/&gt;
+&lt;br/&gt;
+
+Détails importants :&lt;br/&gt;
+&lt;br/&gt;
+&lt;b&gt;Votre numéro de référence/cas:&lt;/b&gt; {!YourReference}&lt;br/&gt;
+&lt;b&gt;Modèle de produit revendiqué:&lt;/b&gt; {!ClaimedProductModel}&lt;br/&gt;
+&lt;b&gt;Produit de remplacement:&lt;/b&gt; {!ExchangebyProduct}&lt;br/&gt;
+&lt;b&gt;Quantité:&lt;/b&gt; {!Quantity}&lt;br/&gt;
+&lt;b&gt;Numéro de suivi:&lt;/b&gt; {!FOCTrackingURL}&lt;br/&gt;
+&lt;b&gt;Transporteur:&lt;/b&gt; {!FOCCarrierName}&lt;br/&gt;
+&lt;br/&gt;
+
+Informations d&apos;expédition :&lt;br/&gt;
+&lt;br/&gt;
+&lt;b&gt;Adresse de livraison:&lt;/b&gt; {!shipToAddress}&lt;br/&gt;
+&lt;b&gt;Date de livraison estimée:&lt;/b&gt; {!reqDeliveryDate}&lt;br/&gt;
+
+&lt;br/&gt;
+Vous pouvez suivre votre envoi en utilisant le numéro de suivi fourni ci-dessus. Pour toute question ou assistance supplémentaire, veuillez contacter notre équipe de support client à &lt;a href={!ServiceDeskEmail}&gt;{!ServiceDeskEmail}&lt;/a&gt; ou {!ServiceDeskPhoneNumber}.&lt;br/&gt;
+
+&lt;br/&gt;
+Merci de votre patience et de votre coopération.&lt;br/&gt;
+&lt;br/&gt;
+Cordialement &lt;br/&gt;
+Service à la clientèle de Philips&lt;br/&gt;
+&lt;br/&gt;
+&lt;img src={!footer}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;Vous avez reçu cet e-mail parce que vous avez accepté de recevoir des informations, et vous nous avez fourni votre adresse e-mail. Pour vous assurer que nos e-mails atteignent votre boîte de réception, ajoutez notre adresse « de » à votre carnet d&apos;adresses.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i style=&quot;color:red;&quot;&gt;Koninklijke Philips N.V. 2023. Tous droits réservés. Siège social de Philips C.P. 77900. 1096 av. J.-C. Amsterdam. Les Pays-Bas.&lt;/i&gt; &lt;i&gt;Philips valorise et respecte votre vie privée. En savoir plus sur notre &lt;a href=&quot;https://www.usa.philips.com/a-w/privacy-notice&quot;&gt;politique de confidentialité.&lt;/a&gt;&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;hr&gt;
+Les informations contenues dans ce message peuvent être confidentielles et légalement protégées par la loi applicable. Le message est destiné uniquement au(x) destinataire(s). Si vous n&apos;êtes pas le destinataire prévu, vous êtes par la présente informé que toute utilisation, transmission, diffusion ou reproduction de ce message est strictement interdite et peut être illégale. Si vous n&apos;êtes pas le destinataire prévu, veuillez contacter l&apos;expéditeur par e-mail de retour et détruire toutes les copies du message original.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,42 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<p class="MsoNormalIndent" style="line-height:150%"><b><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">Dear <b>Ops Team</b>,<b><o:p></o:p></b></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><b><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">This is to inform you that a Purchase Order creation has encountered an
+error . The details of the error are as follows:<b><o:p></o:p></b></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><b><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Purchase Order Number</b>:{!WC_API_Logging__c.WC_PO_Number__c}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Error Date</b>:{!WC_API_Logging__c.CreatedDate}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Error Code</b>:{!WC_API_Logging__c.Status__c}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Error Description</b>:&nbsp;{!WC_API_Logging__c.WC_Response_Body__c}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><b><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">Please review and address this issue at your earliest convenience to
+ensure smooth operations.<b><o:p></o:p></b></span></p><p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><br></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span style="font-family: Arial, sans-serif; font-size: small;">Best regards,</span></p><p class="MsoNormalIndent" style="font-size: 12pt; line-height: 24px;"><span lang="EN-US" style="line-height: 24px;"><font size="2"><font face="Arial, sans-serif">Philips Customer Care</font><font face="Arial, sans-serif" color="#808080" style="background-color: rgb(254, 254, 254);">.<br><br></font></font></span></p><p class="MsoNormalIndent" style="font-size: 12pt; line-height: 24px;"><span lang="EN-US"><img src="https://philipsb2c--b2cpartial.sandbox.file.force.com/servlet/servlet.ImageServer?id=015J8000000Y30y&amp;oid=00DKJ000000GyfO" border="0" align="left" alt=""><br><span style="font-size: 13.3333px;"><b><br></b></span></span></p><p class="MsoNormalIndent" style="font-size: 12pt; line-height: 24px;"><br><br><br></p><p class="MsoNormalIndent" style="font-size: 12pt; line-height: 24px;"><i><span lang="EN-US" style="font-size: 10pt; line-height: 20px;">You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our 'from' address to your address book.<br><br></span></i></p><p class="MsoNormalIndent" style="font-size: 12pt; line-height: 24px;"><i><span lang="EN-US" style="font-size: 10pt; line-height: 20px;">Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our&nbsp;</span></i><span lang="EN-US"><a href="https://www.usa.philips.com/a-w/privacy-notice"><i>Privacy Policy</i></a><i>.</i></span><b><i><span lang="EN-US" style="font-size: 10pt; line-height: 20px;"><o:p></o:p></span></i></b></p><div class="MsoNormal" align="center" style="font-size: 12pt; text-align: center; background: rgb(254, 254, 254);"><span lang="EN-US"><hr size="1" width="100%" align="center"></span></div><p class="MsoNormalIndent" style="font-size: 12pt; line-height: 24px;"><span lang="EN-US" style="line-height: 24px;"></span></p><p class="MsoNormal" style="font-size: 12pt; background: rgb(254, 254, 254);"><span lang="EN-US" style="font-size: 7.5pt; color: gray;">The information contained in this message may be confidential and legally protected under applicable law. The message is intended solely for the addressee(s). If you are not the intended recipient, you are hereby notified that any use, forwarding, dissemination, or reproduction of this message is strictly prohibited and may be unlawful. If you are not the intended recipient, please contact the sender by return e-mail and destroy all copies of the original message.</span><b><span lang="EN-US"><o:p></o:p></span></b></p><div><span lang="EN-US" style="font-size: 7.5pt; color: gray;"><br></span></div><br>]]></td>
+</tr>
+</table>

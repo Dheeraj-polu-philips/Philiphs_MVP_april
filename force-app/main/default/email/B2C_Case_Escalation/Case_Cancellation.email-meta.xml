@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_CaseEscalation</letterhead>
+    <name>Case Cancellation</name>
+    <style>formalLetter</style>
+    <subject>Case Cancellation</subject>
+    <textOnly>Dear Consumer,
+Thank you for contacting Philips.
+This is with regard to your consumer complaint sent via e-mail dated . Basis our discussion with you, you affirm that you do not require the service anymore related to your product and hence the product repair request on the Complaint Number-{!Case_Escalation__c.Service_Request_Number__c} stands cancelled.
+In case of any further assistance do not hesitate to write to us.
+
+We assure you that we are committed to providing you with the highest quality of products and services, at all times.
+Yours Sincerely,
+Philips Consumer Care,
+Toll Free: 1800-102-2929,
+Universal Access Number: 1860-180-1111.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

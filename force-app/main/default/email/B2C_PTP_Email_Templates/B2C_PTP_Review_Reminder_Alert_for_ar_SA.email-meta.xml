@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Review Reminder Alert for ar_SA</name>
+    <style>none</style>
+    <subject>{!Product_Test_Registration__c.Product_Test__c} مراجعة ال</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+مرحبا {!Product_Test_Registration__c.Person_Account__c}،
+
+لقد بدأت باستخدام {!Product_Test_Registration__c.Product_Test__c} منذ مدة، نتمنى أن تكون قد نالت إعجابك. ها قد حان الوقت الاّن لبدء التقييم. نود التنويه بأنه يتوجب عليك إنهاء التقييم في غضون 7-10 أيام للانتهاء من عملية اختبار منتج فيليبس.
+
+
+
+
+قيّم {!Product_Test_Registration__c.Product_Test__c} الآن.
+
+
+نحن بانتظار تقييماتك.
+
+فريق اختبار منتجات فيليبس.
+تواصل مع فيليبس.
+سجل منتجك.
+
+
+تواصل مع Philips
+
+
+
+
+
+
+لقد تلقيت هذه الرسالة الإلكترونية لأنك وافقت على تلقي المعلومات من شركة فيليبس حيث قمت بتزويدنا بعنوان بريدك الإلكتروني. لضمان وصول رسائل البريد الإلكتروني إلى بريدك الوارد، أضف عنوان البريد الإلكتروني الموجود في &quot;من&quot; إلى قائمة اتصالاتك. يمكنك دائماً إيقاف مشاركتك في البرنامج، اتصل بنا “الاتصال” عبر زر &quot;الاتصال&quot; الموجود على الموقع الإلكتروني لمختبري منتجات فيليبس إذا كنت ترغب بوقف مشاركتك أو في حال كان لديك أية أسئلة أو اقتراحات.  http://www.philips.com.sa© Philips Middle East, 2018. جميع الحقوق محفوظة. مكتب فيليبس الرئيسي، ص.ب 77900،1096 أمستردام، هولندا. نحترم خصوصيتك ونقدرها في فيليبس. اقرأ المزيد حول  إشعار الخصوصية الخاص بفيليبس.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

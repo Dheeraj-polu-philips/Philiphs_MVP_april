@@ -1,0 +1,38 @@
+<table height="400" width="550" cellpadding="5" border="0" cellspacing="5" >
+<tr height="400" valign="top" >
+<td style=" color:#000000; font-size:12pt; background-color:#FFFFFF; font-family:arial; bLabel:main; bEditID:r3st1;" tEditID="c1r1" locked="0" aEditID="c1r1" >
+<![CDATA[<div align="center">
+<table width="660" class="MsoNormalTable" style="width: 495pt; border-collapse: collapse; mso-yfti-tbllook: 1184; mso-padding-alt: 0in 0in 0in 0in;" border="0" cellspacing="0" cellpadding="0">
+<tbody>
+<tr style="mso-yfti-irow: 0; mso-yfti-firstrow: yes;">
+<td width="660" valign="top" style="padding: 0in; border: rgb(240, 240, 240); width: 495pt; background-color: transparent;">
+<div align="center">
+<table width="660" class="MsoNormalTable" style="width: 495pt; border-collapse: collapse; mso-yfti-tbllook: 1184; mso-padding-alt: 0in 0in 0in 0in;" border="0" cellspacing="0" cellpadding="0">
+<tbody>
+<tr style="mso-yfti-irow: 0; mso-yfti-firstrow: yes;">
+<td valign="top" style="padding: 28.5pt 28.5pt 8.25pt; border: rgb(240, 240, 240); background-color: transparent;">
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 10.5pt;"><span style='color: black; font-family: "Tahoma","sans-serif"; font-size: 10.5pt; mso-fareast-font-family: "Times New Roman"; mso-themecolor: text1;'>{!Case.System_Date__c}</span></p></td></tr>
+<tr style="height: 50.85pt; mso-yfti-irow: 1; mso-yfti-lastrow: yes;">
+<td valign="top" style="padding: 0in 28.5pt 18.75pt; border: rgb(240, 240, 240); height: 50.85pt; background-color: transparent;">
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 33pt;"><b style="mso-bidi-font-weight: normal;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 25.5pt; mso-fareast-font-family: "Times New Roman"; mso-themecolor: text1;'>Información importante</span></b><b><span style='color: rgb(85, 85, 85); font-family: "Arial","sans-serif"; font-size: 11pt;'><!--?xml:namespace prefix = o ns = "urn:schemas-microsoft-com:office:office" /--><o:p></o:p></span></b></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 33pt;"><span style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-bidi-font-weight: bold;'><span style="mso-spacerun: yes;">&nbsp;</span>{!Case.Case_Domain__c} caso#&nbsp; {!Case.CaseNumber}</span></p></td></tr></tbody></table></div></td></tr>
+<tr style="mso-yfti-irow: 1; mso-yfti-lastrow: yes;">
+<td width="660" valign="top" style="padding: 0in; border: rgb(240, 240, 240); width: 495pt; background-color: transparent;">
+<table width="662" align="right" class="MsoNormalTable" style="margin: auto -2.25pt; width: 496.5pt; border-collapse: collapse; mso-yfti-tbllook: 1184; mso-padding-alt: 0in 0in 0in 0in; mso-table-anchor-vertical: paragraph; mso-table-anchor-horizontal: column; mso-table-left: right; mso-table-top: middle;" border="0" cellspacing="0" cellpadding="0">
+<tbody>
+<tr style="height: 257.05pt; mso-yfti-irow: 0; mso-yfti-firstrow: yes; mso-yfti-lastrow: yes;">
+<td valign="top" style="padding: 9pt 28.5pt 0in; border: rgb(240, 240, 240); height: 257.05pt; background-color: transparent;">
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'>Estimado {!Case.Account}, <o:p></o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'>Gracias por comunicarse con Philips Lifeline.<o:p></o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'>Su&nbsp;{!Case.Case_Type__c} caso#&nbsp; {!Case.CaseNumber} </span><span lang="ES-DO" style='font-family: "Arial","sans-serif"; font-size: 11pt; mso-ansi-language: ES-DO;'><span style="color: black; mso-themecolor: text1;">ha sido procesado con la acción siguiente: <o:p></o:p></span></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'>- {!Case.Case_Action_Resolution__c}</span>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'></span></p><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'><o:p></o:p></span><p></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'>Si usted tiene alguna pregunta, por favor póngase en contacto con nuestro Centro de Servicio al Cliente al <b style="mso-bidi-font-weight: normal;">1-800-635-6156</b> referencia el caso# {!Case.CaseNumber}. <o:p></o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; mso-line-height-alt: 10.2pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'><o:p>&nbsp;</o:p></span></p>
+<p class="MsoNormal" style="margin: 0in 0in 0pt; line-height: 16.5pt;"><span lang="ES-DO" style='color: black; font-family: "Arial","sans-serif"; font-size: 11pt; mso-themecolor: text1; mso-ansi-language: ES-DO;'>Con un cordial saludo,<br>Philips Lifeline</span><span lang="ES-DO" style='color: black; font-family: "Calibri","sans-serif"; font-size: 10pt; mso-themecolor: text1; mso-ansi-language: ES-DO; mso-ascii-theme-font: minor-latin; mso-hansi-theme-font: minor-latin;'><o:p></o:p></span></p></td></tr></tbody></table></td></tr></tbody></table></div>]]></td>
+</tr>
+</table>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Estonian_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Estonian2</name>
+    <style>freeForm</style>
+    <subject>Palun andke meile teada, kas saaksime Teile endiselt abiks olla?</subject>
+    <textOnly>Lugupeetud {!Account.Name} 
+
+
+Võtsime Teiega nädal tagasi ühendust, et kontrollida, kas vajate endiselt oma Philipsi tootega abi. Me ei ole Teilt veel vastust saanud.
+
+ 
+
+Kui Teil on oma tootega (ohutus)probleeme, võtke palun meiega esimesel võimalusel ühendust.
+
+Palun helistage meile ja viidake numbrile {!Case.CaseNumber}, et meie klienditoe spetsialist saaks Teile võimalikult kiiresti ja efektiivselt abiks olla.
+
+Meie kontaktnumbri leiate aadressilt: https://www.philips.ee/c-m/klienditugi
+
+ 
+
+Saadame Teile veel ühe sarnase meeldetuletuse. Kui me 3 nädala jooksul Teilt vastust ei saa, eeldame, et olete oma murele lahenduse leidnud.
+
+
+Meil on alati hea meel Teid aidata. Kui Teil on Teile kuuluva Philipsi toote kohta küsimusi, võtke palun julgelt meiega ühendust.
+
+ 
+
+Lugupidamisega
+Philipsi klienditoe meeskond</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

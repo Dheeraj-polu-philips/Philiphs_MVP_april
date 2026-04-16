@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Norwrgin_NonSafety</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Non-Safety Norwegian</name>
+    <style>freeForm</style>
+    <subject>Beklager - chatten din ble avbrutt!</subject>
+    <textOnly>Beste {!Account.Name}
+
+
+Takk for at du valgte Philips!
+
+
+Vi la merke til at chatten din ble avbrutt med vår kundeservice, vi beklager dette.
+
+Vi ønsket å følge deg opp for å se om du fortsatt trenger hjelp med produktet ditt?
+
+Hvis du trenger mer hjelp med produktet ditt, vennligst kontakt oss via et av kontaktalternativene som er tilgjengelige her: philips.no/contact
+
+Denne chatten ble lagret i systemet vårt under referansenummer: {!Case.CaseNumber} og lukket automatisk. Den åpnes igjen når du hører fra oss.
+
+
+Vi setter pris på din tid. Vennligst referer til ditt saksnummer for å fremskynde eventuell oppfølging av denne saken.
+
+
+Vennlig hilsen,
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

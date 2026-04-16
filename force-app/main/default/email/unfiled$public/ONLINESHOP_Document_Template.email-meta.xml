@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Auto_Response_LetterHead</letterhead>
+    <name>ONLINESHOP Document Template</name>
+    <style>freeForm</style>
+    <subject>Hybris Case {!Case.Subject}</subject>
+    <textOnly>Hi Team,
+
+For the below request type:
+
+Country: {!Case.Home_Country__c}
+Request Type: {!Case.Request_Type__c}
+Salutation: {!Case.Salutation__c}
+First Name: {!Case.First_Name__c} Last Name: {!Case.Last_Name__c}
+Email: {!Case.Email_Address__c}
+Business Phone Number: {!Case.Phone_Number__c}
+Product Name: {!Case.Product_Information__c}
+Address: {!Case.Delivery_Address__c}
+City: {!Case.City__c}
+Zip or Postal Code: {!Case.Home_Zip_Postal_Code__c}
+
+Additional Information:
+{!Case.Additional_Information__c}
+
+Please provide product details to the consumer.
+
+Thanks,
+Philips support</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_DK_DK</letterhead>
+    <name>B2C_DK_Voucher_No_Basket_URL</name>
+    <style>formalLetter</style>
+    <subject>Din rabat kode til Philips online shop {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Kære kunde,
+
+Mange tak fordi at du kontaktede Philips Kundeservice. Vi håber at vi har haft mulighed for at hjælpe dig med din forespørgsel.
+
+Som nævnt før, så vil vi gerne tilbyde dig en rabatkode til Philips online shop: www.shop.philips.dk
+
+Rabatkode: {!Voucher__c.Name}
+
+Referencenummer: {!Voucher__c.Case__c}
+
+Værdi: {!Voucher__c.Subtype_of_voucher__c}%
+
+Gyldig indtil {!Voucher__c.End_Date__c}, kan ikke kombineres med andre tilbud eller rabatter.
+
+Efter at du har sikret dig, at din ordre er korrekt indsæt da koden i kampagnekodefeltet i indkøbskurven. I området „Hjælp“ kan du få information om betalings- og leveringsmuligheder samt vores generelle forretningsbetingelser.
+
+Hvis du har spørgsmål omkring online shoppen eller din ordre kan du kontakte us ved at ringe på 35 44 41 30 Mandag til Fredag 09.00-18.00.
+
+Med Venlig Hilsen,
+
+{!User.FirstName}
+Philips Kundeservice
+
+Kontakt os:
+
+Du kan også kontakte os på telefon, email eller chat. Alle vores kontakt informationer kan findes på: www.philips.dk/support
+
+Internet kommunikation er ikke en sikker form for kommunikation og philips påtager derfor ikke det juridiske ansvar for indeholdet.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

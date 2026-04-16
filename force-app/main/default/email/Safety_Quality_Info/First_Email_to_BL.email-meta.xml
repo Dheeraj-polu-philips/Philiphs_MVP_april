@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email sent to BL to populate the required data</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>First Email to BL</name>
+    <style>freeForm</style>
+    <subject>Confirmation of Product Arrival at Service Center and Next Steps</subject>
+    <textOnly>Dear {!WC_Safety_Quality_Information__c.OwnerFullName},
+
+
+We are pleased to inform you that for the Safety/Quality Request # {!WC_Safety_Quality_Information__c.Name}, the product from the consumer has been successfully received at the Service Center. All the necessary details have been populated in the &apos;Arrival of Product at Service Center&apos; section.
+
+
+
+Important Details:
+Safety Quality Request #: {!WC_Safety_Quality_Information__c.Name}
+Date Received at Service Center: : {!WC_Safety_Quality_Information__c.Date_received_at_service_center__c}
+Case Type: {!WC_Safety_Quality_Information__c.Type__c}
+
+
+As the next step, we request you to populate the &apos;Product Shipment to BG&apos; section with the relevant information.
+
+
+Please ensure that this is done at your earliest convenience to facilitate a smooth and timely process.
+
+
+
+Thank you for your cooperation.
+
+
+
+Best regards,
+
+
+Philips Customer Care</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,14 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="1" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<p class="MsoNormal" style=""><font face="arial">Hyvä {!Voucher__c.Account_First_Name__c},</font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style=""><font face="arial">Kiitos että käännyit Philipsin asiakaspalvelun puoleen. Toivottavasti osasimme auttaa sinua ja sait tarvitsemasi tiedon.&nbsp;</font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style=""><font face="arial">Kuten jo mainitsimme, haluamme antaa sinulle alennuskoodin Philips Verkkokauppaan osoitteessa: <a href="http://www.philips.fi/shop">www.philips.fi/shop</a></font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style=""><font face="arial">Alennuskoodi: {!Voucher__c.Name}</font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style=""><font face="arial">Arvo: {!Voucher__c.Subtype_of_voucher__c}%&nbsp;</font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style=""><font face="arial">Voimassaolo: {!Voucher__c.End_Date__c} saakka, alennusta ei voi yhdistää muihin tarjouksiin, alennuskoodeihin tai terveydenhuollon tuotteisiin.</font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style=""><font face="arial">Tilaamista koskevissa kysymyksissä voit ottaa yhteyttä Philips asiakastukeen soittamalla numeroon 0800-770286 maanantaista perjantaihin klo 09.00-17.00.&nbsp;</font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style=""><font face="arial">Ystävällisin terveisin,</font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style=""><font face="arial">{!User.FirstName}</font></p><p class="MsoNormal" style=""><font face="arial">Philips</font></p><p class="MsoNormal" style=""><font face="arial"><br></font></p><p class="MsoNormal" style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><br></p>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[<br>]]></td>
+</tr>
+</table>

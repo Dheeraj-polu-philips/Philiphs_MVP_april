@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change bg_BG</name>
+    <style>none</style>
+    <subject>Вашият Philips {! Product_Test_Registration__c.Product_Test__c} е изпратен!</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+&quot;Здравейте {!Product_Test_Registration__c.Person_Account__c},
+
+Страхотна новина!
+Вашият Philips {! Product_Test_Registration__c.Product_Test__c} е изпратен и пътува към вас. Трябва да пристигне в рамките на 7-10 работни дни от {! Product_Test_Registration__c.Product_Test__c}.
+
+
+
+
+
+Знаем, че чакането може да е трудно, така че междувременно се уверете, че сте прегледали подробностите относно продукта, така че да можете да започнете да тествате веднага! Изтеглете наръчника за продукта, който се предлага на платформата за тестване на продукти под {! Product_Test_Registration__c.Product_Test__c}. В това ръководство ще намерите много полезна информация.
+
+Научете повече за процеса на тестване
+
+Ако продуктът не пристигне в рамките на 7-10 работни дни, моля свържете се с нас и ние ще Ви съдействаме. Насладете се на теста!
+
+Екип Тестери на Продукти на Philips Свържете се с Philips Регистрирайте своя продукт
+
+зареєструй свій товар
+
+Connect with Philips
+
+
+
+
+
+
+Получихте този имейл, защото сте се съгласили да получавате информация и сте ни предоставили имейл адреса си. За да се уверите, че имейлите ни достигат до входящата ви поща, добавете нашия имейл адрес в адресната ви книга. Винаги можете да преустановите участието си в програмата. Моля, свържете се с нас чрез бутона &quot;Контакт&quot; на уебсайта на Philips Product Tester, ако искате да спрете участието си или ако имате въпроси или предложения.
+
+http://www.philips.bg Philips South Balkans, 2018. Всички права запазени. Седалище на Philips, пощенска кутия 77900, 1096 Б.С. Амстердам, Холандия. Philips цени и уважава вашата поверителност. Прочетете повече за нашата Декларация за поверителност..</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,57 @@
+<table border="0" cellpadding="5" width="550" cellspacing="5" height="400" >
+<tr valign="top" height="400" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; bEditID:r3st1; color:#000000; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">Dear&nbsp;</span><span style="background-color: rgb(255, 255, 255); font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 12pt;">{!ClaimCustomer}</span><span style="font-size: 10pt;">,</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><b><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">We have received the defective {!ProductModel} that you returned as part
+of your warranty claim. Thank you for sending it back to us.<b><o:p></o:p></b></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><b><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">Important Details:<o:p></o:p></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Your Reference/Case Number:&nbsp;</b></span><b style="font-size: 12pt; font-family: &quot;Times New Roman&quot;, Times, serif; background-color: rgb(255, 255, 255);">{!</b><span style="font-size: 12pt; font-family: "Times New Roman", Times, serif; background-color: rgb(255, 255, 255);">YourReference}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Claimed Product Model:&nbsp;</b></span><span lang="EN-US" style="font-size: 12pt; font-family: &quot;Times New Roman&quot;, Times, serif; background-color: rgb(255, 255, 255); line-height: 20px;"><b>{</b></span><span style="font-size: 12pt; font-family: &quot;Times New Roman&quot;, Times, serif; background-color: rgb(255, 255, 255);"><b>!</b>ClaimedProductModel}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Replacement Product:</b>&nbsp;</span><b style="font-size: 12pt; font-family: &quot;Times New Roman&quot;, Times, serif; background-color: rgb(255, 255, 255);">{!</b><span style="font-size: 12pt; font-family: "Times New Roman", Times, serif; background-color: rgb(255, 255, 255);">ExchangebyProduct}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Order Number:</b>&nbsp;</span><span style="background-color: rgb(255, 255, 255); font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 12pt;">{!OrderNumber}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><b>Received Date:&nbsp;</b></span><span style="background-color: rgb(255, 255, 255); font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 12pt;">{!ReceivedDateBasedOnPollingFromLogistatian}</span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">If you have any questions or need further assistance, please do not
+hesitate to contact our customer support team at&nbsp;<span style="font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 16px; background-color: rgb(255, 255, 255);">{!ServiceDeskEmail}&nbsp;</span>or&nbsp; <span style="font-family: &quot;Times New Roman&quot;, Times, serif; font-size: 16px; background-color: rgb(255, 255, 255);">{!ServiceDeskPhoneNumber}</span>.<b><o:p></o:p></b></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><b><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">Thank you for your cooperation and understanding.<b><o:p></o:p></b></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><b><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial"><o:p>&nbsp;</o:p></span></b></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">Best regards, <b><o:p></o:p></b></span></p>
+
+<p class="MsoNormalIndent" style="line-height:150%"><span lang="EN-US" style="font-size:10.0pt;mso-bidi-font-size:12.0pt;line-height:150%;mso-bidi-font-family:
+Arial">Philips Customer Care<b><o:p></o:p></b></span></p>]]></td>
+</tr>
+</table>

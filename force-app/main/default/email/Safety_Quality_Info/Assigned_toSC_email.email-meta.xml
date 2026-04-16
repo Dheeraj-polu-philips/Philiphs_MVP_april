@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>Assigned to SC email</name>
+    <style>freeForm</style>
+    <subject>Action Required: New Safety/Quality Request</subject>
+    <textOnly>&lt;img src={!header}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+Dear  {!ServiceCenter},&lt;br/&gt;
+&lt;br/&gt;
+We have recently initiated a new Safety/Quality Request to facilitate the return of a product from the Consumer. Please create Shipment Label for the pickup.&lt;br/&gt;
+&lt;br/&gt;
+
+Important Details:&lt;br/&gt;
+&lt;br/&gt;
+&lt;b&gt;Safety Quality Request #: &lt;/b&gt;{!SQIName} &lt;br/&gt;
+&lt;b&gt;Consumer Name: &lt;/b&gt;{!SQIConsumerName} &lt;br/&gt;
+&lt;b&gt;Case Number: &lt;/b&gt; {!SQICaseNumber} &lt;br/&gt;
+&lt;b&gt;Case Type:&lt;/b&gt; {!SQIType} &lt;br/&gt;
+&lt;br/&gt;
+
+We request you to update the necessary fields in the section ‘Arrival of Product at Service Center’. Once the product is received at your end and all details are populated in this section, the Philips Customer Care team will proceed with the next steps.&lt;br/&gt;
+&lt;br/&gt;
+
+If you have any questions or need further information, please do not hesitate to contact us&lt;br/&gt;
+&lt;br/&gt;
+
+Thank you for your prompt attention to this matter.&lt;br/&gt;
+&lt;br/&gt;
+Best regards,&lt;br/&gt;
+Philips Customer Care&lt;br/&gt;
+&lt;br/&gt;
+
+&lt;img src={!footer}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;hr&gt;
+The information contained in this message may be confidential and legally protected under applicable law. The message is intended solely for the addressee(s). If you are not the intended recipient, you are hereby notified that any use, forwarding, dissemination, or reproduction of this message is strictly prohibited and may be unlawful. If you are not the intended recipient, please contact the sender by return e-mail and destroy all copies of the original message.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

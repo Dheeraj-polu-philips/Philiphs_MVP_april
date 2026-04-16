@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C R7: US232151 : This template will be used to send email notification to customer.</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_Voucher_Email_Letterhead</letterhead>
+    <name>B2C_BE_Voucher_With_Basket_URL</name>
+    <style>freeForm</style>
+    <subject>Uw Philips Online Shop kortingscode en link naar het winkelmandje {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Beste meneer/mevrouw {!Voucher__c.Account_Last_Name__c},
+
+
+Naar aanleiding van ons eerdere contact met betrekking tot uw defecte {!Voucher__c.Related_Product__c}, stuur ik u deze e-mail. U heeft aangegeven dat u gebruik wilt maken van onze voucher die u {!Voucher__c.Subtype_of_voucher__c} korting geeft op een nieuwe {!Voucher__c.Related_Product__c}. Hiervoor hoeft u slechts 2 acties te ondernemen:
+
+
+
+1. Ga naar de Philips webshop (http://www.philips-store.be/store/) en zoek uw nieuwe {!Voucher__c.Related_Product__c}.
+
+2. Ga door naar bestellen en geef bij bestelling uw kortingscode door:
+{!Voucher__c.Name}
+Let op: De code zal na verzenden van deze e-mail 14 dagen actief blijven.
+
+
+Mocht u nog vragen hebben, kunt u contact opnemen met onze klantenservice. Wij zijn bereikbaar per telefoon 027 007 260 (lokaal tarief), chat en e-mail (www.philips.nl/contact). Onze openingstijden zijn van maandag tot en met vrijdag van 08.00 tot 20.00 uur en op zaterdag van 09.00 tot 18.00 uur. Voor uw vraag heb ik hetvolgende referentienummer aangemaakt  {!Voucher__c.Case__c}. Indien u deze bij uw contact vermeld, kunnen we u het beste en snelste helpen.
+
+
+
+Met vriendelijke groet,
+
+
+{!User.FirstName}
+
+Philips Consumer Care
+
+
+
+{!Voucher__c.Case_Link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

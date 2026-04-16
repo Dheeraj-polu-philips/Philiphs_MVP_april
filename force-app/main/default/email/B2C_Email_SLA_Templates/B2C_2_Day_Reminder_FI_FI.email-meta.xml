@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 2 Day reminder- FI_FI</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_FI_FI</letterhead>
+    <name>B2C 2 Day Reminder FI_FI</name>
+    <style>freeForm</style>
+    <subject>Philips - Odotamme palautetta {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Hyvä {!Account.LastName},
+
+Olet ollut Philipsin asiakaspalveluun yhteydessä koskien tuotettasi {!Product2.ProductCode}.
+
+Emme ole kuulleet sinusta antamiemme tietojen jälkeen.
+
+Ennen kuin suljemme tapauksesi tietokannassamme, haluaisimme vahvistuksen siitä, onko ongelmasi ratkennut.
+Jos ongelmasi ei ole vielä ratkennut, voit ottaa meihin yhteyttä vastaamalla tähän sähköpostiin, chatin kautta tai soittamalla numeroon 09 8862 5041.
+Annathan meille seuraavan viitenumerosi {!Case.CaseNumber} ottaessasi yhteyttä.
+
+Ystävällisin terveisin,
+
+Philips asiakaspalvelu
+
+Ota meihin yhteyttä:
+
+{!Case.Case_link__c}
+
+Muistathan, että voit myös olla meihin yhteydessä soittamalla, lähettämällä sähköpostia tai chatin kautta. Kaikki yhteystietomme löytyvät osoitteesta www.philips.fi
+
+Internetissä tietosuojaa ei ole turvattu ja siksi Philips ei vastaa tämän viestin sisällöstä.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

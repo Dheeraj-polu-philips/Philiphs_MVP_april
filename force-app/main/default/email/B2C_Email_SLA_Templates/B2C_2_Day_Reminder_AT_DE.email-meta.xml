@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 2 Day reminder- AT_DE</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_AT_DE</letterhead>
+    <name>B2C 2 Day Reminder AT_DE</name>
+    <style>freeForm</style>
+    <subject>Philips - Wir freuen uns auf Ihre Rückmeldung zu {!Case.CaseNumber} {!Case.Thread_Token}</subject>
+    <textOnly>Sehr geehrte / geehrter Frau / Herr {!Account.LastName},
+
+vielen Dank, dass Sie sich vor einigen Tagen an den Philips Kundenservice gewendet haben.
+
+Wir möchten uns vergewissern, dass wir Ihnen bei Vorgang {!Case.CaseNumber} mit unserem Lösungsvorschlag helfen konnten? Sollte es Ihrerseits noch offene Fragen geben, dann stehen wir Ihnen jederzeit gerne telefonisch, per E-Mail oder Chat zur Verfügung - wir freuen uns auf Ihre Kontaktaufnahme.
+
+Mit freundlichen Grüßen
+Ihr Philips Kundenservice
+01 – 546 325 103*
+
+zum Festnetztarif*
+
+Sie können uns auch per E-Mail und Chat kontaktieren. Alle Kontaktinformationen sowie Tipps, Tricks Lösungen finden Sie online unter www.philips.com/support.
+
+Philips Consumer Lifestyle BV, High Tech Campus 52, 5656 AG Eindhoven, Niederlande.|Geschäftsführung: Hos, A.T.P., Jongedijk, J., Khanna, D., Kuoper, M.A.P.| Sitz der Gesellschaft: Eindhoven| Registergericht Niederländische Handelskammer: 17066875
+
+Philips in sozialen Netzwerken
+
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

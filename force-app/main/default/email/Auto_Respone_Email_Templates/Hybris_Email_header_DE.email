@@ -1,0 +1,39 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<table border="0" cellpadding="0" cellspacing="0" width="893" style="border-collapse:
+ collapse;width:670pt"><tbody><tr height="277" style="height:208.0pt">
+  <td height="277" class="xl66" width="893" style="height:208.0pt;width:670pt">Sehr
+  geehrte/er Frau/Herr /Firma {!Account.Name},<br>
+    &nbsp; <br>
+    Vielen Dank für Ihre Nachricht . Wir bestätigen den Eingang Ihrer Anfrage
+  und werden uns so schnell wie möglich bei Ihnen melden.&nbsp; <br>
+    Ihre Vorgangsnummer ist die: {!Case.CaseNumber}.<br>
+    &nbsp;<br>
+    &nbsp;Je nach Anfrage erhalten Sie von uns
+  eine Rückmeldung per Telefon oder E-Mail. Wir freuen uns Ihnen helfen zu
+  dürfen.<br>
+    &nbsp;<br>
+    Wenn Ihre Anfrage dringend ist, wenden Sie sich bitte telefonisch an den
+  Kundendienst von Philips. Unsere Telefonnummer und Öffnungszeiten finden Sie
+  unter https://www.b2bshop.philips.com.<br>
+    &nbsp;<br>
+    Sollten Sie in einigen Werktagen keine Rückmeldung von uns erhalten haben,
+  dann möchten wir Sie bitten in Ihrem Spamordner nachzuschauen.<br>
+    <br>
+    &nbsp;Was ist der Grund Ihrer Anfrage? :
+  {!Case.Subject}<br>
+    Details zu Ihrer Anfrage? :&nbsp;
+  {!Case.Description}<br>
+    &nbsp;<br>
+    Mit freundlichen Grüßen,<br>Ihr Philips Store für Geschäftskunden</td></tr></tbody></table>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[]]></td>
+</tr>
+</table>

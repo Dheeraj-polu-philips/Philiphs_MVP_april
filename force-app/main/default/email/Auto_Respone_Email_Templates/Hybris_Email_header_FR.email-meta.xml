@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Hybris_Email_header_FR</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Hybris_D2B_LetterHead</letterhead>
+    <name>Hybris_Email_header_FR</name>
+    <style>formalLetter</style>
+    <subject>Nous avons reçu votre demande {!Case.CaseNumber}</subject>
+    <textOnly>Cher Mr. / Mrs. {!Contact.LastName},
+
+
+Nous vous remercions de votre e-mail. Nous avons bien reçu votre demande et nous répondrons dans les délais les plus courts.
+
+
+Votre numéro de dossier est : {!Case.CaseNumber}.
+
+
+Les jours ouvrables, vous pouvez attendre une réponse dans les 24 heures. En fonction de votre demande, vous recevrez un retour par téléphone ou email.
+
+
+
+Nous sommes là pour vous aider.
+
+
+Si votre demande est urgente ; merci de contacter notre service client Philips (France : 0805543066).
+
+
+Dans le cas où vous n’avez pas reçu de réponse dans les jours qui suivent, merci de vérifier les spams/indésirables de votre boite email :
+
+
+De quoi voulez-vous parler: {!Case.Subject}
+
+Quelle est votre question: {!Case.Description}
+
+
+Cordialement ;
+
+Philips Service Client.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

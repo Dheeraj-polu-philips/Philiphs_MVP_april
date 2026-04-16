@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status Closed Published de_CH</name>
+    <style>none</style>
+    <subject>Vielen Dank für Ihre Teilnahme an unserem Philips-Produkttest : {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c}, 
+
+Vielen Dank für Ihre Teilnahme an unserem Philips Produktest für das Produkt {!Product_Test_Registration__c.Product_Test__c}! Dieser Produkttest ist nun beendet. Wenn Sie sich für weitere Produkttests interessieren, finden Sie hier die Übersicht aller laufenden und kommenden Tests Weitere Tests ansehen Wir hoffen, Sie bei einem unserer nächsten Tests wieder begrüssen zu können! Ihr Philips Produkttester Team 
+
+Mit Philips verbinden 
+Produkt registrieren
+
+Sie haben uns Ihre Email Adresse für Informationen zur Verfügung gestellt, deshalb erhalten Sie dieses Email. Sie können Ihre Teilnahme am Programm jederzeit beenden, drücken Sie uns dafür auf &quot;Kontakt&quot; in der Produkttesterplattform. Um sicher zu sein, dass wir Ihren Briefkasten erreichen, fügen Sie unseren Absender Ihrem Adressbuch bei. Bei Fragen, Vorschlägen, Anregungen, etc. kontaktieren Sie uns über den &quot;Kontakt&quot;-Button auf www.philips.ch © Koninklijke Philips N.V., 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips schätzt und respektiert Ihre Daten, weitere Informationen dazu finden Sie unter &quot;Datenschutzbestimmungen&quot;.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

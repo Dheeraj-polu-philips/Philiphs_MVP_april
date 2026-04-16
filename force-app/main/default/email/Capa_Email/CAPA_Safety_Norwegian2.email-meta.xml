@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Norwrgin_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Norwegian2</name>
+    <style>freeForm</style>
+    <subject>Gi oss beskjed hvis vi fortsatt kan hjelpe.</subject>
+    <textOnly>Kjære {!Account.Name},
+
+
+Vi kontaktet deg for en uke siden for å sjekke om du fortsatt trenger støtte for ditt Philips-produkt. Vi har fortsatt ikke hørt fra deg. Hvis du har et (sikkerhets)problem med produktet ditt, vennligst kontakt oss så snart som mulig.
+
+Ring oss og oppgi dette saksnummeret {!Case.CaseNumber}  til vår forbrukerrepresentant for ytterligere støtte.
+
+Du finner vårt kontaktnummer på philips.no/contact
+
+
+Vi sender deg en ny varslingspåminnelse. Hvis vi ikke har hørt fra deg innen 3 uker, antar vi at du har løst problemet.
+
+
+Vi er alltid her for å hjelpe deg. Hvis du har ytterligere spørsmål om et Philips-produkt du eier, er du alltid velkommen til å kontakte oss.
+
+
+Vennlig hilsen,
+
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

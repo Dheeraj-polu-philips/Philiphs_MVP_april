@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C PTP Template for Status Review es_ES</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Review es_ES</name>
+    <style>none</style>
+    <subject>Califica el {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Califica el {!Product_Test_Registration__c.Product_Test__c}
+
+Philips Product Tester
+
+
+Hola  {!Product_Test_Registration__c.Person_Account__c},
+
+Ya llevas algún tiempo probando el {!Product_Test_Registration__c.Product_Test__c} y ahora ha llegado el momento que incluyas y compartas tus comentarios y calificaciones.
+
+Es necesario que realices tus valoraciones del producto y completes el cuestionario en los próximos 7 días para finalizar el proceso de este test. Así mismo, en el último cuestionario te solicitamos que adjuntes el link a tus posts sobre el producto en redes sociales para que los podamos tener en cuenta.
+
+Valoración {!Product_Test_Registration__c.Product_Test__c}  &gt;
+
+¡Esperamos tus calificaciones!
+
+Philips Product Tester Team
+
+Registra tu producto
+
+Tienda Online
+
+Conecta con Philips
+
+Has recibido este correo electrónico porque ha aceptado recibir comunicaciones comerciales de Philips y usted nos proporcionó su dirección de correo electrónico. Para asegurar que nuestros correos electrónicos lleguen a su bandeja de entrada, agregue nuestro correo a su libreta de direcciones. Para cualquier pregunta o sugerencia póngase en contacto con nosotros a través de &quot;contacto&quot; y soporte en nuestro sitio web.
+
+http://www.philips.es © Koninklijke Philips N.V., 2018.Todos los derechos reservados. Sede de Philips, P.O. Box 77900, 1096 BC Ámsterdam, Países Bajos. Los valores de Philips respetan su privacidad. Para obtener más información, por favor visite el Aviso de Privacidad de Philips.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

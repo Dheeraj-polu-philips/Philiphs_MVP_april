@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>DA- To send a link to a web page or online document</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_US_US</letterhead>
+    <name>DA- Domestic Appliances Follow Up with Support Link and the description from</name>
+    <style>formalLetter</style>
+    <subject>Here&apos;s the information you requested from your recent contact with Philips {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

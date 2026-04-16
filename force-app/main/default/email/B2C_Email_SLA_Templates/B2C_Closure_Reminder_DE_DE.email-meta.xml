@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- DE_DE</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_DE_DE</letterhead>
+    <name>B2C Closure Reminder DE_DE</name>
+    <style>freeForm</style>
+    <subject>Philips - Wir schließen Ihren Vorgang {!Case.CaseNumber} vorerst {!Case.Case_link__c}</subject>
+    <textOnly>Sehr geehrte / geehrter Frau / Herr {!Account.LastName},
+
+vielen Dank, dass Sie sich vor einiger Zeit an den Philips Kundenservice gewendet haben.
+
+Da wir bisher noch keine Rückmeldung zum Vorgang {!Case.CaseNumber} von Ihnen erhalten haben, gehen wir davon aus, dass wir Ihnen mit unserem Lösungsvorschlag helfen konnten. Sollte es Ihrerseits noch offene Fragen geben, dann stehen wir Ihnen jederzeit gerne telefonisch, per E-Mail oder Chat zur Verfügung. Weitere Informationen finden Sie auf unserer Internetseite https://philipsb2c--c.eu3.content.force.com/email/{!Product2.WebPDP__c}
+
+Wir werden Ihren Vorgang nun schließen und möchten Sie einladen, ein Feedback zu Ihrer Erfahrung mit unserem Service zu geben. Hierfür erhalten Sie in den nächsten Tagen eine E-Mail.
+
+Mit freundlichen Grüßen
+Ihr Philips Kundenservice
+040 - 80 80 10 9 80*
+
+zum Festnetztarif*
+
+Sie können uns auch per E-Mail und Chat kontaktieren. Alle Kontaktinformationen sowie Tipps, Tricks Lösungen finden Sie online unter www.philips.com/support. http://www.philips.com/support
+
+Philips GmbH Market DACH
+Röntgenstraße 22, D-22335 Hamburg, www.philips.com
+
+Geschäftsführung: Pieter Vullinghs (Vorsitzender), Klaus Baumann, Dr. Thomas Piehler, Bernd Laudahn
+Vorsitzender des Aufsichtsrates: Hans-Joachim Kamp | Sitz der Gesellschaft: Hamburg | Registergericht Hamburg, 66 HRB 74 560
+
+Philips in sozialen Netzwerken
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

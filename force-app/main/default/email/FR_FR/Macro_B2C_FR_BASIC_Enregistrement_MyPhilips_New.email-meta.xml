@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This is  Philips Macro:  B2C_FR_BASIC Enregistrement MyPhilips_New</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_FR_FR</letterhead>
+    <name>Macro:  B2C_FR_BASIC Enregistrement MyPhilips_New</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS suivi de votre dossier : {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

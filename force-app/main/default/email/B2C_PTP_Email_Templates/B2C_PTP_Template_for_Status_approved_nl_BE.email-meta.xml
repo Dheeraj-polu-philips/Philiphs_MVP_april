@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status approved nl_BE</name>
+    <style>none</style>
+    <subject>Gefeliciteerd! Je bent nu een Philips-producttester!</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c}, Gefeliciteerd! Je bent uitgekozen om een producttester te zijn voor {!Product_Test_Registration__c.Product_Test__c}! Delen op Facebook › We zullen je aankomende week het product toesturen en hiervoor het adres gebruiken dat vermeld staat in je profiel. Nadat je het product hebt ontvangen kan het testen beginnen. We raden je aan om voor gebruik de instructies goed te lezen. In de tussentijd kun je alvast iets meer leren over de aankomende teststappen en het product dat je spoedig zult ontvangen. Je gaat een paar e-mails van ons ontvangen omtrent de producttest dus hou je mailbox in de gaten! Bekijk testproces Laat het testen beginnen! 
+Philips-Producttester Team  
+
+Connect with Philips 
+Online shop 
+Register your product
+
+Je ontvangt deze e-mail omdat je toestemming heeft gegeven voor het ontvangen van informatie en ons dit e-mailadres heeft gegeven. Voeg ons &apos;&apos;verzend&apos;&apos; adres toe aan je adresboek om er zeker van te zijn dat onze e-mails je inbox bereiken. Als je nog vragen of suggesties hebt, kan je via Contact op onze website contact met ons opnemen.
+
+http://www.philips.nl  © Koninklijke Philips N.V., 2018. Alle rechten voorbehouden. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips vindt uw privacy heel belangrijk. Lees meer over ons Privacybeleid.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

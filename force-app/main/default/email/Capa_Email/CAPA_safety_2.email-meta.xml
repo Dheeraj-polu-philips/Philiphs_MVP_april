@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>English_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA safety 2</name>
+    <style>freeForm</style>
+    <subject>Please let us know if we can still help?</subject>
+    <textOnly>Dear {!Account.Name},
+
+We reached out to you a week ago to check if you still require support for your Philips product. We still have not heard back from you. If you have an (safety) issue with your product please reach out to us as soon as possible.
+Please call us and mention this case number {!Case.CaseNumber} to our consumer care agent to get further support.
+You can find our contact number at Philips.com/contact
+We will send you one more notification reminder. If we have not heard back from you in 3 weeks, we assume that you have resolved your query.  
+
+We are always happy to help you. If you have any questions about a Philips product that you own, feel free to contact us. 
+
+Sincerely,
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

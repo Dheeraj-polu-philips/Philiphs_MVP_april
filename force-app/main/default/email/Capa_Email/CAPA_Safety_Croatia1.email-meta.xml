@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Croatian_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Croatia1</name>
+    <style>freeForm</style>
+    <subject>Žao nam je - Vaš chat je prekinut i mislimo da bi Vam mogla biti potrebna naša podrška</subject>
+    <textOnly>Poštovani {!Account.Name},
+
+
+Hvala Vam što ste odabrali Philips!
+
+
+Primijetili smo da je Vaš chat prekinut s našim timom za korisničku podršku, ispričavamo se zbog toga.
+
+Identificirali smo ključnu riječ za sigurnost u opisu problema koji ste dali i željeli bismo Vam pružiti podršku u skladu s tim.
+
+Ako imate (sigurnosni) problem sa svojim proizvodom, obratite nam se što je prije moguće.
+
+Chat je pohranjen u našem sustavu pod referentnim brojem: {!Case.CaseNumber} .
+
+Nazovite nas i recite ovaj broj slučaja našem agentu za brigu o potrošačima kako biste dobili daljnju podršku.
+
+Naš kontakt broj možete pronaći na Philips.com/contact
+
+
+Cijenimo Vaše vrijeme. Molimo pogledajte broj svog slučaja kako biste ubrzali daljnje radnje u vezi s ovim pitanjem.
+
+
+S poštovanjem,
+Philipsov tim za potrošačko iskustvo</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

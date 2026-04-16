@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Review nl_BE</name>
+    <style>none</style>
+    <subject>Review je {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c}, Je gebruikt jouw testproduct nu een tijdje en het is tijd om te gaan reviewen! Houd er rekening mee dat je binnen nu en 7 dagen je review dient achter te laten om de test succesvol af te kunnen ronden. Review {!Product_Test_Registration__c.Product_Test__c} We kijken uit naar je review! 
+Philips-Producttester Team
+
+Connect with Philips 
+Online shop 
+Register your product
+ 
+Je ontvangt deze e-mail omdat je toestemming hebt gegeven voor het ontvangen van informatie en ons dit e-mailadres hebt gegeven. Voeg ons &apos;&apos;verzend&apos;&apos; adres toe aan je adresboek om er zeker van te zijn dat onze e-mails je inbox bereiken. Als je nog vragen of suggesties hebt, kan je via Contact op onze website contact met ons opnemen.
+
+http://www.philips.nl  © Koninklijke Philips N.V., 2018. Alle rechten voorbehouden. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips vindt uw privacy heel belangrijk. Lees meer over ons Privacybeleid.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

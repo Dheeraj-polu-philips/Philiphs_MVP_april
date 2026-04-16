@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 4 Day reminder- PL_PL</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_PL_PL</letterhead>
+    <name>B2C 4 Day Reminder PL_PL</name>
+    <style>freeForm</style>
+    <subject>PHILIPS: otwarta sprawa {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Szanowny Panie/Szanowna Pani {!Contact.FirstName} {!Contact.LastName}
+
+Dziękujemy za kontakt z Biurem Obsługi Klienta Philips.
+Z przykrością stwierdzamy, że po ostatnim kontakcie Pana / -i z nami s sprawie urządzenia Philips {!Product2.ProductCode} nie  otrzymaliśmy informacji zwrotnej. Uprzejmie prosimy o informację, czy nadal i w jaki sposób możemy być pomocni.
+
+
+Prosimy o odpowiedź na tę wiadomość, kontakt poprzez chat lub pod numerem telefonu: 22 397 15 06.
+Podczas rozmowy prosimy podać numer referencyjny podany na początku wiadomości. Jest to najprostszy sposób, w jaki będziemy mogli zidentyfikować zgłoszenie bez dodatkowej weryfikacji.
+
+
+Z poważaniem,
+
+Biuro Obsługi Klienta
+Philips Polska
+Tel: 22 397 15 06
+Czynne od PN do PT w godzinach 8:00 – 18:00
+
+Zarejestruj swój produkt
+www.philips.pl/welcome
+
+
+
+
+
+Siguenos en:
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

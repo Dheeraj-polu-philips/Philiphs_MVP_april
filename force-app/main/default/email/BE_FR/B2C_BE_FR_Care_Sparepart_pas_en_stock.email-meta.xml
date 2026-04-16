@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Vous utilisez ce modèle pour diriger le consommateur vers un partenaire en pièces détachées si Philips n&apos;a pas la pièce en stock.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_BE_FR</letterhead>
+    <name>B2C_BE_FR_Care_Sparepart pas en stock</name>
+    <style>formalLetter</style>
+    <subject>Pièce pas en stock {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

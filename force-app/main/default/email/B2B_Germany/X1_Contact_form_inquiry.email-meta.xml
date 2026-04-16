@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_Germany</letterhead>
+    <name>1.Contact form inquiry</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Ihre Anfrage {!Case.CaseNumber}</subject>
+    <textOnly>Sehr geehrte/er Frau/Herr {!Account.Name},
+
+
+Vielen Dank für Ihre Nachticht. Wir versichern Ihnen, dass wir Ihre Anfrage erhalten haben und werden uns so schnell wie möglich bei Ihnen melden.
+
+
+Ihre Vorgangsnummer ist die: {!Case.CaseNumber}.
+
+
+Innerhalb der Öffnungszeiten können Sie eine Antwort von uns in 24 Stunden erwarten. Je nach Anfrage erhalten Sie von uns eine Rückmeldung per Telefon oder E-Mail.
+
+
+Wir freuen uns Ihnen helfen zu dürfen
+
+
+In dringenden Fragen stehen wir Ihnen während unserer Öffnungszeiten gerne per Telefon zur Verfügung. Wir sind von Montag bis Freitag in der Zeit von 08:00 bis 16:00 Uhr für Sie unter der Telefonnummer 0800 589 2574 erreichbar.
+
+
+Sollten Sie in einigen Werktagen keine Rückmeldung von uns erhalten haben, dann möchten wir Sie bitten in Ihrem Spamordner nachzuschauen.
+
+
+
+Mit freundlichen Grüßen,
+
+
+Ihr Philips Store für Geschäftskunden</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

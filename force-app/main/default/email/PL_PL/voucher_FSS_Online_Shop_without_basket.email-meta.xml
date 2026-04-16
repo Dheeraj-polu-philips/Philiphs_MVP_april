@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>This is Voucher FSS Online Shop_without basket Template</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_PL_PL</letterhead>
+    <name>voucher FSS Online Shop_without basket</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: kupon rabatowy Sklep online Philips {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

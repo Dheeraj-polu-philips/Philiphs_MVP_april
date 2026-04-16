@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <buckets>
+        <bucketType>picklist</bucketType>
+        <developerName>BucketField_19759723</developerName>
+        <masterLabel>Installation Method</masterLabel>
+        <nullTreatment>n</nullTreatment>
+        <otherBucketLabel>Other</otherBucketLabel>
+        <sourceColumnName>Case$Case_Type__c</sourceColumnName>
+        <useOther>true</useOther>
+        <values>
+            <sourceValues>
+                <sourceValue>HSR activation-rush</sourceValue>
+            </sourceValues>
+            <sourceValues>
+                <sourceValue>HSR activation-standard</sourceValue>
+            </sourceValues>
+            <value>HSR Activation</value>
+        </values>
+        <values>
+            <sourceValues>
+                <sourceValue>Telephone supported activation mSafe</sourceValue>
+            </sourceValues>
+            <sourceValues>
+                <sourceValue>Telephone supported activation-rush</sourceValue>
+            </sourceValues>
+            <sourceValues>
+                <sourceValue>Telephone supported activation-standard</sourceValue>
+            </sourceValues>
+            <value>Telephone Supported Activation</value>
+        </values>
+    </buckets>
+    <columns>
+        <field>Case$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>Case$Case_Type__c</field>
+    </columns>
+    <columns>
+        <field>Case$Service_Contract__c</field>
+    </columns>
+    <columns>
+        <field>Case$Account</field>
+    </columns>
+    <columns>
+        <field>Case$Service_Contract__c.Service_Status__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Average</aggregateTypes>
+        <field>Case$Service_Contract__c.Days_to_Install__c</field>
+    </columns>
+    <columns>
+        <field>Case$Service_Contract__c.Installation_Date__c</field>
+    </columns>
+    <columns>
+        <field>Case$Service_Contract__c.CreatedDate</field>
+    </columns>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>BucketField_19759723</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Days to Install Report</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Cases_with_Service_Agreements_and_Assets__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Case$Service_Contract__c.Installation_Date__c</dateColumn>
+        <interval>INTERVAL_THISMONTH</interval>
+    </timeFrameFilter>
+</Report>

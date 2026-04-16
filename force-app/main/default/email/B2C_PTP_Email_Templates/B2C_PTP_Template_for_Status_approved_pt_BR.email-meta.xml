@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210677</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status approved pt_BR</name>
+    <style>none</style>
+    <subject>Boas notícias! Você é um testador oficial  de produtos Philips</subject>
+    <textOnly>Olá {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Temos uma boa notícia! Sua solicitação para participar do teste de produto da Philips foi aprovada.
+
+
+Compartilhar no Facebook ›
+
+
+Em um prazo de aproximadamente uma semana o {!Product_Test_Registration__c.Product_Test__c} será enviado ao endereço que você cadastrou em seu perfil de testador da Philips.
+Depois de receber o {!Product_Test_Registration__c.Product_Test__c} o teste pode começar. Te convidamos a ler as instruções de uso antes de utilizar o produto. Além disso, você pode obter mais informações sobre esse teste e sobre o produto que vai receber.
+
+Nas próximas semanas você vai receber vários emails nossos com relação a esse teste e em relação aos passos que você deve seguir, por isso te pedimos que fique atento a esses emails.
+
+
+
+Ir ao processo de teste
+
+
+
+Que comece o teste!
+
+Equipe de testadores de produtos Philips
+
+
+
+
+
+
+Connect with Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

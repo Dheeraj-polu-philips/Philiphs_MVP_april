@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change sv_SE</name>
+    <style>none</style>
+    <subject>Din Philips {!Product_Test_Registration__c.Product_Test__c} har skickats</subject>
+    <textOnly>Hej {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Goda nyheter! Din Philips {!Product_Test_Registration__c.Product_Test__c}har skickats och levereras inom 7-10 arbetsdagar.
+
+Håll ut, under tiden du väntar kan du börja med att förbereda dig för det kommande produkttestet. Ladda ner produktmanualen i produkttestarprogrammet under ”Testarkiv”. I manualen hittar du massor av nyttig information.
+Se hur testprocessen ser ut.
+
+
+
+Logga in och ladda ned produktmanualen
+
+
+
+Om ditt paket inte anländer inom 7-10 arbetsdagar, vänligen kontakta oss på campaigns.nordic@philips.com så hjälper vi dig gärna.
+Hälsningar
+
+
+
+
+
+Philips
+
+
+
+
+
+
+Kontakta Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

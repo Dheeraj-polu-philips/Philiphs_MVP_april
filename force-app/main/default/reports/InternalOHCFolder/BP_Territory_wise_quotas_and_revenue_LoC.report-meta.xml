@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ForecastingQuota.ForecastingQuotaItems.ForecastingFactOpps$Name</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>ForecastingQuota$QuotaAmount</field>
+    </columns>
+    <columns>
+        <field>ForecastingQuota.ForecastingQuotaItems.ForecastingFactOpps$Territory2</field>
+    </columns>
+    <columns>
+        <field>ForecastingQuota.ForecastingQuotaItems.ForecastingFactOpps$CloseDate</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>ForecastingQuota.ForecastingQuotaItems.ForecastingFactOpps*Opportunity$BP_Actual_Sale_Amount1__c</field>
+    </columns>
+    <description>All OHC Territories Quota vs Revenue</description>
+    <filter>
+        <criteriaItems>
+            <column>ForecastingQuota.ForecastingQuotaItems.ForecastingFactOpps$Territory2</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Austin</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Month</dateGranularity>
+        <field>ForecastingQuota$StartDate</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ForecastingQuota$Territory2</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Territory wise Quota vs Revenue</name>
+    <params>
+        <name>co</name>
+        <value>0</value>
+    </params>
+    <reportType>Forecasting_Quotas_with_Opportunities__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ForecastingQuota$CreatedDate</dateColumn>
+        <interval>INTERVAL_CURFY</interval>
+    </timeFrameFilter>
+</Report>

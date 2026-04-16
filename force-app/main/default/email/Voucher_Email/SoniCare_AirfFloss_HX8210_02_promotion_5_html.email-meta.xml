@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Astérix SoniCare - Voucher 5%OFF_html</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_FR_FR</letterhead>
+    <name>SoniCare AirfFloss HX8210_02 - promotion -5%_html</name>
+    <style>formalLetter</style>
+    <subject>Philips vous répond, dossier {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

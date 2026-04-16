@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>New Email Template used for Japan</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Auto_Response_LetterHead_Japan</letterhead>
+    <name>B2C Auto Response for Case - Japan</name>
+    <style>formalLetter</style>
+    <subject>フィリップスへのお問い合わせありがとうございます。</subject>
+    <textOnly>{!Account.LastName}　 様
+
+この度はフィリップスサポートセンターへお問い合わせをいただき、誠にありがとうございます。
+
+担当者より改めてご連絡申し上げますので、お待ちくださいませ。
+
+フィリップスサポートセンター</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>German_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety German2</name>
+    <style>freeForm</style>
+    <subject>Bitte lassen Sie uns wissen, ob wir noch helfen können?</subject>
+    <textOnly>Sehr geehrte/r Kunde/in,
+
+
+Wir haben festgestellt, dass die Verbindung zwischen Ihrem Chat und unserem Kundenservice-Team unterbrochen wurde. Dafür möchten wir uns entschuldigen.
+
+
+Wir haben immer noch nichts von Ihnen gehört. Wenn Sie ein (Sicherheits-)Problem mit Ihrem Produkt haben, wenden Sie sich bitte so schnell wie möglich an uns.
+
+
+Bitte rufen Sie uns an und nennen Sie diese Fallnummer {!Case.CaseNumber} .  Gegenüber unserem Kundendienstmitarbeiter, um weitere Unterstützung zu erhalten.
+
+
+Unsere Kontaktnummer finden Sie unter https://www.philips.de/c-w/support-home/support-contact-page.html
+
+
+
+Wir senden Ihnen eine weitere Benachrichtigungserinnerung. Wenn wir innerhalb von 3 Wochen nichts von Ihnen gehört haben, gehen wir davon aus, dass Sie Ihre Anfrage gelöst haben.
+
+
+Wir helfen Ihnen gerne weiter. Wenn Sie Fragen zu einem Philips Produkt haben, das Sie besitzen, können Sie sich gerne an uns wenden.
+
+
+Mit freundlichen Grüßen
+
+
+Ihr Philips Kundenservice</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

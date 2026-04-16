@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <description>B2C R1 US70922 This is a New English Email Template.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_ES_EN</letterhead>
+    <name>B2C ES_GENERAL_Contact Us_New (English)</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Please contact us {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

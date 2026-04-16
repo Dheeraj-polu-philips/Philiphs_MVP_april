@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Indonesian_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Indonesia2</name>
+    <style>freeForm</style>
+    <subject>Tolong beri tahu kami jika kami masih dapat membantu?</subject>
+    <textOnly>Pelanggan yang terhormat {!Account.Name},
+
+
+Kami menghubungi Anda seminggu yang lalu untuk memeriksa apakah Anda masih memerlukan dukungan untuk produk Philips Anda. Kami masih belum mendengar kabar dari Anda. Jika Anda memiliki masalah (keamanan) dengan produk Anda, hubungi kami sesegera mungkin.
+
+Silakan hubungi kami dan sebutkan nomor kasus ini {!Case.CaseNumber} ke agen layanan konsumen kami untuk mendapatkan dukungan lebih lanjut.
+
+Anda dapat menemukan nomor kontak kami di Philips.com/contact
+
+Kami akan mengirimkan satu lagi pengingat pemberitahuan. Jika kami belum mendengar kabar dari Anda dalam 3 minggu, kami berasumsi bahwa Anda telah menyelesaikan pertanyaan Anda.
+
+Kami selalu senang untuk membantu Anda. Jika Anda memiliki pertanyaan tentang produk Philips yang Anda miliki, jangan ragu untuk menghubungi kami.
+
+Sungguh-sungguh,
+Tim Pengalaman Konsumen Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

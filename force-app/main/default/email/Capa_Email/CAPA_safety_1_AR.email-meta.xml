@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Arabic_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_ME_AR</letterhead>
+    <name>CAPA safety 1 AR</name>
+    <style>freeForm</style>
+    <subject>، نعتقد انكم بحاجة للدعم نأسف لانقطاع الاتصال</subject>
+    <textOnly>{!Account.Name} عزيزي/عزيزتي
+
+
+شكرًا لاختيارك !Philips
+
+نعتذر عن انقطاع الاتصال بفريق خدمة العملاء.
+
+لقد حددنا من خلال وصف المشكلة الذي قدمته أنها قد تكون متعلقة بالسلامة، ونود أن ندعمك وفقًا لذلك.
+
+إذا كانت لديك مشكلة (متعلقة بالسلامة) في منتجك، فيرجى التواصل معنا في أقرب وقت ممكن.
+
+تم حفظ المحادثة في نظامنا بالرقم المرجعي: {!Case.CaseNumber}يرجى الاتصال بنا وذكر رقم الحالة إلى ممثل خدمة العملاء للحصول على مزيد من الدعم.
+
+يمكنك العثور على رقم الاتصال الخاص بنا على Philips.com/contact
+
+
+برجاء الاحتفاظ برقم الملف لنتمكن من مساعدتكم بشكل أفضل في المرة القادمة.
+
+
+مع أطيب التمنيات،
+
+
+فريق خدمة عملاء Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

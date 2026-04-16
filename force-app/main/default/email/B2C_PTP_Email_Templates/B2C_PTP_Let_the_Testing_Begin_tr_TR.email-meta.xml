@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Let the Testing Begin tr_TR</name>
+    <style>none</style>
+    <subject>Haydi test başlasın!</subject>
+    <textOnly>Merhaba {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+An itibariyle {!Product_Test_Registration__c.Product_Test__c}&apos;ınız size ulaşmış olmalı. Bu da demek oluyor ki artık teste başlayabilirsiniz!
+
+
+
+Test işlemi hakkında daha çok bilgi edinin.
+
+
+
+Lütfen ilk kullanımdan önce ürün el kitabını ve testten önce ürün bilgilerini incelediğinize emin olun. {!Product_Test_Registration__c.Product_Test__c} ve kullanımı hakkında daha fazla bilgi almak isterseniz ürün el kitabını indirebilirsiniz. Bu el kitabında birçok işe yarar bilgi bulacaksınız.
+
+
+El kitabını indirin ›
+
+
+Eğer {!Product_Test_Registration__c.Product_Test__c}&apos;ınız hala ulaşmadıysa ya da dağıtımda birşeyler ters gittiyse, lütfen bize e-mail göndererek bildirin.
+
+İyi testler diler, değerlendirmenizi dört gözle beklediğimizi bildiririz.
+
+Philips Ürün Testi Takımı
+
+
+
+
+
+
+Philips&apos;le iletişime geçin
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

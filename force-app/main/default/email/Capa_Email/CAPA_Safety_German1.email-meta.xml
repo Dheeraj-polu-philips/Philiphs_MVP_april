@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>German_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety German1</name>
+    <style>freeForm</style>
+    <subject>Wir bitten um Entschuldigung – Ihr Chat wurde getrennt und wir glauben, dass Sie unsere Unterstützung benötigen</subject>
+    <textOnly>Sehr geehrte/r Kunde/in,
+
+
+Vielen Dank, dass Sie sich für Philips entschieden haben!
+
+
+Wir haben festgestellt, dass die Verbindung zwischen Ihrem Chat und unserem Kundenservice-Team unterbrochen wurde. Dafür möchten wir uns entschuldigen.
+
+
+Wir haben in der von Ihnen bereitgestellten Problembeschreibung ein Sicherheitsschlüsselwort identifiziert und möchten Sie entsprechend unterstützen.
+
+Wenn Sie ein (Sicherheits-)Problem mit Ihrem Produkt haben, wenden Sie sich bitte so schnell wie möglich an uns.
+
+
+Der Chat wurde in unserem System unter der Referenznummer gespeichert: {!Case.CaseNumber} . Bitte rufen Sie uns an und nennen Sie uns diese Fallnummer, um weitere Unterstützung zu erhalten.
+
+
+Unsere Kontaktnummer finden Sie unter https://www.philips.de/c-w/support-home/support-contact-page.html
+
+
+Wir schätzen Ihre Zeit. Bitte beziehen Sie sich auf Ihre Fallnummer, um eventuelle Folgemaßnahmen in dieser Angelegenheit zu beschleunigen.
+
+
+Mit freundlichen Grüßen
+Ihr Philips Kundenservice</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

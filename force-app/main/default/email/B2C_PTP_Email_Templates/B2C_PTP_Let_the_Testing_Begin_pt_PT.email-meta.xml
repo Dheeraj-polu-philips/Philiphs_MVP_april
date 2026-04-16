@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Let the Testing Begin pt_PT</name>
+    <style>none</style>
+    <subject>Que comece o teste!</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Olá {!Product_Test_Registration__c.Person_Account__c},
+
+Nesta altura já deverá ter recebido o seu produto {!Product_Test_Registration__c.Product_Test__c}. Isto significa que o teste pode finalmente começar!
+
+
+
+Saiba mais sobre o processo de teste!
+
+
+
+Saiba mais sobre o processo de teste. Por favor assegure-se de ter lido as instruções do produto antes do teste. Se desejar saber mais sobre o produto {!Product_Test_Registration__c.Product_Test__c} e como utilizar, poderá obter o manual do utilizador onde encontrará bastante informação útil.
+
+
+Obter o manual ›
+
+
+Obter o manual ›
+
+Se o seu produto {!Product_Test_Registration__c.Product_Test__c} ainda não chegou ou se alguma coisa correu mal com a entrega, por favor notifique-nos através do envio de um email.
+
+
+Divirta-se com o seu teste, estamos ansiosos por saber a sua opinião!
+
+Equipa Philips Product Tester
+
+Registe o seu produto
+
+Conecte-se à Philips
+
+
+
+
+
+
+Recebeu esta mensagem porque aceitou receber informações e forneceu-nos o endereço de correio electrónico. Para garantir que as nossas mensagens chegam à sua caixa de correio electrónico, adicione o endereço do remetente (&quot;De&quot;) ao seu livro de endereços. Pode terminar a sua participação no programa a qualquer momento; para tal contacte-nos através do botão &quot;contactar&quot; no website da plataforma Philips Product Tester.
+
+https://www.philips.pt A Philips valoriza e respeita a sua privacidade. Saiba mais sobre a nossa Politica de Privacidade.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

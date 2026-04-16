@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- LU_LU</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_LU_LU</letterhead>
+    <name>B2C Closure Reminder LU_LU</name>
+    <style>freeForm</style>
+    <subject>Philips vous répond {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Cher monsieur/madame  {!Account.LastName},
+
+Je fais suite à votre dernier échange avec notre service consommateurs Philips concernant votre produit {!Product2.SubCategory__c} {!Product2.ProductCode}. Vous n’avez pas donné suite à notre courriel envoyé il y a deux jours. De ce fait, nous allons procéder à la fermeture de votre dossier. Nous vous remercions d&apos;avoir sollicité notre service et de la confiance que vous nous avez accordée.
+
+Si vous avez besoin de plus de précisions ou si vous avez une nouvelle demande à nous adresser, vous pouvez répondre directement à ce courriel. Nous sommes aussi joignable par téléphone au numéro 027 007 260 (tarif local) ou par le chat (www.philips.be/support). Nous sommes ouverts su lundi au vendredi de 08.00 à 20.00 et le samedi de 09.00 à 18.00.
+
+Pour améliorer notre service il est très important de savoir ce que vous avez pensé de mes contributions au service. Vous recevrez d’ici quelques jours un questionnaire pour donner votre avis sur notre service. Si votre problème a été résolu je serais ravi que vous preniez le temps de remplir le questionnaire. Si vous avez des questions dans le future, nous sommes là pour vous!
+
+Cordialement,
+
+{!User.FirstName}
+
+Philips Consumer Care
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

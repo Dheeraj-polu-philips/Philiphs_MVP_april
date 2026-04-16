@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- DK_DK</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_DK_DK</letterhead>
+    <name>B2C Closure Reminder DK_DK</name>
+    <style>freeForm</style>
+    <subject>Philips - Vi lukker din operation: {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Kære {!Account.LastName},
+
+
+Vi vil gerne takke dig for at have kontaktet Philips kundeservice.
+
+Siden vi ikke har hørt fra dig i noget tid, går vi ud fra at dit problem er blevet løst, og vil derfor lukke din sag.
+Tak fordi du kontaktede Philips kundeservice.
+Hvis noget er uklart eller du har en ny forespørgsel, kan du kontakte os ved at svare på denne mail, på chat eller telefon 35 44 41 30.
+
+Vi vil også gerne mide dig om, at du indenfor de næste par dage måske vil modtage en spørgeskema, hvori du kan evaluere servicen, vi har givet. Vi sætter pris på dit svar, da din mening er vigtig i forbindelse med at vedligeholde og forbedre kvaliteten af servicen, vi giver vores kunder.
+
+Med venlig hilsen,
+
+Philips kundeservice
+
+Kontakt os:
+
+{!Case.Case_link__c}
+
+Husk at du også kan kontakte os over telefon, ved at sende os en email eller via Chat. Al kontaktinformationen kan du finde på www.philips.dk
+
+Internetkommunikation er ikke sikkert. Det er derfor Philips ikke er ansvarlig for indholdet af denne besked.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

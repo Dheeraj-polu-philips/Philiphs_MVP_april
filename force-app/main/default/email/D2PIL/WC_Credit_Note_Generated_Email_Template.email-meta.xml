@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC Credit Note Generated Email Template</name>
+    <style>freeForm</style>
+    <subject>Credit Note Issued for Your Warranty Claim. - Philips</subject>
+    <textOnly>&lt;img src={!header}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;Dear {!claimCustomer}, &lt;br/&gt;
+&lt;br/&gt;
+We hope this message finds you well.&lt;br/&gt;
+&lt;br/&gt;
+We are pleased to inform you that your warranty claim for the {!ClaimedProductModel} has been successfully processed. As part of our resolution, we have issued a credit note for the value of the product, which you can use for future purchases.&lt;br/&gt;
+&lt;br/&gt;
+Important Details:&lt;br/&gt;
+&lt;b&gt;Your Reference/Case Number: &lt;/b&gt;{!YourReference}&lt;br/&gt;
+&lt;b&gt;Claimed Product Model: &lt;/b&gt;{!ClaimedProductModel}&lt;br/&gt;
+&lt;b&gt;Order Number: &lt;/b&gt;{!CreditOrderNumber}&lt;br/&gt;
+&lt;b&gt;Credit Note Number:&lt;/b&gt; {!CreditBillingNumber}&lt;br/&gt;
+&lt;b&gt;Date of Issue:&lt;/b&gt; {!CreditOrderDate}&lt;br/&gt;
+&lt;br/&gt;
+Please find the credit note details and instructions on how to use it attached to this email.
+&lt;br/&gt;
+&lt;br/&gt;
+If you have any questions or require further assistance, please feel free to reach out to our customer support team at &lt;a href={!ServiceDeskEmail}&gt;{!ServiceDeskEmail}&lt;/a&gt; or {!ServiceDeskPhoneNumber}.&lt;br/&gt;
+&lt;br/&gt;
+Thank you for your continued trust in Philips. We look forward to serving you again soon.
+&lt;br/&gt;
+Best regards,&lt;br/&gt;
+Philips Customer Care&lt;br/&gt;
+&lt;br/&gt;
+&lt;img src={!footer}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;hr&gt;
+The information contained in this message may be confidential and legally protected under applicable law. The message is intended solely for the addressee(s). If you are not the intended recipient, you are hereby notified that any use, forwarding, dissemination, or reproduction of this message is strictly prohibited and may be unlawful. If you are not the intended recipient, please contact the sender by return e-mail and destroy all copies of the original message.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

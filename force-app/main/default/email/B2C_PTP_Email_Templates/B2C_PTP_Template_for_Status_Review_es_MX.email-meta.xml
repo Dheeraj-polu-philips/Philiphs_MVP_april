@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status Review es_MX</name>
+    <style>none</style>
+    <subject>Califica el {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Hola {!Product_Test_Registration__c.Person_Account__c}, 
+
+Ya llevas algún tiempo probando el {!Product_Test_Registration__c.Product_Test__c} y ahora ha llegado el momento de que incluyas tus calificaciones. Es necesario que realices tus valoraciones del producto y el cuestionario en los próximos 7 días para finalizar el proceso de este test. Valoración {!Product_Test_Registration__c.Product_Test__c} ¡Esperamos tus calificaciones! 
+
+Philips Product Tester team 
+Connect with Philips 
+Online shop 
+Register your product 
+
+Has recibido este correo electrónico porque ha aceptado recibir comunicaciones comerciales de Philips y usted nos proporcionó su dirección de correo electrónico. Podrás cancelar tu participación del programa en cualquier momento. Por favor, contáctanos a través del botón &quot;contacto&quot; en la página de Testeo de Producto con tu deseo de cancelar la participación. Para asegurar que nuestros correos electrónicos lleguen a su bandeja de entrada, agregue nuestro correo a su libreta de direcciones. No responda a este correo electrónico. Para cualquier pregunta o sugerencia póngase en contacto con nosotros a través de contacto y soporte en nuestro sitio web.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Review de_AT</name>
+    <style>none</style>
+    <subject>Bewerten Sie Ihr Produkt: {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c}, 
+
+Sie haben Ihr Testprodukt {!Product_Test_Registration__c.Product_Test__c} seit einiger Zeit in Benutzung und wir freuen uns nun auf Ihre Bewertung. Bitte beachten Sie, dass Sie diese Auswertung in ungefähr 14 Tagen beenden sollten, um den Produkttest abzuschließen. 
+
+Wir freuen uns auf Ihre Bewertung! 
+Ihr Philips Produkttester Team 
+
+Mit Philips verbinden
+Online shop 
+Produkt registrieren
+Abmelden
+
+Sie erhalten dieses Email, da Sie uns Ihre Email Adresse für Informationen zur Verfügung gestellt haben. Sie können Ihre Teilnahme am Programm jederzeit beenden, kontaktieren Sie uns dazu bitte über das Kontakfeld in der Produkttesterplattform. Um sicher zu stellen dass wir Ihren Posteingang erreichen, fügen Sie unseren Absender bitte Ihrem Adressbuch hinzu. Bei Fragen, Vorschlägen, Anregungen, etc. kontaktieren Sie uns bitte über den Kontakt-Button auf www.philips.at. Philips schätzt und respektiert Ihre Daten, weitere Informationen dazu finden Sie unter &quot;Datenschutzbestimmungen&quot;
+© Koninklijke Philips N.V., 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

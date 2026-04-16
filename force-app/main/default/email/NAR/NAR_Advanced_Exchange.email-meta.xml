@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Providing guidance for Advanced Exchange local process</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>NAR Advanced Exchange</name>
+    <style>formalLetter</style>
+    <subject>Reference Number: {!Case.CaseNumber}</subject>
+    <textOnly>Dear {!Contact.Name},
+
+
+Thank you for our recent conversation and for contacting Philips Customer Service.
+
+
+I have placed an order for a replacement, and you will receive an email confirmation of the order and your tracking number from Encompass, our parts distributor. Please be advised that the shipping takes 3 to 5 business days.
+
+
+Instructions for your old device:
+
+
+Please keep your old device until you receive your new one. For quality control purposes, you may receive a return label in your replacement shipment. If this is the case, please return your old product so we can conduct further evaluation. You can use the same packaging the replacement comes in but be sure to cover or remove the original label on the box to avoid any shipping confusion. If there is no return label included in the shipment, you can dispose of the old device in an environmentally friendly way. You can refer to your user manual at https://www.philips.com for further disposal instructions.
+
+
+
+If you need additional information about our contact options and opening hours, please visit our Philips website: United States: https://www.philips.com Canada: https://www.philips.ca For your convenience, you can provide your case reference number when you contact us: {!Case.CaseNumber}.
+
+Thank you for your cooperation and I wish you a great day!
+
+
+Best Regards,
+
+
+{!Case.OwnerFirstName}
+
+Philips Customer Service Advisor</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 2 Day reminder- TH_TH</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_TH_TH</letterhead>
+    <name>B2C 2 Day Reminder TH_TH</name>
+    <style>freeForm</style>
+    <subject>Philips Reminder {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>เรียน คุณ {!Account.LastName},
+
+ขอบคุณที่ติดต่อเราผ่านช่องทางไลน์ก่อนหน้านี้
+
+ตามบันทึกของเรา ท่านยังไม่ได้ติดต่อเรากลับมาเกี่ยวกับเรื่องที่ท่านสอบถาม หากเรื่องดังกล่าวได้รับการแก้ไขเรียบร้อยแล้ว ท่านไม่จำเป็นต้องดำเนินการใดๆเพิ่มเติม ทางเราจะดำเนินการปิดเคสนี้
+
+หากท่านยังต้องการความช่วยเหลือเพิ่มเติม กรุณาติดต่อเราโดยตอบกลับอีเมลนี้ ติดต่อผ่านทางไลน์ หรือโทรศัพท์เข้ามาเพื่อให้เราสามารถช่วยเหลือท่านต่อไปได้
+
+โปรดอ้างอิงหมายเลขเคส {!Case.CaseNumber} ทุกครั้งเพื่อความสะดวกในการติดต่อ
+
+ท่านสามารถคลิกที่ลิงก์นี้เพื่อดูรายละเอียดช่องทางการติดต่อของเรา https://www.philips.co.th/c-w/support-home/support-contact-page.html
+
+ขอแสดงความนับถือ
+Philips Consumer Care
+
+
+Dear Mr. / Mrs. {!Account.LastName},
+
+Thank you for contacting us through Line earlier.
+
+According to our records you have not contacted us again about your query.  If your query has been solved in the meantime, you do not need to take any action. I will close your case.
+
+If your query is still outstanding, do contact us by replying to this email or via Line, or by giving us a call, so we can further assist you. Please refer to case number {!Case.CaseNumber} for convenience.
+
+You may click on this link to find our contact details. https://www.philips.co.th/c-w/support-home/support-contact-page.html
+
+Kind regards,
+Philips Consumer Care</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

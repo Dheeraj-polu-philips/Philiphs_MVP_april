@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Let the Testing Begin sk_SK</name>
+    <style>none</style>
+    <subject>B2C PTP Let the Testing Begin sk_SK - Testovanie sa môže začať</subject>
+    <textOnly>Review the {!Product_Test_Registration__c.Product_Test__c}
+
+Philips Product Tester
+
+
+Dobrý deň, {! Product_Test_Registration__c.Person_Account__c},
+
+Už by ste mali obdržať náš produkt {! Product_Test_Registration__c.Product_Test__c}. To znamená, že testovanie môže konečne začať!
+
+Získajte viac informácií o procese testovania. Skontrolujte prosím inštrukcie k produktu pred testovaním a návod na použitie výrobku pred jeho prvým použitím. Ak sa chcete dozvedieť viac o produkte {! Product_Test_Registration__c.Product_Test__c} a ako ho používať, môžete si stiahnuť návod na použitie V tejto príručke nájdete veľa užitočných informácií!
+
+Ak Váš produkt {! Product_Test_Registration__c.Product_Test__c} je stále na ceste, alebo ak nastali problémy s doručením, informujte nás e-mailom, prosím. producttester@philips.com.
+
+Užite si testovanie a tešíme sa na Vašu recenziu!
+
+Tím Tester produktov spoločnosti Philips
+
+Zaregistrujte svoj produkt
+
+Online Shop
+
+Spojte sa so spoločnosťou Philips
+
+Tento e-mail ste dostali, pretože ste súhlasili s prijímaním informácií a poskytli ste nám svoju e-mailovú adresu. Ak chcete zabezpečiť, aby sa naše e-maily dostali do doručenej pošty, pridajte našu adresu do svojho adresára. Vždy môžete ukončiť svoju účasť v programe, kontaktujte nás prostredníctvom tlačidla &quot;kontakt&quot; na webovej stránke Philips Tester produktov, ak chcete ukončiť svoju účasť, alebo máte akékoľvek otázky alebo návrhy.
+
+http://www.philips.sk © Philips Slovakia, 2018. Všetky práva vyhradené. Sídlo spoločnosti Philips, P.O. Box 77900, 1096 BC Amsterdam, Holandsko. Spoločnosť Philips oceňuje a rešpektuje vaše súkromie. Prečítajte si viac o našich pravidlách ochrany osobných údajov.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

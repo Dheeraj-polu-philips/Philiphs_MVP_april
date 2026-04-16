@@ -1,0 +1,14 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="0" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<div style=""><div style=""><font face="arial">Dear {!Account.FirstName} {!Account.LastName},</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Thank you for contacting Philips Domestic Appliances</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">As per our telephone conversation, we need some additional information from you in order to proceed with your case.</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Could you please reply to this email and send the information as discussed?</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">• Attachment file size should not exceed 25MB</font></div><div style=""><font face="arial">• Avoid using the following characters in the file name:&nbsp; &nbsp;:;&lt;\\&gt;/@$%^&amp;*~`!</font></div><div style=""><font face="arial">• Avoid including attachments with different file types, for example - “receipt.jpg.doc” or “file.pdf.png”</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Following the above instructions will ensure successful transmission of your email.</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">If you have any questions or need more information, please visit www.philips.co.uk to find our contact option and when contacting, kindly provide us your case reference number:&nbsp;{!Case.CaseNumber}</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Best Regards,</font></div><div style=""><font face="arial">{!User.FirstName}&nbsp;</font></div><div style=""><font face="arial">Philips Domestic Appliances</font></div><div style="color: rgb(0, 0, 0); font-family: arial; font-size: 12pt;"><br></div></div>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[]]></td>
+</tr>
+</table>

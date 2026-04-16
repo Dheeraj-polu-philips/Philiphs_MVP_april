@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email sent to BL to populate the required data</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>Second Email to BL</name>
+    <style>freeForm</style>
+    <subject>Request to Populate Acknowledgement of Product Shipment at BG</subject>
+    <textOnly>Dear {!WC_Safety_Quality_Information__c.OwnerFullName},
+
+We are pleased to inform you that the product has been successfully shipped to BG. As the next step, we request you to populate the &apos;Acknowledgement of Product Shipment at BG&apos; section with the relevant information.
+
+Important Details:
+
+Safety Quality Request #: {!WC_Safety_Quality_Information__c.Name}
+Case Type: {!WC_Safety_Quality_Information__c.Type__c}
+
+Carrier Name: {!WC_Safety_Quality_Information__c.Carrier_name__c}
+Carrier Tracking Number: {!WC_Safety_Quality_Information__c.Carrier_Tracking_Number__c}
+Date
+Dispatched: {!WC_Safety_Quality_Information__c.Date_Dispatch__c}
+
+Your prompt action on this matter is highly appreciated to ensure a smooth and timely process.
+
+Thank you for your cooperation.
+
+
+Best regards,
+
+
+Philips Customer Care</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

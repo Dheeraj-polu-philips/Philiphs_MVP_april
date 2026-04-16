@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Spanish_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Spanish2</name>
+    <style>freeForm</style>
+    <subject>Por favor, háganos saber si todavía podemos ayudarle.</subject>
+    <textOnly>Querido/a {!Account.Name},
+
+
+Nos comunicamos con usted hace una semana para verificar si aún necesitaba soporte para su producto Philips. Todavía no hemos tenido noticias suyas. Si tiene un problema (de seguridad) con su producto, comuníquese con nosotros lo antes posible.
+
+Llámenos y mencione este número de caso {!Case.CaseNumber} a nuestro agente de atención al cliente para obtener más ayuda. Puede encontrar nuestro número de contacto en www.philips.es/c-w/support-home/support-contact-page.html
+
+Le enviaremos un recordatorio de notificación más. Si no hemos tenido noticias suyas en 3 semanas, asumiremos que ha resuelto su consulta..
+
+Estamos siempre encantados de ayudarle. Si tiene alguna pregunta sobre un producto de Philips que posea, no dude en ponerse en contacto con nosotros.
+
+
+Sinceramente,
+
+
+Equipo de atención al cliente de Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

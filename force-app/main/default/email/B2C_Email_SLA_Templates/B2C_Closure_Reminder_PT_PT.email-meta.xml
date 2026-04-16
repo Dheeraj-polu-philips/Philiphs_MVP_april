@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case Closure Day reminder- PT_PT</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_PT_PT</letterhead>
+    <name>B2C Closure Reminder PT_PT</name>
+    <style>freeForm</style>
+    <subject>PHILIPS: Cierre del caso {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Estimado/a Sr./Sra.  {!Contact.FirstName} {!Contact.LastName}
+
+Queremos agradecer o seu contacto com o serviço de Atenção ao Cliente Philips.
+
+
+Posteriormente à informação facilitada desde que contactou com a Atenção ao Cliente, não nos voltou a contactar. Entendemos assim, que a sua incidencia foi resolvida correctamente e  procedemos ao encerramento do seu caso.
+
+
+Agradecemos desde já que tenha utilizado o nosso serviço e a confiança  que deposita na Philips.
+
+
+No caso de necessitar de algum esclarecimento ou se tiver uma nova consulta pode contactar para este e-mail, através de chat ou pelo telefone de apoio ao cliente Philips.
+
+
+Recordamos que em relação a esta consulta irá receber nos próximos dias um breve questionário no sentido de avaliar a qualidade do serviço prestado. A sua opinião, bem como as possíveis sugerências são de grande utilidade para melhorar a nossa atenção e desta forma poder proporcionar um melhor serviço no futuro.
+
+
+Atenciosamente,
+
+Serviço de Atenção ao Cliente Philips
+
+
+Contacta conosco:
+
+
+
+
+
+Siguenos en:
+
+
+{!Case.Case_link__c}
+
+Lembra que também podes contactar-nos através de telefone, enviando-nos um email ou vía Chat. Toda a informação de contacto em www.philips.pt
+
+As comunicações por Internet não são seguras. Por isso a Philips não é responsável dos conteúdos desta mensagem.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

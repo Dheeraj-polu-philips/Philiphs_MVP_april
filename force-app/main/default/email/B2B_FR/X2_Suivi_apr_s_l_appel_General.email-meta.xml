@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_France</letterhead>
+    <name>2.	Suivi après l’appel– General</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Votre enquête {!Case.CaseNumber}</subject>
+    <textOnly>Cher Mr. / Mrs. {!Account.Name},
+
+
+Nous vous remercions de contacter le service client Philips. Votre numéro de dossier est le suivant {!Case.CaseNumber}.
+
+
+Par cet email, comme convenu, nous vous enverrons plus d’informations concernant le dossier &lt;dossier&gt;.
+
+
+Si vous avez d’autres questions vous pouvez nous contacter en (France : 0805543066 / Allemagne : 08005892574 / Espagne : 900822380) du Lundi au Vendredi de 8 :00 h à 18 :00 h
+
+
+Nous apprécions de vous compter parmi nos clients, vous souhaitons une agréable journée.
+
+
+Cordialement
+
+{!User.FirstName}
+
+Philips Service Client
+
+
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

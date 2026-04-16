@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_Spain</letterhead>
+    <name>Case Delayed [Macro – after 24h]</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Vuestra investigación {!Case.CaseNumber}</subject>
+    <textOnly>Estimado Sr. / Sra.  (Account.Name),
+
+
+
+Le escribimos en referencia a su caso {!Case.CaseNumber} para indicarle que el equipo de está aún revisándolo.
+
+
+Lamentamos el retraso, continuamos haciendo todo lo necesario para resolver su consulta lo antes posible y le daremos una actualización en los próximos dos días hábiles.
+
+
+Mientras tanto, si tiene cualquier otra duda o consulta, puede contactarnos en nuestra línea de Atención al cliente para empresas de Philips (teléfono 900 822 380).
+
+
+
+Gracias por ser cliente de Philips.
+
+
+Atentamente,
+
+{!User.FirstName}
+
+
+Atención al cliente de Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

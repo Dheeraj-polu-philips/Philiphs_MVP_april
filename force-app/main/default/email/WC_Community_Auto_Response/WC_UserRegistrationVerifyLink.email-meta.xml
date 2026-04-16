@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>User Registration - Email template to verify the email address</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC_UserRegistrationVerifyLink</name>
+    <style>freeForm</style>
+    <subject>WCMS - Access request - Confirm email address</subject>
+    <textOnly>Dear Customer,
+
+We have received your request for access to the Philips Warranty Claims Management System. The next step in the process is that you have to confirm your E-mail address. To confirm your e-mail address please click on the following link.
+
+{!WC_User_Registration__c.WC_Encoded_Verification_Link__c}
+(if the link does not work please copy the complete URL into your browser)
+
+Please note that you need to confirm your address within 24 hours if the e-mail address is not confirmed within 24 hours your request will be deleted and you will have to register again.
+
+After the confirmation of your email address your request will be reviewed by Philips. You will be informed about the status of your request by E-mail. If the request is approved you will receive your login data.
+
+Thanks,
+WCMS Support.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_RU_RU</letterhead>
+    <name>Документов в офис после заполнения бланков (если клиент проживает в г. Москва)</name>
+    <style>formalLetter</style>
+    <subject>Philips. Запрос на компенсацию {!Case.CaseNumber}</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

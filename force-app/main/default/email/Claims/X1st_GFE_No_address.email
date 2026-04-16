@@ -1,0 +1,14 @@
+<table border="0" cellpadding="5" width="600" cellspacing="5" height="400" >
+<tr valign="top" height="50" >
+<td tEditID="c1r1" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r1" locked="1" >
+<![CDATA[]]></td>
+</tr>
+<tr valign="top" height="300" >
+<td tEditID="c1r2" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r2" locked="0" >
+<![CDATA[<div style=""><font face="arial">Date:&nbsp;</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Reference number: {!Case.CaseNumber}</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">&nbsp;</font></div><div style=""><font face="arial">Hi&nbsp; {!Contact.Name},</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Thank you for contacting Philips North America regarding your XXXXX. We apologize for any inconvenience this may have caused and are eager to assist you. Please answer the following questions so that we can better understand your experience.</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Please provide us with your full home address so we can send you a paid return label to retrieve the defective unit. Once your product is delivered, we can order you a new XXXXX.</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">We look forward to your responses and thank you for cooperating in this investigation.</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">Kind regards,&nbsp;</font></div><div style=""><font face="arial"><br></font></div><div style=""><font face="arial">{!Case.OwnerFirstName}</font></div>]]></td>
+</tr>
+<tr valign="top" height="50" >
+<td tEditID="c1r3" style=" background-color:#FFFFFF; color:#000000; bEditID:r3st1; bLabel:main; font-size:12pt; font-family:arial;" aEditID="c1r3" locked="1" >
+<![CDATA[]]></td>
+</tr>
+</table>

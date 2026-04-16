@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>US #: US210656 Description: Add Parcel Tracking Number to Product Test registration</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change de_DE</name>
+    <style>none</style>
+    <subject>Ihr Philips {!Product_Test_Registration__c.Product_Test__c} wurde versendet!</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Gute Nachrichten! Ihr Philips Testprodukt wurde versendet. Innerhalb der nächsten Tage sollte Ihr Produkt Sonicare DiamondClean Amethyst edition also bei Ihnen ankommen.
+
+Wenn Sie in der Zwischenzeit weitere Fragen zum Ablauf oder Prozess haben, finden Sie hier weitere Informationen und können Sich mit den nächsten Schritten vertraut machen:
+
+
+
+Mehr zum Ablauf dieses Tests erfahren
+
+
+
+Wenn Ihr Produkt nicht innerhalb von 10 Tagen eintreffen sollte, senden Sie bitte eine eMail an produkt-test@philips.com, damit wir Ihnen weiterhelfen können. Viel Spaß beim Testen!
+
+
+
+
+
+Ihr Philips Produkttester Team
+
+
+
+
+
+
+Connect with Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC Physical Return Order Email With Label Template</name>
+    <style>freeForm</style>
+    <subject>Return Instructions and Shipping Label for Your Warranty Claim - Philips</subject>
+    <textOnly>&lt;img src={!header}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+Dear {!claimCustomer},&lt;br/&gt;
+&lt;br/&gt;
+
+To facilitate the warranty claim process, please find attached the shipping label for returning the defective product.&lt;br/&gt;
+&lt;br/&gt;
+
+Return Instructions:&lt;br/&gt;
+&lt;b&gt;Pack the Product:&lt;/b&gt; Securely pack the defective product in its original packaging or a suitable box to prevent any damage during transit. &lt;br/&gt;
+&lt;b&gt;Attach the Shipping Label:&lt;/b&gt; Print and attach the provided shipping label to the outside of the package. &lt;br/&gt;
+&lt;b&gt;Drop Off the Package:&lt;/b&gt; Take the package to your nearest {!ShipmentInboundCarrierName} drop-off location. &lt;br/&gt;
+&lt;br/&gt;
+
+Important Details:&lt;br/&gt;
+&lt;b&gt;Your Reference/Case Number: &lt;/b&gt;{!YourReference}&lt;br/&gt;
+&lt;b&gt;Claimed Product Model:&lt;/b&gt; {!ClaimedProductModel}&lt;br/&gt;
+&lt;b&gt;Replacement Product:&lt;/b&gt; {!ExchangebyProduct}&lt;br/&gt;
+&lt;b&gt;Tracking Number: &lt;/b&gt;{!ShipmentTrackingURL}&lt;br/&gt;
+&lt;b&gt;Carrier: &lt;/b&gt;{!ShipmentInboundCarrierName}&lt;br/&gt;
+&lt;br/&gt;
+Once we receive the defective product, we will provide an email update. &lt;br/&gt;
+&lt;br/&gt;
+If you have any questions or need further assistance, please do not hesitate to contact our customer support team at &lt;a href={!ServiceDeskEmail}&gt;{!ServiceDeskEmail}&lt;/a&gt; or {!ServiceDeskPhoneNumber}.&lt;br/&gt;
+&lt;br/&gt;
+
+Thank you for your cooperation and understanding.&lt;br/&gt;
+&lt;br/&gt;
+
+Best regards,&lt;br/&gt;
+Philips Customer Care&lt;br/&gt;
+&lt;br/&gt;
+
+&lt;img src={!footer}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;You received this e-mail because you have agreed to receive information, and you provided us with your e-mail address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;Koninklijke Philips N.V. 2023. All rights reserved. Philips head office P.O. Box 77900. 1096 BC Amsterdam. The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;hr&gt;
+The information contained in this message may be confidential and legally protected under applicable law. The message is intended solely for the addressee(s). If you are not the intended recipient, you are hereby notified that any use, forwarding, dissemination, or reproduction of this message is strictly prohibited and may be unlawful. If you are not the intended recipient, please contact the sender by return e-mail and destroy all copies of the original message.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

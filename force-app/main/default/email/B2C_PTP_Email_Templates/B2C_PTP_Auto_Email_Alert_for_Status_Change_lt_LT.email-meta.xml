@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This email template is used for Lithuania.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change lt_LT</name>
+    <style>none</style>
+    <subject>Jūsų &quot;Philips&quot; {!Product_Test_Registration__c.Product_Test__c}  išsiųstas!</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Sveiki {!Product_Test_Registration__c.Person_Account__c},
+
+Puikios naujienos!
+Jūsų „Philips“ {!Product_Test_Registration__c.Product_Test__c} buvo išsiųstas ir yra pakeliui pas jus. Jis turėtų atkeliauti per 7–10 darbo dienų nuo {!Product_Test_Registration__c.Product_Test__c}.
+
+
+
+
+Tracking {!Product_Test_Registration__c.Product_Test__c}
+
+
+Mes žinome, kad laukimas gali prailgti, todėl kviečiame peržiūrėti informaciją apie gaminį, kad galėtumėte tinkamai pradėti bandymų procesą! Atsisiųskite produkto vadovą, kuris yra patalpintas produktų bandytojų platformoje {!Product_Test_Registration__c.Product_Test__c}. Šiame vadove rasite daug naudingos informacijos.
+
+Sužinokite daugiau apie bandymų procesą
+
+Jei per 7–10 darbo dienų siuntinys jūsų nepasieks, susisiekite su mumis ir mes jums padėsime. Mėgaukitės bandymais!
+
+Philips“ produktų bandytojų komanda
+
+Užsiregistruokite savo produktą
+
+Susisiekite su „Philips“
+
+
+
+
+
+
+Jūs gavote šį el. laišką, nes sutinkate gauti informaciją ir nurodėte mums savo el. pašto adresą. Norint įsitikinti, kad mūsų el. laiškai pasiektų jūsų „Gautieji“ pašto dėžutę, pridėkite mūsų el. pašto adresą („Iš“) į savo adresų knygą. Jūs visada galite nutraukti savo dalyvavimą programoje. Jei turite klausimų ar pasiūlymų ar norite nutraukti savo dalyvavimą, prašome susisiekti su mumis spustelėdami „Susisiekti“ mygtuką „Philips“ produktų bandymų svetainėje.
+
+http://www.philips.lt© Koninklijke Philips N.V. 2018. Visos teisės saugomos. Philips head office, P.O. Box 77900, 1096 BC Amsterdamas, Nyderlandai. „Philips“ vertina ir gerbia jūsų privatumą. Skaitykite daugiau apie mūsų Privatumo politiką..</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

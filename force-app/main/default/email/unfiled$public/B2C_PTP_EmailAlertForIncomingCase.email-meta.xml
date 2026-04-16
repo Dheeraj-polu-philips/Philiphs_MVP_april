@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C_PTP_EmailAlertForIncomingCase</name>
+    <style>none</style>
+    <subject>Case- {!Case.CaseNumber} Created</subject>
+    <textOnly>Dear Admin,
+
+A new case {!Case.CaseNumber} has been created and assigned to the group.
+Please click on the below link to access the case after logging in.
+{!Case.Link}
+
+Thanks,
+Salesforce Admin.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

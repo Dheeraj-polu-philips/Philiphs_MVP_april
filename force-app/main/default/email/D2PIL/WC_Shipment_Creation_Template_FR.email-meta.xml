@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Shipment Label creation template in French</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>WCMS_LetterHead</letterhead>
+    <name>WC Shipment Creation Template FR</name>
+    <style>freeForm</style>
+    <subject>Instructions de retour et étiquette d&apos;expédition pour votre réclamation de garantie - Philips</subject>
+    <textOnly>&lt;img src={!header}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;br/&gt;Cher {!ClaimCustomer},&lt;br/&gt;
+&lt;br/&gt;
+
+Pour faciliter le processus de réclamation de garantie, veuillez trouver ci-joint l&apos;étiquette d&apos;expédition pour le retour du produit défectueux.&lt;br/&gt;
+&lt;br/&gt;
+
+Instructions de retour: &lt;br/&gt;
+&lt;b&gt;Emballez le produit:&lt;/b&gt; Emballez en toute sécurité le produit défectueux dans son emballage d&apos;origine ou dans une boîte appropriée pour éviter tout dommage pendant le transport.&lt;br/&gt;
+&lt;b&gt;Joignez l&apos;étiquette d&apos;expédition:&lt;/b&gt; Imprimez et attachez l&apos;étiquette d&apos;expédition fournie à l&apos;extérieur de l&apos;emballage.&lt;br/&gt;
+&lt;b&gt;Déposez le colis:&lt;/b&gt; aérez le colis à l&apos;emplacement de dépôt le plus proche de {!LogisticianName}&lt;br/&gt;&lt;br/&gt;
+
+Détails importants:&lt;br/&gt;
+&lt;b&gt;Votre numéro de référence/cas: &lt;/b&gt;{!YourReference}&lt;br/&gt;
+&lt;b&gt;Modèle de produit revendiqué:&lt;/b&gt; {!ClaimedProductModel}&lt;br/&gt;
+&lt;b&gt;Produit de remplacement:&lt;/b&gt; {!ExchangebyProduct}&lt;br/&gt;
+&lt;b&gt;Numéro de suivi: &lt;/b&gt;{!TrackingNumberwithhyperlink}&lt;br/&gt;
+&lt;b&gt;Transporteur: &lt;/b&gt;{!LogisticianName}&lt;br/&gt;
+&lt;br/&gt;
+Une fois que nous aurons reçu le produit défectueux, nous fournirons une mise à jour par e-mail. &lt;br/&gt;
+&lt;br/&gt;
+Si vous avez des questions ou avez besoin d&apos;aide supplémentaire, n&apos;hésitez pas à contacter notre équipe de support client à &lt;a href={!ServiceDeskEmail}&gt;{!ServiceDeskEmail}&lt;/a&gt; ou {!ServiceDeskPhoneNumber}.&lt;br/&gt;
+&lt;br/&gt;
+
+Je vous remercie de votre coopération et de votre compréhension.&lt;br/&gt;
+&lt;br/&gt;
+
+Cordialement,&lt;br/&gt;
+Service à la clientèle de Philips&lt;br/&gt;
+&lt;br/&gt;
+&lt;img src={!footer}/&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;Vous avez reçu cet e-mail parce que vous avez accepté de recevoir des informations et que vous nous avez fourni votre adresse e-mail. Pour vous assurer que nos e-mails parviennent à votre boîte de réception, ajoutez notre adresse « de » à votre carnet d&apos;adresses.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;i&gt;Koninklijke Philips N.V. 2023. Tous droits réservés. Siège social de Philips P.O. Box 77900. 1096 BC Amsterdam. Pays-Bas. Philips valorise et respecte votre vie privée. En savoir plus sur notre politique de confidentialité.&lt;/i&gt;&lt;br/&gt;
+&lt;br/&gt;
+&lt;hr&gt;
+Les informations contenues dans ce message peuvent être confidentielles et protégées par la loi en vigueur. Le message est destiné uniquement au(x) destinataire(s). Si vous n&apos;êtes pas le destinataire prévu, vous êtes par la présente informé que toute utilisation, transmission, diffusion ou reproduction de ce message est strictement interdite et peut être illégale. Si vous n&apos;êtes pas le destinataire prévu, veuillez contacter l&apos;expéditeur par courrier électronique de retour et détruire toutes les copies du message d&apos;origine.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

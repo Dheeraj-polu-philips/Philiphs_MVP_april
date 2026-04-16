@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Draft lv_LV</name>
+    <style>none</style>
+    <subject>Paldies, ka pieteicies produktu testēšanas programmā {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+Sveiki {!Product_Test_Registration__c.Person_Account__c},
+
+Paldies par pieteikumu {!Product_Test_Registration__c.Product_Test__c} testam!
+
+
+
+
+
+30 dienu laikā mēs paziņosim, vai Tavs pieteikums šim konkrētajam testam ir apstiprināts vai noraidīts.
+
+Philips produktu testēšanas nodaļa
+
+
+Reģistrē savu produktu
+
+Sazinies ar Philips
+
+
+
+
+
+
+Tu saņēmi šo e-pasta ziņojumu, jo esi piekritis saņemt informāciju un norādījis savu e-pasta adresi. Lai mūsu e-pasta ziņojumi sasniegtu Tavu iesūtni, pievieno mūsu e-pasta adresi  savai adrešu grāmatai. Jebkurā laikā vari apturēt savu dalību programmā; lūdzu, sazinies ar mums, izmantojot Philips produktu testēšanas tīmekļa vietnes cilni “Kontakti” ja vēlies pārtraukt savu dalību vai ir kādi jautājumi vai ieteikumi.
+
+Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips ciena un respektē Tavu privātumu. Lasi sīkāk par mūsu Privātuma politiku.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

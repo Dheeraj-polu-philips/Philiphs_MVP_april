@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_CaseEscalation</letterhead>
+    <name>Complaint Final Closure</name>
+    <style>freeForm</style>
+    <subject>Complaint Final Closure</subject>
+    <textOnly>Dear Consumer,
+
+This is in reference to your concern regarding Philips One Blade.
+As per your Confirmation on call regarding One blade has been resolved and we are closing the Service Request Number {!Case_Escalation__c.Service_Request_Number__c}
+For any future query, would request you to connect with us on our Toll Free number “1800-102-2929”.
+We assure you to provide highest quality products and Best services all the times.
+
+With Regards 	
+Philips Consumer Care	
+1800-102-2929 (Toll free), 1860-180-1111 (Standard Charges Apply)
+(Monday to Saturday 09:00 am - 09:00 pm, Sunday 09:00 am - 06:00 pm)	
+You may also reach us www.philips.co.in/support</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

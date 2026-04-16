@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>BR Portugese_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Portugese Brazil1</name>
+    <style>freeForm</style>
+    <subject>Desculpe-nos! A sua sessão de bate-papo foi desconectada e você pode ainda precisar do nosso suporte.</subject>
+    <textOnly>Olá, {!Account.Name},
+
+
+Obrigado por escolher a Philips!
+
+
+Notamos que a sua sessão de bate-papo foi desconectada com a nossa equipe de atendimento ao cliente e pedimos desculpas por isso.
+
+Identificamos uma palavra-chave de segurança na descrição do problema informado e gostaríamos de entender melhor o que ocorreu e apoiar você adequadamente.
+
+Se o seu produto apresenta essa evidência, entre em contato conosco o mais breve possível.
+
+
+A sua interação conosco foi salva em nosso sistema sob o protocolo: {!Case.CaseNumber}. Entre em contato conosco e mencione esse número ao nosso agente de atendimento ao consumidor para obter nosso suporte.
+
+
+Você pode encontrar nosso número de contato em www.philips.com.br/suporte .
+
+
+Valorizamos o seu tempo. Contate-nos com esse número de referência para agilizarmos o seu atendimento.
+
+
+
+Atenciosamente,
+CIC-Centro de Informação ao Consumidor</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

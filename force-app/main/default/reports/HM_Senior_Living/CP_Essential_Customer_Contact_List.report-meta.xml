@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Account$Program_Code__c</field>
+    </columns>
+    <columns>
+        <field>Account$Name</field>
+    </columns>
+    <columns>
+        <field>Account.Accounts__r$FirstName</field>
+    </columns>
+    <columns>
+        <field>Account.Accounts__r$LastName</field>
+    </columns>
+    <columns>
+        <field>Account.Accounts__r$PersonContact.Email</field>
+    </columns>
+    <columns>
+        <field>Account$Phone</field>
+    </columns>
+    <columns>
+        <field>Account.Accounts__r$Phone_Number__c</field>
+    </columns>
+    <columns>
+        <field>Account$After_Hours_Notes__c</field>
+    </columns>
+    <currency>USD</currency>
+    <description>CP Essential Customer Contact List</description>
+    <filter>
+        <booleanFilter>((1 OR 2) AND 3 AND 4) AND 5</booleanFilter>
+        <criteriaItems>
+            <column>Account$Program_Channel__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>SITE</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Account$Type</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Customer</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Account$CreatedBy</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Vimarie Dwyer,Joe Cross,Joan Watkins,Victoria Perchenok,Alexis Bautista,Integration Agent,Eric Walker,Marcus Booth,Dustin Dwyer,Mark Torres,Vimarie Velez,Dan Cornelius,Dee Black,Corey Gardner,Kalvin Ivy,Bradford Morrison,Michael Mooney,Lisa Fifty,Tony Wyzzard,Sky Tran,Morooph Babaranti</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Account$Inactive__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Account$Support_Contract_Type_s__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>includes</operator>
+            <value>Blue Willow Monitoring Contract</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>CP Essential Customer Contact List</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Senior_Living_Accounts_with_Employees__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Account$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

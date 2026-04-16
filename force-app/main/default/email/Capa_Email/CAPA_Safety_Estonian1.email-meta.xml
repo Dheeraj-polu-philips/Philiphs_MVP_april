@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Estonian_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Estonian1</name>
+    <style>freeForm</style>
+    <subject>Vabandame– Teie vestlus katkes ootamatult ja meile tundub, et võite sellest hoolimata vajada meie abi</subject>
+    <textOnly>Lugupeetud {!Account.Name}
+
+
+Täname, et olete valinud Philipsi!
+
+Märkasime, et Teie vestlus meie klienditeeninduse meeskonnaga katkes, vabandame selle pärast.
+
+Oleme Teie esitatud probleemikirjelduses tuvastanud ohutusmärksõna ja soovime Teile sellega seoses abiks olla.
+
+Kui Teil on oma tootega (ohutus)probleeme, võtke palun meiega esimesel võimalusel ühendust.
+
+Katkenud vestlus salvestati meie süsteemi numbriga {!Case.CaseNumber} .
+
+Palun helistage meile ja viidake ülaltoodud numbrile, et meie klienditoe spetsialist saaks Teile võimalikult kiiresti ja efektiivselt abiks olla.
+
+Meie kontaktnumbri leiate aadressilt: https://www.philips.ee/c-m/klienditugi
+
+
+Hindame Teie aega. Palun viidake ülaltoodud numbrile, kui meiega sama mure osas uuesti ühendust võtate.
+
+
+Lugupidamisega
+Philipsi klienditoe meeskond</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

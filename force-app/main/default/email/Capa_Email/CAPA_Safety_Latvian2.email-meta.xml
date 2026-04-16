@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Latvian_Email2</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Latvian2</name>
+    <style>freeForm</style>
+    <subject>Lūdzu informējiet, vai vēl joprojām varam Jums palīdzēt?</subject>
+    <textOnly>Cienījamais/ā, {!Account.Name},
+
+
+Paldies, ka izvēlējāties Philips!
+
+
+Pirms nedēļas sūtījām Jums e-pastu, lai pārbaudītu, vai Jums vēl ir nepieciešama palīdzība saistībā ar Philips produktu. Šobrīd vēl neesam saņēmuši no Jums ziņu. Ja Jums ir kādas (drošības) problēmas ar Philips produktu, lūdzu sazinieties ar mums cik drīz vien iespējams
+
+Lūdzu piezvaniet mums un atsaucieties uz lietas numuru {!Case.CaseNumber}. Jūs varat atrast mūsu kontakttālruni mājaslapā Philips.com/contact
+
+
+Mēs Jums izsūtīsim vēl vienu atgādinājuma paziņojumu. Ja nesaņemsim no Jums atbildi 3 nedēļu laikā, uzskatīsim, ka lieta ir atrisināta.
+
+
+Ja Jums rodas kādi jautājumi par Philips produktiem, droši sazinieties ar mums. Vienmēr esam gatavi palīdzēt.
+
+
+Ar cieņu,
+Philips klientu atbalsta centrs</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

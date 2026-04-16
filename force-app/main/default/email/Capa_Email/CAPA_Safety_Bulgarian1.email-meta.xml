@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>bulgerian_Email1</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Bulgarian1</name>
+    <style>freeForm</style>
+    <subject>Съжаляваме, Вашият чат прекъсна и мислим, че имате нужда от нашата помощ.</subject>
+    <textOnly>Уважанеми/а {!Account.Name},
+
+
+Благодарим Ви, че избрахте Филипс!
+
+
+
+Забелязахме, че чатът ви с нашия екип за обслужване на клиенти е прекъснат, извиняваме се за това.
+
+Идентифицирахме ключова дума за безопасност в описанието на проблема, което предоставихте, и бихме искали да ви помогнем.
+
+
+
+Ако имате проблем (с безопасността) с Вашия продукт, моля, свържете се с нас възможно най-скоро.
+
+Чатът беше съхранен в нашата система под референтен номер: {!Case.CaseNumber}. Моля , обадете ни се и дайте кейс номера на оператора за бъдещ съпорт.
+
+Можете да намерите нашия телефонен номер на страницата на  philips.com/contact.
+
+
+
+Ценим Вашето време. Молим Ви да запазите кейс номера си, за да ни помогнете да ускорим разрешаването на Вашия въпрос.
+
+
+
+С уважение,
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

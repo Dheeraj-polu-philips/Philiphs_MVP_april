@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>KnowledgeArticleVersion$Title</field>
+    </columns>
+    <columns>
+        <field>KnowledgeArticleVersion.ViewStats$Channel</field>
+    </columns>
+    <columns>
+        <field>KnowledgeArticleVersion.ViewStats$NormalizedScore</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>KnowledgeArticleVersion.ViewStats$ViewCount</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>greaterThan</operator>
+            <value>0</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Day</dateGranularity>
+        <field>KnowledgeArticleVersion$ArticleNumber</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>KnowledgeArticleVersion.ViewStats$ViewCount</field>
+        <sortOrder>Desc</sortOrder>
+    </groupingsDown>
+    <name>Top 10 Article</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Knowledge_Article_version_with_view__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>KnowledgeArticleVersion$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

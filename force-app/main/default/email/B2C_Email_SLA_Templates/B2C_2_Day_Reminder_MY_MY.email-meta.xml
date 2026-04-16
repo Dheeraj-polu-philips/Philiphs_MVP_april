@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA Case 2 Day reminder- MY_MY</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_MY_MY</letterhead>
+    <name>B2C 2 Day Reminder MY_MY</name>
+    <style>freeForm</style>
+    <subject>Philips Reminder {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Dear Mr. / Mrs. {!Account.LastName},
+
+Thank you for contacting us at Philips Consumer Care regarding your product {!Product2.Name}.
+
+As we have no record that you have contacted us again, we would like to close your case, in the expectation that you have found a resolution to your query.
+
+Should your problem still be outstanding, we are still here to help and would love the opportunity to resolve any questions you may have. To get started, simply reply to this email, or contact us via chat, WhatsApp, or calling the Philips Consumer Care telephone number.
+Please do not forget to mention the following reference Case Number {!Case.CaseNumber}.
+
+
+Kind regards,
+
+{!Case.OwnerFirstName}
+Philips Customer Care
+
+Contact us:
+
+
+{!Case.Case_link__c}
+
+Remember that you can also contact us by phone, WhatsApp, send us an email or via web chat. All the information of contact can be found here. http://http//www.philips.co.uk/c-w/support-home/support-contact-page.html
+
+Internet communications are not secure and therefore Philips cannot accept legal responsibility for the contents</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

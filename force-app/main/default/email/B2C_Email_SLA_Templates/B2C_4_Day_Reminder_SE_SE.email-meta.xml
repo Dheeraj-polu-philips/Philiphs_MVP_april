@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>SLA case 4 Day reminder- SE_SE</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_SE_SE</letterhead>
+    <name>B2C 4 Day Reminder SE_SE</name>
+    <style>freeForm</style>
+    <subject>Philips - Vi ser fram emot dina synpunkter på {!Case.CaseNumber} {!Case.Case_link__c}</subject>
+    <textOnly>Kära {!Account.LastName},
+
+Du har nyligen kontaktat Philips kundtjänst angående produkten {!Product2.ProductCode}.
+
+Efter den hjälp du fått, har vi ingen information om att du har kontaktat oss igen.
+
+Innan vi stänger ditt ärende skulle vi vilja att du bekräfta att ditt problem har blivit löst.
+Ifall ditt problem inte har blivit löst kan du kontakta oss via detta mejl, chatt eller ringa oss på 08-5792 9067.
+Vänligen nämn då din referens {!Case.CaseNumber}.
+
+Vänligen,
+
+Philips kundtjänst
+
+Kontakta oss:
+
+
+
+{!Case.Case_link__c}
+
+Kom ihåg att du också kan kontakta oss genom telefon, skicka ett mejl eller via chatten. All information om hur kontakta Philips på www.philips.se.
+
+Internetkommunikation är inte säkrad. Därför är Philips inte ansvariga för innehållet i detta mejl.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

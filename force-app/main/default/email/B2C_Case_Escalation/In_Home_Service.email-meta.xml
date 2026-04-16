@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_CaseEscalation</letterhead>
+    <name>In Home Service</name>
+    <style>formalLetter</style>
+    <subject>In Home Service</subject>
+    <textOnly>Dear Consumer,
+Thank you for writing to Philips. This is with reference to your e-mail dated ********, regarding your Philips product. We apologize for the inconvenience caused to you. We tried to contact you but somehow were not connect.
+As per your query, we have forwarded your concern to our authorized service center. Your Service Request Number is: {!Case_Escalation__c.Service_Request_Number__c}.Our service engineer will contact you within4 working hours to schedule an appointment as per your convenience.
+Further, our Authorised Service Centre detail is mentioned below for your reference:
+
+
+
+We assure you that we are committed to providing you with the highest quality of products and services, at all times.
+Yours Sincerely,
+Philips Consumer Care,
+Toll Free: 1800-102-2929,
+Universal Access Number: 1860-180-1111.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

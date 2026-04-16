@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <acrossGroupingContext>Account.Orders.OrderItems$BP_FY_Shipping_Dt__c</acrossGroupingContext>
+        <calculatedFormula>OrderItem.BP_Net_Ext__c:SUM - PREVGROUPVAL(OrderItem.BP_Net_Ext__c:SUM, OrderItem.BP_FY_Shipping_Dt__c,4)</calculatedFormula>
+        <datatype>number</datatype>
+        <description>Year wise Quarter vs Quarter gap.</description>
+        <developerName>FORMULA1</developerName>
+        <downGroupingContext>Account$Parent</downGroupingContext>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>GAP(Year wise)</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <colorRanges>
+        <columnName>FORMULA1</columnName>
+        <highColor>#FFFFFF</highColor>
+        <lowBreakpoint>-1.0</lowBreakpoint>
+        <lowColor>#B50E03</lowColor>
+        <midColor>#00B531</midColor>
+    </colorRanges>
+    <columns>
+        <field>Account$BP_PowerCerv_Parent_Account_ID__c</field>
+    </columns>
+    <columns>
+        <field>Account$Name</field>
+    </columns>
+    <columns>
+        <field>Account$BP_PowerCerv_Account_Id__c</field>
+    </columns>
+    <columns>
+        <field>Account.Orders.OrderItems$BP_Shipped_Dt__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Account.Orders.OrderItems$BP_Net_Ext__c</field>
+    </columns>
+    <columns>
+        <field>Account.Orders.OrderItems$BP_Pck_Promo_Code__c</field>
+    </columns>
+    <currency>USD</currency>
+    <description>DSO report for OHC</description>
+    <filter>
+        <criteriaItems>
+            <column>Account.Orders.OrderItems$BP_Product_Class_Description__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notContain</operator>
+            <value>TAX,Rebate,Whitening Center</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Account$BP_PowerCerv_Parent_Account_ID__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>325501,218507,106772,690982,124706,240545,759707,129985,868540,954816,766550,133810,209541,136827,601725,348121,121890,564768,542215,107793,106324,766261,943495,347110,592271,961106,960611,177254,219985</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Matrix</format>
+    <formattingRules>
+        <columnName>FORMULA1</columnName>
+        <values>
+            <backgroundColor>#B50E03</backgroundColor>
+            <rangeUpperBound>-1.0</rangeUpperBound>
+        </values>
+        <values>
+            <backgroundColor>#00B531</backgroundColor>
+        </values>
+    </formattingRules>
+    <groupingsAcross>
+        <dateGranularity>FiscalQuarter</dateGranularity>
+        <field>Account.Orders.OrderItems$BP_FY_Shipping_Dt__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Account$Parent</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>DSO Report DK</name>
+    <params>
+        <name>co</name>
+        <value>0</value>
+    </params>
+    <reportType>Accounts_with_Order_and_Order_Line_Item__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Account.Orders.OrderItems$BP_FY_Shipping_Dt__c</dateColumn>
+        <interval>INTERVAL_PREVCURFY</interval>
+    </timeFrameFilter>
+</Report>

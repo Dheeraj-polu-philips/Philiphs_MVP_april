@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Template for Status Rejected nl_BE</name>
+    <style>none</style>
+    <subject>Bedankt voor je interesse in het testen van {!Product_Test_Registration__c.Product_Test__c}</subject>
+    <textOnly>Hallo {!Product_Test_Registration__c.Person_Account__c}, Bedankt voor je inschrijving om {!Product_Test_Registration__c.Product_Test__c} te testen. Ondanks dat we je mening erg op prijs stellen ben je helaas niet geselecteerd om het product te testen. Geef niet op en schrijf je vooral in op een van onze andere tests, nu of in de toekomst. Wie weet ben jij de volgende keer een van de gelukkigen! Bekijk andere tests 
+Philips-producttester Team  
+
+Connect with Philips
+Online shop 
+Register your product
+
+Je ontvangt deze e-mail omdat je toestemming heeft gegeven voor het ontvangen van informatie en ons dit e-mailadres heeft gegeven. Voeg ons &apos;&apos;verzend&apos;&apos; adres toe aan je adresboek om er zeker van te zijn dat onze e-mails je inbox bereiken. Als je nog vragen of suggesties hebt, kan je via Contact op onze website contact met ons opnemen.
+
+http://www.philips.nl  © Koninklijke Philips N.V., 2018. Alle rechten voorbehouden. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips vindt uw privacy heel belangrijk. Lees meer over ons Privacybeleid.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

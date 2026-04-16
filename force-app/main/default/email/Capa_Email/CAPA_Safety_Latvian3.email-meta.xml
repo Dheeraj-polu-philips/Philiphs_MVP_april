@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Latvian_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Latvian3</name>
+    <style>freeForm</style>
+    <subject>Neesam saņēmuši no Jums ziņu, vai Jums vēl ir nepieciešama palīdzība?</subject>
+    <textOnly>Cienījamais/ā {!Account.Name},
+
+
+Paldies, ka izvēlējāties Philips!
+
+
+Izsūtījām Jums 2 e-pasta ziņas, bet vēl neesam saņēmuši atbildi. Ja nepieciešams, mēs joprojām varam Jums palīdzēt. Ja Jums ir kādas (drošības) problēmas ar Philips produktu, lūdzu sazinieties ar mums cik drīz vien iespējams.
+
+Lūdzu piezvaniet mums un atsaucieties uz lietas numuru {!Case.CaseNumber} . Jūs varat atrast mūsu kontakttālruni mājaslapā Philips.com/contact
+
+
+Lūdzu ignorējiet šo e-pastu, ja Jums vairs nav nepieciešama palīdzība.
+
+
+Jūsu lieta tiks automātiski aizvērta nedēļas laikā un vairs Jūs nesaņemsiet atgādinājuma paziņojumus no mums.
+
+Ja Jums rodas kādi jautājumi par Philips produktiem, droši sazinieties ar mums. Vienmēr esam gatavi palīdzēt.
+
+
+Ar cieņu,
+Philips klientu atbalsta centrs</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

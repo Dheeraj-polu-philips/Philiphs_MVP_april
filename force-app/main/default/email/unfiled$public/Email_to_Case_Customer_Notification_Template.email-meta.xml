@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C R1 US-54567 This is a email-to-case email template for notifying customers</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Letterhead</letterhead>
+    <name>Email-to-Case Customer Notification Template</name>
+    <style>freeForm</style>
+    <subject>Case Number: {!Case.CaseNumber} is created</subject>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

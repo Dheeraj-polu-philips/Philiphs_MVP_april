@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>B2B_France</letterhead>
+    <name>1.	Retard de dossier [Macro – après 24h]</name>
+    <style>formalLetter</style>
+    <subject>PHILIPS: Votre enquête {!Case.CaseNumber}</subject>
+    <textOnly>Cher Mr. / Mrs. {!Account.Name},
+
+
+Nous vous écrivons pour vous informer que nous ne vous avons pas oublié. Notre équipe est toujours en train de traiter votre dossier {!Case.CaseNumber}.
+
+
+Nous nous excusons pour le retard, nous faisons le nécessaire pour résoudre votre demande le plus rapidement possible et vous tiendrons informé de l’avancement de votre dossier dans les 2 jours calendaires à venir.
+
+
+Entre temps, vous pouvez nous contacter via notre service client Philips
+
+(France : 0805543066 / Allemagne :08005892574 / Espagne : 900822380) en donnant votre numéro de dossier : {!Case.CaseNumber}
+
+
+Nous apprécions de vous compter parmi nos clients.
+
+
+
+Cordialement ;
+
+
+Philips Service Client</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

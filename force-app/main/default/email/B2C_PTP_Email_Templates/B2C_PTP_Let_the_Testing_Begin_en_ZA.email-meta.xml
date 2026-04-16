@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Let the Testing Begin en_ZA</name>
+    <style>none</style>
+    <subject>Let the testing begin!</subject>
+    <textOnly>Your subject line
+
+Philips Product Tester
+
+
+mail because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.  http://www.philips.co.uk © Koninklijke Philips N.V., 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.
+
+Hello {!Product_Test_Registration__c.Person_Account__c},
+
+By now, you should have received your {!Product_Test_Registration__c.Product_Test__c}. That means that the testing can finally begin!
+
+
+
+Learn more about the testing process!
+
+
+
+Please ensure to review product instructions before testing and product manual prior to first use. If you wish to know more about the {!Product_Test_Registration__c.Product_Test__c} and how to use it you can download the product manual. In this manual you will find a lot of useful information!
+
+
+Download manual ›
+
+
+Download manual ›
+
+If your {!Product_Test_Registration__c.Product_Test__c} is yet to arrive or if something went wrong with the delivery, please notify us by sending us an e-mail.
+
+
+Enjoy testing and we look forward to your review!
+
+Philips Product Tester team
+
+Register your product
+
+Connect with Philips
+
+
+
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. You can always discontinue your participation in the program, please contact us via the “Contact” button on the Philips Product Tester website should you wish to stop your participation or if you have any questions or suggestions.
+
+http://www.philips.com.sa© Philips Middle East, 2018. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

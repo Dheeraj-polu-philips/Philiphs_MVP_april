@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change pt_BR</name>
+    <style>none</style>
+    <subject>Seu Philips {!Product_Test_Registration__c.Product_Test__c}  foi enviado</subject>
+    <textOnly>Olá {!Product_Test_Registration__c.Person_Account__c},
+
+
+
+Boas notícias! Seu Philips {!Product_Test_Registration__c.Product_Test__c} foi sido enviado para que participe do nosso teste. Você deve recebê-lo nos próximos 7 a 10 días úteis.
+
+Sabemos que a espera parece longa, por isso você pode aproveitar esse tempo checando as características , instruções e outros documentos do produto para começar a utilizá-lo assim que ele chegar. Voc6e pode fazer o download do manual de usuário na Plataforma de Teste de Produtos Philips.
+
+
+
+Sobre o proceso de teste
+
+
+
+Aproveite seu teste!
+
+
+
+
+
+Equipe de testadores de produtos Philips
+
+
+
+
+
+
+Entrar em contato com a Philips
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

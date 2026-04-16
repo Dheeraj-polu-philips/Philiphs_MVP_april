@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>B2C PTP Template for Status approved fr_CH</name>
+    <style>none</style>
+    <subject>Félicitations ! Vous êtes désormais un testeur Philips.</subject>
+    <textOnly>Bonjour {!Product_Test_Registration__c.Person_Account__c}, Félicitations ! Vous avez été sélectionné pour tester le produit {!Product_Test_Registration__c.Product_Test__c} de Philips. Partager sur Facebook › Vous allez recevoir le produit sous une semaine à l&apos;adresse précisée dans votre profil. Après avoir reçu le produit, le test commence ! Nous vous encourageons à lire la notice d&apos;utilisation avant de tester le produit. Vous pouvez également vous renseigner à propos des prochains tests à venir et sur le produit que vous allez recevoir. Vous allez recevoir plusieurs e-mails de notre part dans les prochaines semaines, concernant ce test produit, par conséquent gardez un oeuil sur votre boite e-mail. En savoir plus sur le fonctionnement d&apos;un test produit Que le test commence! 
+
+L’équipe de test produit Philips 
+Connectez-vous à Philips 
+Boutique en ligne           
+Enregistrer votre produit                           
+
+Vous êtes l&apos;un des destinataires de cet e-mail car vous avez accepté de recevoir ces informations et vous nous avez fourni votre adresse e-mail. Afin d&apos;être sûr(e) de recevoir nos e-mails dans votre boîte de réception, ajoutez notre adresse à votre carnet d&apos;adresses. Pour toute question ou suggestion, contactez-nous via la rubrique Contact de notre site Web. http://www.philips.fr © Koninklijke Philips N.V., 2018 Tous droits réservés. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, Pays-Bas. Philips respecte la confidentialité de vos données. Lisez notrePolitique de confidentialité pour en savoir plus.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

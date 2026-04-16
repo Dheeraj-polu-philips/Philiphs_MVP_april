@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>B2C PTP Auto Email Alert for Status Change ja_JP</name>
+    <style>none</style>
+    <subject>フィリップス {!Product_Test_Registration__c.Product_Test__c} をお送りしました</subject>
+    <textOnly>{!Product_Test_Registration__c.Person_Account__c} 様、,
+
+
+
+お待たせいたしました。フィリップス{!Product_Test_Registration__c.Product_Test__c} をお送りいたしました。数日以内に {!Product_Test_Registration__c.Product_Test__c} がお手元に到着する予定です。
+
+製品の情報について再度ご確認して到着をお待ちください。製品の説明書については、製品モニターページの {!Product_Test_Registration__c.Product_Test__c} よりダウンロードいただけます。説明書には製品をお使いいただく上で必要な情報が記載されております。
+
+
+
+モニターの流れについて詳細を見る
+
+
+
+輸送時の破損や製品の不具合などございましたら以下までご連絡お願いいたします。
+お問い合わせはこちらそれではよろしくお願いいたします。!
+
+
+
+
+
+フィリップス製品モニター担当
+
+
+
+
+
+
+フィリップスのオフィシャルページ
+
+
+
+
+
+
+
+
+
+
+
+Unsubscribe
+
+
+Online shop
+
+
+Register your product
+
+
+
+You received this email because you have agreed to receive information and you provided us with your email address. To ensure our emails reach your inbox, add our &apos;from&apos; address to your address book. Do not reply to this email. For any question or suggestions contact us via Contact and Support on our website.
+
+http://www.philips.co.uk © Koninklijke Philips N.V., 2016. All rights reserved. Philips head office, P.O. Box 77900, 1096 BC Amsterdam, The Netherlands. Philips values and respects your privacy. Read more about our Privacy Policy.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

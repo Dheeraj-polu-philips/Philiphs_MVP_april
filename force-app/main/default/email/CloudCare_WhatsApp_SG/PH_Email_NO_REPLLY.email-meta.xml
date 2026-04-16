@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_SG_EN</letterhead>
+    <name>PH Email - NO REPLLY</name>
+    <style>formalLetter</style>
+    <subject>Philips Consumer Care - NO REPLY</subject>
+    <textOnly>&quot;Dear {!Contact.FirstName},
+
+We have discontinued our email support channel. However, we are committed to providing you with excellent service and assistance through other means.
+
+For any inquiries, concerns, or assistance, please feel free to contact us via phone or WhatsApp at the following numbers:
+
+Call us
++65 6882 3999
+Monday – Friday: 9am – 5pm
+
+WhatsApp
++65 8938 0477 
+Monday – Sunday: 9am – 6pm
+Add the number +65 8938 0477 to your contact list and contact us through WhatsApp
+
+We apologize for any inconvenience this change may cause.  Thank you for your understanding, and we look forward to serving you. 
+
+Kind Regards,
+PHILIPS Consumer Care
+
+CONFIDENTIALITY NOTICE:
+
+The contents of this e-mail message and any attachments are confidential and are intended solely for addressee. This transmission is sent in trust, for the sole purpose of delivery to the intended recipient. If you have received this transmission in error, any use, reproduction or dissemination of this transmission is strictly prohibited. If you are not the intended recipient, please immediately notify the sender by reply e-mail or phone and delete this message and its attachments, if any.&quot;</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

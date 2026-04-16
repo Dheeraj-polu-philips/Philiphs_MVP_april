@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>B2C_CaseEscalation</letterhead>
+    <name>New Case Escalation</name>
+    <style>formalLetter</style>
+    <subject>New Escalation Case Details</subject>
+    <textOnly>Dear Service Head,
+
+A new {!Case_Escalation__c.Case_Type__c} case has been created with the details as below-
+
+Region - {!Case_Escalation__c.Region__c}
+
+Branch - {!Case_Escalation__c.Branch__c}
+
+ASC Name - {!Case_Escalation__c.ASC_Name__c}
+
+Customer Name - {!Case_Escalation__c.Customer_Name__c}
+
+Customer Email - {!Case_Escalation__c.Customer_Email__c}
+
+Customer Phone - {!Case_Escalation__c.Customer_Phone__c}
+
+Product No. - {!Case_Escalation__c.Product_Number__c}
+
+Service Request No. - {!Case_Escalation__c.Service_Request_Number__c}
+
+Description of the Escalation - {!Case_Escalation__c.Description_of_the_Escalation__c}
+
+Source of Escalation - {!Case_Escalation__c.Source_of_Escalation__c}
+
+Escalation To - {!Case_Escalation__c.Escalation_To__c}
+
+Warranty Status - {!Case_Escalation__c.Warranty_Status__c}
+
+To view/update the case : {!Case_Escalation__c.Record_URL__c}
+
+Thanks,
+Consumer Desk.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

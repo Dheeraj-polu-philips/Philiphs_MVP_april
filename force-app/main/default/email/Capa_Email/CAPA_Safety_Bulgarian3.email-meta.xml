@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>bulgerian_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Bulgarian3</name>
+    <style>freeForm</style>
+    <subject>Не ни отговорихте и искаме да знаем дали все още се нуждаете от нашата помощ.</subject>
+    <textOnly>Уважаеми/а {!Account.Name},
+
+
+
+Изпратихме ви два имейла, но все още не сте ни отговорили. На разположение, за да ви помогнем.
+
+Ако имате проблем (с безопасността) с Вашия продукт, молим, свържете се с нас възможно най-скоро.
+
+
+
+Моля, обадете ни се и дайте този кейс номер {!Case.CaseNumber} на нашия агент за обслужване на клиенти, за да получите допълнителна поддръжка.
+
+
+
+Можете да намерите нашия номер за контакт на Philips.com/contact
+
+Ако вече не се нуждаете от помощ, молим, не обръщайте внимание на този имейл.
+
+
+
+Ние автоматично ще затворим Вашия случай след една седмица и повече няма да получавате напомняния от нас.
+
+Винаги се радваме да ви помогнем. Ако имате някакви въпроси относно продукт на Philips, който притежавате, не се колебайте да се свържете с нас.
+
+
+
+С уважение:
+
+Philips Consumer Experience Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_IT_OLS</letterhead>
+    <name>B2C_IT_ONLINESHOP_RIMBORSO</name>
+    <style>formalLetter</style>
+    <subject>{!Case.CaseNumber} {!Case.Thread_Token}</subject>
+    <textOnly>Gentile Sig./ra {!Account.Name}, 
+
+Desideriamo ringraziarla per l’interesse mostrato verso il nostro Negozio Online.
+
+Cogliamo l&apos;occasione per informarla che, come da sua richiesta, abbiamo provveduto a gestire il rimborso pari al valore da lei speso per effettuare il suo acquisto presso il nostro Negozio.
+
+Riceverà l&apos;accredito direttamente sul suo conto, entro i prossimi 10 giorni.
+
+Cordiali saluti,
+
+{!Case.OwnerFirstName}
+Philips Online Shop
+www.philips-shop.it
+Numero verde 800 088 772
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

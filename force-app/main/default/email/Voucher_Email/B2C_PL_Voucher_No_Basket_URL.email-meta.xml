@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C R7: US232151 : This template will be used to send email notification to customer.</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_PL_PL</letterhead>
+    <name>B2C_PL_Voucher_No_Basket_URL</name>
+    <style>freeForm</style>
+    <subject>PHILIPS: kupon rabatowy Sklep online Philips {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>Szanowny Panie / Szanowna Pani {!Voucher__c.Account_Last_Name__c}
+
+
+Dziękujemy za kontakt z Biurem Obsługi Klienta Philips.
+
+
+W nawiązaniu do naszej rozmowy przekazujemy Pani / Panu kupon rabatowy do wykorzystania przy okazji następnych zakupów w Sklepie online Philips www.shop.philips.pl:
+
+
+Kod {!Voucher__c.Name}
+
+Numer sprawy: {!Case.CaseNumber}
+
+Wartość {!Voucher__c.Subtype_of_voucher__c}
+
+Ważny do {!Voucher__c.End_Date__c}, nie może być łączony w koszyku  z innymi promocjami lub kuponami.
+
+
+Kupon należy wprowadzić w dedykowane pole &quot;kupon rabatowy&quot; w koszyku w Sklepie Online Philips www.shop.philips.pl
+
+W przypadku dodatkowych pytań, podczas ponownego kontaktu proszę o podanie numeru sprawy {!Case.CaseNumber}.
+
+
+
+
+
+Pozdrawiamy serdecznie,
+
+
+
+{!User.FirstName}
+
+
+
+Biuro Obsługi Klienta
+
+Philips Polska
+
+Tel: 22 397 15 06.
+
+
+Czynne od PN do PT w godzinach 8:00 – 18:00
+
+
+
+Zarejestruj swój produkt produkt i korzystaj z dodatkowych benefitów tylko dla Klientów Philips:
+
+www.philips.pl/welcome</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>B2C R7: US232151 : This template will be used to send email notification to customer.</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_CH_DE</letterhead>
+    <name>B2C_CH_Voucher_No_Basket_URL</name>
+    <style>freeForm</style>
+    <subject>Ihr Gutscheincode für den Philips Shop {!Voucher__c.Case_Link__c}</subject>
+    <textOnly>{!Account.Salutation} {!Voucher__c.Account_Last_Name__c},
+
+vielen Dank, dass Sie sich an den Philips Kundenservice gewandt haben. Ich hoffe, wir konnten Ihnen bei Ihrem Anliegen zu Ihrer Zufriedenheit weiterhelfen.
+
+Wie besprochen möchten wir Ihnen einen Gutschein für den Philips Shop unter www.philips-shop.ch anbieten:
+
+Gutscheincode: {!Voucher__c.Name}
+Bearbeitungsnummer: {!Voucher__c.Case__c}
+Gültigkeit: {!Voucher__c.Subtype_of_voucher__c} auf den Warenkorb, gültig bis {!Voucher__c.End_Date__c}, nicht mit anderen Aktionen oder Gutscheinen kombinierbar
+
+Bitte geben Sie den Gutscheincode nach Prüfung Ihrer Bestellung im Bereich „Warenkorb“ ein. Im Bereich „Hilfe“ können Sie sich u.a. über die Zahlungs- und Versandoptionen sowie die Allgemeinen Geschäftsbedingungen informieren.
+
+Für Fragen zur Bestellung stehen Ihnen meine Kollegen vom Philips Shop gern unter der kostenfreien Rufnummer 0800 001 650 (Montag bis Freitag von 08:00 bis 20:00 Uhr, Samstag von 09:00 bis 18:00 Uhr) zur Verfügung. Bitte nennen Sie uns bei Kontaktaufnahme Ihre Bearbeitungsnummer.
+
+Mit freundlichen Grüßen
+lhr Philips Kundenservice
+
+Tel.: 044 21 26 21 4 (zum Festnetztarif)
+Weitere Kontaktinformationen unter www.philips.ch/support
+
+Philips AG,
+Allmendstrasse 140, CH-8027 Zürich</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

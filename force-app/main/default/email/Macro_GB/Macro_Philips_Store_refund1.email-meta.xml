@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead_UK_UK</letterhead>
+    <name>Macro: Philips Store refund</name>
+    <style>formalLetter</style>
+    <subject>{!Case.CaseNumber} {!Case.Thread_Token}</subject>
+    <textOnly>Dear {!Account.Name}, 
+
+I would like to confirm that your refund has been approved and you should receive your money back within the next 10 days.
+
+If you have any further questions, please contact with us on 02079490240 (Monday - Friday: 08:30 am - 08:00 pm / Saturday: 09:00 am - 06:00 pm) and provide us your reference number:{!Case.CaseNumber}
+
+Thank you for being a valued Philips consumer.
+
+Best Regards,
+
+{!Case.OwnerFirstName}
+{!Case.Case_link__c}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Polish_Email3</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Philips_Consumer_Care_Letterhead</letterhead>
+    <name>CAPA Safety Polish3</name>
+    <style>freeForm</style>
+    <subject>Nie otrzymaliśmy odpowiedzi, czy nasze wsparcie dalej jest potrzbne?</subject>
+    <textOnly>Szanowny Panie/Szanowna Pani
+
+
+Wysłaliśmy Państwu dwa e-maile, ale nadal nie otrzymaliśmy żadnego potwierdzenia. W każdej chwili jesteśmy
+
+do Państwa dyspozycji.
+
+
+Jeżeli Państwa sprawa jest związana z bezpieczeństwem naszego produktu, to prosimy o jak najszybszy kontakt z naszym Działem Obsługi Klienta.
+
+Prosimy o kontakt telefoniczny i podanie numeru referecyjnego {!Case.CaseNumber} , aby szybko odnaleźć Państwa sprawę w systemie.
+
+
+Numer telefonu można znaleźć na naszej stronie: https://www.philips.pl/c-w/wsparcie-konsumenta/kontakt.html
+
+
+Jeżeli nasze wsparcie nie jest już potrzebne, to prosimy o zingnorowanie wiadomości.
+
+
+Za tydzień Państwa sprawa zostanie automatycznie zamknięta i nie będą już wysyłane przypomnienia z naszej strony.
+
+
+Zawsze chętnie Państwu pomożemy. W przypadku jakichkolwiek dodatkowych pytań w związku z produktem firmy Philips, prosimy o kontakt.
+
+
+Z poważaniem,
+Dział Obsługi Klienta Philips</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>
