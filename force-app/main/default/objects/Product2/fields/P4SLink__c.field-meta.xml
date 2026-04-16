@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>P4SLink__c</fullName>
+    <description>B2C R1: US54255 
+This field is to be used populate the P4SLink and its value value will calculate from the formula field.</description>
+    <externalId>false</externalId>
+    <formula>HYPERLINK(&apos;https://www.p4c.philips.com/cgi-bin/set_scookie?h=&apos;+ $Setup.Md5Hash__c.Hash_Code__c+&quot;&amp;link=https://www.p4c.philips.com/cgi-bin/cpindex.pl%3F&quot;+ IF( !ISPICKVAL($User.Call_Center_Info_Language__c, &apos;&apos;) ,&quot;slg%3D&quot;+ TEXT($User.Call_Center_Info_Language__c) ,IF(Language__c== null,&quot;slg%3D&quot;+ LocaleId__r.CCR_Language_Code__c , &quot;slg%3D&quot; + Language__c) ) + IF(Product_Country__c == null, &quot;&quot;, &quot;%26scy%3D&quot; ) + Product_Country__c+&apos;%26ctn%3D&apos;+Name+&apos;%26hlt%3DLink_CCC_ServDoc%26mid%3DLink_CCC_ServDoc&apos;, &quot;Call Center Information&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Support</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

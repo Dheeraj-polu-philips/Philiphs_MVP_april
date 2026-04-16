@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Changequantity__c</fullName>
+    <description>The front-end uses this value to enable or disable the quantity change feature for this product. 1 is disabled, 2 or more will show the ability to change quantity.</description>
+    <externalId>false</externalId>
+    <label>Change quantity</label>
+    <precision>10</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

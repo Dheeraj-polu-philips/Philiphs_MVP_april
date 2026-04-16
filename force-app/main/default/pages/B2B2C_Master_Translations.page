@@ -1,0 +1,445 @@
+<apex:page controller="B2B2C_TranslationController" sidebar="false" id="pg" cache="false" >
+<html xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+ <apex:slds />
+<style>
+.slds-scope .slds-form-element__label {
+font-size: x-small;
+}
+
+thead{
+background:#337ab7;
+color:white;
+}
+
+
+.slds-scope:not(html), .slds-scope body {
+font-size: small;
+}
+
+.slds-scope button, .slds-scope input[type=button], .slds-scope input[type=reset], .slds-scope input[type=submit] {
+height: 32px;
+padding-left: 10px;
+padding-right: 10px;
+margin-top: 18px;
+border-radius: .25rem;
+width: max-content;
+background:#337ab7;
+}
+
+table{
+  margin: 0 auto;
+  width: 100%;
+  clear: both;
+  border-collapse: collapse;
+  table-layout: fixed; // ***********add this
+  word-wrap:break-word;// ***********and this
+}
+table td {
+    word-break: break-all;
+}
+.MasterPageContainer{background-color:#fff;border:1px solid #ccc;width:98%;padding:10px 2%;margin:0 auto;}
+.slds-button{min-width:120px;}
+</style>
+
+</head>
+        <apex:includeScript value="{!URLFOR($Resource.B2B2C_jQueryLabel,'')}" />
+        <apex:stylesheet value="{!URLFOR($Resource.B2B2C_DatatableCSS,'')}" />
+        <apex:includeScript value="{!URLFOR($Resource.B2B2C_DatatableJS,'')}" />
+        <apex:stylesheet value="{!URLFOR($Resource.B2B2C_bootLabel,'')}" />
+       
+       <link href="{!URLFor($Resource.B2B2C_bootLabelglyp1, 'fonts/glyphicons-halflings-regular.woff')}" rel="stylesheet" />
+       <link href="{!URLFor($Resource.B2B2C_bootLabelglyp1, 'fonts/glyphicons-halflings-regular.woff2')}" rel="stylesheet" />
+       <link href="{!URLFor($Resource.B2B2C_bootLabelglyp1, 'fonts/glyphicons-halflings-regular.ttf')}" rel="stylesheet" />
+       <link href="{!URLFor($Resource.B2B2C_bootLabelglyp1, 'fonts/glyphicons-halflings-regular.svg')}" rel="stylesheet" />
+
+       
+
+<script type="text/javascript">
+$( document ).ready(function(){
+
+
+    var x = document.getElementById("labelsync");
+    if({!adminSync})
+     x.style.visibility='visible';
+    else
+     x.style.visibility='hidden';
+    var suff = document.getElementById("sufficient");
+    var insuff = document.getElementById("insufficient");
+    
+    if({!permission})
+    {
+     insuff.remove();
+     suff.style.visibility='visible';
+    }
+    else
+    {
+     insuff.style.visibility='visible';
+     suff.remove();
+    }
+});
+
+function clearNotify()
+{
+  var err=document.getElementById("tempnotify");
+  if(err!=null && err!='')
+  err.remove();
+}
+
+
+function createNotify(msg,errsucc)
+{
+           var locale = document.getElementById("loc")
+           locale.disabled=false;
+
+              var x = document.getElementById("labelsync");
+            if(x!=null)
+            x.disabled=false;
+            
+           
+
+            var notify=document.createElement("div");
+            notify.setAttribute('class', 'demo-only');
+            notify.style.height="4rem";
+            
+            var notify1=document.createElement("div");
+            notify1.setAttribute('class', 'slds-notify_container slds-is-relative');
+            
+            var notifyerr=document.createElement("div");
+            notifyerr.setAttribute('class', 'slds-notify slds-notify_toast slds-theme_error');
+            notifyerr.setAttribute('role', 'status');
+            
+            var notifysucc=document.createElement("div");
+            notifysucc.setAttribute('class', 'slds-notify slds-notify_toast slds-theme_success');
+            notifysucc.setAttribute('role', 'status');
+            
+            
+            var span1_1err=document.createElement("span");
+            span1_1err.setAttribute('class', 'slds-assistive-text');
+            span1_1err.textContent='Error'; 
+            
+            var span1_1succ=document.createElement("span");
+            span1_1succ.setAttribute('class', 'slds-assistive-text');
+            span1_1succ.textContent='Success'; 
+                      
+            var span1_2err=document.createElement("span");
+            span1_2err.setAttribute('class', 'slds-icon_container slds-icon-utility-error slds-m-right_small slds-no-flex slds-align-top');
+            span1_2err.setAttribute('title', 'Description of icon when needed');
+            
+            var span1_2succ=document.createElement("span");
+           span1_2succ.setAttribute('class', 'slds-icon_container slds-icon-utility-success slds-m-right_small slds-no-flex slds-align-top');
+            span1_2succ.setAttribute('title', 'Description of icon when needed');
+            
+            var h2=document.createElement("h2");
+            h2.innerHTML=msg; 
+             
+            var svg1=document.createElement("svg");
+            svg1.setAttribute('class', 'slds-icon slds-icon_x-small');
+            svg1.setAttribute('aria-hidden', 'true');
+            
+            var use1=document.createElement("use");
+            use1.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink'); 
+            use1.setAttribute('xlink:href', '{!URLFOR($Asset.SLDS,'/assets/icons/utility-sprite/svg/symbols.svg#error')}');
+            
+            var use2=document.createElement("use");
+            use1.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');
+            use2.setAttribute('xlink:href', '{!URLFOR($Asset.SLDS,'/assets/icons/utility-sprite/svg/symbols.svg#success')}');
+            
+            var divin=document.createElement("div");
+            divin.setAttribute('class', 'slds-notify__content');
+           
+            if(errsucc)
+            {               
+            svg1.appendChild(use1);
+            span1_2succ.appendChild(svg1);
+            divin.appendChild(h2);
+            notifysucc.appendChild(span1_1succ);
+            notifysucc.appendChild(span1_2succ);
+            notifysucc.appendChild(divin);
+            }
+            else
+            {
+            svg1.appendChild(use2);
+            span1_2err.appendChild(svg1);
+            divin.appendChild(h2);
+            notifyerr.appendChild(span1_1err);
+            notifyerr.appendChild(span1_2err);
+            notifyerr.appendChild(divin);
+            }
+            
+            var divbtn=document.createElement("div");
+            divbtn.setAttribute('class', 'slds-notify__close');
+            
+            var btn1=document.createElement("button");
+            btn1.setAttribute('class', 'slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse');
+            btn1.setAttribute('title', 'Close');
+            
+            var span1_3=document.createElement("span");
+            span1_3.setAttribute('class', 'slds-assistive-text');
+            span1_3.textContent='Close'; 
+            
+            var svg2=document.createElement("svg");
+            svg2.setAttribute('class', 'slds-button__icon');
+            svg2.setAttribute('aria-hidden', 'true');
+
+            
+            var use2=document.createElement("use");
+            use2.setAttribute('xlink:href', '{!URLFOR($Asset.SLDS, 'assets/icons/standard-sprite/svg/symbols.svg#close')}');
+            
+            
+            svg2.appendChild(use2);
+            btn1.appendChild(svg2);
+            btn1.appendChild(span1_3);
+            divbtn.appendChild(btn1);
+            
+            if(errsucc)
+            {
+            
+            notifysucc.appendChild(divbtn);
+            notify1.appendChild(notifysucc);
+            notify.appendChild(notify1);
+            }
+            else{
+            notifyerr.appendChild(divbtn);
+            notify1.appendChild(notifyerr);
+            notify.appendChild(notify1);
+            }
+            
+            var tempnotify=document.createElement("div");
+            tempnotify.setAttribute('id', 'tempnotify');
+            
+            var err=document.getElementById("Error");
+            tempnotify.appendChild(notify);
+            err.appendChild(tempnotify);
+           
+          setTimeout(function(){ clearNotify(); }, 5000);
+           
+}
+
+function updateLabel() {
+   var x = document.getElementById("labelsync");
+    if(x!=null)
+    x.disabled=true;
+    
+    createSpinner();
+    
+    Visualforce.remoting.Manager.invokeAction('{!$RemoteAction.B2B2C_TranslationController.getUpdateLabels}',
+        function(result, event){
+            if (event.status){
+                // Get DOM IDs for HTML and Visualforce elements like this
+                createNotify(result.text,result.succerr);
+                clearSpinner();
+               
+            } else if (event.type === 'exception') {
+                createNotify(event.message,false);
+                clearSpinner();
+            } else {
+              clearSpinner(); 
+            }
+        }, 
+        {escape: true}
+    );
+}
+function clearSpinner()
+{
+    var sp=document.getElementById("spin");
+    sp.remove();
+}
+function createSpinner()
+{           var spin=document.createElement('div');
+            spin.setAttribute('id', 'spin');
+            spin.setAttribute('class','slds-align_absolute-center');
+            spin.style.height='4rem';
+            
+            var spindiv=document.createElement('div');
+            spindiv.setAttribute('class', 'slds-spinner slds-spinner_large slds-spinner_brand slds-spinner_inline');
+            spindiv.setAttribute('role','status');
+            
+            var spindiv1=document.createElement('div');
+            spindiv1.setAttribute('class', 'slds-spinner__dot-a');
+            
+            var spindiv2=document.createElement('div');
+            spindiv2.setAttribute('class', 'slds-spinner__dot-b');
+
+            
+            var span=document.createElement('span');
+            span.setAttribute('class', 'slds-assistive-text');
+            span.textContent='Loading';
+            
+            spindiv.appendChild(span);
+            spindiv.appendChild(spindiv1);
+            spindiv.appendChild(spindiv2);
+            spin.appendChild(spindiv);
+            
+            var tsp=document.getElementById('tablespin');
+            tsp.appendChild(spin);
+}
+function onGo() {
+    console.log('PTP Master translations');
+    clearNotify();   
+    
+
+    
+     var ex1 = document.getElementById("exp");
+     ex1.disabled=true;
+    var locale = document.getElementById("loc").value;
+    var locale1 = document.getElementById("loc")
+        var table1 = $('#example').DataTable();
+    if(table1!=null && table1!='')
+    {
+        table1.clear().draw();
+        
+        var table2 = document.getElementById("tempDiv");
+        if(table2!=null && table2!='')
+            table2.remove();
+    }
+
+       createSpinner();
+
+    if(locale!='--Please select--')
+    {
+          var x = document.getElementById("labelsync");
+    if(x!=null)
+    x.disabled=true;
+    
+       locale1.disabled=true;
+        Visualforce.remoting.Manager.invokeAction('{!$RemoteAction.B2B2C_TranslationController.getTranslations1}',locale, 
+        function(result, event){
+       
+       if (event.status) 
+        {
+         var spin= document.getElementById("spin");
+         if(spin!=null && spin!='')
+            clearSpinner();
+        
+         var ex = document.getElementById("exp");
+         ex.disabled=true;
+         if(result==null)
+         {
+         createNotify('No Records were found for the selected Language',false);
+         }
+         else
+         {
+         if(result.length>0)
+         {
+         createNotify('Translations are ready for Export,Please click on "Export" button to Download',true);
+         var x = document.getElementById("exp");
+         x.disabled=false;
+         }
+         else{
+                  createNotify('No Records were found for the selected Language',false);
+         }
+        }
+
+        } else if(event.type === 'exception') {
+                   createNotify(event.message,false);
+                   clearSpinner();
+        } else {}
+        }, 
+            {escape: true}
+        ); 
+    }    
+    else{
+         var ex = document.getElementById("exp");
+         ex.disabled=true;
+         clearSpinner();
+    }
+}
+function onExport(){
+    var locale = document.getElementById("loc").value;
+            Visualforce.remoting.Manager.invokeAction('{!$RemoteAction.B2B2C_TranslationController.MasterExportURL}',
+        function(result, event){
+            if (event.status){
+               window.open(result+locale);
+               
+            } else if (event.type === 'exception') {
+              createNotify(event.message,false);
+            } else {
+               
+            }
+        }, 
+        {escape: true}
+    );
+
+    
+}
+</script>
+<div>
+<br></br>
+<div id="Error"></div>
+<div class="MasterPageContainer">
+<div id="sufficient" style="visibility:hidden">
+<div class="slds-grid slds-wrap slds-p-vertical_small">
+<div class="slds-grid slds-gutters">
+<div class="slds-col">
+<div class="slds-col slds-size_4-of-4">
+<div>
+<div class="slds-form-element">
+<label class="slds-form-element__label" for="select-01">
+<abbr class="slds-required" title="required">* </abbr>Select Language (Country)</label>
+<div class="form-group">
+<select class="form-control" onchange="onGo()" id="loc">
+    <option class="slds-option" value=""> --Please select-- </option>
+    <apex:repeat value="{!LocaleList}" var="l">
+    <option value="{!l.PTP_VFLanguage_code__c}">{!l.Language_Name__c} ({!l.Translated_Country__c})</option>
+    </apex:repeat>
+</select>
+</div>
+</div>     
+</div>
+</div>
+</div>
+<div class="slds-col">
+<div class="slds-col slds-size_1-of-3">
+<div class="slds-form-element">
+<div class="slds-form-element__control">
+    <span><input class="slds-button slds-button_brand" type="button" disabled="true" id="exp" onClick="onExport()" value="Export" /></span>
+</div>
+</div>
+</div>
+</div>
+<div class="slds-col">
+<div class="slds-col slds-size_1-of-3">
+<div class="slds-form-element">
+<div class="slds-form-element__control">
+<span><input class="slds-button slds-button_brand" type="button"  value="Label Sync" id="labelsync" onClick="updateLabel()" /></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--<hr></hr>-->
+<div id="tablearea">
+<div id="tablespin">
+</div>
+</div>
+</div>
+<div id="insufficient" style="visibility:hidden">
+<article class="slds-card">
+<div class="slds-card__header slds-grid">
+<header class="slds-media slds-media_center slds-has-flexi-truncate">
+<div class="slds-media__figure">
+<span class="slds-icon_container slds-icon-standard-account" title="Info">
+<svg class="slds-icon slds-icon_small" aria-hidden="true">
+<use xlink:href="/assets/icons/standard-sprite/svg/symbols.svg#info"></use>
+</svg>
+<span class="slds-assistive-text">Insufficient  Priviledges:Please Contact System Administrator for access </span>
+</span>
+</div>
+<div class="slds-media__body">
+<h2 class="slds-card__header-title">
+<a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Info">
+<span>Insufficient  Priviledges : Please Contact System Administrator for access </span>
+</a>
+</h2>
+</div>
+</header>
+</div>
+</article>
+</div>
+</div>
+</div>
+</html>
+</apex:page>

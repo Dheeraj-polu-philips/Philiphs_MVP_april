@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Number_of_Reviews__c</fullName>
+    <externalId>false</externalId>
+    <formula>If(ISBLANK(Product_Review_link_for_online_shop__c),0,1)+ 
+If(ISBLANK(Product_Review_links_for_retailers__c),0,1)+ 
+If(ISBLANK(Retailer_Review_Link_2__c),0,1)+ 
+If(ISBLANK( Retailer_Review_Link_3__c),0,1)+ 
+If(ISBLANK( Retailer_Review_Link_4__c),0,1)+ 
+If(ISBLANK( Retailer_Review_Link_5__c),0,1)+ 
+If(ISBLANK( Retailer_Review_Link_6__c),0,1)+ 
+If(ISBLANK( Retailer_Review_Link_7__c),0,1)+ 
+If(ISBLANK( Retailer_Review_Link_8__c),0,1)+ 
+If(ISBLANK( Retailer_Review_Link_9__c),0,1)+ 
+If(ISBLANK( Retailer_Review_Link_10__c),0,1)</formula>
+    <label>Number of Reviews</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

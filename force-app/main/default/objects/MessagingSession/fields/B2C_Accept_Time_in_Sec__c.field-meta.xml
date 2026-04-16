@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Accept_Time_in_Sec__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ISBLANK(AcceptTime ), &apos;&apos;,
+(
+IF( LEN(TEXT(HOUR(TIMEVALUE(AcceptTime)))) = 1, &quot;0&quot; &amp; TEXT(HOUR(TIMEVALUE(AcceptTime))), TEXT(HOUR(TIMEVALUE(AcceptTime))) ) &amp; &quot;:&quot; &amp;
+IF( LEN(TEXT(MINUTE(TIMEVALUE(AcceptTime)))) = 1, &quot;0&quot; &amp; TEXT(MINUTE(TIMEVALUE(AcceptTime))), TEXT(MINUTE(TIMEVALUE(AcceptTime))) ) &amp; &quot;:&quot; &amp;
+IF( LEN(TEXT(SECOND(TIMEVALUE(AcceptTime)))) =1, &quot;0&quot; &amp; TEXT(SECOND(TIMEVALUE(AcceptTime))), TEXT(SECOND(TIMEVALUE(AcceptTime))) )
+) )</formula>
+    <label>Accept Time in GMT</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

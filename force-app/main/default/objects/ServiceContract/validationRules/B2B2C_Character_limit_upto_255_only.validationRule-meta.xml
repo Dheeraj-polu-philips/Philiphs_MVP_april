@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2B2C_Character_limit_upto_255_only</fullName>
+    <active>true</active>
+    <description>This rule will restrict user to enter characters more than 255.</description>
+    <errorConditionFormula>LEN( Description ) &gt;256</errorConditionFormula>
+    <errorMessage>You cannot enter more than 255 characters in Service notes.</errorMessage>
+</ValidationRule>

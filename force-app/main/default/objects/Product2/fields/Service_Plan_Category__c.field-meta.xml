@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Plan_Category__c</fullName>
+    <description>B2C R2 US95368:
+This is a multiselect Picklist used to store Service Plan/ Category values</description>
+    <label>Service Plan/ Category</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>HomeSafe Wireless Basic</fullName>
+                <default>false</default>
+                <label>HomeSafe Wireless Basic</label>
+            </value>
+            <value>
+                <fullName>Home Safe Wireless with Auto Alert</fullName>
+                <default>false</default>
+                <label>Home Safe Wireless with Auto Alert</label>
+            </value>
+            <value>
+                <fullName>HomeSafe Landline Basic</fullName>
+                <default>false</default>
+                <label>HomeSafe Landline Basic</label>
+            </value>
+            <value>
+                <fullName>Home Safe Landline with Auto Alert</fullName>
+                <default>false</default>
+                <label>Home Safe Landline with Auto Alert</label>
+            </value>
+            <value>
+                <fullName>GoSafe Wireless</fullName>
+                <default>false</default>
+                <label>GoSafe Wireless</label>
+            </value>
+            <value>
+                <fullName>GoSafe Landline</fullName>
+                <default>false</default>
+                <label>GoSafe Landline</label>
+            </value>
+            <value>
+                <fullName>HomeSafe Landline Basic with Voice Ext</fullName>
+                <default>false</default>
+                <label>HomeSafe Landline Basic with Voice Ext</label>
+            </value>
+            <value>
+                <fullName>Philips Lifeline Response Application</fullName>
+                <default>false</default>
+                <label>Philips Lifeline Response Application</label>
+            </value>
+            <value>
+                <fullName>Medication Dispenser</fullName>
+                <default>false</default>
+                <label>Medication Dispenser</label>
+            </value>
+            <value>
+                <fullName>Assessment Tool</fullName>
+                <default>false</default>
+                <label>Assessment Tool</label>
+            </value>
+            <value>
+                <fullName>Philips Brain Fitness</fullName>
+                <default>false</default>
+                <label>Philips Brain Fitness</label>
+            </value>
+            <value>
+                <fullName>Philips Nurseline</fullName>
+                <default>false</default>
+                <label>Philips Nurseline</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

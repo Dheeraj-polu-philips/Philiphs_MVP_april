@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__UsageRecordRatingOption__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Determines how Zuora processes usage records for per-unit usage charges.</description>
+    <label>Usage Record Rating Option</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>End Of Billing Period</fullName>
+                <default>false</default>
+                <label>End Of Billing Period</label>
+            </value>
+            <value>
+                <fullName>On Demand</fullName>
+                <default>false</default>
+                <label>On Demand</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

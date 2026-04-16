@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Trigger_Review_Reminder_Mail__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This flag is used to send Review Reminder mails manually when user clicks the review Reminder button on PTR Overview page.</description>
+    <label>Trigger Review Reminder Mail</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

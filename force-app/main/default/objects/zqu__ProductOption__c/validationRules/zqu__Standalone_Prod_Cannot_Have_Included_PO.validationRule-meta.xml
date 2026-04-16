@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__Standalone_Prod_Cannot_Have_Included_PO</fullName>
+    <active>true</active>
+    <description>A Standalone typed Product cannot have an &quot;IncludedTyped&quot; Product Option</description>
+    <errorConditionFormula>ISPICKVAL( zqu__ParentProduct__r.zqu__Type__c ,&apos;Standalone&apos;) &amp;&amp;  ISPICKVAL( zqu__OptionType__c , &apos;Included&apos;)</errorConditionFormula>
+    <errorMessage>A Standalone Product cannot have a Product Option if the Option Type is Included</errorMessage>
+</ValidationRule>

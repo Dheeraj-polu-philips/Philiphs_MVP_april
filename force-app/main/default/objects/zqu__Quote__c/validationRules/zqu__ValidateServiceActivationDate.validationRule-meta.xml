@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ValidateServiceActivationDate</fullName>
+    <active>true</active>
+    <description>Validate whether Service Activation Date is equal or after Start Date</description>
+    <errorConditionFormula>AND
+     ( NOT ( ISNULL (  zqu__Service_Activation_Date__c  ) ),
+       zqu__Service_Activation_Date__c &lt;  zqu__StartDate__c
+     )</errorConditionFormula>
+    <errorDisplayField>zqu__Service_Activation_Date__c</errorDisplayField>
+    <errorMessage>Service Activation Date cannot be before Start Date</errorMessage>
+</ValidationRule>

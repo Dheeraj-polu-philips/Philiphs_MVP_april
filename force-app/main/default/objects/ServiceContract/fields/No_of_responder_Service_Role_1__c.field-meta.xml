@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_of_responder_Service_Role_1__c</fullName>
+    <description>B2C Us107072 Rollup Summary Field to count number of Responders</description>
+    <label>No of responder Service Role 1</label>
+    <summaryFilterItems>
+        <field>Service_Role__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value>Responder</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Service_Role__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Service_Role__c.Related_to_Service_Address__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Service_Role__c.Account_Type__c</field>
+        <operation>notEqual</operation>
+        <value>Emergency Provider</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Service_Role__c.Service_Agreement__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

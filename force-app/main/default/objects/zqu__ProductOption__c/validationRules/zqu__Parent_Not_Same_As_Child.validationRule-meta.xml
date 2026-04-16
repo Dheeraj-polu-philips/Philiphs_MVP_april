@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__Parent_Not_Same_As_Child</fullName>
+    <active>true</active>
+    <description>Parent Product cannot be the same as Child Product</description>
+    <errorConditionFormula>zqu__ChildProduct__c  =  zqu__ParentProduct__c &amp;&amp; NOT(ISBLANK( zqu__ChildProduct__c )) &amp;&amp; NOT(ISBLANK(  zqu__ParentProduct__c  ))</errorConditionFormula>
+    <errorMessage>Parent Product cannot be the same as Child Product</errorMessage>
+</ValidationRule>

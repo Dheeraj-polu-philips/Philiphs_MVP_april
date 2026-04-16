@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_PD</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(WC_PD__c),LEN(WC_PD__c) &lt;4)</errorConditionFormula>
+    <errorDisplayField>WC_PD__c</errorDisplayField>
+    <errorMessage>PD should be of 4 Characters</errorMessage>
+</ValidationRule>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_for_Claimer_Class_or_Claimer</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        ISBLANK(WC_Claimer_Account__c),
+        ISBLANK(WC_Claimer_Class__c)
+    ),
+    AND(
+        NOT(ISBLANK(WC_Claimer_Account__c)),
+        NOT(ISBLANK(WC_Claimer_Class__c))
+    )
+)</errorConditionFormula>
+    <errorMessage>Either Claimer Class or Claimer Account is mandatory</errorMessage>
+</ValidationRule>

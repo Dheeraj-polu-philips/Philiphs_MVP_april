@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_AI_Operations__c</fullName>
+    <description>UC3 - Messages : Flag to set all the previous messages of consumer.
+UC3 - Summary: Flag to set when the agent click on request summary buttton.
+UC1 - Messages:  Flag to set when the previous conversation logs are fetched.
+UC3 - Customer Summary: Flag to set when the agent click on request summary customer buttton
+UC1 - OfflineMessages  : Flag to set all the previous messages of consumer once its received from Translation.</description>
+    <label>AI Operations</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>UC3 - Messages</fullName>
+                <default>false</default>
+                <label>UC3 - Messages</label>
+            </value>
+            <value>
+                <fullName>UC3 - Summary</fullName>
+                <default>false</default>
+                <label>UC3 - Summary</label>
+            </value>
+            <value>
+                <fullName>UC3 - Customer Summary</fullName>
+                <default>false</default>
+                <label>UC3 - Customer Summary</label>
+            </value>
+            <value>
+                <fullName>UC1 - OfflineMessages</fullName>
+                <default>false</default>
+                <label>UC1 - OfflineMessages</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

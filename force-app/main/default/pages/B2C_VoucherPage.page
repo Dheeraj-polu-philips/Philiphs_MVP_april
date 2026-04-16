@@ -1,0 +1,103 @@
+<apex:page standardController="Voucher__c" extensions="B2C_GenerateVoucherCode" lightningStylesheets="true" sidebar="false" showHeader="false" >
+<style> 
+    .pbSubheader
+        {
+            background-color:#e39321;
+        } 
+</style>
+ <script type="text/javascript">
+        function codeAddress() {
+          getContVoucher();
+        }
+        window.onload = codeAddress;
+        </script>
+       <apex:pageMessages id="errorMessages" escape="true"  />
+
+<apex:form id="form" >
+         
+<apex:actionFunction name="getContVoucher" action="{!CountryVouchers}" reRender="pageBlock" />
+ <apex:pageBlock id="pageBlock" title="Select A Voucher">
+ 
+   <apex:pageBlockSection columns="1">
+    <apex:pageBlockSectionItem >
+     <apex:outputLabel value="Country"></apex:outputLabel>
+     <apex:inputField label="Country" value="{!countryAccount.ShippingCountryCode}" >
+     <apex:actionSupport event="onchange"  action="{!CountryVouchers}" reRender="pageBlock" status="actStatusId" /></apex:InputField> 
+    </apex:pageBlockSectionItem> 
+   
+    <apex:pageBlockSectionItem Rendered="{!Voucheritems.size > 0 && val == true}">
+     <apex:outputLabel value="Type" ></apex:outputLabel>
+     <apex:selectList multiselect="false" size="1"  required="true" value="{!selectedVoucher }">        
+      <apex:selectOptions value="{!Voucheritems}" />
+      <apex:actionSupport event="onchange" action="{!TypeVouchers}" reRender="pageBlock" status="actStatusId" />
+     </apex:selectList> 
+    </apex:pageBlockSectionItem>
+    
+    <apex:pageBlockSectionItem Rendered="{!Voucheritems.size = 0}">
+    <font size="3" color="red">No Vouchers is availble for the selected country</font>
+    </apex:pageBlockSectionItem>
+  
+  <apex:pageBlockSectionItem Rendered="{!SubTypes.size > 0 && val1 == true}" >
+         <apex:outputLabel value="Sub Type" ></apex:outputLabel>
+     <apex:selectList multiselect="false"  required="true" size="1" value="{!selectedSubType }">   
+         <apex:selectOptions value="{!SubTypes}" />    
+         <apex:actionSupport event="onchange" action="{!enableSelect}" reRender="pageBlock" status="actStatusId" />         
+     </apex:selectList> 
+   </apex:pageBlockSectionItem>
+   </apex:pageBlockSection>
+ 
+ <apex:pageBlockButtons location="Bottom">
+ <apex:actionStatus id="actStatusId"  >
+                <apex:facet name="start"  >
+                  <img src="/img/loading.gif" />                    
+                </apex:facet>
+            </apex:actionStatus>
+ <apex:commandButton value="Select Voucher" disabled="{!disablebtn}" action="{!GenerateVoucher}" title="Click this button to generate the voucher code" />
+ <apex:commandButton value="Cancel"  action="{!cancel}" />
+ </apex:pageBlockButtons>
+ </apex:pageBlock>
+ 
+  <apex:pageBlock id="pgblck" rendered="{!val2 == true}">
+  <apex:pageBlockTable value="{!lstSearched}" var="voc">
+      <apex:column value="{!voc.Name}"/>
+      <apex:column value="{!voc.Status__c}"/>
+      <apex:column value="{!voc.Subtype_of_voucher__c }"/>
+      <apex:column value="{!voc.Type_of_voucher__c }"/>
+      <apex:column value="{!voc.Country_Code__c }"/>
+      <apex:column value="{!voc.End_Date__c}"/>
+  </apex:pageBlockTable>
+    
+  <apex:pageBlockSection columns="2">
+   <apex:pageBlockSectionItem >
+   <apex:outputLabel >Email</apex:outputLabel>
+   <apex:inputCheckbox id="textInput3" disabled="{!disableEmail}" selected="{!Emailflag}" />
+   </apex:pageBlockSectionItem>
+   
+   <apex:pageBlockSectionItem >
+   <apex:outputLabel >Basket URL</apex:outputLabel>
+   <apex:inputText value="{!Basket}"  id="textInput2"/> 
+   </apex:pageBlockSectionItem>
+      
+  <apex:pageBlockSectionItem >
+  <apex:outputLabel >Comments</apex:outputLabel>
+  <apex:inputTextarea value="{!Comments}" id="textInput1" rows="4" cols="40"/>
+  </apex:pageBlockSectionItem>
+
+   </apex:pageBlockSection>
+  
+   
+  <apex:pageBlockButtons location="Bottom">
+ <apex:actionStatus id="actStatusId"  >
+                <apex:facet name="start"  >
+                  <img src="/img/loading.gif" />                    
+                </apex:facet>
+            </apex:actionStatus>
+ <apex:commandButton value="Submit Voucher" action="{!SubmitVoucher}" title="Click this button to submit the voucher code" status="actStatusId"/>
+ 
+</apex:pageBlockButtons>
+
+  
+  </apex:pageBlock>
+  
+  </apex:form>
+</apex:page>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>BP_DACH_GBS</name>
+    <queueMembers>
+        <users>
+            <user>julia.byler@philips.com</user>
+            <user>michal.zasada@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>BP_Prospect__c</sobjectType>
+    </queueSobject>
+</Queue>

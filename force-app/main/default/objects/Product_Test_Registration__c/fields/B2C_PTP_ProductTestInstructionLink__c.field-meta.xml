@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_PTP_ProductTestInstructionLink__c</fullName>
+    <description>This fields creates URL for product test status and it is used in visual-force template.</description>
+    <externalId>false</externalId>
+    <formula>IF( Locale__c != &apos;en_SA&apos;, $Setup.B2C_PTP_Community_URL__c.B2C_PTP_Community_URL_Address__c +&apos;?language=&apos;+Locale1__r.SFDC_Language_ID__c+&apos;&amp;id=&apos;+Product_Test__r.Id+&apos;&amp;locale=&apos;+Locale__c +&apos;&amp;page=prdTestPage&apos;, $Setup.B2C_PTP_Community_URL__c.B2C_PTP_Community_URL_Address__c +&apos;?language=&apos;+&apos;cy&apos;+&apos;&amp;id=&apos;+Product_Test__r.Id+&apos;&amp;locale=&apos;+Locale__c +&apos;&amp;page=prdTestPage&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Product Test Instruction Link</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

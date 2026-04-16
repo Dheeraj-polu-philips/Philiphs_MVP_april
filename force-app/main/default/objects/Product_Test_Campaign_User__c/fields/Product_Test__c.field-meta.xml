@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Test__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Product Test</label>
+    <referenceTo>Product_Test__c</referenceTo>
+    <relationshipLabel>Product Test Campaign Users</relationshipLabel>
+    <relationshipName>Product_Test_Campaign_Users</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

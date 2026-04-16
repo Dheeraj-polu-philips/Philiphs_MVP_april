@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ServiceContract$Account</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Id</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Name</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.ContractLineItems$Status__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$LastModifiedDate</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.ContractLineItems$Name</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.ContractLineItems$Id</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.ContractLineItems$Asset</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.ContractLineItems$Asset.Name</field>
+    </columns>
+    <currency>USD</currency>
+    <description>Created on 2 June&apos;20</description>
+    <filter>
+        <criteriaItems>
+            <column>ServiceContract.ContractLineItems$Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Pending Swap</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.ContractLineItems$Asset</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notContain</operator>
+            <value>7150MHB</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Service CLIs Pending Swap</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Service_Contracts_with_Contract_Line_Items__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <sortColumn>ServiceContract$LastModifiedDate</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <timeFrameFilter>
+        <dateColumn>ServiceContract$ActivationDate</dateColumn>
+        <interval>INTERVAL_CURFY</interval>
+    </timeFrameFilter>
+</Report>

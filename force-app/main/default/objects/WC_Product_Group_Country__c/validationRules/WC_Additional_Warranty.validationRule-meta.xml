@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Additional_Warranty</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISBLANK( WC_Additional_Warranty__c )</errorConditionFormula>
+    <errorDisplayField>WC_Additional_Warranty__c</errorDisplayField>
+    <errorMessage>Additional Warranty is required.</errorMessage>
+</ValidationRule>

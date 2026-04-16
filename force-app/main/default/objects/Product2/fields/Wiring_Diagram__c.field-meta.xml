@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Wiring_Diagram__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ServiceDocument4__c &lt;&gt; null ,HYPERLINK(&apos;https://www.p4c.philips.com/cgi-bin/set_scookie?h=&apos;+ $Setup.Md5Hash__c.Hash_Code__c+&quot;&amp;link=&quot;+ServiceDocument4__c, &quot;Click Here&quot;),&quot;&quot;)</formula>
+    <label>Wiring Diagram</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

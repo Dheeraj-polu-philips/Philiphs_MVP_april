@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hybris_true_cannot_have_product_purchase</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Status__c, &apos;Draft&apos;)), INCLUDES(Send_discount_code__c,&apos;For Product Purchase&apos;) ,Hybris_Enabled__c = True)</errorConditionFormula>
+    <errorMessage>General Information Tab: These two options cannot be used simultaneously: discount &apos;For Product Purchase&apos; and &apos;Enable Hybris&apos;. Please choose only one option.</errorMessage>
+</ValidationRule>

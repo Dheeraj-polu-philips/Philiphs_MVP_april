@@ -1,0 +1,57 @@
+<!--* Create By       :   	Pavan ME  
+* Create Date     :   	28-May-2018
+* Description     :   	is to call Lightning app and Lightning components which are related to Trouble shoot
+* Modification Log:
+*   ************************************************************************
+*   * Developer             Date                Description
+*   ************************************************************************
+*   * Pavan ME          28-May-2018           Initial Version.
+*Last Modified by: Anshuman Pratap Singh US ST-3361035-->
+
+<apex:page standardcontroller="Case">
+    <apex:outputPanel layout="block" style="overflow:auto;width:100%;height:1000px" >
+        <apex:includeLightning />
+        <apex:includeScript value="/lightning/lightning.out.js" />
+        <div id="lightning" />  
+        
+        <script>
+        var CaseId = "{!JSENCODE($CurrentPage.parameters.id)}";
+        $Lightning.use("c:B2C_Troubleshooting_Tree_XC1_APP", function() {
+            $Lightning.createComponent(
+                "c:B2C_Troubleshooting_Tree_XC_CMP",  { "CaseId" : CaseId },           
+                "lightning",
+                function(cmp) {   
+                    $A.eventService.addHandler({ "event": "c:B2C_Troubleshooting_event_XC", "handler" : visualForceFunction});
+                });
+        }); 
+        </script>
+        
+        <apex:includeScript value="/support/console/43.0/integration.js"/>
+        <script type="text/javascript">
+        //handler called in lightning out function
+        var visualForceFunction = function(event){
+            var myEventData = event.getParam("refreshbackID");
+            //alert(myEventData);
+            if (sforce.console.isInConsole()) 
+            {
+                //alert('in console');
+                sforce.console.getFocusedPrimaryTabId(showTabId);
+            }
+            else 
+            {
+                window.location.reload();
+            }
+        };
+        var showTabId = function showTabId(result) {
+            // Display the tab ID
+            //alert ('Tab ID: ' + result.id);
+            var subtabId = result.id;
+            sforce.console.refreshPrimaryTabById(subtabId, true, refreshSuccess, true);
+        };
+        var refreshSuccess = function refreshSuccess(result) {
+            
+        };
+        
+        </script>
+    </apex:outputPanel>
+</apex:page>

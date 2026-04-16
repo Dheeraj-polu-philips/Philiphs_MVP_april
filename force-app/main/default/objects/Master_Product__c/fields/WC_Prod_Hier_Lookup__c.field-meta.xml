@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Prod_Hier_Lookup__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>System field to populate Product Hierarchy details</description>
+    <label>Prod Hier Lookup</label>
+    <referenceTo>WC_Product_Hierarchy__c</referenceTo>
+    <relationshipLabel>Master Products</relationshipLabel>
+    <relationshipName>Master_Products</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

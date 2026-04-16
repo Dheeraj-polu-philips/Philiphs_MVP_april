@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission sets assigned to UKI Market BP Managers</description>
+    <hasActivationRequired>true</hasActivationRequired>
+    <label>BP_Manager_UKI</label>
+    <permissionSets>BP_Assign_Lead_Access</permissionSets>
+    <permissionSets>BP_UK_User_Permissions</permissionSets>
+    <permissionSets>Lightning_Enablement_Default</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fax_CPA</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Fax CPA</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/29.0/connection.js&quot;)} 
+var p = new sforce.SObject(&quot;ServiceContract&quot;); 
+p.id = &quot;{!ServiceContract.Id}&quot;;
+var faxEmail = &quot;{!ServiceContract.CPA_Fax_Email__c}&quot;;
+var count = &quot;{!ServiceContract.CPA_Fax_Email_Counter__c}&quot;;
+if(faxEmail == &apos;&apos;)
+{
+alert(&apos;The fax email could not be send. Please populate the fax on account.&apos;);
+}
+else
+{
+ if(count == &apos;&apos;)
+ {
+ p.CPA_Fax_Email_Counter__c = 1;
+ }
+ else{
+ p.CPA_Fax_Email_Counter__c = {!ServiceContract.CPA_Fax_Email_Counter__c} + 1;
+ }
+result = sforce.connection.update([p]); 
+ if ( !result[0].getBoolean(&quot;success&quot;) ) { 
+  var errors = result[0].errors; 
+  var errorMessages = errors.message; 
+  alert( errorMessages );
+ }
+ else
+ {
+  alert(&apos;The fax is successfully sent.&apos;);
+ }
+}
+location.reload(true);</url>
+</WebLink>

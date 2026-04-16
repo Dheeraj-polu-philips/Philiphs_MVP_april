@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FieldSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__PriceChange</fullName>
+    <description>Create/Edit : Price Change on Subscription Renewal section</description>
+    <displayedFields>
+        <field>zqu__UseTenantDefaultForPriceChange__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
+        <field>zqu__PriceChangeOption__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
+        <field>zqu__PriceIncreasePercentage__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <label>Price Change on Subscription Renewal</label>
+</FieldSet>

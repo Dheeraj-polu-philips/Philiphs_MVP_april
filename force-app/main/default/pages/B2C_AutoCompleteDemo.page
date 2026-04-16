@@ -1,0 +1,845 @@
+<apex:page id="pageId"  standardController="Account" extensions="B2C_AutoCompleteDemoExt" showHeader="false" lightningStylesheets="true" docType="html-5.0">
+    <apex:stylesheet value="{!URLFOR($Resource.B2C_AutoCompleteWithModal, '/JQueryUI/css/ui-lightness/jquery-ui-1.8.17.custom.css')}"/>
+    <apex:includeScript value="{!URLFOR($Resource.B2C_AutoCompleteWithModal, '/JQueryUI/js/jquery-1.7.1.min.js')}"/>
+    <apex:includeScript value="{!URLFOR($Resource.B2C_AutoCompleteWithModal, '/JQueryUI/js/jquery-ui-1.8.17.custom.min.js')}"/>
+    <apex:stylesheet value="{!URLFOR($Resource.B2C_AutoCompleteWithModal, '/JQueryModal/css/basic.css')}"/>
+    <apex:includeScript value="/support/console/22.0/integration.js"/>
+    <style type="text/css">
+        .ui-autocomplete-loading { background: white url('{!URLFOR($Resource.B2C_AutoCompleteWithModal, 'AjaxLoad.gif')}') right center no-repeat; }
+        .slds-vf-scope .pbButton {text-align: center;}  
+        .slds-vf-scope .brandSecondaryBrd  .pbHeader .pbTitle:first-child {display:none;}
+    </style>
+    
+    
+    <apex:pageMessages id="MsgId"></apex:pageMessages> 
+    <apex:form id="form">
+        <apex:pageBlock >
+            <apex:pageBlockButtons id="pgbutton" location="top">
+                <apex:outputPanel >
+                    <apex:commandLink value="{!$Label.Auto_Populate}" action="{!autopopulate}" styleClass="btn" style="text-decoration:none;padding:4px;" reRender="form" status="Refresh"  onClick="if(!validate()) return false;" />
+                    <apex:actionStatus id="Refresh">
+                        <apex:facet name="start">
+                            <img src="/img/loading.gif" title="loading.." /><font size="2">Please Wait...</font>
+                        </apex:facet>
+                    </apex:actionstatus>
+                </apex:outputPanel>
+                <!--<apex:commandLink value="Save" action="{!dosave}" target="_parent" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsave()) return false;">-->
+                <!--<apex:commandLink value="Save" rendered="{!addressCheck}" action="{!dosave}" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsave()) return false;" onComplete="resetpage() ;return false;" >--> 
+                <div id="buttonDiv" style="display:inline;">
+                    <apex:commandLink id="accountButton" value="{!$Label.Save}" status="Refresh2" rendered="{!addressCheck}" action="{!dosave}" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsave()) return false;" onComplete="resetpage1() ; return false;"  reRender="MsgId,thePanel" > <!-- US274550: as soon as the error was displayed because of resetpage() it was again reloading.--> 
+                        <apex:param name="citypopulate" value="{!Account.ShippingCity}" assignTo="{!citypopulate}"/>  
+                    </apex:commandLink>
+                    <apex:actionStatus id="Refresh2">
+                        <apex:facet name="start">
+                            <img src="/img/loading.gif" title="loading.." /><font size="2">Please Wait...</font>
+                        </apex:facet>
+                    </apex:actionstatus>
+                </div>
+                <!--<apex:commandLink value="Save" rendered="{!!addressCheck}" action="{!dosave}" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsaveBusinessAccount()) return false;" onComplete="resetpage() ; return false;" >-->
+                <apex:commandLink id="buissnessAccountButton" value="Save" rendered="{!!addressCheck}" action="{!dosave}" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsaveBusinessAccount()) return false;" onComplete="resetpage1() ; return false;"  reRender="MsgId,thePanel"> 
+                    <apex:param name="citypopulate" value="{!Account.ShippingCity}" assignTo="{!citypopulate}"/>  
+                </apex:commandLink>
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+        
+        <apex:pageBlock id="pgblock" >
+            <apex:outputText value="{!$Label.Trillium_Address_Search}" />
+            <apex:pageBlockSection id="pgblocksec" columns="2">
+                
+                <apex:pageBlockSectionItem id="pgblocksecitem">
+                    <!--<apex:outputLabel >Country</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Country}" />
+                    <apex:actionRegion id="PostalList">
+                        <apex:inputField value="{!Account.ShippingCountryCode}" id="theTextInput">
+                           <apex:actionSupport event="onchange" rerender="form" action="{!PostalRender}"/>
+                        </apex:inputField>
+                    </apex:actionRegion>
+                </apex:pageBlockSectionItem>
+                <apex:inputHidden />
+                
+                <apex:pageBlockSectionItem id="pgblocksecitem1">
+                    <!--<apex:outputLabel >Postal Code</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Postal_Code}" />
+                    <apex:panelGrid columns="3">
+                        <apex:inputField value="{!Account.ShippingPostalcode}" id="theTextInput1"/>
+                        <apex:outputText rendered="{!Dropdown}">-</apex:outputText>
+                        <!--US-2799457:Abhinaba Poddar:23-Sep-2023:Commented below code and added apex:inputText:START -->
+                        <!--<apex:selectList size="1" value="{!Postallistvalue}" id="PostalList1" rendered="{!Dropdown}">
+                            <apex:selectOptions value="{!Postaloptionlist}" id="PostalList2" rendered="{!Dropdown}">
+                            </apex:selectOptions>
+                        </apex:selectList>-->
+                        <apex:inputText rendered="{!Dropdown}" maxlength="3" size="3" style="width:3px;height:10px" value="{!DPS}" id="DPS"/>
+                        <!--US-2799457:Abhinaba Poddar:23-Sep-2023:Commented below code and added apex:inputText:END -->
+                    </apex:panelGrid>
+                </apex:pageBlockSectionItem>
+                <apex:inputHidden />
+                
+                
+                <apex:pageBlockSectionItem id="pgblocksecitem5">  
+                    <!--<apex:outputLabel >State</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.State}" />
+                    <apex:inputField value="{!Account.ShippingStateCode}" id="theTextInput2"/>
+                </apex:pageBlockSectionItem>
+                <apex:inputHidden />
+                
+                <apex:pageBlockSectionItem id="pgblocksecitem2">
+                    <!--<apex:outputLabel >City</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.City}" />
+                    <apex:panelGrid columns="2">    <!--US-2799457:Abhinaba Poddar:23-Sep-2023:Added code -->
+                        <apex:inputField value="{!Account.ShippingCity}" id="theTextInput3"/>
+                        <!--US-2799457:Abhinaba Poddar:23-Sep-2023:Added below code:START -->
+                        <apex:selectList size="1" value="{!listvalue}" id="CityId">
+                            <apex:selectOptions value="{!optionlist}" >
+                            </apex:selectOptions>
+                        </apex:selectList>
+                        <!--US-2799457:Abhinaba Poddar:23-Sep-2023:Added below code:END -->
+                    </apex:panelGrid>    <!--US-2799457:Abhinaba Poddar:23-Sep-2023:Added code -->
+                </apex:pageBlockSectionItem>
+                <apex:inputHidden />    <!--US-2799457:Abhinaba Poddar:23-Sep-2023:Added code -->                
+                
+                <apex:pageBlockSectionItem id="pgblocksecitem3">
+                    <!--<apex:outputLabel >Street</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Street}" />
+                    <apex:panelGrid columns="2">
+                        <apex:input id="theTextInput4" value="{!Street}"/>  <!--US-2830061:Abhinaba Poddar:17-Oct-2023:Added this code -->
+                        <!--US-2830061:Abhinaba Poddar:03-Oct-2023:Commented above line and added below code:START -->
+                        <!--<apex:selectList size="1" value="{!listvaluestreet}" id="Street_Options">
+                            <apex:selectOptions value="{!optionliststreet}" >
+                            </apex:selectOptions>
+                        </apex:selectList>-->
+                        <!--US-2830061:Abhinaba Poddar:03-Oct-2023:Commented above line and added below code:END -->
+                    </apex:panelGrid>
+                </apex:pageBlockSectionItem>
+                
+                <apex:inputHidden />
+                <apex:pageBlockSectionItem id="pgblocksecitem7"><!--Sayali Added-->
+                    <apex:outputText value="House Number"/>
+                    <apex:inputField value="{!Account.House_Number__c}" id="houseNumId"/>
+                </apex:pageBlockSectionItem>
+                <apex:inputHidden />
+                
+                <!--<apex:pageBlockSectionItem id="pgblocksecitem8">
+                    <apex:outputText value="County"/>
+                    <apex:inputField value="{!Account.County__c}" id="CountryId" />
+                </apex:pageBlockSectionItem>
+                <apex:inputHidden rendered="{!inputhidden}"/>-->
+                
+                <apex:pageBlockSectionItem id="pgblocksecitem4">
+                    <!--<apex:outputLabel >Township/Borough/Municipality</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Township_Borough_Municipality}"/>
+                    <apex:inputField value="{!Account.Township_Borough_Municipality__c}"  id="theTextInput5"/>
+                </apex:pageBlockSectionItem>
+                <apex:inputHidden />
+                
+                <!--<apex:pageBlockSectionItem id="pgblocksecitem6">
+                    <apex:outputText value="Home Complex/ Facility Name"/>
+                    <apex:inputField value="{!Account.Home_Complex_Facility_Name__pc}"  rendered="{!addressCheck }"  id="HomeComplexFacID"/>
+                </apex:pageBlockSectionItem>
+                <apex:inputHidden rendered="{!addressCheck }"/>-->
+                 
+                
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection id="pgblocksec1">
+                <apex:pageBlockSectionItem id="item3">
+                    <!--<apex:outputLabel rendered="{!addressCheck}">Copy to Home Address </apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Copy_to_Home_Address}" />
+                    <apex:inputcheckbox value="{!homeaddress}" id="box3" rendered="{!addressCheck}"/>
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem id="item4">
+                    <!--<apex:outputLabel rendered="{!addressCheck}">Copy to Mailing Address </apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Copy_to_Mailing_Address}" />
+                    <apex:inputcheckbox value="{!mailingaddress}" id="box4" rendered="{!addressCheck}"/>
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem id="item2">
+                    <!--<apex:outputLabel >Copy to Billing Address</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Copy_to_Billing_Address}" />
+                    <apex:inputcheckbox value="{!billingaddress}" id="box2"/>
+                </apex:pageBlockSectionItem>
+                
+                <apex:pageBlockSectionItem id="item1">
+                    <!--<apex:outputLabel >Copy to Shipping Address</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Copy_to_Shipping_Address}" />
+                    <apex:inputcheckbox value="{!shippingaddress}" id="box1"/>
+                </apex:pageBlockSectionItem>
+                
+                <!--SP1642:US211612 A New Checkbox of Alternate Address is added on the page (START)-->
+                
+                <apex:pageBlockSectionItem id="item5">
+                    <!--<apex:outputLabel rendered="{!addressCheck}">Copy to Alternate Address</apex:outputLabel>-->
+                    <apex:outputText value="{!$Label.Copy_to_Alternate_Address}" rendered="{!addressCheck}"/>
+                    <apex:inputcheckbox value="{!alternateaddress}" id="box5"  rendered="{!addressCheck}"/>
+                </apex:pageBlockSectionItem>
+                
+                
+                <!--SP1642:US211612 (STOP)-->
+                
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        
+        <apex:pageBlock >
+            <apex:pageBlockButtons id="pgbutton1" location="bottom">
+                <apex:outputPanel >
+                    <apex:commandLink value="{!$Label.Auto_Populate}" action="{!autopopulate}" styleClass="btn" style="text-decoration:none;padding:4px;" reRender="form" status="Refresh"  onClick="if(!validate()) return false;" />
+                    <apex:actionStatus id="Refresh">
+                        <apex:facet name="start">
+                            <img src="/img/loading.gif" title="loading.." /><font size="2">Please Wait...</font>
+                        </apex:facet>
+                    </apex:actionstatus>
+                </apex:outputPanel>
+                <!--<apex:commandLink value="Save" action="{!dosave}" target="_parent" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsave()) return false;">-->
+                <!--<apex:commandLink value="Save" rendered="{!addressCheck}" action="{!dosave}" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsave()) return false;" onComplete="resetpage() ;return false;" >--> 
+                <div id="buttonDiv1" style="display:inline;">
+                    <apex:commandLink id="accountButton" value="{!$Label.Save}" status="Refresh1" rendered="{!addressCheck}" action="{!dosave}" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsave()) return false;" onComplete="resetpage1(); return false;"  reRender="MsgId,thePanel,form" > <!-- US274550: as soon as the error was displayed because of resetpage() it was again reloading.--> 
+                        <apex:param name="citypopulate" value="{!Account.ShippingCity}" assignTo="{!citypopulate}"/>  
+                     </apex:commandLink>
+                    <apex:actionStatus id="Refresh1">
+                        <apex:facet name="start">
+                            <img src="/img/loading.gif" title="loading.." /><font size="2">Please Wait...</font>
+                        </apex:facet>
+                    </apex:actionstatus>
+                </div>
+                <!--<apex:commandLink value="Save" rendered="{!!addressCheck}" action="{!dosave}" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsaveBusinessAccount()) return false;" onComplete="resetpage() ; return false;" >-->
+                <apex:commandLink id="buissnessAccountButton" value="Save" rendered="{!!addressCheck}" action="{!dosave}" styleClass="btn" style="text-decoration:none;padding:4px;" onClick="if(!validateonsaveBusinessAccount()) return false;" onComplete="resetpage1() ; return false;"  reRender="MsgId,thePanel"> 
+                    <apex:param name="citypopulate" value="{!Account.ShippingCity}" assignTo="{!citypopulate}"/>  
+                </apex:commandLink>
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+        
+        <!-- Postal code script -->
+        <script type="text/javascript">
+        //$ac - AutoComplete
+        $ac = jQuery.noConflict();
+        
+        function getLoadingImage()
+        {
+            var loadImagURL = "{!URLFOR($Resource.B2C_AutoCompleteWithModal, 'BigLoad.gif')}";
+            var retStr = ['<img src="', loadImagURL ,'" title="loading..." alt="loading..." class="middleAlign" />'];
+            return retStr.join("");
+        }
+        
+        var sourcePage = '/apex/B2C_Account_JSON?core.apexpages.devmode.url=0'; 
+        
+        $ac(function() {
+            var txtVal1 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}"]');
+            var txtVal2 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem:theTextInput}"]');
+            //This method returns the last character of String
+            function extractLast(term) {
+                return term.substr(term.length - 1);
+            }
+            
+            $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}"]').autocomplete({
+                source: function( request, response ) {
+                    
+                    //Abort Ajax
+                    var $this = $ac(this);
+                    var $element = $ac(this.element);
+                    var jqXHR = $element.data('jqXHR');
+                    if(jqXHR)
+                        jqXHR.abort();
+                    
+                    $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}"]').addClass('ui-autocomplete-loading');
+                    //prompt('',sourcePage+'&key='+txtVal1.val());
+                    $element.data('jqXHR',$ac.ajax({
+                        url: sourcePage+'&AccPostalcode='+txtVal1.val()+'&AccCountry='+txtVal2.val(),
+                        dataType: "json",
+                        data: {
+                        },
+                        success: function( data ) {
+                            response( $ac.map( data , function( item ) {
+                                return {
+                                    label: '<a>'+
+                                    "<b>"+item.AccName+"</b>",
+                                    value: item.AccName
+                                }
+                            }));
+                        },
+                        complete: function() {
+                            
+                            //This method is called either request completed or not
+                            $this.removeData('jqXHR');
+                            
+                            //remove the class responsible for loading image
+                            $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}"]').removeClass('ui-autocomplete-loading');
+                        }
+                    })
+                                 );
+                    
+                },
+                search: function() {
+                    /*
+            // If last character is space
+                var term = extractLast(this.value);
+                if(term == " ")
+                {
+                    return true;
+                }
+            */
+                
+                //If String contains at least 1 space
+                if (this.value.indexOf(" ") >= 0)
+                {
+                    $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}"]').autocomplete('option', 'delay', 500);
+                    return true;
+                }
+                return false;
+            },
+            focus: function() {
+                // prevent value inserted on focus
+                return false;
+            },
+            select: function(event, ui) {
+                var selectedObj = ui.item;
+                selectedObj.value = selectedObj.value.replace('-','');
+                //alert(selectedObj.compId);
+                //getCompanyDetail(selectedObj.compId);
+                return true;
+            }
+        }).data("autocomplete")._renderItem = autoCompleteRender;
+        
+    });
+    
+    function autoCompleteRender(ul, item) {
+        return $ac("<li></li>").data("item.autocomplete", item).append(item.label.replace('-','')).appendTo(ul);
+    }
+    
+    </script>
+    <!-- Postal code script end -->     
+    <!-- City Script Start -->
+    
+    <script type="text/javascript">
+    //$ac - AutoComplete
+    
+    $ac = jQuery.noConflict();
+    
+    function getLoadingImage()
+    {
+        var loadImagURL = "{!URLFOR($Resource.B2C_AutoCompleteWithModal, 'BigLoad.gif')}";
+        var retStr = ['<img src="', loadImagURL ,'" title="loading..." alt="loading..." class="middleAlign" />'];
+        return retStr.join("");
+    }
+    
+    var sourcePage = '/apex/B2C_Account_JSON?core.apexpages.devmode.url=0'; 
+    
+    $ac(function() {
+        
+        var txtVal3 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem2:theTextInput3}"]');
+        var txtVal2 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem:theTextInput}"]');
+        var txtValue =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}"]');
+        
+        //This method returns the last character of String
+        function extractLast(term) {
+            return term.substr(term.length - 1);
+        }
+        
+        $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem2:theTextInput3}"]').autocomplete({
+            source: function( request, response ) {
+                
+                //Abort Ajax
+                var $this = $ac(this);
+                var $element = $ac(this.element);
+                var jqXHR = $element.data('jqXHR');
+                if(jqXHR)
+                    jqXHR.abort();
+                
+                $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem2:theTextInput3}"]').addClass('ui-autocomplete-loading');
+                //prompt('',sourcePage+'&key='+txtVal1.val());
+                $element.data('jqXHR',$ac.ajax({
+                    url: sourcePage+'&AccCity='+txtVal3.val()+'&AccCountry='+txtVal2.val()+'&AccPostalcode='+txtValue.val(),
+                    dataType: "json",
+                    data: {
+                    },
+                    success: function( data ) {
+                        response( $ac.map( data , function( item ) {
+                            return {
+                                label: '<a>'+
+                                "<b>"+item.AccName+"</b>",
+                                value: item.AccName
+                            }
+                        }));
+                    },
+                    complete: function() {
+                        
+                        //This method is called either request completed or not
+                        $this.removeData('jqXHR');
+                        
+                        //remove the class responsible for loading image
+                        $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem2:theTextInput3}"]').removeClass('ui-autocomplete-loading');
+                    }
+                })
+                             );
+                
+            },
+            search: function() {
+                /*
+            // If last character is space
+                var term = extractLast(this.value);
+                if(term == " ")
+                {
+                    return true;
+                }
+            */
+                
+                //If String contains at least 1 space
+                if (this.value.indexOf(" ") >= 0)
+                {
+                    $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem2:theTextInput3}"]').autocomplete('option', 'delay', 500);
+                    return true;
+                }
+                return false;
+            },
+            focus: function() {
+                // prevent value inserted on focus
+                return false;
+            },
+            select: function(event, ui) {
+                var selectedObj = ui.item;
+                //alert(selectedObj.compId);
+                //getCompanyDetail(selectedObj.compId);
+                return true;
+            }
+        }).data("autocomplete")._renderItem = autoCompleteRender;
+        
+    });
+    
+    function autoCompleteRender(ul, item) {
+        return $ac("<li></li>").data("item.autocomplete", item).append(item.label).appendTo(ul);
+    }
+    
+    </script> 
+    <!-- City script end -->
+    
+    <!-- Street Script Start -->
+    
+    <script type="text/javascript">
+    //$ac - AutoComplete
+    
+    $ac = jQuery.noConflict();
+    
+    function getLoadingImage()
+    {
+        var loadImagURL = "{!URLFOR($Resource.B2C_AutoCompleteWithModal, 'BigLoad.gif')}";
+        var retStr = ['<img src="', loadImagURL ,'" title="loading..." alt="loading..." class="middleAlign" />'];
+        return retStr.join("");
+    }
+    
+    var sourcePage = '/apex/B2C_Account_JSON?core.apexpages.devmode.url=0'; 
+    
+    $ac(function() {
+        
+        var txtVal4 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem3:theTextInput4}"]');
+        var txtVal3 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem2:theTextInput3}"]');
+        var txtVal2 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem:theTextInput}"]');
+        var txtValue =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}"]');
+        
+        //This method returns the last character of String
+        function extractLast(term) {
+            return term.substr(term.length - 1);
+        }
+        
+        $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem3:theTextInput4}"]').autocomplete({
+            source: function( request, response ) {
+                
+                //Abort Ajax
+                var $this = $ac(this);
+                var $element = $ac(this.element);
+                var jqXHR = $element.data('jqXHR');
+                if(jqXHR)
+                    jqXHR.abort();
+                
+                $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem3:theTextInput4}"]').addClass('ui-autocomplete-loading');
+                //prompt('',sourcePage+'&key='+txtVal1.val());
+                $element.data('jqXHR',$ac.ajax({
+                    url: sourcePage+'&AccCity='+txtVal3.val()+'&AccCountry='+txtVal2.val()+'&AccPostalcode='+txtValue.val()+'&AccStreet='+txtVal4.val(),
+                    dataType: "json",
+                    data: {
+                    },
+                    success: function( data ) {
+                        response( $ac.map( data , function( item ) {
+                            return {
+                                /*label: '<a>'+
+                                "<b>"+item.AccName+"</b>",
+                                value: item.AccName*/
+                                label: '<a>'+item.AccName,
+                                value: item.AccName
+                            }
+                        }));
+                    },
+                    complete: function() {
+                        
+                        //This method is called either request completed or not
+                        $this.removeData('jqXHR');
+                        
+                        //remove the class responsible for loading image
+                        $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem3:theTextInput4}"]').removeClass('ui-autocomplete-loading');
+                    }
+                })
+                             );
+                
+            },
+            search: function() {
+                /*
+            // If last character is space
+                var term = extractLast(this.value);
+                if(term == " ")
+                {
+                    return true;
+                }
+            */
+                
+                //If String contains at least 1 space
+                //if (this.value.indexOf(" ") >= 0)
+                if (txtVal4.val() != '' && txtVal4.val() != null)   //US-2850569:17-Oct-2023:Abhinaba Poddar:Commented above code and added this if-block
+                {
+                    $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem3:theTextInput4}"]').autocomplete('option', 'delay', 500);
+                    return true;
+                }
+                return false;
+            },
+            focus: function() {
+                // prevent value inserted on focus
+                return false;
+            },
+            select: function(event, ui) {
+                var selectedObj = ui.item;
+                //alert(selectedObj.compId);
+                //getCompanyDetail(selectedObj.compId);
+                return true;
+            }
+        }).data("autocomplete")._renderItem = autoCompleteRender;
+        
+    });
+    
+    function autoCompleteRender(ul, item) {
+        return $ac("<li></li>").data("item.autocomplete", item).append(item.label).appendTo(ul);
+    }
+    
+    </script> 
+    <!-- Street script end -->
+    
+    <!-- District Script Start -->
+    
+    <script type="text/javascript">
+    //$ac - AutoComplete
+    
+    $ac = jQuery.noConflict();
+    
+    function getLoadingImage()
+    {
+        
+        var loadImagURL = "{!URLFOR($Resource.B2C_AutoCompleteWithModal, 'BigLoad.gif')}";
+        var retStr = ['<img src="', loadImagURL ,'" title="loading..." alt="loading..." class="middleAlign" />'];
+        
+        return retStr.join("");
+        
+    }
+    
+    var sourcePage = '/apex/B2C_Account_JSON?core.apexpages.devmode.url=0'; 
+    
+    $ac(function() {
+        
+        
+        var txtVal5 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem4:theTextInput5}"]');
+        var txtVal6 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:PostalList1}"]');
+        var txtVal4 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem3:theTextInput4}"]');
+        var txtVal3 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem2:theTextInput3}"]');
+        var txtVal2 =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem:theTextInput}"]');
+        var txtValue =  $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}"]');
+        
+        //This method returns the last character of String
+        function extractLast(term) {
+            return term.substr(term.length - 1);
+        }
+        
+        $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem4:theTextInput5}"]').autocomplete({
+            source: function( request, response ) {
+                
+                //Abort Ajax
+                var $this = $ac(this);
+                var $element = $ac(this.element);
+                var jqXHR = $element.data('jqXHR');
+                if(jqXHR)
+                    jqXHR.abort();
+                
+                $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem4:theTextInput5}"]').addClass('ui-autocomplete-loading');
+                //prompt('',sourcePage+'&key='+txtVal1.val());
+                $element.data('jqXHR',$ac.ajax({
+                    url: sourcePage+'&AccCity='+txtVal3.val()+'&AccCountry='+txtVal2.val()+'&AccPostalcode='+txtValue.val()+'&AccStreet='+txtVal4.val()+'&AccDistrict='+txtVal5.val()+'&AccDPS='+txtVal6.val(),
+                    dataType: "json",
+                    data: {
+                    },
+                    success: function( data ) {
+                        response( $ac.map( data , function( item ) {
+                            return {
+                                label: '<a>'+
+                                "<b>"+item.AccName+"</b>",
+                                value: item.AccName
+                            }
+                        }));
+                    },
+                    complete: function() {
+                        
+                        //This method is called either request completed or not
+                        $this.removeData('jqXHR');
+                        
+                        //remove the class responsible for loading image
+                        $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem4:theTextInput5}"]').removeClass('ui-autocomplete-loading');
+                    }
+                })
+                             );
+                
+            },
+            search: function() {
+                /*
+            // If last character is space
+                var term = extractLast(this.value);
+                if(term == " ")
+                {
+                    return true;
+                }
+            */
+                
+                //If String contains at least 1 space
+                if (this.value.indexOf(" ") >= 0)
+                {
+                    $ac('[id="{!$Component.pgblock:pgblocksec:pgblocksecitem4:theTextInput5}"]').autocomplete('option', 'delay', 500);
+                    return true;
+                }
+                return false;
+            },
+            focus: function() {
+                // prevent value inserted on focus
+                return false;
+            },
+            select: function(event, ui) {
+                var selectedObj = ui.item;
+                //alert(selectedObj.compId);
+                //getCompanyDetail(selectedObj.compId);
+                return true;
+            }
+        }).data("autocomplete")._renderItem = autoCompleteRender;
+        
+    });
+    
+    function autoCompleteRender(ul, item) {
+        
+        return $ac("<li></li>").data("item.autocomplete", item).append(item.label).appendTo(ul);
+        
+    }
+    
+    </script> 
+    
+    <!-- District Script End -->
+    
+    <script type="text/javascript">
+    $ac = jQuery.noConflict();
+    var userProfileName = {!userProfile};
+    var counthere = {!count};
+    if(userProfileName == false && counthere == 0){
+        counthere =counthere +1;
+        document.getElementById("buttonDiv").style.display = 'none';
+        document.getElementById("buttonDiv1").style.display = 'none';
+    }
+    function validate()
+    {
+        var abc = document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}').value;
+        if(abc == "")
+        {
+            alert('Please enter Postal Code to auto populate');
+            return false;
+        }
+        setTimeout(function(){
+            document.getElementById("buttonDiv").style.display = "inline";
+            document.getElementById("buttonDiv1").style.display = 'inline'; 
+            
+        }, 2200);
+        return true;
+    }
+    </script>
+    
+    <script>
+    function validateonsave()
+    {
+        
+        var abc = document.getElementById('{!$Component.pgblock:pgblocksec1:item1:box1}').checked;
+        var cde = document.getElementById('{!$Component.pgblock:pgblocksec1:item2:box2}').checked;
+        var fg = document.getElementById('{!$Component.pgblock:pgblocksec1:item3:box3}').checked;
+        var hi = document.getElementById('{!$Component.pgblock:pgblocksec1:item4:box4}').checked;
+        var alt = document.getElementById('{!$Component.pgblock:pgblocksec1:item5:box5}').checked;
+        
+        
+        
+        if(abc == false && cde == false  && fg == false  && hi == false && alt== false )
+        {
+            alert('Select at least one address type checkbox to save the address.');
+            return false;
+        } 
+        return true;
+    }
+    </script>
+    <!-------US157981- This method is added to extend the VF page for Business Accounts.---->
+    <script>
+    function validateonsaveBusinessAccount()
+    {
+        
+        var abc = document.getElementById('{!$Component.pgblock:pgblocksec1:item1:box1}').checked;
+        var cde = document.getElementById('{!$Component.pgblock:pgblocksec1:item2:box2}').checked;
+        
+        if(abc == false && cde == false)
+        {
+            
+            alert('Select at least one address type checkbox to save the address.');
+            return false;
+        } 
+        return true;
+    }
+    </script>
+    <!---------->
+    
+    <apex:outputPanel id="thePanel">
+        <script type="text/javascript">
+        function resetpage1(){
+            //alert('{!errorValue}');
+            if('{!errorValue}' == 'false'){
+                
+                resetpage();
+            }
+        }
+        </script>
+        
+    </apex:outputPanel>
+    
+    <script type="text/javascript">
+    
+    function resetpage(){
+        // start BUG:2701701:PROD: After filling Trillium address entire page is getting refreshed and omnichannel popup is displayed
+        document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem:theTextInput}').value = '';
+        document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem5:theTextInput2}').value = '';
+        document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem1:theTextInput1}').value = '';
+        document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem2:theTextInput3}').value = '';
+        //document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem3:theTextInput4}').value = '--None--';
+        document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem3:theTextInput4}').value = '';
+        document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem4:theTextInput5}').value = '';
+        document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem7:houseNumId}').value = '';
+        document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem2:CityId}').value = '--None--';
+        //US-2830061:06-Oct-2023:Abhinaba Poddar:Added below code:START
+        if(document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem1:DPS}')!=null){
+            document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem1:DPS}').value = '';
+        }
+        //US-2830061:06-Oct-2023:Abhinaba Poddar:Added below code:END
+        document.getElementById('{!$Component.pgblock:pgblocksec1:item1:box1}').checked = false;
+        document.getElementById('{!$Component.pgblock:pgblocksec1:item2:box2}').checked = false;
+        document.getElementById('{!$Component.pgblock:pgblocksec1:item3:box3}').checked = false;
+        document.getElementById('{!$Component.pgblock:pgblocksec1:item4:box4}').checked = false;
+        document.getElementById('{!$Component.pgblock:pgblocksec1:item5:box5}').checked = false;
+        // END BUG:2701701:PROD: After filling Trillium address entire page is getting refreshed and omnichannel popup is displayed
+        //document.getElementById('{!$Component.pgblock:pgblocksec:pgblocksecitem:theTextInput}').value = '';
+        // for service console
+        
+        //==============if and else added by Aanchal ======================//
+        //alert('{!errorValue}');
+        
+        if(sforce.console == null){
+            sforce.console = (function() {
+                var VERSION = '30.0'; //TODO: changed this to mark this toolkit as an internal API, also update Sfdc.xdomain.Util.usePostMessage() accordingly
+                var CALLEE_NAME = 'sfdc-console';
+                var txn_id = 0;
+                var ON_CALL_END = 'onCallEnd';
+                var ADD_EVENT_LISTENER = 'addEventListener';
+                var ADD_PUSH_NOTIFICATION_LISTENER = 'addPushNotificationListener';
+                var caller;
+                var registry;
+                
+                /**
+         * A class representing a generic registry for storing event and regular function callbacks
+         */
+                var Registry = function() {
+                    this.registry = {};
+                };
+                
+                Registry.prototype.registerFunction = function(funcName, func, scope) {
+                    this.registry[funcName] = {func : func, scope : scope};
+                };
+                
+                Registry.prototype.getFunction = function(funcName) {
+                    return this.registry[funcName];
+                };
+                
+                Registry.prototype.removeFunction = function(funcName) {
+                    delete this.registry[funcName];
+                };
+                
+                var canvasClient = (function() {
+                    var parsedRequest = null;
+                    
+                    return {
+                        isCanvasContext : function() {
+                            return !!(typeof Sfdc !== 'undefined' && Sfdc.canvas && Sfdc.canvas.client);
+                        },
+                        
+                        // this is called from isInConsole API
+                        // need to make sure canvas is enabled and JSON is available because isInConsole 
+                        // can be called from standard app with older browsers (IE7)
+                        isInConsole : function () {
+                            if (this.isCanvasContext()) {
+                                parsedRequest = this.getParsedRequest();
+                                
+                                if (parsedRequest) {
+                                    var environment = parsedRequest.context.environment;
+                                    if (environment && environment.parameters.isInConsole) {
+                                        return true;
+                                    }
+                                }
+                            }
+                            return false;
+                        }
+                    };
+                })();
+                
+                return {
+                    /**
+             * Return true if this page is a console page
+             */
+                isInConsole: function() {
+                    var qs = location.search;
+                    
+                    return (qs.length !== 0 && ((qs.indexOf("?isdtp=") > -1) 
+                                                || (qs.indexOf("&isdtp=") > -1)))
+                    || canvasClient.isInConsole();
+                }
+            };
+            })();
+        }
+        
+        if (sforce.console.isInConsole())
+        {
+            sforce.console.getEnclosingPrimaryTabId(function (result)
+                                                    {
+                                                        // alert(result.id);
+                                                        sforce.console.refreshPrimaryTabById(result.id, true);
+                                                        return false;
+                                                    },2000);
+        }
+        //commented below as a part of //START:US 2595736: PIL : Technical Debt - Optimize the code for synchronous functions | VF- /apex/B2C_AutoCompleteDemo
+        /*else if(sforce.one != undefined)
+        {
+            var accId = '{!Account.Id}'; 
+            sforce.one.editRecord(accId);    
+        }*///END :US 2595736: PIL : Technical Debt - Optimize the code for synchronous functions | VF- /apex/B2C_AutoCompleteDemo
+            else
+            {
+                // window.top.location='/{!Account.id}';
+                var accId = '{!Account.Id}'; 
+                sforce.one.navigateToSObject(accId, 'deatil'); 
+            }
+    } 
+    
+    </script>
+    </apex:form> 
+    <script>
+    setFocus = function() { return; }
+    </script>
+    
+</apex:page>

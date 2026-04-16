@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__QuoteOrderDate__c</fullName>
+    <deprecated>false</deprecated>
+    <description>If Orders is enabled this sets both the Order Date and Booking Date fields. If Orders is not enabled this sets just the Booking Date field for Subscriptions or Amendments.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>If Orders is enabled this sets both the Order Date and Booking Date fields. If Orders is not enabled this sets just the Booking Date field for Subscriptions or Amendments.</inlineHelpText>
+    <label>Quote Order Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

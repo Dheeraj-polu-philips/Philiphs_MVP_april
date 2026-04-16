@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecommendationStrategy xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contextRecordType>Case</contextRecordType>
+    <filter>
+        <childNode>Symptom_Code</childNode>
+        <label>Symptom code1</label>
+        <name>Symptom_code1</name>
+        <expression>AND($Record.Symptom_code_required__c=true,ISBlank($Record.Symptom_Key__c))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_Trillium_Validation_Recommendation</childNode>
+        <label>Filter Trillium Address Validation Recommendation</label>
+        <name>Filter_Trillium_Address_Validation_Recommendation</name>
+        <expression>AND($Record.Account.Validated_Home_Address__c = false,(!And(CONTAINS($Record.Troubleshoot_Resolution_Action__c, &apos;Create Work order&apos;),($Record.Executed_Local_Policy_Create_Work_order__c = false))),OR(!ISPICKVAL($Record.Account.billingcountryCode ,&apos;JP&apos;), !ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;JP&apos;)),OR(!ISPICKVAL($Record.Account.billingcountryCode ,&apos;KR&apos;), !ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;KR&apos;))) </expression>
+    </filter>
+    <filter>
+        <childNode>Load_Troubleshoot_Action_Resolution_Create_Work_order</childNode>
+        <description>Troubleshoot Local Policy Create work order NBA for all countries</description>
+        <label>Load Create Work order action for case</label>
+        <name>Load_Create_Work_order_action_for_case</name>
+        <expression>And(CONTAINS($Record.Troubleshoot_Resolution_Action__c, &apos;Create Work order&apos;),($Record.Executed_Local_Policy_Create_Work_order__c = false))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_Troubleshoot_Action_Resolution_Create_Replacement</childNode>
+        <description>Troubleshoot Local Policy Create replacement order NBA for all countries</description>
+        <label>Load Create Replacement action for case</label>
+        <name>Load_Create_Replacement_action_for_case</name>
+        <expression>And(CONTAINS($Record.Troubleshoot_Resolution_Action__c, &apos;Create Replacement via OTS&apos;),($Record.Executed_Local_Policy_Create_Replacement__c = false))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_Troubleshoot_Action_Resolution_Offer_Discount_Voucher</childNode>
+        <label>Load Offer Discount Voucher action for case(UK)</label>
+        <name>Load_Offer_Discount_Voucher_action_for_case_UK</name>
+        <expression>And(CONTAINS($Record.Troubleshoot_Resolution_Action__c, &apos;Offer Discount Voucher 20%&apos;),($Record.Executed_Local_Policy_Discount_Voucher__c = false),OR(ISPICKVAL($Record.Account.billingcountryCode ,&apos;GB&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;GB&apos;)))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_Troubleshoot_Action_Resolution_Offer_Discount_Vouchers_Non_GB</childNode>
+        <description>Troubleshoot Local Policy Create work order NBA for all countries except UK</description>
+        <label>Load Troubleshoot Offer Discount Voucher action for case non UK</label>
+        <name>Load_Troubleshoot_Offer_Discount_Voucher_action_for_case_non_UK</name>
+        <expression>And(CONTAINS($Record.Troubleshoot_Resolution_Action__c, &apos;Offer Discount Voucher&apos;),($Record.Executed_Local_Policy_Discount_Voucher__c = false),($Record.Country_For_NBA__c = Country_Code__c),(OR(!ISPICKVAL($Record.Account.billingcountryCode ,&apos;GB&apos;), !ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;GB&apos;))))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_Missing_Info_Recommendation</childNode>
+        <label>Load PI Recommendations</label>
+        <name>Load_PI_Recommendations</name>
+        <expression>AND(NOT(ISBLANK($Record.Account.Id)),$Record.Account.IsPersonAccount,OR(ISBLANK($Record.Account.FirstName), ISPICKVAL($Record.Account.Permission_Granted__c, &quot;Not Asked&quot;),ISBLANK($Record.Account.PersonEmail), ISBLANK($Record.Account.PersonMobilePhone)))</expression>
+    </filter>
+    <filter>
+        <childNode>Case_Opt_In</childNode>
+        <label>Load only if Account is not opted in</label>
+        <name>Load_only_if_Account_is_not_opted_in</name>
+        <expression>OR(ISPICKVAL($Record.Account.Permission_Granted__c, &quot;Opt Out&quot;), ISPICKVAL($Record.Account.Permission_Granted__c, &quot;Not Asked&quot;))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_UK_Voucher_Recommendation</childNode>
+        <label>Filter UK Voucher Recommendations</label>
+        <name>Filter_UK_Voucher_Recommendations</name>
+        <expression>OR(ISPICKVAL($Record.Account.billingcountryCode ,&apos;GB&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;GB&apos;))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_FR_Voucher_Recommendation</childNode>
+        <label>Filter FR Voucher Recommendations</label>
+        <name>Filter_FR_Voucher_Recommendations</name>
+        <expression>OR(ISPICKVAL($Record.Account.billingcountryCode ,&apos;FR&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;FR&apos;))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_US_Voucher_Recommendation</childNode>
+        <label>Filter US Voucher Recommendations</label>
+        <name>Filter_US_Voucher_Recommendations</name>
+        <expression>OR(ISPICKVAL($Record.Account.billingcountryCode ,&apos;US&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;US&apos;))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_NBA_Safety</childNode>
+        <label>Filter NBA safety Poland</label>
+        <name>Filter_NBA_safety</name>
+        <expression>AND(ISPICKVAL($Record.Escalation_Type__c ,&apos;Safety Escalation&apos;), ISPICKVAL($Record.Status ,&apos;Escalated&apos;), OR(ISPICKVAL($Record.Account.billingcountryCode ,&apos;PL&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;PL&apos;)))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_comment_NBA</childNode>
+        <label>case comment UKI</label>
+        <name>case_comment</name>
+        <expression>AND(ISPICKVAL($Record.Escalation_Type__c ,&apos;Safety Escalation&apos;), ISPICKVAL($Record.Status ,&apos;Escalated&apos;), OR(ISPICKVAL($Record.Account.billingcountryCode ,&apos;GB&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;GB&apos;),ISPICKVAL($Record.Account.billingcountryCode ,&apos;IE&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;IE&apos;)))</expression>
+    </filter>
+    <filter>
+        <childNode>LOADAPAC</childNode>
+        <label>APAC</label>
+        <name>APAC</name>
+        <expression>AND(ISPICKVAL($Record.Escalation_Type__c ,&apos;Safety Escalation&apos;), ISPICKVAL($Record.Status ,&apos;Escalated&apos;), OR(ISPICKVAL($Record.Account.billingcountryCode ,&apos;SG&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;SG&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;AU&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;AU&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;NZ&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;NZ&apos;)))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_comment_NBA_Nordics</childNode>
+        <label>Filter Nordics,Iberia,France,BNL</label>
+        <name>Filter_Nordics</name>
+        <expression>AND(ISPICKVAL($Record.Escalation_Type__c ,&apos;Safety Escalation&apos;), ISPICKVAL($Record.Status ,&apos;Escalated&apos;), OR(ISPICKVAL($Record.Account.billingcountryCode ,&apos;SE&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;SE&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;NO&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;NO&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;DK&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;DK&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;FI&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;FI&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;FR&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;FR&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;ES&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;ES&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;PT&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;PT&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;BE&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;BE&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;NL&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;NL&apos;), ISPICKVAL($Record.Account.billingcountryCode ,&apos;LU&apos;), ISPICKVAL($Record.Contact.OtherCountryCode ,&apos;LU&apos;)))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_Voucher_Recommendations</childNode>
+        <label>Filter Voucher Recommendations</label>
+        <name>Filter_Voucher_Recommendations</name>
+        <expression>AND($Record.Country_For_NBA__c = Country_Code__c,$Record.Asset.Product2.Name != null, OR($Record.Asset.Product2.Name = Product_CTN__c,$Record.Asset.Product2.SubCategory__c = Product_Sub_Category__c))</expression>
+    </filter>
+    <filter>
+        <childNode>Load_Campaign_non_voucher_recommedations</childNode>
+        <label>Filter non voucher campaign recommendations</label>
+        <name>Filter_non_voucher_campaign_recommendations</name>
+        <expression>AND($Record.Country_For_NBA__c = Country_Code__c,(!ISPICKVAL(Campaign_Category__c,&apos;Percentage Voucher&apos;)),$Record.Asset.Product2.Name != null, OR($Record.Asset.Product2.Name = Product_CTN__c,$Record.Asset.Product2.SubCategory__c = Product_Sub_Category__c))</expression>
+    </filter>
+    <label>Case Strategy</label>
+    <recommendationLimit>
+        <childNode>Filter_Voucher_Recommendations</childNode>
+        <label>Never Reoffer</label>
+        <name>Never_Reoffer</name>
+        <filterMode>Accepted</filterMode>
+        <filterMode>Rejected</filterMode>
+        <lookbackDuration>365</lookbackDuration>
+        <maxRecommendationCount>1</maxRecommendationCount>
+    </recommendationLimit>
+    <recommendationLimit>
+        <childNode>Filter_non_voucher_campaign_recommendations</childNode>
+        <label>Never Offer NBA</label>
+        <name>Never_Offer_NBA</name>
+        <filterMode>Accepted</filterMode>
+        <filterMode>Rejected</filterMode>
+        <lookbackDuration>365</lookbackDuration>
+        <maxRecommendationCount>1</maxRecommendationCount>
+    </recommendationLimit>
+    <recommendationLoad>
+        <label>Symptom Code</label>
+        <name>Symptom_Code</name>
+        <condition>
+            <field>Name</field>
+            <operator>CONTAINS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Symptom</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load Trillium Validation Recommendation</label>
+        <name>Load_Trillium_Validation_Recommendation</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Precisely Address</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load Troubleshoot Action Resolution Create Work order</label>
+        <name>Load_Troubleshoot_Action_Resolution_Create_Work_order</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Create Work order</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load Troubleshoot Action Resolution Create Replacement</label>
+        <name>Load_Troubleshoot_Action_Resolution_Create_Replacement</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Create Replacement via OTS</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load Troubleshoot Action Resolution Offer Discount Voucher</label>
+        <name>Load_Troubleshoot_Action_Resolution_Offer_Discount_Voucher</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Offer Discount Voucher</value>
+            </value>
+        </condition>
+        <condition>
+            <field>Country_Code__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>GB</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load Troubleshoot Action Resolution Offer Discount Vouchers Non GB</label>
+        <name>Load_Troubleshoot_Action_Resolution_Offer_Discount_Vouchers_Non_GB</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Offer Discount Voucher</value>
+            </value>
+        </condition>
+        <condition>
+            <field>Country_Code__c</field>
+            <operator>NOT_EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>GB</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load Missing Info Recommendation</label>
+        <name>Load_Missing_Info_Recommendation</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Missing PI</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Case Opt-In</label>
+        <name>Case_Opt_In</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Case-Opt-In</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load UK Voucher Recommendation</label>
+        <name>Load_UK_Voucher_Recommendation</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>UK Voucher</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load FR Voucher Recommendation</label>
+        <name>Load_FR_Voucher_Recommendation</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>FR Voucher</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load US Voucher Recommendation</label>
+        <name>Load_US_Voucher_Recommendation</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>US Voucher</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load Voucher Recommendations</label>
+        <name>Load_Voucher_Recommendations</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Campaign</value>
+            </value>
+        </condition>
+        <condition>
+            <field>Is_Voucher_Campaign_Active__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>BOOLEAN</type>
+                <value>true</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load Campaign non voucher recommedations</label>
+        <name>Load_Campaign_non_voucher_recommedations</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Campaign</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load NBA Safety Poland</label>
+        <name>Load_NBA_Safety</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Attachment</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load comment NBA UKI</label>
+        <name>Load_comment_NBA</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Comments</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>LOADAPAC</label>
+        <name>LOADAPAC</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Attachment</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <recommendationLoad>
+        <label>Load comment NBA Nordics,Iberia,France,BNL</label>
+        <name>Load_comment_NBA_Nordics</name>
+        <condition>
+            <field>Category__c</field>
+            <operator>EQUALS</operator>
+            <value>
+                <type>TEXT</type>
+                <value>Comments</value>
+            </value>
+        </condition>
+        <conditionLogic>and</conditionLogic>
+        <object>Recommendation</object>
+    </recommendationLoad>
+    <union>
+        <childNode>Symptom_code1</childNode>
+        <childNode>Filter_Trillium_Address_Validation_Recommendation</childNode>
+        <childNode>Load_Create_Work_order_action_for_case</childNode>
+        <childNode>Load_Create_Replacement_action_for_case</childNode>
+        <childNode>Load_Offer_Discount_Voucher_action_for_case_UK</childNode>
+        <childNode>Load_Troubleshoot_Offer_Discount_Voucher_action_for_case_non_UK</childNode>
+        <childNode>Load_PI_Recommendations</childNode>
+        <childNode>Load_only_if_Account_is_not_opted_in</childNode>
+        <childNode>Filter_UK_Voucher_Recommendations</childNode>
+        <childNode>Filter_FR_Voucher_Recommendations</childNode>
+        <childNode>Filter_US_Voucher_Recommendations</childNode>
+        <childNode>Never_Reoffer</childNode>
+        <childNode>Never_Offer_NBA</childNode>
+        <childNode>Filter_NBA_safety</childNode>
+        <childNode>case_comment</childNode>
+        <childNode>APAC</childNode>
+        <childNode>Filter_Nordics</childNode>
+        <label>Output</label>
+        <name>Output_bf68e681b43c4c309a82cd090146a062</name>
+    </union>
+</RecommendationStrategy>

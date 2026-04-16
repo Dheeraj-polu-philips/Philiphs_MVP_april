@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PHM_Master_Products</fullName>
+    <columns>NAME</columns>
+    <columns>GrantGroup__c</columns>
+    <columns>Business_Group_Name__c</columns>
+    <columns>Business_Group_Code__c</columns>
+    <columns>Article_Group_Name__c</columns>
+    <columns>Main_Article_Group_Name__c</columns>
+    <columns>ExtendedWarranty__c</columns>
+    <columns>SerialNumberFormat__c</columns>
+    <columns>SerialNumberlocation__c</columns>
+    <columns>SerialNumberMandatory__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>GrantGroup__c</field>
+        <operation>equals</operation>
+        <value>Philips HM</value>
+    </filters>
+    <label>PHM Master Products</label>
+    <language>en_US</language>
+</ListView>

@@ -1,0 +1,372 @@
+<apex:page showHeader="false" language="ar_ae">
+    
+    <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script src="https://www.crsc.philips.com/crsc/scripts/_page.webfont.all.js"></script>
+        
+        <script>
+            _page.webfont.load ("centrale_sans_book", function (fontname, isNotActive) {
+                console.log("font loaded:" + fontname);
+            });
+        </script>
+        <script>
+        _page.webfont.load ("Centrale_Sans_Light", function (fontname, isNotActive) {
+            console.log("font loaded:" + fontname);
+        });
+        </script>
+        
+        <style>
+            
+            
+            .header-logo{
+            position:relative;
+            height:100%;
+            width:100%;
+            margin-left: 5%;
+            text-align: left;
+            }    
+            
+            .header-title{
+            font-size: 34px;
+            line-height: 35px;
+            color: rgb(255,255,255);
+            font-family: Centrale_Sans_Light;
+            font-weight: 300;
+            margin-left: 5%;
+            margin-right: auto;
+            }
+            .account-info{
+            font-size: 13px;
+            <!--line-height: 24px;-->
+            color: rgb(255,255,255);
+            font-family: centrale_sans_book;
+            margin-left: 5%;
+            margin-right: auto;
+            }
+            .account-info label {
+            
+            display: block;
+            margin: 0px 0px 0px 0px;
+            /*float:left;   */
+            }
+            
+            .account-info label>span{
+            color: white;
+            width: 120px;
+            font-size: 13px;
+            float: left;
+            padding-right: 10px;
+            }
+            
+            .account-info input {
+            background: #fff;   
+            border: 1px solid #c6c7cc;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, .1);
+            color: #636466;
+            padding: 5px;
+            margin-top: 26px;
+            max-width: 100%;
+            font-family: centrale_sans_book;
+            font-size: 13px;
+            width: 90%;
+            <!--height: 40px;
+            padding: 5px 5px;-->
+            margin: 8px 0;
+            box-sizing: border-box;
+            }
+            .account-info textarea{
+            background: #fff;
+            border: 1px solid #c6c7cc;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, .1);
+            color: #636466;
+            padding: 5px;
+            margin-top: 26px;
+            max-width: 100%;
+            font-family: inherit;
+            font-size: 13px;
+            width: 90%;
+            height: 55px;
+            padding: 5px 5px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            }
+            .account-action{
+            margin-left: 4%;
+            margin-right: auto; 
+            border:none;
+            }
+            .account-action .btn {
+            background: #54a2c9;
+            border: 0;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: Centrale_Sans_Light;
+            
+            width: 84px;
+            height: 0px;
+            margin-top: 0px;
+            margin-left: 0px;
+            padding-left: 9px;
+            padding-right: 12px;
+            padding-top: 8px;
+            padding-bottom: 25px;
+            
+            }
+            
+            .account-action label { 
+            
+            float: left;
+            margin: 5px 0 0 0px;
+            
+            }
+            
+            .account-action tr {
+            vertical-align:top;
+            }
+            .account-action span {
+            color:white;
+            
+            }
+            .note{
+            float:left;
+            font-size: 11px;
+            font-family: centrale_sans_book;
+            line-height: 20px;
+            width: 100%;
+            }
+            .account-action label > span{
+            
+            padding: 8px;
+            
+            color:white;
+            }
+            
+            .error {
+            color: #FF9933;
+            }
+            table{
+            width: 90%;
+            }
+            #background {
+            position: relative;
+            display: block; 
+            width: 100%;
+            height: 15%;
+            position: relative;
+            background-color: #1474a4;
+            }
+            #background1 {
+            position: relative;
+            display: block; 
+            width: 100%;
+            height: 70%;
+            position: relative;
+            background-color: #176397;
+            margin-bottom: 0px;
+            }
+            #ChatUpdate{
+            width: 20px;
+            height: 18px;
+            background-color: #ffffff;
+            border: 1px solid #afafaf;
+            margin-left: 5%;
+            }
+            #ChatUpdate1{
+            width: 20px;
+            height: 18px;
+            background-color: #ffffff;
+            border: 1px solid #afafaf;
+            margin-left: 5%;
+            }
+            /*#prechat_submit1 {
+            font-size: 10px;
+            max-width: 100px;
+            max-height: 50px;
+            }*/
+            body {
+              overflow-x: hidden !important;
+            //overflow-y: hidden !important;
+              
+            }
+            body > * {
+              max-width: 100% !important;
+            }
+        </style>
+    </head>
+    <script type='text/javascript'> 
+    
+    (function() { 
+        function handlePageLoad() { 
+            var endpointMatcher = new RegExp("[\\?\\&]endpoint=([^&#]*)"); 
+           
+            
+            document.getElementById('prechatForm').setAttribute('action',
+                                                         decodeURIComponent(endpointMatcher.exec(document.location.search)[1]));
+          
+        
+        } if (window.addEventListener) { 
+            window.addEventListener('load', handlePageLoad, false); 
+        } else { window.attachEvent('onload', handlePageLoad, false); 
+               }})(); 
+    </script>
+    
+    <body style="background-color:#176397 ;">
+        
+    <body1>
+        <div id="background">
+            <table style="width:100%;text-align:center; vertical-align:middle align:center" >
+                <tbody>
+                    <tr >
+                        <div class="header-logo" style="max-width:100%;text-align:left; vertical-align:middle align:center; height: 48px">
+                            <apex:image url="{!$Resource.LandPhilips}" />
+                        </div>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body1>
+    <body2>
+        <div id="background1">
+            <br></br>
+    <table style="width:100%;text-align:center; vertical-align:middle align:center" >
+        <tbody>
+            <tr >
+                <div class="header-title">{!$Label.PreHeader1}</div>
+            </tr>
+            <tr>
+                <div class="header-title">{!$Label.PreHeader2}</div>
+            </tr>
+        </tbody>
+    </table> 
+    <form method='post' id='prechatForm'>
+        
+        <div class="account-info">
+            
+            <label for="fname"><span >{!$Label.FirstName}</span><br></br>
+            
+            <input type="text"   name='liveagent.prechat:FirstName' id='firstName' placeholder="{!$Label.FirstName}"/>
+        </label>
+        
+        <label for="lname"><span >{!$Label.LastName} *</span><br></br>
+        
+        <input type="text"   name='liveagent.prechat:LastName' id='lastName' placeholder="{!$Label.LastName}" required='true'/>
+    </label>
+    
+    <label><span>{!$Label.EmailId} *</span><br></br>
+    <input type="text" placeholder="{!$Label.Email_ID_Sample}" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" name='liveagent.prechat:Email' required='true'/>
+    </label>
+
+    <label><span>{!$Label.QuestionToUs} *</span><br></br>
+    <textarea placeholder="{!$Label.QuestionToUs}" required='true' name='liveagent.prechat:Subject' id='Subject' /><br></br>
+    <em data-i18n="Max-characters" style="font-size:12px;">{!$Label.MaxLength}</em>
+    </label>
+
+</div>
+<div class="account-action" >
+    <table>
+    <tbody>
+        <tr>
+            <label>
+                <td width="40">
+                    <input type="checkbox" name="liveagent.prechat:Permission Granted" id="ChatUpdate" value="true"/>
+                </td>
+                <td style="width:100%;font-size: 12px;font-family: centrale_sans_book;line-height: 20px;">
+                    <span>{!$Label.NewsUpdate}.
+                    </span>
+                </td>
+            </label>
+        </tr>
+        <tr> 
+            <label> 
+                    <td width="40">
+                        <input type="checkbox" name="liveagent.prechat:Need Transcript?" id="ChatUpdate1" value="true" />
+                    </td>
+                    <td style="width:100%;font-size: 12px;font-family: centrale_sans_book;line-height: 20px;">
+                        <span>{!$Label.ChatTranscript}.</span>
+                    </td>
+            </label>
+        </tr>
+        <tr>
+            <lable>
+                <td width="40">
+                </td>
+                <td style="width:100%;">
+                    <span class="note">{!$Label.Note}</span>
+                </td>
+            </lable>
+        </tr>
+        <tr>
+            <table>
+                <tr>
+                    <td >
+                    <input class="btn" type="submit" value="{!$Label.ChatButton}" id="prechat_submit1" style="width:auto; height: 30px;"/>
+                    </td>
+                </tr>
+            </table>
+            
+        </tr>
+    </tbody>
+</table>
+    <br></br>
+</div>
+
+<!-- send check box data to live chat trandcript -->
+<input type="hidden" name="liveagent.prechat.save:Need Transcript?" value="Need_Transcript__c" />     
+<input type="hidden" name="liveagent.prechat.save:Permission Granted" value="perm_Grant__c" />     
+
+
+<!-- map: Use the data from prechat form to map it to the Salesforce record's fields -->
+<input type="hidden" name="liveagent.prechat:Origin" value="Chat" />
+<input type="hidden" name="liveagent.prechat:Country" value="United Arab Emirates" />
+<input type="hidden" name="liveagent.prechat:RecordType" value="{!$Label.PersonAccount}" />
+<input type="hidden" name="liveagent.prechat:CaseRecordType" value="{!$Label.Case_Rec_Type_Products}" />               
+<input type="hidden" name="liveagent.prechat.findorcreate.map:Account" value="FirstName,FirstName;LastName,LastName;PersonEmail,Email;RecordTypeId,RecordType;PersonMailingCountry,Country; PersonOtherCountry,Country; ShippingCountry,Country; BillingCountry,Country;" />
+
+<input type="hidden" name="liveagent.prechat.findorcreate.map:Case" value="Description,Subject;Subject,Subject;caseCustomEmail__c,Email;Origin,Origin;RecordTypeId,CaseRecordType" />
+<input type="hidden" name="liveagent.prechat.findorcreate.map:Account" value="PersonEmail,Email;" />
+<input type="hidden" name="liveagent.prechat.findorcreate.map:Account" value="perm_Grant__c,perm_Grant;" />
+
+
+<!-- doFind, doCreate and isExactMatch example for a Contact: 
+Find a contact whose Email exactly matches the value provided by the customer in the form 
+If there's no match, then create a Contact record and set it's First Name, Last Name, Email, and Phone to the values provided by the customer -->
+<!--<input type="hidden" name="liveagent.prechat.findorcreate.map.doFind:Contact" value="Email,true" />
+<input type="hidden" name="liveagent.prechat.findorcreate.map.isExactMatch:Contact" value="Email,true" />-->
+<!--<input type="hidden" name="liveagent.prechat.findorcreate.map.doFind:Case" value="caseCustomEmail__c,true;" />-->
+<input type="hidden" name="liveagent.prechat.findorcreate.map.doFind:Account" value="PersonEmail,true;" />
+<input type="hidden" name="liveagent.prechat.findorcreate.map.isExactMatch:Account" value="PersonEmail,true;" />
+
+<!-- If the Account is not found, then create one with the following fields set -->
+<input type="hidden" name="liveagent.prechat.findorcreate.map.doCreate:Account" value="FirstName,true;LastName,true;PersonEmail,true;RecordTypeId,true;PersonMailingCountry, true; PersonOtherCountry, true; ShippingCountry, true; BillingCountry, true;perm_Grant__c,true;" />
+
+
+<!-- doCreate example for a Case: create a case to attach to the chat, set the Case Subject to the value provided by the customer and set the case's Status and Origin fields -->
+<input type="hidden" name="liveagent.prechat.findorcreate.map.doCreate:Case" value="Description,true;Status,true;Origin,true;RecordTypeId,true;caseCustomEmail__c,true" />
+
+
+<!-- showOnCreate: Open the Account and Case records as sub-tabs to the chat for the agent in the Console -->
+<input type="hidden" name="liveagent.prechat.findorcreate.showOnCreate:Account" value="true" />
+<input type="hidden" name="liveagent.prechat.findorcreate.showOnCreate:Case" value="true" />
+
+<!-- saveToTranscript: Associates the records found / created, i.e. Account and Case, to the Live Chat Transcript record. --> 
+<!--<input type="hidden" name="liveagent.prechat.findorcreate.saveToTranscript:Account" value="AccountId" />-->
+<input type="hidden" name="liveagent.prechat.findorcreate.saveToTranscript:Case" value="CaseId" />
+
+<!-- linkToEntity: Set the record Account record, found/created above, as the Account on the Case that's created --> 
+<input type="hidden" name="liveagent.prechat.findorcreate.linkToEntity:Account" value="Case,AccountId" />
+
+<!-- displayToAgent: Hides the case record type from the agent -->
+<input type="hidden" name="liveagent.prechat.findorcreate.displayToAgent:CaseRecordType" value="false" />
+<input type="hidden" name="liveagent.prechat.findorcreate.displayToAgent:RecordType" value="false" />
+
+
+<!--<input type='submit' value='Submit' id='prechat_submit1' />-->
+
+</form>
+
+</div>
+</body2>
+</body>
+
+</apex:page>

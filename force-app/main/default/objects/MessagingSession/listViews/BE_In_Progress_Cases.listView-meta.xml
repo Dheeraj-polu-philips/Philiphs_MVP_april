@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BE_In_Progress_Cases</fullName>
+    <booleanFilter>(1 OR 4) AND 2 AND 3</booleanFilter>
+    <columns>Case_Number__c</columns>
+    <columns>Case_Status__c</columns>
+    <columns>PlatformType</columns>
+    <columns>Owner</columns>
+    <columns>Name</columns>
+    <columns>MessagingChannel</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>Status</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>MessagingChannel</field>
+        <operation>contains</operation>
+        <value>+32478517630</value>
+    </filters>
+    <filters>
+        <field>Case_Status__c</field>
+        <operation>equals</operation>
+        <value>In progress</value>
+    </filters>
+    <filters>
+        <field>StartTime</field>
+        <operation>greaterThan</operation>
+        <value>6/1/2025 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>MessagingChannel</field>
+        <operation>contains</operation>
+        <value>+32470710994</value>
+    </filters>
+    <label>BE In Progress Cases</label>
+</ListView>

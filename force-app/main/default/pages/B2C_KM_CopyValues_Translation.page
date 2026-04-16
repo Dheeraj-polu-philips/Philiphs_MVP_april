@@ -1,0 +1,54 @@
+<apex:page controller="B2C_KM_CopyValues_Translation" action="{!B2C_KM_CopyValues_Translation}" showHeader="False" >
+<script type="text/javascript">
+    function refreshAndClose() {
+        if('{!deletetranslation}'== "true")
+        {
+          alert('You cannot proceed with this article as the Master Article is still in Draft Status or is a Medical Device Article.This Article would be deleted now.');
+          window.top.location.href="/lightning/r/Knowledge_Article__kav/{!KnowledgeId}/view";
+          
+        }
+        if('{!isfailure}'== "true")
+        {
+         
+        }
+        else
+        {      
+           
+           window.top.location="/lightning/r/Knowledge_Article__kav/{!KnowledgeId}/view";
+          
+        }
+    }
+    function refreshAndCloseltng() {
+        if('{!deletetranslation}'== "true")
+        {
+          alert('You cannot proceed with this article as the Master Article is still in Draft Status or is a Medical Device Article.This Article would be deleted now.');
+            window.top.location ="/lightning/o/Knowledge_Article__kav/list?filterName=Recent";
+         
+        }
+        if('{!isfailure}'== "true")
+        {
+         
+        }
+        else
+        {       
+          window.top.location="/lightning/r/Knowledge_Article__kav/{!KnowledgeId}/view";
+          //window.close();
+       }
+    }
+
+    
+</script>
+
+       <apex:form >
+        <apex:outputPanel rendered="{! $User.UIThemeDisplayed == 'Theme3' }">
+            <script> refreshAndClose(); </script>
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{! $User.UIThemeDisplayed == 'Theme4d' }">
+       <script>
+       
+        refreshAndCloseltng(); </script>
+    </apex:outputPanel>
+
+<apex:pageMessages ></apex:pageMessages>
+           </apex:form>
+</apex:page>

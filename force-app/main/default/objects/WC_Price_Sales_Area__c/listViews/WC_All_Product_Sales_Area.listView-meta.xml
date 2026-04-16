@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_All_Product_Sales_Area</fullName>
+    <columns>NAME</columns>
+    <columns>WC_Type__c</columns>
+    <columns>WC_DChain_Specification_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>WC_Type__c</field>
+        <operation>equals</operation>
+        <value>Product Sales Area</value>
+    </filters>
+    <label>All Product Sales Area</label>
+</ListView>

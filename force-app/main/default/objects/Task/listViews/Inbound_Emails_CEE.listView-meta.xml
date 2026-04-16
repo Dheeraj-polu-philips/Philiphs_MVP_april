@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inbound_Emails_CEE</fullName>
+    <columns>AES_CNTR__Queue__c</columns>
+    <columns>SUBJECT</columns>
+    <columns>WHO_NAME</columns>
+    <columns>WHAT_NAME</columns>
+    <columns>DUE_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>PRIORITY</columns>
+    <columns>STATUS</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>TASK_SUBTYPE</field>
+        <operation>equals</operation>
+        <value>email</value>
+    </filters>
+    <filters>
+        <field>STATUS</field>
+        <operation>equals</operation>
+        <value>Not Started</value>
+    </filters>
+    <filters>
+        <field>Activity_Created_Date_Time__c</field>
+        <operation>greaterThan</operation>
+        <value>10/21/2025 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>TYPE</field>
+        <operation>equals</operation>
+        <value>Email Inbound</value>
+    </filters>
+    <label>Inbound Emails CEE</label>
+    <queue>Sitel_Sofia</queue>
+</ListView>

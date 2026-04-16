@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Number__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Related Case Number</description>
+    <label>Case Number</label>
+    <referenceTo>Case</referenceTo>
+    <relationshipLabel>Safety Quality Informations</relationshipLabel>
+    <relationshipName>Safety_Quality_Informations</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

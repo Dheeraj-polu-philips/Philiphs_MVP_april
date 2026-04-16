@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__Is_Parent_Quote__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>This box will be checked upon creation of the quote record if the quote is the Parent of one or more Sub Quotes.</description>
+    <inlineHelpText>This box will be checked upon creation of the quote record if the quote is the Parent of one or more Sub Quotes.</inlineHelpText>
+    <label>Is Parent Quote</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

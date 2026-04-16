@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone_Number_Mandatory_for_HM_Profiles</fullName>
+    <active>true</active>
+    <description>B2CR2 US94821: If HM profile user creates a record then at lease one phone number must be mandatory.</description>
+    <errorConditionFormula>AND( 
+$Profile.Name = &apos;HC Consumer Experience Manager&apos; || $Profile.Name = &apos;HC Support Agent&apos; || 
+$Profile.Name = &apos;HC Operations Manager&apos; , 
+
+ISPICKVAL( Address_status_1__c, &apos;Active&apos;)&amp;&amp;
+ISBLANK( Home_Phone_1__c) &amp;&amp; ISBLANK( Cellular_Phone_1__c ) &amp;&amp; ISBLANK( Additional_Phone_1__c )
+)
+||
+ISPICKVAL( Address_status_2__c, &apos;Active&apos;)&amp;&amp;
+ISBLANK( Home_Phone_2__c) &amp;&amp; ISBLANK( Cellular_Phone_2__c ) &amp;&amp; ISBLANK( Additional_Phone_2__c )</errorConditionFormula>
+    <errorMessage>&quot;Select at least one phone number- Home Phone or Cellular or Additional Phone for the Active Service Address&quot;</errorMessage>
+</ValidationRule>

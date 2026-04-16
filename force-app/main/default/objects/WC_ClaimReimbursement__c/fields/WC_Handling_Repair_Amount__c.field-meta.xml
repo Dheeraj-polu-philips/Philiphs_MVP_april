@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Handling_Repair_Amount__c</fullName>
+    <formula>if (Ispickval(WC_Claims__r.WC_ClaimType__c,&apos;R&apos;),if (WC_Claims__r.WC_In_Warranty__c =true,  
+ WC_Associated_Product_Group__r.WC_Handling_IW_Allowance_For_Repair__c,WC_Associated_Product_Group__r.WC_Handling_OOW_Allowance_For_Repair__c),0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Handling Repair Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

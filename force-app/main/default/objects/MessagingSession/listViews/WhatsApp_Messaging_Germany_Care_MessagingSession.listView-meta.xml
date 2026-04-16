@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WhatsApp_Messaging_Germany_Care_MessagingSession</fullName>
+    <columns>Name</columns>
+    <columns>Has_Message_Sent__c</columns>
+    <columns>MessagingChannel</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>Owner</columns>
+    <columns>ChannelType</columns>
+    <columns>Has_Session_Expired_or_Active__c</columns>
+    <columns>Status</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <columns>ChannelName</columns>
+    <filterScope>Queue</filterScope>
+    <label>WhatsApp_Messaging_Germany_Care</label>
+    <queue>WhatsApp_Messaging_Germany_Care</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

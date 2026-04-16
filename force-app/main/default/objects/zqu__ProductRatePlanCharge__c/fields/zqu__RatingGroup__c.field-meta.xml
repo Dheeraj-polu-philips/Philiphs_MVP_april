@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__RatingGroup__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Specifies a rating group based on which usage records are rated.</description>
+    <inlineHelpText>Specifies a rating group based on which usage records are rated.</inlineHelpText>
+    <label>Rating Group</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>ByBillingPeriod</fullName>
+                <default>false</default>
+                <label>ByBillingPeriod</label>
+            </value>
+            <value>
+                <fullName>ByUsageStartDate</fullName>
+                <default>false</default>
+                <label>ByUsageStartDate</label>
+            </value>
+            <value>
+                <fullName>ByUsageRecord</fullName>
+                <default>false</default>
+                <label>ByUsageRecord</label>
+            </value>
+            <value>
+                <fullName>ByUsageUpload</fullName>
+                <default>false</default>
+                <label>ByUsageUpload</label>
+            </value>
+            <value>
+                <fullName>ByGroupId</fullName>
+                <default>false</default>
+                <label>ByGroupId</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

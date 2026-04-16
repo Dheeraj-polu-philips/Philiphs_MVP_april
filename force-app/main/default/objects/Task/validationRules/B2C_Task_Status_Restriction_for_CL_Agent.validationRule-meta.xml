@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Task_Status_Restriction_for_CL_Agent</fullName>
+    <active>true</active>
+    <description>B2C:R2: This validation rule will restrict CL profile users from using certain Status picklist values while creating tasks</description>
+    <errorConditionFormula>($Profile.Name != &apos;HC Consumer Experience Manager&apos; &amp;&amp; $Profile.Name != &apos;HC Support Agent&apos; &amp;&amp; $Profile.Name != &apos;HC Operations Manager&apos;) &amp;&amp; (ISPICKVAL(Status, &apos;Undeliverable Machine&apos;) || ISPICKVAL(Status, &apos;Not Connected&apos;) || ISPICKVAL(Status, &apos;Call Bad Number&apos;) || ISPICKVAL(Status, &apos;Bad Number Fax&apos;) || ISPICKVAL(Status, &apos;Bad Number&apos;))</errorConditionFormula>
+    <errorDisplayField>Status</errorDisplayField>
+    <errorMessage>Please use Not Started, In Progress, Completed, Waiting on Someone Else, Deferred as the Status of task.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Section_Names__c</fullName>
+    <label>Section Names</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>News</fullName>
+                <default>false</default>
+                <label>News &amp; Updates</label>
+            </value>
+            <value>
+                <fullName>QL</fullName>
+                <default>false</default>
+                <label>Quick Links</label>
+            </value>
+            <value>
+                <fullName>Claim Summary</fullName>
+                <default>false</default>
+                <label>Claim Summary</label>
+            </value>
+            <value>
+                <fullName>Claim Status</fullName>
+                <default>false</default>
+                <label>Claim Status</label>
+            </value>
+            <value>
+                <fullName>Counts</fullName>
+                <default>false</default>
+                <label>Counts</label>
+            </value>
+            <value>
+                <fullName>Draft</fullName>
+                <default>false</default>
+                <label>Draft Claims</label>
+            </value>
+            <value>
+                <fullName>Refused</fullName>
+                <default>false</default>
+                <label>Refused Claims</label>
+            </value>
+            <value>
+                <fullName>InProcess</fullName>
+                <default>false</default>
+                <label>In Process Claims</label>
+            </value>
+            <value>
+                <fullName>Closed</fullName>
+                <default>false</default>
+                <label>Closed Claims</label>
+            </value>
+            <value>
+                <fullName>CPR</fullName>
+                <default>false</default>
+                <label>Claimable Products Report</label>
+            </value>
+            <value>
+                <fullName>ER</fullName>
+                <default>false</default>
+                <label>Exchange Report</label>
+            </value>
+            <value>
+                <fullName>RR</fullName>
+                <default>false</default>
+                <label>Reimbursement Report</label>
+            </value>
+            <value>
+                <fullName>CU</fullName>
+                <default>false</default>
+                <label>Contact Us</label>
+            </value>
+            <value>
+                <fullName>Business Partner</fullName>
+                <default>false</default>
+                <label>Business Partner</label>
+            </value>
+            <value>
+                <fullName>Selling Dealer</fullName>
+                <default>false</default>
+                <label>Selling Dealer</label>
+            </value>
+            <value>
+                <fullName>Claimer</fullName>
+                <default>false</default>
+                <label>Claimer</label>
+            </value>
+            <value>
+                <fullName>Claim Identification</fullName>
+                <default>false</default>
+                <label>Claim Identification</label>
+            </value>
+            <value>
+                <fullName>Claimed Product</fullName>
+                <default>false</default>
+                <label>Claimed Product</label>
+            </value>
+            <value>
+                <fullName>Consumer</fullName>
+                <default>false</default>
+                <label>Consumer</label>
+            </value>
+            <value>
+                <fullName>IRIS Coding</fullName>
+                <default>false</default>
+                <label>IRIS Coding</label>
+            </value>
+            <value>
+                <fullName>Return Shipment</fullName>
+                <default>false</default>
+                <label>Return Shipment</label>
+            </value>
+            <value>
+                <fullName>Repair Spare Part Details</fullName>
+                <default>false</default>
+                <label>Repair Spare Part Details</label>
+            </value>
+            <value>
+                <fullName>Additional Cost Category</fullName>
+                <default>false</default>
+                <label>Additional Cost Category</label>
+            </value>
+            <value>
+                <fullName>Symptom</fullName>
+                <default>false</default>
+                <label>Symptom</label>
+            </value>
+            <value>
+                <fullName>claimtypeerror</fullName>
+                <default>false</default>
+                <label>Please select a claim type to proceed.</label>
+            </value>
+            <value>
+                <fullName>fieldserror</fullName>
+                <default>false</default>
+                <label>Please fill all required fields.</label>
+            </value>
+            <value>
+                <fullName>shiptoerror</fullName>
+                <default>false</default>
+                <label>Please fill Ship To account details.</label>
+            </value>
+            <value>
+                <fullName>submittedsuccess</fullName>
+                <default>false</default>
+                <label>Claim has been submitted successfully.</label>
+            </value>
+            <value>
+                <fullName>savesuccesful</fullName>
+                <default>false</default>
+                <label>Claim has been saved successfully; you can click on SUBMIT to submit the record.</label>
+            </value>
+            <value>
+                <fullName>clickCheck</fullName>
+                <default>false</default>
+                <label>Please click on Check Warranty Status button.</label>
+            </value>
+            <value>
+                <fullName>claimerror</fullName>
+                <default>false</default>
+                <label>Error while saving the record, please contact to system administrator.</label>
+            </value>
+            <value>
+                <fullName>dateerror</fullName>
+                <default>false</default>
+                <label>Please remove all errors.</label>
+            </value>
+            <value>
+                <fullName>warrantystatus</fullName>
+                <default>false</default>
+                <label>Please check warranty status</label>
+            </value>
+            <value>
+                <fullName>SC</fullName>
+                <default>false</default>
+                <label>Search Claims</label>
+            </value>
+            <value>
+                <fullName>uploadFile</fullName>
+                <default>false</default>
+                <label>Upload File</label>
+            </value>
+            <value>
+                <fullName>chooseFile</fullName>
+                <default>false</default>
+                <label>Choose File</label>
+            </value>
+            <value>
+                <fullName>claimCount</fullName>
+                <default>false</default>
+                <label>Number of Claim Records found</label>
+            </value>
+            <value>
+                <fullName>uploadingClaim</fullName>
+                <default>false</default>
+                <label>Uploading Claim Records</label>
+            </value>
+            <value>
+                <fullName>Status</fullName>
+                <default>false</default>
+                <label>Status</label>
+            </value>
+            <value>
+                <fullName>Inprogress</fullName>
+                <default>false</default>
+                <label>In Progress</label>
+            </value>
+            <value>
+                <fullName>Completed</fullName>
+                <default>false</default>
+                <label>Completed</label>
+            </value>
+            <value>
+                <fullName>ClaimEntry</fullName>
+                <default>false</default>
+                <label>Claim Entry</label>
+            </value>
+            <value>
+                <fullName>SelectType</fullName>
+                <default>false</default>
+                <label>Select Claim Type</label>
+            </value>
+            <value>
+                <fullName>SF</fullName>
+                <default>false</default>
+                <label>Search Filter</label>
+            </value>
+            <value>
+                <fullName>SR</fullName>
+                <default>false</default>
+                <label>Search Results</label>
+            </value>
+            <value>
+                <fullName>CA</fullName>
+                <default>false</default>
+                <label>Claim Approval</label>
+            </value>
+            <value>
+                <fullName>CR</fullName>
+                <default>false</default>
+                <label>Claim Review</label>
+            </value>
+            <value>
+                <fullName>Proav</fullName>
+                <default>false</default>
+                <label>Product is available in stock.</label>
+            </value>
+            <value>
+                <fullName>MSPPriceError</fullName>
+                <default>false</default>
+                <label>Exchange By Product is not known.</label>
+            </value>
+            <value>
+                <fullName>maxCh</fullName>
+                <default>false</default>
+                <label>(max 2000 characters)</label>
+            </value>
+            <value>
+                <fullName>Email</fullName>
+                <default>false</default>
+                <label>Email</label>
+            </value>
+            <value>
+                <fullName>EE</fullName>
+                <default>false</default>
+                <label>Enter Email...</label>
+            </value>
+            <value>
+                <fullName>CD</fullName>
+                <default>false</default>
+                <label>Code</label>
+            </value>
+            <value>
+                <fullName>CT</fullName>
+                <default>false</default>
+                <label>Code Type</label>
+            </value>
+            <value>
+                <fullName>DS</fullName>
+                <default>false</default>
+                <label>Description</label>
+            </value>
+            <value>
+                <fullName>Download</fullName>
+                <default>false</default>
+                <label>Download</label>
+            </value>
+            <value>
+                <fullName>PM</fullName>
+                <default>false</default>
+                <label>Product Model</label>
+            </value>
+            <value>
+                <fullName>SN</fullName>
+                <default>false</default>
+                <label>Serial Number</label>
+            </value>
+            <value>
+                <fullName>PD</fullName>
+                <default>false</default>
+                <label>Purchase Date</label>
+            </value>
+            <value>
+                <fullName>RD</fullName>
+                <default>false</default>
+                <label>Registration Date</label>
+            </value>
+            <value>
+                <fullName>CN</fullName>
+                <default>false</default>
+                <label>Contract Number</label>
+            </value>
+            <value>
+                <fullName>WED</fullName>
+                <default>false</default>
+                <label>Warranty end date</label>
+            </value>
+            <value>
+                <fullName>POP</fullName>
+                <default>false</default>
+                <label>Proof of Purchase</label>
+            </value>
+            <value>
+                <fullName>NPF</fullName>
+                <default>false</default>
+                <label>No Products Found</label>
+            </value>
+            <value>
+                <fullName>ESPA</fullName>
+                <default>false</default>
+                <label>Enter Email to search MyPhilips Assets</label>
+            </value>
+            <value>
+                <fullName>unsupported</fullName>
+                <default>false</default>
+                <label>Uploaded File is not supported.</label>
+            </value>
+            <value>
+                <fullName>uploadProcessed</fullName>
+                <default>false</default>
+                <label>The uploaded file has been processed successfully.</label>
+            </value>
+            <value>
+                <fullName>parsingError</fullName>
+                <default>false</default>
+                <label>Error encountered while reading the file.</label>
+            </value>
+            <value>
+                <fullName>CLN</fullName>
+                <default>false</default>
+                <label>Claim Number</label>
+            </value>
+            <value>
+                <fullName>CI</fullName>
+                <default>false</default>
+                <label>Claimant Identification</label>
+            </value>
+            <value>
+                <fullName>CBI</fullName>
+                <default>false</default>
+                <label>Claimer Batch Identification</label>
+            </value>
+            <value>
+                <fullName>TC</fullName>
+                <default>false</default>
+                <label>Type of Claim</label>
+            </value>
+            <value>
+                <fullName>MN</fullName>
+                <default>false</default>
+                <label>Material Number</label>
+            </value>
+            <value>
+                <fullName>EANCode</fullName>
+                <default>false</default>
+                <label>EAN Code</label>
+            </value>
+            <value>
+                <fullName>PG</fullName>
+                <default>false</default>
+                <label>Product Group</label>
+            </value>
+            <value>
+                <fullName>SP</fullName>
+                <default>false</default>
+                <label>Service Policy</label>
+            </value>
+            <value>
+                <fullName>APA</fullName>
+                <default>false</default>
+                <label>Authorization Process Applicable</label>
+            </value>
+            <value>
+                <fullName>SCT</fullName>
+                <default>false</default>
+                <label>Select Country</label>
+            </value>
+            <value>
+                <fullName>noRecords</fullName>
+                <default>false</default>
+                <label>No records found. Please check the file and try again.</label>
+            </value>
+            <value>
+                <fullName>Close</fullName>
+                <default>false</default>
+                <label>Close</label>
+            </value>
+            <value>
+                <fullName>PWLD</fullName>
+                <default>false</default>
+                <label>Please wait while loading the data</label>
+            </value>
+            <value>
+                <fullName>ClaimEdit</fullName>
+                <default>false</default>
+                <label>Editing a claim is allowed only for Claims in Draft and Refused status</label>
+            </value>
+            <value>
+                <fullName>Name</fullName>
+                <default>false</default>
+                <label>Name</label>
+            </value>
+            <value>
+                <fullName>Mobile phone</fullName>
+                <default>false</default>
+                <label>Mobile phone</label>
+            </value>
+            <value>
+                <fullName>Address</fullName>
+                <default>false</default>
+                <label>Address</label>
+            </value>
+            <value>
+                <fullName>Home phone</fullName>
+                <default>false</default>
+                <label>Home phone</label>
+            </value>
+            <value>
+                <fullName>Language</fullName>
+                <default>false</default>
+                <label>Language</label>
+            </value>
+            <value>
+                <fullName>Permission granted</fullName>
+                <default>false</default>
+                <label>Permission granted</label>
+            </value>
+            <value>
+                <fullName>Source</fullName>
+                <default>false</default>
+                <label>Source</label>
+            </value>
+            <value>
+                <fullName>CInfo</fullName>
+                <default>false</default>
+                <label>Customer Information</label>
+            </value>
+            <value>
+                <fullName>AInfo</fullName>
+                <default>false</default>
+                <label>Asset Information</label>
+            </value>
+            <value>
+                <fullName>PWDD</fullName>
+                <default>false</default>
+                <label>Please wait while downloading the data</label>
+            </value>
+            <value>
+                <fullName>NonRegisteredEmail</fullName>
+                <default>false</default>
+                <label>The email address provided is not registered on the My Philips website.</label>
+            </value>
+            <value>
+                <fullName>EmailNotFound</fullName>
+                <default>false</default>
+                <label>Email address not found. Please enter a valid email address.</label>
+            </value>
+            <value>
+                <fullName>ProductNotRegi</fullName>
+                <default>false</default>
+                <label>The Product is not registered with this email address. Please enter the correct email address.</label>
+            </value>
+            <value>
+                <fullName>ProductReq</fullName>
+                <default>false</default>
+                <label>Product Model is required to check for extended warranty. Please enter the Product Model.</label>
+            </value>
+            <value>
+                <fullName>UnableExten</fullName>
+                <default>false</default>
+                <label>Unable to check for extended warranty dues to system issues. Please try in some time or contact Operations team.</label>
+            </value>
+            <value>
+                <fullName>WrongClaimType</fullName>
+                <default>false</default>
+                <label>Claim can&apos;t be created for this Claim Type. Please try with other Claim Types</label>
+            </value>
+            <value>
+                <fullName>Noclaimer</fullName>
+                <default>false</default>
+                <label>No claimer record found.</label>
+            </value>
+            <value>
+                <fullName>accError</fullName>
+                <default>false</default>
+                <label>Please validate the amount in Additional Cost Category, maximum allowed limit is</label>
+            </value>
+            <value>
+                <fullName>Sdown</fullName>
+                <default>false</default>
+                <label>Requested information is not available at the moment. Please try after sometime.</label>
+            </value>
+            <value>
+                <fullName>selectoption</fullName>
+                <default>false</default>
+                <label>Select an option</label>
+            </value>
+            <value>
+                <fullName>Yes</fullName>
+                <default>false</default>
+                <label>Yes</label>
+            </value>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Both</fullName>
+                <default>false</default>
+                <label>Both</label>
+            </value>
+            <value>
+                <fullName>ReviewerError</fullName>
+                <default>false</default>
+                <label>Reviewer cannot be from the same account as Claimer</label>
+            </value>
+            <value>
+                <fullName>claimReview</fullName>
+                <default>false</default>
+                <label>The Claim has been sent to the reviewer for review.</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected Claims</label>
+            </value>
+            <value>
+                <fullName>ACR</fullName>
+                <default>false</default>
+                <label>All Claims Report</label>
+            </value>
+            <value>
+                <fullName>BadRequest</fullName>
+                <default>false</default>
+                <label>Bad Request. Please contact with System Admin.</label>
+            </value>
+            <value>
+                <fullName>Unauthorized</fullName>
+                <default>false</default>
+                <label>Unauthorized. Please contact with System Admin.</label>
+            </value>
+            <value>
+                <fullName>ACS</fullName>
+                <default>false</default>
+                <label>Please wait! ,we are fetching data from backend</label>
+            </value>
+            <value>
+                <fullName>EIP</fullName>
+                <default>false</default>
+                <label>Export in Progress...</label>
+            </value>
+            <value>
+                <fullName>EXMS</fullName>
+                <default>false</default>
+                <label>We&apos;re currently fetching your data from the backend to generate the Excel file. Please wait a moment.</label>
+            </value>
+            <value>
+                <fullName>CRN</fullName>
+                <default>false</default>
+                <label>Claims_Report_</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Emergency_Provider_Service_Role_Rule</fullName>
+    <active>true</active>
+    <description>B2C:R4:US144689 : This validation rule will restrict user from adding Emergency provider Account other than Responders.</description>
+    <errorConditionFormula>RecordType.DeveloperName &lt;&gt; &apos;Responder&apos; &amp;&amp;  ISPICKVAL(Person_Account__r.Type, &apos;Emergency Provider&apos;)</errorConditionFormula>
+    <errorDisplayField>Person_Account__c</errorDisplayField>
+    <errorMessage>Emergency Providers can be only added as Responders</errorMessage>
+</ValidationRule>

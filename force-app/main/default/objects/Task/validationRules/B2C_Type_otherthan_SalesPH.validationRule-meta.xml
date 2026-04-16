@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Type_otherthan_SalesPH</fullName>
+    <active>true</active>
+    <description>Updated for US256835.</description>
+    <errorConditionFormula>IF((NOT(ISPICKVAL( Type , &quot;Sales PH&quot;)  || ISPICKVAL( Type , &quot;Leniency PH&quot;))),
+NOT(
+AND(
+ISPICKVAL(Sales_Offered__c, &quot;&quot;) ,
+ISBLANK(Voucher__c) ,
+ISBLANK(Order_Basket_Number__c) 
+)
+), 
+false)</errorConditionFormula>
+    <errorMessage>If Activity type is other than Sales PH or Leniency PH, then Sales Offered , voucher and Order basket number should not have value.</errorMessage>
+</ValidationRule>

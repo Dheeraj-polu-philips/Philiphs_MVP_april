@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__Delete</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Delete</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>var confirmed = confirm(&apos;Are you sure you want to delete the quote?&apos;);
+
+if (confirmed) {
+  window.location.href = &apos;{!URLFOR($Action.zqu__Quote__c.Delete, zqu__Quote__c.Id)}&apos;;
+}</url>
+</WebLink>

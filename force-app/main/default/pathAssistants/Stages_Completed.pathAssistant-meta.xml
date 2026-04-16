@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>WC_Safety_Quality_Information__c</entityName>
+    <fieldName>Stage__c</fieldName>
+    <masterLabel>Stages Completed</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Check_Mark__c</fieldNames>
+        <fieldNames>Date_of_refund_or_exchange__c</fieldNames>
+        <picklistValueName>Acknowledment of Product receipt at BG</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Shipment_Label_sent_date__c</fieldNames>
+        <fieldNames>Shipment_Tracking_Number__c</fieldNames>
+        <fieldNames>Shipment_Tracking_URL__c</fieldNames>
+        <fieldNames>Date_received_at_service_center__c</fieldNames>
+        <fieldNames>Received_Product_Name_Text__c</fieldNames>
+        <picklistValueName>Arrival of product at Service Center</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Case_Number__c</fieldNames>
+        <fieldNames>Service_Center__c</fieldNames>
+        <picklistValueName>Case and consumer information</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Carrier_name__c</fieldNames>
+        <fieldNames>Date_Dispatch__c</fieldNames>
+        <fieldNames>Carrier_Tracking_URL__c</fieldNames>
+        <fieldNames>Delivery_Note_mail_to_service_center__c</fieldNames>
+        <fieldNames>Pre_Forma_mail_to_service_Center__c</fieldNames>
+        <picklistValueName>Product shipment details</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Reference_Product_Group__c</fieldNames>
+        <fieldNames>PR_Number__c</fieldNames>
+        <fieldNames>Destination_Address__c</fieldNames>
+        <picklistValueName>Product shipment to BG</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

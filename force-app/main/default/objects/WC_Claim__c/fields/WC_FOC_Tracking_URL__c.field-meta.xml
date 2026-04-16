@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_FOC_Tracking_URL__c</fullName>
+    <description>URL to track FOC order</description>
+    <externalId>false</externalId>
+    <formula>IF(CONTAINS(LOWER(WC_FOC_Carrier_Name__c), &apos;fedex&apos;), 
+HYPERLINK(&apos;https://www.fedex.com/fedextrack/?trknbr=&apos;+ WC_FOC_Track_Info__c, WC_FOC_Track_Info__c),
+IF(CONTAINS(LOWER(WC_FOC_Carrier_Name__c), &apos;united parcel service&apos;), 
+HYPERLINK(&apos;https://www.ups.com/track?trackingNumber=&apos;+ WC_FOC_Track_Info__c, WC_FOC_Track_Info__c),&apos;&apos;))</formula>
+    <label>FOC Tracking URL</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__Cancellation_Quotes</fullName>
+    <columns>NAME</columns>
+    <columns>zqu__Number__c</columns>
+    <columns>zqu__Opportunity__c</columns>
+    <columns>zqu__Status__c</columns>
+    <columns>zqu__StartDate__c</columns>
+    <columns>zqu__CancellationDate__c</columns>
+    <columns>zqu__CancellationEffectiveDate__c</columns>
+    <columns>zqu__Subscription_Term_Type__c</columns>
+    <columns>zqu__Subscription_Name__c</columns>
+    <columns>zqu__SubscriptionVersion__c</columns>
+    <columns>zqu__BillToContact__c</columns>
+    <columns>zqu__SoldToContact__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>zqu__SubscriptionType__c</field>
+        <operation>equals</operation>
+        <value>Cancel Subscription</value>
+    </filters>
+    <label>Cancellation Quotes</label>
+    <language>en_US</language>
+</ListView>

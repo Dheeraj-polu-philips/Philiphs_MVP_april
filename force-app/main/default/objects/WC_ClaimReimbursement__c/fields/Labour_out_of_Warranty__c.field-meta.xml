@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Labour_out_of_Warranty__c</fullName>
+    <formula>If ( WC_Claims__r.WC_In_Warranty__c=False,
+ (WC_Associated_Product_Group__r.WC_Labr_OOW_Allowance_When_Price_Greater__c), 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Labour out of Warranty</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

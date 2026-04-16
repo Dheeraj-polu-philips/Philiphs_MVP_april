@@ -1,0 +1,16 @@
+<apex:page showHeader="false" standardStylesheets="False">
+<apex:includeScript value="{!$Resource.B2C_PTP}"/>
+<script src="https://philips.ugc.bazaarvoice.com/static/7543irb-{!$CurrentPage.parameters.locale}/bvapi.js"/>
+<script type="text/javascript">
+    $BV.ui("rr", "show_reviews", {
+        //Added JSENCODE by Anshuman Pratap Singh US ST-3361035
+        productId: "{!JSENCODE($CurrentPage.parameters.ctn)}"
+    });
+</script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
+    
+
+                <div id="BVRRContainer" class="BVBrowserWebkit" style="width: 800px"> </div>
+            
+</apex:page>

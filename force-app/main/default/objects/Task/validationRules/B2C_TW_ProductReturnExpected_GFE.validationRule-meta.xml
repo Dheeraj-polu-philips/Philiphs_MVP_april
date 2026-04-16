@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_TW_ProductReturnExpected_GFE</fullName>
+    <active>true</active>
+    <description>Product Return Expected should be selected if status is &quot;Completed&quot;</description>
+    <errorConditionFormula>AND(ISPICKVAL(Status,&quot;Completed&quot;),ISPICKVAL( Product_Return_Expected__c ,&quot;&quot;),OR( CONTAINS(Subject, &quot;Good Faith Attempt Week 1&quot;),CONTAINS(Subject, &quot;Good Faith Attempt Week 2&quot;),
+CONTAINS(Subject, &quot;Good Faith Attempt Week 3&quot;) ))</errorConditionFormula>
+    <errorMessage>Product Return Expected should be selected if status is &quot;Completed&quot;</errorMessage>
+</ValidationRule>

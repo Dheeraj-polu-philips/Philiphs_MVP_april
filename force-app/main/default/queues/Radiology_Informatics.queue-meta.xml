@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <email>dl_ri_ifusupport@philips.com</email>
+    <name>Radiology Informatics</name>
+    <queueMembers>
+        <users>
+            <user>jeffrey.perry@philips.com</user>
+            <user>kemparaju@philips.com.b2c</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

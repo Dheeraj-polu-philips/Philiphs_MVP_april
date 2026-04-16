@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Warranty_Code__c</fullName>
+    <label>Warranty Code</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>GC00</fullName>
+                <default>false</default>
+                <label>GC00 - Claim</label>
+            </value>
+            <value>
+                <fullName>GC01</fullName>
+                <default>false</default>
+                <label>GC01 - Out of Warrantee Authorization request</label>
+            </value>
+            <value>
+                <fullName>GC02</fullName>
+                <default>false</default>
+                <label>GC02 - Out of Warrantee Claim (Authorized)</label>
+            </value>
+            <value>
+                <fullName>GC03</fullName>
+                <default>false</default>
+                <label>GC03 - X2X claim updated by SP</label>
+            </value>
+            <value>
+                <fullName>GC04</fullName>
+                <default>false</default>
+                <label>GC04 - Authorization request</label>
+            </value>
+            <value>
+                <fullName>GC05</fullName>
+                <default>false</default>
+                <label>GC05 - Authorized claim</label>
+            </value>
+            <value>
+                <fullName>GC06</fullName>
+                <default>false</default>
+                <label>GC06 - Claim of refurbished product by refurbisher</label>
+            </value>
+            <value>
+                <fullName>GC07</fullName>
+                <default>false</default>
+                <label>GC07 - Claim updated by refurbisher</label>
+            </value>
+            <value>
+                <fullName>GC08</fullName>
+                <default>false</default>
+                <label>GC08 - Voucher request</label>
+            </value>
+            <value>
+                <fullName>GC09</fullName>
+                <default>false</default>
+                <label>GC09 - Voucher claim</label>
+            </value>
+            <value>
+                <fullName>GC10</fullName>
+                <default>false</default>
+                <label>GC10 - Commercial claim</label>
+            </value>
+            <value>
+                <fullName>GC11</fullName>
+                <default>false</default>
+                <label>GC11 - Commercial Authorization request</label>
+            </value>
+            <value>
+                <fullName>GC12</fullName>
+                <default>false</default>
+                <label>GC12 - Commercial Authorized claim</label>
+            </value>
+            <value>
+                <fullName>GC13</fullName>
+                <default>false</default>
+                <label>GC13 - Commercial DOA claim</label>
+            </value>
+            <value>
+                <fullName>GC14</fullName>
+                <default>false</default>
+                <label>GC14 - Commercial Return claim</label>
+            </value>
+            <value>
+                <fullName>GC15</fullName>
+                <default>false</default>
+                <label>GC15 - Commercial Refund</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

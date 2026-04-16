@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Opportunity_WER_Market_GBS</fullName>
+    <active>true</active>
+    <errorConditionFormula>($Profile.Name = &apos;BP Support Agent&apos; &amp;&amp; 
+		(OR(
+              ISPICKVAL( $User.BP_Market__c,&apos;DACH&apos;),
+              ISPICKVAL( $User.BP_Market__c,&apos;BNL&apos;),
+              ISPICKVAL( $User.BP_Market__c,&apos;UKI&apos;),
+              ISPICKVAL( $User.BP_Market__c,&apos;Iberia&apos;))) &amp;&amp;
+		(OR(
+              ISPICKVAL( Account.BP_Market__c,&apos;NAM&apos;),
+              ISPICKVAL( Account.BP_Market__c,&apos;ANZ&apos;)))
+		)</errorConditionFormula>
+    <errorMessage>You don&apos;t have permission to create an opportunity on this account.</errorMessage>
+</ValidationRule>

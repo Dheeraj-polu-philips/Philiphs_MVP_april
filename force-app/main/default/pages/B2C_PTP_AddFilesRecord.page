@@ -1,0 +1,124 @@
+<apex:page id="fileID" controller="B2C_PTP_AddFilesRecordController"  showHeader="false" sidebar="false" docType="html-5.0">
+    <head>
+        <apex:stylesheet value="{!URLFOR($Resource.B2C_SLDS, 'assets/styles/salesforce-lightning-design-system-vf.css')}"/>
+        <apex:stylesheet value="{!URLFOR($Resource.B2C_PTP_jQueryMin,'jQueryMin.js')}" />
+        <apex:includeScript value="{!URLFOR($Resource.B2C_PTP_jQueryMin,'jQueryMin.js')}" />
+    </head>
+    
+    <style>
+        .disabledTab {
+        pointer-events: none;
+        opacity: 0.6;
+        }
+        
+        .nonClickableTab {
+        pointer-events: none;
+        }
+        
+        .textWidth {
+        width: 500px;
+        }
+        .uploadButton {
+        background: #0070d2 !important;
+        border: 0;
+        color: white;
+        padding: 10px 10px;
+        text-align: center;
+        border-radius: 0.25rem;
+        }
+        .uploadButton:hover{background: #005fb2 !important;}
+        table tr td.empty{display: none;}
+        .contentPublisherSlideDown.customPanel.alignTop{background-image:none;}
+        .bottomSpace{margin-bottom:10px;}
+        #chatterFile{border: 1px solid #ccc;border-radius: 5px;}
+    </style>
+    
+    <script>
+    $(document).ready(function(){
+        
+        $('#publisherAttachContentPost').trigger('click');
+        $('#chatterUploadFileAction').trigger('click');
+        $('.uploadFileSizeLimit').hide();                   
+        $('.contentPublisherSlideDown.customPanel.alignTop').css('border', '0');
+        $('.clearContentPanelButtonContainer').hide();
+        $('.publisherFeedItemTypeChoices').hide();      
+        $('.cxfeedinnerwrapper').hide();  
+        $('.publisherBottomBarPlaceholder').hide();
+        $('.publisherTextAreaPlaceholder.alignCenter').hide();
+        $('.publisherTextAreaPlaceholder').hide();
+    });
+    $(function() {    
+        $('#b1').click(function(){
+            if($('.file')[1].files.length > 0){
+                var fileType = $('.file')[1].files[0].type;
+                if (fileType != null || fileType != '')
+                    fileType = fileType.trim();
+                if (fileType != null && fileType != '' && (fileType ==
+                                                           'image/jpg' || fileType == 'image/jpeg' ||
+                                                           fileType == 'image/png' || fileType ==
+                                                           'image/gif' || fileType == 'image/bmp' || fileType == 'video/mp4')) {
+                    var fileSize = $('.file')[1].files[0].size;
+                    
+                    if (fileSize > 2147483645) {
+                        alert('File size should be within 2GB.');
+                        document.getElementById("chatterFile").value = "";
+                    }
+                    else{
+                        
+                        console.log($('.file')[1].files);
+                        chatter.getPublisher().getWidget('visibilityDropdownWidget').setFeedItemVisibility('ALL_USERS');
+                        $('#publishersharebutton').trigger('click');
+                        // $('#b1').hide();
+                    }
+                    
+                } else {
+                    alert('Please upload only image of type JPG , JPEG, PNG or GIF or video of mp4');
+                    document.getElementById("chatterFile").value = "";
+                }
+            }else{
+                
+                alert('Please select a file');
+            }     
+        });
+        
+        
+    });
+    </script>
+    <script>
+    function reload(){
+        //alert(reload);
+        window.location.reload();
+    }
+    </script>
+    
+    <chatter:feed id="C1" entityId="{!$CurrentPage.parameters.Id}" onComplete="reload()"/>
+    <div class="bottomSpace">
+        <button id='b1' class="uploadButton">Upload File</button>
+        
+    </div>
+    
+    <apex:form >
+        <apex:pageBlock >
+            <apex:pageBlockSection id="FileTable">
+                <apex:pageBlockTable value="{!contDocumentList}" var="contDocument"  rendered="{!flag}">
+                    <apex:column headerValue="File Name" style="" headerClass="centertext">
+                        <apex:outputPanel >{!contDocument.ContentDocument.Title}
+                        </apex:outputPanel>
+                    </apex:column>
+                    <apex:column headerValue="Product CTN" style="" headerClass="centertext">
+                        <apex:outputPanel >{!contDocument.ContentDocument.Description}
+                        </apex:outputPanel>
+                    </apex:column>
+                    <apex:column headerValue="Action" style="" styleclass="slds-text-align--center">
+                        <apex:actionRegion >
+                            <apex:commandButton styleclass="btn slds-button slds-button--brand" action="{!removeFileRecord}" reRender="FileTable,pageMessage" value="Delete" >
+                                <apex:param assignTo="{!delFileRecord}" value="{!contDocument.ContentDocumentid}" name="DelRow"
+                                            /> 
+                            </apex:commandButton>
+                        </apex:actionRegion>
+                    </apex:column>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

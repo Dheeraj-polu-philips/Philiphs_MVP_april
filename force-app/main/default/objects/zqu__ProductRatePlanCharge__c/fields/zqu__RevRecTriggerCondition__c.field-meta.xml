@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__RevRecTriggerCondition__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Specifies when revenue recognition begins.</description>
+    <label>Rev Rec Trigger Condition</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Contract Effective Date</fullName>
+                <default>false</default>
+                <label>Contract Effective Date</label>
+            </value>
+            <value>
+                <fullName>Service Activation Date</fullName>
+                <default>false</default>
+                <label>Service Activation Date</label>
+            </value>
+            <value>
+                <fullName>Customer Acceptance Date</fullName>
+                <default>false</default>
+                <label>Customer Acceptance Date</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

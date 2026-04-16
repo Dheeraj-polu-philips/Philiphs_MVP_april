@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_OrderOfContract_Mandatory4Responder</fullName>
+    <active>true</active>
+    <description>OrderOfContract field is mandatory for Responder recordtype</description>
+    <errorConditionFormula>AND ( ISNEW() ,
+  RecordType.DeveloperName = &quot;Responder&quot; ,
+ ISPICKVAL( Order_of_Contact__c,&quot;&quot; ) )</errorConditionFormula>
+    <errorDisplayField>Order_of_Contact__c</errorDisplayField>
+    <errorMessage>Please enter Order Of Contact</errorMessage>
+</ValidationRule>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <booleanFilter>1 OR 2</booleanFilter>
+    <columns>NAME</columns>
+    <columns>WC_Claimant_Identification__c</columns>
+    <columns>WC_Batch_Identification__c</columns>
+    <columns>WC_Claim_Id__c</columns>
+    <columns>WC_ClaimType__c</columns>
+    <columns>WC_Product_Model_Name__c</columns>
+    <columns>WC_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>WC_Visible_Claim__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>My_Claims__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>All Claims</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

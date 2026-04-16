@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__HighVolume__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>When running the StoreExistingProducts Job, an additional batched job process will run for HighVolume Quotes to store Quote data</description>
+    <inlineHelpText>When running the StoreExistingProducts Job, an additional batched job process will run for HighVolume Quotes to store Quote data</inlineHelpText>
+    <label>High Volume</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

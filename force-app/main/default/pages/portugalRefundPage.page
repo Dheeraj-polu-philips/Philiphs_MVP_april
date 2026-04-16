@@ -1,0 +1,11 @@
+<apex:page docType="html-5.0" sidebar="false" showHeader="false">   
+	<apex:includeLightning />
+	<div id="lightning" />
+    <script>
+    $Lightning.use("c:portugalRefund", function() {
+      							$Lightning.createComponent("c:portugalRefundComponent", {}, lightning, function(component) {
+                                    console.log("component created");
+                                 });
+    });
+	</script>      
+</apex:page>

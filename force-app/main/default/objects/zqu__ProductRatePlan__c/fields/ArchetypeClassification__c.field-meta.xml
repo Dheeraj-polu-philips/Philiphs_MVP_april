@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ArchetypeClassification__c</fullName>
+    <label>Archetype Classification</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Base product</fullName>
+                <default>false</default>
+                <label>Not Base product</label>
+            </value>
+            <value>
+                <fullName>Device only - Device in full on day 1</fullName>
+                <default>false</default>
+                <label>Device only - Device in full on day 1</label>
+            </value>
+            <value>
+                <fullName>Device only - Evergreen</fullName>
+                <default>false</default>
+                <label>Device only - Evergreen</label>
+            </value>
+            <value>
+                <fullName>Device only - Fixed term</fullName>
+                <default>false</default>
+                <label>Device only - Fixed term</label>
+            </value>
+            <value>
+                <fullName>Bundled offering - Device in full on day 1</fullName>
+                <default>false</default>
+                <label>Bundled offering - Device in full on day 1</label>
+            </value>
+            <value>
+                <fullName>Bundled offering - Device in installments</fullName>
+                <default>false</default>
+                <label>Bundled offering - Device in installments</label>
+            </value>
+            <value>
+                <fullName>Bundled offering - Device in evergreen</fullName>
+                <default>false</default>
+                <label>Bundled offering - Device in evergreen</label>
+            </value>
+            <value>
+                <fullName>Replenishment only</fullName>
+                <default>false</default>
+                <label>Replenishment only</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

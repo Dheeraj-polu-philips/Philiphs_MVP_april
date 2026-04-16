@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Good_Faith_Effort_attempts__c</fullName>
+    <label>Good Faith Effort attempts</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>1 attempt</fullName>
+                <default>false</default>
+                <label>1 attempt</label>
+            </value>
+            <value>
+                <fullName>3 attempts</fullName>
+                <default>false</default>
+                <label>3 attempts</label>
+            </value>
+            <value>
+                <fullName>0 attempt</fullName>
+                <default>false</default>
+                <label>0 attempt</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

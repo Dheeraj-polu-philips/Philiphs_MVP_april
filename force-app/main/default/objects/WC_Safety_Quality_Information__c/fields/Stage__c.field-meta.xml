@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stage__c</fullName>
+    <label>Stage</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Case and consumer information</fullName>
+                <default>false</default>
+                <label>Case and consumer information</label>
+            </value>
+            <value>
+                <fullName>Arrival of product at Service Center</fullName>
+                <default>true</default>
+                <label>Arrival of product at Service Center</label>
+            </value>
+            <value>
+                <fullName>Product shipment to BG</fullName>
+                <default>false</default>
+                <label>Product shipment to BG</label>
+            </value>
+            <value>
+                <fullName>Product shipment details</fullName>
+                <default>false</default>
+                <label>Product shipment details</label>
+            </value>
+            <value>
+                <fullName>Acknowledment of Product receipt at BG</fullName>
+                <default>false</default>
+                <label>Acknowledment of Product receipt at BG</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

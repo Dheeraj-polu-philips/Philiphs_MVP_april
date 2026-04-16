@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Claimer_Country</fullName>
+    <active>true</active>
+    <description>Claimer Country should not be equal to Claimer Configuration Entry</description>
+    <errorConditionFormula>TEXT(WC_Account_Claimer__r.WC_Country__c) ==  TEXT(WC_Country__c)</errorConditionFormula>
+    <errorMessage>Country should not be same as Claimer Country</errorMessage>
+</ValidationRule>

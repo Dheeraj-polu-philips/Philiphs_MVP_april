@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>D2B_US_General</name>
+    <queueMembers>
+        <users>
+            <user>james.curtis@philips.com</user>
+            <user>john.holloway1@philips.com</user>
+            <user>rishabhsingh.rana@philips.com</user>
+            <user>partner.saikiran.putta@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>D2B_US_General</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveAgentSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+    </queueSobject>
+</Queue>

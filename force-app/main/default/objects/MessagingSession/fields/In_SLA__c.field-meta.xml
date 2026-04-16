@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>In_SLA__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(MessagingChannel.MessageType, &apos;EmbeddedMessaging&apos;) &amp;&amp; B2C_Wait_SLA__c &lt;= 30, 1, 
+
+IF( ( ISPICKVAL(MessagingChannel.MessageType, &apos;Line&apos;)|| ISPICKVAL(MessagingChannel.MessageType, &apos;WhatsApp&apos;))
+&amp;&amp; B2C_Wait_SLA__c &lt;= 86400, 1, 0) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>In SLA</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__RenewalSubscriptionTermStartDate__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Renewal Subscription Term Start Date is based on the Initial Term Length and Initial Term Period Type of the prior version of the Subscription.
+        If you modify this field directly, CPQ will calculate the new Initial Term Period Type and Initial Term Length of the previous version and create a T&amp;C Update Order Action against the current Subscription version to achieve the desired result.
+        Note: Will cause Billing implications for the existing Subscription version as you will be changing its term length.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <inlineHelpText>Renewal Subscription Term Start Date is based on the Initial Term Length and Initial Term Period Type of the prior version of the Subscription. If you modify this field directly, CPQ will calculate the new Initial Term Period Type and Initial Term Length of the previous version and create a T&amp;C Update Order Action against the current Subscription version to achieve the desired result. Note: Will cause Billing implications for the existing Subscription version as you will be changing its term length.</inlineHelpText>
+    <label>Renewal Subscription Term Start Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

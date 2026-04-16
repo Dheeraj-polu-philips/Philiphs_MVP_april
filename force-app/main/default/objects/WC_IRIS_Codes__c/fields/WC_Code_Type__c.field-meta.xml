@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Code_Type__c</fullName>
+    <label>Code Type</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Condition Code</fullName>
+                <default>false</default>
+                <label>Condition Code</label>
+            </value>
+            <value>
+                <fullName>Symptom Code</fullName>
+                <default>false</default>
+                <label>Symptom Code</label>
+            </value>
+            <value>
+                <fullName>Section Code</fullName>
+                <default>false</default>
+                <label>Section Code</label>
+            </value>
+            <value>
+                <fullName>Defect Code</fullName>
+                <default>false</default>
+                <label>Defect Code</label>
+            </value>
+            <value>
+                <fullName>Repair Code</fullName>
+                <default>false</default>
+                <label>Repair Code</label>
+            </value>
+            <value>
+                <fullName>NTF Code</fullName>
+                <default>false</default>
+                <label>NTF Code</label>
+            </value>
+            <value>
+                <fullName>Extended Code</fullName>
+                <default>false</default>
+                <label>Extended Code</label>
+            </value>
+            <value>
+                <fullName>Extended Condition Code</fullName>
+                <default>false</default>
+                <label>Extended Condition Code</label>
+            </value>
+            <value>
+                <fullName>Titles NTF Code</fullName>
+                <default>false</default>
+                <label>Titles NTF Code</label>
+            </value>
+            <value>
+                <fullName>Titles Symptom Code</fullName>
+                <default>false</default>
+                <label>Titles Symptom Code</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

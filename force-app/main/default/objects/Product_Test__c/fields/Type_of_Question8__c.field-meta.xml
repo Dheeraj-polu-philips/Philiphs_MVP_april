@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_of_Question8__c</fullName>
+    <label>Type of Question</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Multiple Choice</fullName>
+                <default>false</default>
+                <label>Multiple Choice</label>
+            </value>
+            <value>
+                <fullName>Multiple Response</fullName>
+                <default>false</default>
+                <label>Multiple Response</label>
+            </value>
+            <value>
+                <fullName>--None--</fullName>
+                <default>false</default>
+                <label>--None--</label>
+            </value>
+            <value>
+                <fullName>Open-Ended</fullName>
+                <default>false</default>
+                <label>Open-Ended</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

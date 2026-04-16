@@ -1,0 +1,63 @@
+<apex:page standardController="account" lightningStylesheets="true">
+    <apex:includeLightning />
+    <apex:slds />    
+    <!--Lightning Container-->
+    
+    <div style="width:100%;height:80%;" id="LightningContainer"/>
+    <apex:includeScript value="/support/console/60.0/integration.js"/>    
+    
+
+    <script >    
+    var accountId = "{!$CurrentPage.parameters.id}";   
+    var curTab; 
+    var cursubTab;
+    var erMesg;
+    var onfocussubTab;
+    
+    sforce.console.getEnclosingPrimaryTabId(function (result)
+                                            {
+                                                curTab = result.id;
+                                                console.log('curTab', result.id);
+                                            });
+    
+    sforce.console.getFocusedSubtabId(function(result)
+                                      {
+                                        cursubTab = result.id;
+                                        console.log('tabLabel', result.id);
+                                    });
+    
+     sforce.console.onFocusedSubtab(function(result)
+                                      {
+                                        onfocussubTab = result.id;
+                                        console.log('onfocussubTab', result.id);
+                                    });
+       
+    document.addEventListener("recieveDataFromLwc", function(event){
+        if( event.detail.recId == 'Successfully validated'){ 
+            if(onfocussubTab != '' && onfocussubTab != undefined){
+               console.log('onfocussubTab',onfocussubTab);
+               sforce.console.refreshSubtabById(onfocussubTab, true);
+           }
+            else if(cursubTab != '' && cursubTab != undefined){
+               console.log('cursubTab',cursubTab);
+               sforce.console.refreshSubtabById(cursubTab, true);
+           }  else{
+               console.log('curTab',curTab);
+               sforce.console.refreshPrimaryTabById(curTab, true);
+           }
+        }else{
+            alert(event.detail.recId);
+        }
+    }); 
+        
+    //Create Lightning Component
+    $Lightning.use("c:b2C_AutocompleteAddressonAccountApp", function() {
+        
+        $Lightning.createComponent("c:b2C_AutocompleteAddressonAccount", 
+                                   { "recordId" : accountId }, //Pass Parameter
+                                   "LightningContainer", function(component) {
+                                   });
+    });    
+   
+    </script>
+</apex:page>

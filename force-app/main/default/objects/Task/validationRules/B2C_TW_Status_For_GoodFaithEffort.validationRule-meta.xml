@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_TW_Status_For_GoodFaithEffort</fullName>
+    <active>true</active>
+    <description>Status should be Completed or Not Started or Deferred for Good Faith Attempt</description>
+    <errorConditionFormula>AND(
+     NOT(ISPICKVAL(PRIORVALUE(Status), &apos;Completed&apos;)),
+	AND( 
+		NOT(ISPICKVAL(Status,&quot;Completed&quot;)), 
+		NOT(ISPICKVAL(Status,&quot;Not Started&quot;)), 
+		NOT(ISPICKVAL(Status,&quot;Deferred&quot;))
+	),
+	OR(
+		CONTAINS(Subject, &quot;Good Faith Attempt Week 1&quot;),
+		CONTAINS(Subject, &quot;Good Faith Attempt Week 2&quot;),
+		CONTAINS(Subject, &quot;Good Faith Attempt Week 3&quot;)
+	)
+)</errorConditionFormula>
+    <errorMessage>Please select Status as &quot;Not Started&quot; or &quot;Completed&quot; or &quot;Deferred&quot;</errorMessage>
+</ValidationRule>

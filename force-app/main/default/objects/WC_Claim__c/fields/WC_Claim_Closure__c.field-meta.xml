@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Claim_Closure__c</fullName>
+    <formula>IF((Ispickval( WC_Claim_Type__c,&apos;1&apos;) &amp;&amp; wc_With_Return__c =true &amp;&amp; WC_Eligible_for_RIW__c=true &amp;&amp; NOT(Isnull(WC_FOC_Actual_Delivery_Date__c) )&amp;&amp; Ispickval(WC_RIW_Order_Status__c,&apos;30&apos;)),True, False )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Claim Closure</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

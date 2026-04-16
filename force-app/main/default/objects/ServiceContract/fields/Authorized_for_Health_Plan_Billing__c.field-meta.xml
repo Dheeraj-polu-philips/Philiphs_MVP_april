@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Authorized_for_Health_Plan_Billing__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>US208835: This field act as an indicator to know if a service is eligible to be billed. If it is set to True then the consumer would be billed, else not..</description>
+    <label>Authorized for Health Plan Billing</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

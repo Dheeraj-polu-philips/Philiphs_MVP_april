@@ -1,0 +1,10 @@
+<apex:page standardController="LiveChatTranscript" renderAs="pdf" >
+    
+    <body style ="font-family: Arial Unicode MS;" >
+    	
+ 
+       <apex:outputText value="{!LiveChatTranscript.body}" escape="false" style="font-family: Arial Unicode MS;"/> 
+    </body>
+    
+      
+</apex:page>

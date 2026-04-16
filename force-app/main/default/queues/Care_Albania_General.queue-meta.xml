@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Care Albania General</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>OCPG_Care_Albania_General</publicGroup>
+        </publicGroups>
+        <users>
+            <user>bejtullah.abdullahu@philips.com</user>
+            <user>it.system.administrator@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>Care_Albania_General</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveAgentSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+    </queueSobject>
+</Queue>

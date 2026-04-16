@@ -1,0 +1,1621 @@
+<apex:page standardcontroller="Product_Test__c" extensions="B2C_PTP_PTROverviewController" showHeader="false" sidebar="false" id="pg" cache="false" standardStylesheets="false"  applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+    <!-- SLDS Static Resource-->
+    <!--
+* Description : Multiple product set up for Manage registration Page
+* User Story  : US334087
+* Modified By : Rahul Sharma
+--------------
+* Description : Issue with PTR status update to None
+* User Story  : US999983
+* Modified By : Raju Sharma
+-->
+    <head>
+       <apex:stylesheet value="{!URLFOR($Resource.B2C_SLDS, 'assets/styles/salesforce-lightning-design-system-vf.css')}"/>
+                         
+        <apex:stylesheet value="{!URLFOR($Resource.B2C_PTP_jQuery,'')}" /> 
+        <apex:includeScript value="{!URLFOR($Resource.B2C_PTP_jQuery,'')}" />
+     
+    </head>
+    <!-- CSS -->
+    <style>
+        .list .headerRow th {
+        white-space: normal;
+        }
+        .disabledTab {
+        pointer-events: none;
+        opacity: 0.6;
+        }
+        
+        .nonClickableTab {
+        pointer-events: none;
+        }
+        
+        .textWidth {
+        width: 10px;
+        }
+        .columnWidht
+        {
+        width: 100px;
+        }
+        
+        .Center
+        {
+        align:Center;
+        }
+        
+        /* Table alignment for 5 to 10 row */
+        .pbBody table.list tr.headerRow th {padding: 4px 6px!important;}
+        .pbBody table.list tr.dataRow td {padding: 6px;min-width: 105px;max-width: 180px;}
+        .pbBody table.list tr.dataRow td:first-child {text-align: center;min-width:auto;}
+        .pbBody table.list tr.dataRow td span{word-break: break-all;display: table-cell;}
+        .pbBody #tab-scoped-1 table.list tr.headerRow th:first-child,
+        .pbBody #tab-scoped-2 table.list tr.headerRow th:first-child,
+        .pbBody #tab-scoped-3 table.list tr.headerRow th:first-child,
+        .pbBody #tab-scoped-1 table.list tr.headerRow th:first-child input,
+        .pbBody #tab-scoped-2 table.list tr.headerRow th:first-child input,
+        .pbBody #tab-scoped-3 table.list tr.headerRow th:first-child input,
+        .pbBody #tab-scoped-1 table.list tr.dataRow td:first-child,
+        .pbBody #tab-scoped-2 table.list tr.dataRow td:first-child,
+        .pbBody #tab-scoped-3 table.list tr.dataRow td:first-child,
+        .pbBody #tab-scoped-1 table.list tr.dataRow td:first-child input,
+        .pbBody #tab-scoped-2 table.list tr.dataRow td:first-child input,
+        .pbBody #tab-scoped-3 table.list tr.dataRow td:first-child input{width:auto !important;}
+        .pbBody #tab-scoped-1 table.list tr.headerRow th:first-child,
+        .pbBody #tab-scoped-2 table.list tr.headerRow th:first-child,
+        .pbBody #tab-scoped-3 table.list tr.headerRow th:first-child{text-align: center;width: 24px!important;}
+        .pbBody #tab-scoped-1 table.list tr.dataRow td:nth-child(5){width: auto!important;}
+        .pbBody #tab-scoped-4 table.list tr.dataRow td:first-child{text-align: left;}
+        .pbBody .tablePrCont{max-width: 100%;overflow: auto;}
+        .ptrOverViewUl{position:relative;}
+        .ptrOverViewUl .ptrOverViewLi{position:absolute;top:3px;right:5px;}
+        
+        .pbBody #tab-scoped-2 .tablePrContTTL table tbody tr td:last-child > input{border: 1px solid #cccccc33;padding: 7px 7px;}
+        .pbBody #tab-scoped-2 .tablePrContTTL table tbody tr td:last-child > input:hover{border: 1px solid #ccc;}
+        .pbBody #tab-scoped-5 table.list tr.dataRow td:first-child{text-align: left;}
+        .layoutCls{position: fixed;top: 0;left: 0;width: 100%;height: 100%;background-color: rgba(1,1,1,0.5);z-index: 9;}
+        .scrollableTableDiv{overflow: auto;}
+        .scrollableTable{}
+        .pbBody table tr td{border-width: 0 1px 1px 0!important;}
+        .pbBody table tr td:last-child{border-width: 0 0 1px 0!important;}
+        .pbBody table{border-width:2px!important;}
+        .pbBody table thead tr th{text-align: center!important;}
+        .pbBody table.list tr.headerRow .CheckBoxCls{padding-left: 0 !important;padding-right: 0 !important;}
+        .pbBody table.list tr.dataRow .CheckBoxTdCls{width: 50px !important;}
+        .pbBody table.list tr.dataRow .CheckBoxTdCls span{display: block;text-align: center;}
+        .pbBody table.list tr.headerRow .LastStatusChangeCls{width: 50px !important;}
+        .pbBody table.list tr.dataRow .LastStatusChangeTDCls{width: 50px !important;}
+        .pbBody table.list tr.dataRow .LastStatusChangeTDCls span{word-break: break-word;}
+    </style>
+    <!-- JS -->
+    <script type="text/javascript">
+    
+    window.onload = function() {
+        
+        var tabArray = ["tabGI", "tabProduct"];
+        if ("{!Product_test__c.Id}" == "") {
+            var firstTabElement = document.getElementById(tabArray[0]);
+            firstTabElement.className += " nonClickableTab ";
+            for (i = 1; i < tabArray.length; i++) {
+                var tabElement = document.getElementById(tabArray[i]);
+                tabElement.className += " disabledTab ";
+            }
+        } 
+        
+        if ('{!$CurrentPage.parameters.tab}' == 1) {
+            onTabClick1('tabToReview', 'tab-scoped-1');          
+        } else if ('{!$CurrentPage.parameters.tab}' == 2) {
+            onTabClick1('tabApproved', 'tab-scoped-2');             
+        } 
+            else if ('{!$CurrentPage.parameters.tab}' == 3) {
+                onTabClick1('tabReviewinProgress', 'tab-scoped-3');                
+            } 
+                else if ('{!$CurrentPage.parameters.tab}' == 4) {
+                    onTabClick1('tabCompleted', 'tab-scoped-4');                     
+                } 
+                    else if ('{!$CurrentPage.parameters.tab}' == 5) {
+                        onTabClick1('tabBlacklisted', 'tab-scoped-5');                       
+                    } 
+    } 
+    
+    function onTabClick1(tabId, divId) {
+        //tabs array
+        var tabArray = ["tabToReview", "tabApproved" ,"tabReviewinProgress", "tabCompleted","tabBlacklisted"];
+        
+        //area control div array
+        var divArray = ["tab-scoped-1", "tab-scoped-2", "tab-scoped-3", "tab-scoped-4", "tab-scoped-5"];
+        
+        for (i = 0; i < tabArray.length; i++) {
+            var tabElement = document.getElementById(tabArray[i]);            
+            tabElement.className =
+                " slds-tabs--scoped__item slds-text-heading--label ";
+        }
+        
+        for (i = 0; i < divArray.length; i++) {
+            var divElement = document.getElementById(divArray[i]);
+            divElement.className = " slds-tabs--scoped__content slds-hide ";
+        }
+        
+        var tabElement = document.getElementById(tabId);
+        tabElement.className += " slds-active ";
+        
+        var divElement = document.getElementById(divId);
+        divElement.className += " slds-show ";
+        
+    }
+    
+    function onTabClick(tabId, divId) {
+        setTab('2');
+    }
+    function checkAll4(ele) {
+        var checkboxes2 = document.getElementsByClassName('testingclass4');
+        if (ele.checked) 
+        {
+            for (var i = 0; i < checkboxes2.length; i++) {
+                if (checkboxes2[i].type == 'checkbox') {
+                    checkboxes2[i].checked = true;
+                }
+            }
+        } else 
+        {
+            for (var i = 0; i < checkboxes2.length; i++) {
+                if (checkboxes2[i].type == 'checkbox') {
+                    checkboxes2[i].checked = false;
+                }
+            }
+        }
+        if(ele.checked){
+            
+            document.getElementById('myCheckbboxCount4').innerHTML = '#Records Selected: ' + checkboxes2.length;
+            
+        }
+        else{
+            document.getElementById('myCheckbboxCount4').innerHTML = '#Records Selected: 0' ;
+        }
+    }
+    
+    function countCheckedItems4(element) {
+        
+        alert('@@Hello !!');
+        var checkboxes = document.getElementsByClassName('testingclass4');
+        var count = 0;
+        
+        console.log('@@Current item : ' + element.checked)
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].type == 'checkbox') {
+                if(checkboxes[i].checked == true){
+                    console.log('Yes its checked !!');
+                    count++;
+                }
+                
+                
+            }
+        }
+        
+        document.getElementById('myCheckbboxCount4').innerHTML = '#Records Selected: ' + count;
+        console.log('@@Counter number : ' + count);
+        
+    }
+    
+    //Method added to show validation alert for Revert User Status
+    function callValidationFunc()
+    {        
+        var selectedStatus = '{!selectedStatusCount}';
+        var selectedInvalidStatus = '{!selectedInvalidStatusCount}';  
+        var recordTypeName = '{!recordTypeName}';
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        //   alert('Invalid Action.. Please refine your action as '+selectedInvalidStatus+' out of '+selectedStatus+' records selected status are invalid');
+        alert('Your action is invalid. '+selectedInvalidStatus+' of the testers selected cannot be moved to the test selected phase because one or more steps would be skipped. Please make sure that each tester is moved to the next consecutive phase without skipping any test steps. This validation is to ensure that each tester receives the correct PTP communication in the right order.');      
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=2'+'&RecordTypeName='+RecordTypeName;
+        
+    }
+    function callValidationFuncReject()
+    {       
+        var recordTypeName = '{!recordTypeName}';
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        
+        //   alert('Invalid Action.. Please refine your action as '+selectedInvalidStatus+' out of '+selectedStatus+' records selected status are invalid');
+        alert('During the test creation you have opted for sending voucher to rejected testers. Before moving the testers to the "Rejected" phase, please upload the vouchers into the system.');      
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=1'+'&RecordTypeName='+RecordTypeName;
+        
+    }
+    function callValidationFuncApproved(){
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        console.log('check validation!' +testalias);
+        alert('During the test creation you have opted for sending voucher to approved testers. Before moving the testers to the "Approved" phase, please upload the vouchers into the system.');
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=1'+'&RecordTypeName='+RecordTypeName;
+    }
+    function callLoaderFunction(){
+       if (confirm('Are you sure?') == true) 
+        callLoader();
+        else           
+        return false;
+    }
+    function callLoaderFunctionForRejectall(){
+       if (confirm('Do you want to reject all the remaining enlistments ? Depending on the number of records this can take up to a few minutes. You will receive an email after the process is complete.') == true) 
+        callLoader();
+        else           
+        return false;
+    }
+    function callValidationFuncUponCompletion(){
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        console.log('check validation!' +testalias);
+        alert('During the test creation you have opted for sending voucher to testers Upon Completion. Before moving the testers to the "Approved phase", please upload the vouchers into the system.');
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=1'+'&RecordTypeName='+RecordTypeName;
+    }
+    
+    // Method added to show validation in the form of alert when the hybris stock is 0/Not Found
+    function callValidationStock(){
+        var recordTypeName = '{!recordTypeName}';
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        alert('The stock in Hybris is either 0 or Not Found. Please try again once the stock is available. Alternatively, you can continue to the next steps by disabling the Hybris checkbox on the Test Creation page (Note: this will mean that the Philips Store feature will not be available for this test.)');
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=1'+'&RecordTypeName='+RecordTypeName;
+    }
+    
+    // Method added to show validation in the form of alert when the PTR selected is greater than hybris stock count
+    function callValidationStockLimit(){
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        alert('The number of PTR selected is greater than the hybris stock count. Please try again once the stock is available. Alternatively, you can continue to the next steps by disabling the Hybris checkbox on the Test Creation page (Note: this will mean that the Philips Store feature will not be available for this test.)');
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=1'+'&RecordTypeName='+RecordTypeName;
+    }
+    
+    //Method added to show validation in form of alert US334087 @Rahul Sharma
+    function callValidationFunc1()
+    {        
+        var recordTypeName = '{!recordTypeName}';
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        alert('Invalid Action: this test contains multiple products. When approving participants please also assign which product each applicant will be testing using the dropdown menu.');
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=1'+'&RecordTypeName='+RecordTypeName;
+        
+    } 
+    function callValidationFuncNew(){
+        var testalias = '{!testalias}';
+        alert('Invalid Action.. Please refine your action as records selected status are invalid');
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&RecordTypeName='+RecordTypeName;
+    }
+    function callReviewFunc()
+    {        
+        var recordTypeName = '{!recordTypeName}';
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        alert('During the test creation you have opted for sending voucher to testers. Before moving the testers to the "Review" phase, please upload the vouchers into the system.');
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=2'+'&RecordTypeName='+RecordTypeName;
+        
+    }
+    function callRejectFunc(){
+        var recordTypeName = '{!recordTypeName}';
+        var RecordTypeName = '{!RecordTypeName}';
+        var testalias = '{!testalias}';
+        alert('During the test creation you have opted for sending voucher to rejected testers. Before moving the testers to the "Rejected" phase, please upload the vouchers into the system.');
+        window.location.href = '/apex/B2C_PTP_PTROverview?Id='+testalias+'&tab=1'+'&RecordTypeName='+RecordTypeName;
+    } 
+    
+    //Added by Raju
+    var globalFlagdd1=0;
+    var globalFlagdd2=0;
+    var globalFlagdd3=0;
+    var globalFlag1=0;
+    var globalFlag2=0;
+    var globalFlag3=0;
+    window.onload = function() {
+        var idTxt="pg:ProductTestForm:pgblock:";
+        //console.log("onLoad");
+        document.getElementById("pg:ProductTestForm:pgblock:table1:parentCheckbox") != null?document.getElementById("pg:ProductTestForm:pgblock:table1:parentCheckbox").checked=false:null;
+        document.getElementById("pg:ProductTestForm:pgblock:table1:0:tab1chck") != null?document.getElementById("pg:ProductTestForm:pgblock:table1:0:tab1chck").checked=false:null;
+        document.getElementById("pg:ProductTestForm:pgblock:table2:parentCheckbox1") != null?document.getElementById("pg:ProductTestForm:pgblock:table2:parentCheckbox1").checked=false:null;
+        document.getElementById("pg:ProductTestForm:pgblock:table2:0:tab2chck") != null?document.getElementById("pg:ProductTestForm:pgblock:table2:0:tab2chck").checked=false:null;
+        document.getElementById("pg:ProductTestForm:pgblock:table3:parentCheckbox2") != null?document.getElementById("pg:ProductTestForm:pgblock:table3:parentCheckbox2").checked=false:null;
+        document.getElementById("pg:ProductTestForm:pgblock:table3:0:tab3chck") != null?document.getElementById("pg:ProductTestForm:pgblock:table3:0:tab3chck").checked=false:null;
+        document.getElementById("pg:ProductTestForm:pgblock:table1:1:tab1chck") != null?document.getElementById("pg:ProductTestForm:pgblock:table1:1:tab1chck").checked=false:null;
+        document.getElementById(idTxt+"updateBtn1") != null?document.getElementById(idTxt+"updateBtn1").disabled = true:null;
+        document.getElementById(idTxt+"updateBtn3") != null?document.getElementById(idTxt+"updateBtn3").disabled = true:null;
+        document.getElementById(idTxt+"updateBtn4") != null?document.getElementById(idTxt+"updateBtn4").disabled = true:null;
+        document.getElementById("layoutId").style.display = "none";
+    }
+    function takeActionFun(ddId,btnId,ddNumner){
+        //console.log("enableActionButton1 "+ " , " + ddId + " , " + btnId + " , " + ddNumner);
+        var idTxt="pg:ProductTestForm:pgblock:";
+        if(document.getElementById(idTxt+ddId).value == "--None--"){
+            if(parseInt(ddNumner)==1){
+                globalFlagdd1=0;
+                enableActionButton(btnId,globalFlagdd1,globalFlag1);
+            }
+            if(parseInt(ddNumner)==2){
+                globalFlagdd2=0;
+                enableActionButton(btnId,globalFlagdd2,globalFlag2);
+            }
+            if(parseInt(ddNumner)==3){
+                globalFlagdd3=0;
+                enableActionButton(btnId,globalFlagdd3,globalFlag3);
+            }
+        }else{
+            if(parseInt(ddNumner)==1){
+                globalFlagdd1=1;
+                enableActionButton(btnId,globalFlagdd1,globalFlag1);
+            }
+            if(parseInt(ddNumner)==2){
+                globalFlagdd2=1;
+                enableActionButton(btnId,globalFlagdd2,globalFlag2);
+            }
+            if(parseInt(ddNumner)==3){
+                globalFlagdd3=1;
+                enableActionButton(btnId,globalFlagdd3,globalFlag3);
+            }
+        }
+        
+    }
+    function enableActionButton(btn,globalFlagVal,globalFlagVal1){
+        console.log("enableActionButton1 " + btn + " , " + globalFlagVal + " , " + globalFlagVal1);
+        var idTxt="pg:ProductTestForm:pgblock:";
+        if(globalFlagVal && globalFlagVal1){
+            //console.log("enableActionButton IF");
+            document.getElementById(idTxt+btn) != null?document.getElementById(idTxt+btn).disabled = false:null;
+        }else{
+            //console.log("enableActionButton ELSE");
+            document.getElementById(idTxt+btn) != null?document.getElementById(idTxt+btn).disabled = true:null;
+        }
+    } 
+    </script>
+    <script type = "text/javascript">
+    function myselcount(){
+        console.log("NRcheckBox-1");
+        document.getElementById('{!$Component.ProductTestForm.pgblock.table1.parentCheckbox}').checked = false; 
+        document.getElementById('myCheckbboxCount').innerHTML = '#Records Selected: 0' ;
+        enableActionButton('updateBtn1', 0, 0);
+    }
+    function myselcount1(){
+        console.log("APRcheckBox-1");
+        document.getElementById('{!$Component.ProductTestForm.pgblock.table2.parentCheckbox1}').checked = false; 
+        document.getElementById('myCheckbboxCount1').innerHTML = '#Records Selected: 0' ;
+        enableActionButton('updateBtn3', 0, 0);
+    }
+    function myselcount2(){
+        console.log("IRcheckBox-1");
+        document.getElementById('{!$Component.ProductTestForm.pgblock.table3.parentCheckbox2}').checked = false; 
+        document.getElementById('myCheckbboxCount2').innerHTML = '#Records Selected: 0' ;
+        enableActionButton('updateBtn4', 0, 0);
+    }
+    function myselcount5(){
+        document.getElementById('{!$Component.ProductTestForm.pgblock.table5.parentCheckbox5}').checked = false; 
+        document.getElementById('myCheckbboxCount5').innerHTML = '#Records Selected: 0' ;
+    }
+    function checkAll(ele) {
+        var checkboxes = document.getElementsByClassName('testingclass');
+        if (ele.checked) 
+        {
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].type == 'checkbox') {
+                    checkboxes[i].checked = true;
+                    
+                }
+            }
+        } else 
+        {
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].type == 'checkbox') {
+                    checkboxes[i].checked = false;
+                    
+                }
+            }
+        }
+        //Calculate the count       
+        //var checkboxes = document.getElementsByClassName('testingclass');
+        //var count = 0;
+        //console.log('@@Current item : ' + element.checked)
+        if(ele.checked){
+            document.getElementById('myCheckbboxCount').innerHTML = '#Records Selected: ' + checkboxes.length;
+            if(checkboxes.length>0){
+                console.log("checkBox-2.1");
+                globalFlag1=1; 
+            }else{
+                globalFlag1=0; 
+                console.log("checkBox-2.2");
+            }
+        }
+        else{
+            console.log("checkBox-3");
+            document.getElementById('myCheckbboxCount').innerHTML = '#Records Selected: 0' ;
+            globalFlag1=0
+        }
+        enableActionButton('updateBtn1', globalFlagdd1, globalFlag1);
+        //document.getElementById('myCheckbboxCount').innerHTML = 'My Checkbox count : ' + count;
+        //console.log('@@Counter number : ' + count);
+    }
+    
+    function countCheckedItems(element) {
+        
+        //  alert('@@Hello !!');
+        var checkboxes = document.getElementsByClassName('testingclass');
+        var count = 0;
+        console.log('@@Current item : ' + element.checked)
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].type == 'checkbox') {
+                if(checkboxes[i].checked == true){
+                    console.log('Yes its checked !!');
+                    count++;
+                }
+                
+                
+            }
+        }
+        
+        document.getElementById('myCheckbboxCount').innerHTML = '#Records Selected: ' + count;
+        if(count>0){
+            console.log("checkBox-4");
+            globalFlag1=1; 
+        }else{
+            console.log("checkBox-5");
+            globalFlag1=0; 
+        }
+        enableActionButton('updateBtn1', globalFlagdd1, globalFlag1);
+        
+        if(count==document.getElementById("pg:ProductTestForm:pgblock:table1:tb").children.length){
+            document.getElementById("pg:ProductTestForm:pgblock:table1:parentCheckbox").checked=true;
+        }
+        if(count<document.getElementById("pg:ProductTestForm:pgblock:table1:tb").children.length){
+            document.getElementById("pg:ProductTestForm:pgblock:table1:parentCheckbox").checked=false;
+        }
+        
+    }
+    function countCheckedItems5(element) {
+        
+        //  alert('@@Hello !!');
+        var checkboxes = document.getElementsByClassName('testingclass5');
+        var count = 0;
+        //console.log('@@Current item : ' + element.checked)
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].type == 'checkbox') {
+                if(checkboxes[i].checked == true){
+                    console.log('Yes its checked !!');
+                    count++;
+                }
+                
+                
+            }
+        }
+        
+        document.getElementById('myCheckbboxCount5').innerHTML = '#Records Selected: ' + count;
+        // console.log('@@Counter number : ' + count);
+        
+    }
+    function changeBg(x) {
+        x.style.background = "#F8F8F8";
+    }
+    
+    </script>
+    <script type = "text/javascript">
+    function checkAll1(ele) {
+        var checkboxes1 = document.getElementsByClassName('testingclass2');
+        if (ele.checked) 
+        {
+            for (var i = 0; i < checkboxes1.length; i++) {
+                if (checkboxes1[i].type == 'checkbox') {
+                    checkboxes1[i].checked = true;
+                }
+            }
+        } else 
+        {
+            for (var i = 0; i < checkboxes1.length; i++) {
+                if (checkboxes1[i].type == 'checkbox') {
+                    checkboxes1[i].checked = false;
+                }
+            }
+        }
+        
+        if(ele.checked){
+            document.getElementById('myCheckbboxCount1').innerHTML = '#Records Selected: ' + checkboxes1.length;
+            if(checkboxes1.length>0){
+                console.log("APRcheckBox-2.1");
+                globalFlag2=1;
+            }else{
+                console.log("APRcheckBox-2.1.1");
+                globalFlag2=0;
+            }   
+        }
+        else{
+            document.getElementById('myCheckbboxCount1').innerHTML = '#Records Selected: 0' ;
+            console.log("APRcheckBox-2.2");
+            globalFlag2=0;
+        }
+        enableActionButton('updateBtn3', globalFlagdd2, globalFlag2);
+    }
+    function countCheckedItems1(element) {
+        //alert('@@Hello !!');
+        var checkboxes = document.getElementsByClassName('testingclass2');
+        var count = 0;
+        
+        //console.log('@@Current item : ' + element.checked)
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].type == 'checkbox') {
+                if(checkboxes[i].checked == true){
+                    //console.log('Yes its checked !!');
+                    count++;
+                }
+                
+                
+            }
+        }
+        
+        document.getElementById('myCheckbboxCount1').innerHTML = '#Records Selected: ' + count;
+        //console.log('@@Counter number : ' + count);
+        
+        if(count>0){
+            console.log("APRcheckBox-AA-1");
+            globalFlag2=1; 
+            
+        }else{
+            console.log("APRcheckBox-AA-2");
+            globalFlag2=0; 
+        }
+        enableActionButton('updateBtn3', globalFlagdd2, globalFlag2);
+        if(count==document.getElementById("pg:ProductTestForm:pgblock:table2:tb").children.length){
+            document.getElementById("pg:ProductTestForm:pgblock:table2:parentCheckbox1").checked=true;
+        }
+        if(count<document.getElementById("pg:ProductTestForm:pgblock:table2:tb").children.length){
+            document.getElementById("pg:ProductTestForm:pgblock:table2:parentCheckbox1").checked=false;
+        }
+        
+    }
+    </script>
+    
+    <script type = "text/javascript">
+    function checkAll2(ele) {
+        var checkboxes2 = document.getElementsByClassName('testingclass3');
+        if (ele.checked) 
+        {
+            for (var i = 0; i < checkboxes2.length; i++) {
+                if (checkboxes2[i].type == 'checkbox') {
+                    checkboxes2[i].checked = true;
+                }
+            }
+        } else 
+        {
+            for (var i = 0; i < checkboxes2.length; i++) {
+                if (checkboxes2[i].type == 'checkbox') {
+                    checkboxes2[i].checked = false;
+                }
+            }
+        }
+        if(ele.checked){
+            document.getElementById('myCheckbboxCount2').innerHTML = '#Records Selected: ' + checkboxes2.length;
+            if(checkboxes2.length>0){
+                console.log("InRcheckBox-2.1");
+                globalFlag3=1;
+            }else{
+                console.log("InRcheckBox-2.1.1");
+                globalFlag3=0;
+            }
+        }
+        else{
+            document.getElementById('myCheckbboxCount2').innerHTML = '#Records Selected: 0' ;
+            console.log("InRcheckBox-2.2");
+            globalFlag3=0;
+        }
+        enableActionButton('updateBtn4',globalFlagdd3,globalFlag3);
+    }
+    
+    function countCheckedItems2(element) {
+        
+        //alert('@@Hello !!');
+        var checkboxes = document.getElementsByClassName('testingclass3');
+        // var checkBoxValue = document.getElementsByClassName('testingclass3').value;
+        //alert('Element='+element.value);
+        var count = 0;
+        
+        //console.log('@@Current item : ' + element.checked)
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].type == 'checkbox') {
+                if(checkboxes[i].checked == true){
+                    //console.log('Yes its checked !!');
+                    count++;
+                }
+                
+                
+            }
+        }
+        
+        document.getElementById('myCheckbboxCount2').innerHTML = '#Records Selected: ' + count;
+        //console.log('@@Counter number : ' + count);
+        if(count>0){
+            console.log("InRcheckBox-AA-1");
+            globalFlag3=1;
+            
+        }else{
+            console.log("InRcheckBox-AA-2");
+            globalFlag3=0;
+        }
+        enableActionButton('updateBtn4', globalFlagdd3, globalFlag3);
+        if(count==document.getElementById("pg:ProductTestForm:pgblock:table3:tb").children.length){
+            document.getElementById("pg:ProductTestForm:pgblock:table3:parentCheckbox2").checked=true;
+        }
+        if(count<document.getElementById("pg:ProductTestForm:pgblock:table3:tb").children.length){
+            document.getElementById("pg:ProductTestForm:pgblock:table3:parentCheckbox2").checked=false;
+        }
+    }    
+    
+    
+    </script>
+    
+    <script type = "text/javascript">
+    function clearValue()
+    {
+        
+        document.getElementById('{!$Component.page.ProductTestForm.maindiv.reviewDiv.reviewDiv2.searchTextBox2}').value = '';
+        
+        return false;
+    }   
+    
+    </script>
+    
+    
+    <apex:form id="ProductTestForm" >
+        <!-- REQUIRED SLDS WRAPPER -->
+        <apex:message />
+        <!-- Change starts US574284-->
+        <apex:outputPanel id="jsPanel">
+            <script>
+            function callBlacklistAlertJS1(){
+                CallApexMethod();
+            } 
+            
+            function callBlacklistAlertJS2(){
+                var hasDPTR ='{!hasDraftPTR}';
+                
+                var response;
+                if( '{!hasDraftPTR}' === 'false'){
+                    if (confirm('Are you sure?') == true) 
+                        response="OK"; 
+                    else   
+                        response="Cancel";
+                }
+                else {
+                    if( confirm('Attention, the user you are about to blacklist has also applied for other product test(s) and their application(s) will be rejected as a result of your action.') == true)
+                        response="OK"; 
+                    else   
+                        response="Cancel";
+                }
+                if(response == 'OK'){ 
+                    {  blacklistMethod();}
+                } 
+            }
+            
+            </script>
+        </apex:outputPanel>
+        
+        <apex:actionFunction action="{!findHasDraftPTR}" name="CallApexMethod" status="counterStatus" oncomplete="callBlacklistAlertJS2();" reRender="jsPanel,PaginationPanelId"  /> 
+        <apex:actionFunction action="{!Blacklist}" name="blacklistMethod"/> 
+        <!--Change ends US574284 -->        
+        <div class="B2C_ProductTesterProgram" id="maindiv">
+            <apex:sectionHeader title="{!IF(Product_Test__c.Name == null,$Label.B2C_PTP_CreateNewTest,Product_Test__c.Name)}" 
+                                />
+            <apex:outputLabel styleClass="slds-m-left--xx-large">Here you can manage the Product Test registrations</apex:outputLabel>
+            <apex:pagemessages id="pageMessage"></apex:pagemessages>
+            <apex:pageBlock id="pgblock" >
+                
+                <div id="layoutId" class="layoutCls">
+                    <!--<div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                        <span class="slds-assistive-text">Loading</span>
+                        <div class="slds-spinner__dot-a"></div>
+                        <div class="slds-spinner__dot-b"></div>
+                    </div> -->
+                </div>
+                <!-- Tabs For Product Test Creation -->
+                <div class="slds-tabs--scoped" id="divmain">
+                    <ul class="slds-tabs--scoped__nav ptrOverViewUl" role="tablist" >
+                        <li id="tabToReview" class="slds-tabs--scoped__item slds-text-heading--label slds-active"
+                            role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick1('tabToReview','tab-scoped-1');"
+                               href="javascript:void(0);" role="tab" tabindex="0" reRender="divmain" aria-selected="true"
+                               aria-controls="tab-scoped-1" id="tab-scoped-1__item">New/Rejected ({!DraftCount}) </a>
+                        </li>
+                        <li id="tabApproved" class="slds-tabs--scoped__item slds-text-heading--label" role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick1('tabApproved','tab-scoped-2');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-2" reRender="divmain" id="tab-scoped-2__item">Approved ({!ApprovedCount})</a>
+                        </li>
+                        <li id="tabReviewinProgress" class="slds-tabs--scoped__item slds-text-heading--label" role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick1('tabReviewinProgress','tab-scoped-3');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-3" reRender="divmain" id="tab-scoped-3__item">In Review ({!ReviewCount})</a>
+                        </li>
+                        <li id="tabCompleted" class="slds-tabs--scoped__item slds-text-heading--label" role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick1('tabCompleted','tab-scoped-4');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-4" reRender="divmain" id="tab-scoped-4__item">Completed ({!ClosedCount})</a>
+                        </li>
+                        <li id="tabBlacklisted" class="slds-tabs--scoped__item slds-text-heading--label" role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick1('tabBlacklisted','tab-scoped-5');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-5" reRender="divmain" id="tab-scoped-5__item">Blacklisted ({!BacklistedCount})</a>
+                        </li>
+                        <apex:variable value="lightningEnable" var="lightning" rendered="{!lightningFlag}" >
+                            <li id="tabBack" class="slds-tabs--scoped__item slds-text-heading--label ptrOverViewLi" role="presentation">
+                                <apex:commandLink styleclass="slds-button slds-button--brand " 
+                                                  style="width: 75px;float:right;" action="/{!$CurrentPage.parameters.id}"  immediate="true" > Back
+                                </apex:commandLink>
+                            </li>
+                        </apex:variable>
+                        
+                    </ul>
+                    
+                    
+                    
+                    <div id="tab-scoped-5" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-5__item" style="width: 100%">
+                        
+                        <!-- Adding search input box and Search,Refresh Button as per US280745 Author @Rahul Sharma -->
+                        <apex:slds />
+                        
+                        <div  class="slds-grid slds-wrap slds-grid--pull-padded" >  
+                            <!--   <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--7-of-12">
+<apex:outputLabel rendered="{!If(BacklistedCount>0,True,False)}">Take Action</apex:outputLabel>
+<apex:selectList value="{!status5}" multiselect="False" size="1" rendered="{!If(BacklistedCount>0,True,False)}" styleclass="slds-m-left--x-small">
+<apex:selectOptions value="{!items5}"/>
+</apex:selectList>
+&nbsp;&nbsp;
+
+<apex:commandbutton styleclass="slds-button slds-button--brand slds-m-left--medium" value="Update Selected" onclick="return confirm('Are you sure?');" action="{!UpdateBlacklist}" rendered="{!If(BacklistedCount>0,True,False)}"/>
+
+</div> -->
+                            
+                        </div>
+                        <br/>
+                        <br/>
+                        <!--   <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12 slds-text-align_left " >
+<div id="myCheckbboxCount5" ><p><apex:outputLabel rendered="{!If(BacklistedCount>0,True,False)}">#Records Selected: 0</apex:outputLabel></p></div>
+</div>  -->
+                        
+                        <apex:outputPanel id="PaginationPanelIdBlack">
+                            
+                            <br/>
+                            <div class="tablePrCont">
+                                <apex:pageBlockTable value="{!LstBlacklistEnlistments}" id="tableBlack" var="Blacklist" rendered="{!If(BacklistedCount>0,True,False)}">
+                                    <!--   <apex:column id="col1" style="width: 30px">
+<apex:facet name="header">
+<apex:inputCheckbox onclick="checkAll(this)" style="width: 30px" id="parentCheckbox5"/>
+</apex:facet>
+<apex:inputCheckbox value="{!Blacklist.rownumber}" id="tab1chck" styleClass="testingclass5" style="width: 30px" onclick="countCheckedItems5(this)"/> 
+</apex:column> 
+-->
+                                    
+                                    
+                                   <apex:column headerValue="Registration Date">
+                                        <apex:outputlink value="/{!Blacklist.ptr.Id}" style="width: 10px" target="_blank" title="{!Blacklist.ptr.Candidate_Name__c+','+Blacklist.ptr.Person_Account__r.ShippingStreet}">
+                                            <apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                                <apex:param value="{!Blacklist.ptr.Registration_Date__c}" /> 
+                                            </apex:outputText>
+                                        </apex:outputLink>
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData}" value="Registration Date{!IF(sortExpression=='Registration_Date__c',IF(sortDirection='ASC','?','?'),'')}" rerender="tableBlack,PaginationPanelIdBlack">
+                                                <apex:param value="Registration_Date__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    
+                                    
+                                   <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Blacklist.ptr.In_Active_Tests__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData}" value="Currently Participating?{!IF(sortExpression=='In_Active_Tests__c',IF(sortDirection='ASC','?','?'),'')}" rerender="tableBlack,PaginationPanelIdBlack">
+                                                <apex:param value="In_Active_Tests__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    
+                                    
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Blacklist.ptr.Did_they_register_for_previous_tests__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData}" value="Did they register for previous tests?{!IF(sortExpression=='Did_they_register_for_previous_tests__c',IF(sortDirection='ASC','?','?'),'')}" rerender="tableBlack,PaginationPanelIdBlack">
+                                                <apex:param value="Did_they_register_for_previous_tests__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    <apex:column value="{!Blacklist.ptr.Status__c  }" style="width: 200px"/>
+                                    <apex:column headerClass="LastStatusChangeCls" styleClass="LastStatusChangeTDCls" value="{!Blacklist.ptr.Status_Last_Changed__c  }" headerValue="Last status update"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Blacklist.ptr.Blacklisted__c}"/>
+                                    <apex:column value="{!Blacklist.ptr.Personal_Info__c  }" style="min-width: 350px;"/>
+                                    
+                                    <!--<apex:column headervalue="Address" style="width: 160px; height: 40px
+</apex:column>-->
+                                    
+                                    
+                                </apex:pageBlockTable> 
+                            </div>
+                            <apex:pagemessages id="pageMessage5"></apex:pagemessages>
+                            <br/>                                                          
+                            <div align="center" draggable="false" >
+                                
+                                <apex:commandButton status="fetchStatus" value="First Page" oncomplete="myselcount5()" action="{!first}" 
+                                                    disabled="{!hasPreviousDraft == false}" title="First Page" rerender="tableBlack,PaginationPanelIdBlack">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Draft"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Previous page" oncomplete="myselcount5()" action="{!previous}" 
+                                                    disabled="{!hasPreviousDraft == false}" title="Previous Page" rerender="tableBlack,PaginationPanelIdBlack">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Draft"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:outputText value="Page {!haspageNumberDraft} of {!CEILING(noOfRecordsBlacklist /size)}" />
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus"  value="Next page"  oncomplete="myselcount5()" action="{!next}" 
+                                                    disabled="{!!hasNextDraft}" title="Next Page" rerender="tableBlack,PaginationPanelIdBlack">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Draft"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Last Page" oncomplete="myselcount5()" action="{!last}" 
+                                                    disabled="{!!hasNextDraft}" title="Last Page" rerender="tableBlack,PaginationPanelIdBlack">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Draft"/>
+                                </apex:commandButton>
+                                
+                            </div>
+                        </apex:outputPanel>
+                    </div>
+                    
+                     <apex:outputpanel id="dummypanelId" />
+                        <apex:actionstatus id="counterStatus">
+                                <apex:facet name="start">
+                                    <div class="waitingSearchDiv" id="el_loading" style="background-color: rgba(255,255,255,0.8);height:100%;width:100%;position: fixed;">
+                                        <div class="waitingHolder" style="top: 50%;width: 91px;left: 50%;position: absolute;z-index: 99999;transform: translate(-50%, -50%);">
+                                            <img class="waitingImage" style="width: 50px;width: 50px;" src="{!$Label.B2C_PTP_home_URL_MRP+'/producttesterprogram/resource/B2C_PTP/Images/slds_spinner.gif'}" title="Please Wait..." />
+                                            <!--img class="waitingImage" src="/img/loading.gif" title="Please Wait..." /-->
+                                            <!--span class="waitingDescription">Loading...</span-->
+                                        </div>
+                                    </div>
+                                </apex:facet>
+                            </apex:actionstatus>
+                    
+                    <div id="tab-scoped-1" class="slds-tabs--scoped__content slds-show" role="tabpanel"
+                         aria-labelledby="tab-scoped-1__item" style="width: 100%">
+                        
+                        
+                        <!--apex:outputpanel rendered="{!showlayout}" >
+                            <div id="layoutId" class="layoutCls" style="display:block!important;">
+                                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                                    <span class="slds-assistive-text">Loading</span>
+                                    <div class="slds-spinner__dot-a"></div>
+                                    <div class="slds-spinner__dot-b"></div>
+                                </div>
+                            </div>
+                        </apex:outputpanel-->
+                       
+                        
+                        <!-- Draft Section -->
+                        <!-- <p id="myCheckbboxCount" />-->
+                        <!-- <apex:outputLabel rendered="{!If(DraftCount>0,True,False)}">Take Action &nbsp;&nbsp;</apex:outputLabel>
+<apex:selectList value="{!status}" multiselect="False" size="1" rendered="{!If(DraftCount>0,True,False)}">
+<apex:selectOptions value="{!items}"/>
+</apex:selectList>
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<apex:commandbutton styleclass="slds-button slds-button--brand" value="Update Selected" onclick="return confirm('Are you sure?');" action="{!updatePTRStatus}" rendered="{!If(DraftCount>0,True,False)}"/> 
+<apex:commandlink styleclass="slds-button slds-button--brand" style="float: right;" value="Export" action="{!OpenReport}" onclick="window.open('/00Ow0000004yCQO?pv0={!testalias}', '_blank');" target="_blank" rendered="{!If((($Profile.Name=='CMS Country Admin' || $Profile.Name=='CMS Super User'||$Profile.Name=='System Administrator'|| $Profile.Name=='Support Agent' || $Profile.Name=='Sr Business Manager'||$Profile.Name=='Consumer Experience Manager' || $Profile.Name=='BackLiner Agent'||$Profile.Name=='BL Content Specialist' || $Profile.Name=='Knowledge Manager'||$Profile.Name=='Operations Manager' || $Profile.Name=='Philips Reports Manager'||$Profile.Name=='Russia Support Agent')&&DraftCount>0),True,False)}"/>
+-->
+                        
+                        <!-- Adding search input box and Search,Refresh Button as per US280745 Author @Rahul Sharma -->
+                        <apex:slds />
+                        
+                        <div  class="slds-grid slds-wrap slds-grid--pull-padded" >  
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--7-of-12">
+                                <apex:outputLabel rendered="{!If(DraftCount>0,True,False)}">Take Action</apex:outputLabel>
+                                <apex:selectList id="takeActionID1" onchange="takeActionFun('takeActionID1','updateBtn1','1')" value="{!status}" multiselect="False" size="1" rendered="{!If(DraftCount>0,True,False)}" styleclass="slds-m-left--x-small">
+                                    <apex:selectOptions value="{!items}"/>
+                                </apex:selectList>
+                                &nbsp;&nbsp;
+                                <apex:outputLabel rendered="{!If(AND(DraftCount > 0,isMultiProduct == true),True,False)}"> Assign Product:</apex:outputLabel>
+                                <!-- Add product list for assignment US334087 @Rahul Sharma -->
+                                <apex:selectList id="takeActionID11"  value="{!Product}" multiselect="False" size="1" rendered="{!If(AND(DraftCount > 0,isMultiProduct == true),True,False)}" styleclass="slds-m-left--x-small">
+                                    <apex:selectOptions value="{!products}"/>
+                                </apex:selectList>
+                                <!-- end here -->
+                                <apex:commandbutton id="updateBtn1" styleclass="slds-button slds-button--brand slds-m-left--medium" value="Update Selected" action="{!updatePTRStatus}" onclick="return callLoaderFunction()" rendered="{!If(DraftCount>0,True,False)}"/>
+                                <apex:actionFunction name="callLoader"  status="counterStatus" rerender="PaginationPanelId"/>
+                                <apex:commandbutton id="updateBtn2" rerender="" rendered="{!If(DraftCount>0,True,False)}" styleclass="slds-button slds-button--brand slds-m-left--medium" value="Reject Remaining" onclick="return callLoaderFunctionForRejectall()" action="{!bulkRejectPTR}" />
+                            </div>
+                            
+                            
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--5-of-12 slds-text-align_right " >
+                                <apex:outputPanel id="PaginationInputText">    <apex:inputtext rendered="{!If(DraftCount>0,True,False)}" id="searchTextBox" onkeydown="if(event.keyCode === 10 || event.keyCode==13){this.blur();actionFunction();}" html-placeholder="Search..." styleclass="slds-input" value="{!searchText}" style="width: 30%;"></apex:inputtext></apex:outputPanel>
+                                <apex:commandButton rendered="{!If(DraftCount>0,True,False)}" styleclass="slds-button slds-button--brand slds-m-left--xx-small" value="Search" oncomplete="myselcount()" action="{!searchDraft}" status="counterStatus" rerender="PaginationPanelId"/>
+                                <!-- Adding rendered condition US302114 in clear button-->
+                                <apex:commandButton rendered="{!If(OR(DraftCount>0,isClearEnabled == true),True,False)}" styleclass="slds-button slds-button--brand slds-m-left--xx-small" oncomplete="myselcount()" value="Clear" action="{!clearDraft}" status="counterStatus" rerender="PaginationInputText,layoutId,PaginationPanelId"/>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <apex:commandlink styleclass="slds-button slds-button--brand" value="Export" 
+                                                  onclick="window.open('{!reportURL}{!$Label.B2C_PTP_Report_Draft_Product_Test_Registrations}{!reportPara1}{!testalias}', '_blank');" 
+                                                  rendered="{!If((($Setup.ExtendPermission__c.PTP_ExtendPermission__c || $Permission.CMS_Country_Admin)
+                                                            &&DraftCount>0 && strLocale != 'en_US'),True,False)}"/>
+                                <apex:commandlink styleclass="slds-button slds-button--brand" value="Export" onclick="window.open('{!reportURL}{!$Label.B2C_PTP_Report_Draft_Product_Test_Registrations_US}{!reportPara1}{!testalias}', '_blank');" rendered="{!If((($Setup.ExtendPermission__c.PTP_ExtendPermission__c || $Permission.CMS_Country_Admin)&&DraftCount>0 && strLocale == 'en_US'),True,False)}"/>
+                            </div>             
+                        </div> 
+                        <br/>
+                        <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12 slds-text-align_left " >
+                            <apex:outputPanel rendered="{!showVoucherCount}">
+                                <p class="slds-p-bottom_small"><b>Available vouchers: </b>Product Purchase - <b>{!productPurchasedVoucherCount}</b>,&nbsp; Rejected - <b>{!rejectedVoucherCount}</b>,&nbsp; Upon Completion - <b>{!uponCompletionVoucherCount}</b></p>
+                            </apex:outputPanel>
+                            <div id="myCheckbboxCount" ><p><apex:outputLabel rendered="{!If(DraftCount>0,True,False)}">#Records Selected: 0</apex:outputLabel></p></div>
+                            <div>
+                                <p><apex:outputLabel rendered="{!If(AND(DraftCount>0,isHybris == true,isMultiProduct == false),True,False)}">#Stock in Hybris: {!hybrisCount}</apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(DraftCount>0,isHybris == true,isMultiProduct == true,hybrisProduct1 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct1}: {!hybrisCount}<br/></apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(DraftCount>0,isHybris == true,isMultiProduct == true,hybrisProduct2 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct2}: {!hybrisCount2}<br/></apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(DraftCount>0,isHybris == true,isMultiProduct == true,hybrisProduct3 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct3}: {!hybrisCount3}<br/></apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(DraftCount>0,isHybris == true,isMultiProduct == true,hybrisProduct4 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct4}: {!hybrisCount4}</apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(DraftCount>0,isHybris == true,isMultiProduct == true,hybrisProduct5 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct5}: {!hybrisCount5}<br/></apex:outputLabel></p>
+                            </div>
+                            
+                        </div>
+                        <apex:outputPanel id="PaginationPanelId">
+                            
+                            <br/>
+                            <div class="tablePrCont">
+                                <apex:pageBlockTable value="{!LstDraftEnlistments}" id="table1" var="Drafts" rendered="{!If(DraftCount>0,True,False)}">
+                                    <apex:column id="col1" style="width: 30px">
+                                        <apex:facet name="header">
+                                            <apex:inputCheckbox onclick="checkAll(this)" style="width: 30px" id="parentCheckbox"/>
+                                        </apex:facet>
+                                        <apex:inputCheckbox value="{!Drafts.rownumber}" id="tab1chck" styleClass="testingclass" style="width: 30px" onclick="countCheckedItems(this)"/> 
+                                    </apex:column>
+                                    
+                                    <!--<apex:column value="{!Drafts.ptr.Blacklisted__c}" style="width: 10px" /> -->
+                                    <!-- <apex:column headerValue="Registration Date">
+<apex:outputlink value="/{!Drafts.ptr.Id}" style="width: 10px" target="_blank" title="{!Drafts.ptr.Candidate_Name__c+','+Drafts.ptr.Person_Account__r.ShippingStreet}"><apex:outputText value="{0, date, MMMM d','  yyyy}">
+<apex:param value="{!Drafts.ptr.Registration_Date__c}" /> 
+</apex:outputText></apex:outputLink>
+</apex:column> -->
+                                    
+                                    
+                                    <apex:column headerValue="Registration Date">
+                                        <apex:outputlink value="/{!Drafts.ptr.Id}" style="width: 10px" target="_blank" title="{!Drafts.ptr.Candidate_Name__c+','+Drafts.ptr.Person_Account__r.ShippingStreet}"><apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                            <apex:param value="{!Drafts.ptr.Registration_Date__c}" /> 
+                                            </apex:outputText></apex:outputLink>
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData}" value="Registration Date{!IF(sortExpression=='Registration_Date__c',IF(sortDirection='ASC','?','?'),'')}" rerender="table1,PaginationPanelId">
+                                                <apex:param value="Registration_Date__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                  
+                                    <!-- <apex:column headervalue="Currently Participating?" style="width: 10px">
+<apex:outputField value="{!Drafts.ptr.In_Active_Tests__c}" />
+</apex:column>-->
+                                    
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Drafts.ptr.In_Active_Tests__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData}" value="Currently Participating?{!IF(sortExpression=='In_Active_Tests__c',IF(sortDirection='ASC','?','?'),'')}" rerender="table1,PaginationPanelId">
+                                                <apex:param value="In_Active_Tests__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    <!-- <apex:column headervalue="Participated Earlier?" style="width: 10px" >
+<apex:outputField value="{!Drafts.ptr.Did_they_register_for_previous_tests__c}"  />
+</apex:column>-->
+                                    
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Drafts.ptr.Did_they_register_for_previous_tests__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData}" value="Did they register for previous tests?{!IF(sortExpression=='Did_they_register_for_previous_tests__c',IF(sortDirection='ASC','?','?'),'')}" rerender="table1,PaginationPanelId">
+                                                <apex:param value="Did_they_register_for_previous_tests__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    <apex:column value="{!Drafts.ptr.Status__c  }" style="width: 200px" styleClass="Hellpdsd">
+                                        <apex:facet name="header">
+                                            <apex:commandLink status="actStatusId" action="{!ViewData}" value="Status{!IF(sortExpression=='Status__c',IF(sortDirection='ASC','?','?'),'')}" rerender="table1,PaginationPanelId">
+                                                <!--apex:actionStatus id="actStatusId" >
+                                                    <apex:facet name="start">
+                                                        <img src="/img/loading.gif" />   
+                                                    </apex:facet>
+                                                </apex:actionStatus-->
+                                                <apex:param value="Status__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    <apex:column headerClass="LastStatusChangeCls" styleClass="LastStatusChangeTDCls" value="{!Drafts.ptr.Status_Last_Changed__c  }" headerValue="Last status update"/>
+                                    <apex:column value="{!Drafts.ptr.PTP_Voucher_Code__c  }" style="width: 100px" headerValue="Coupon Code"/>
+                                    <apex:column value="{!Drafts.ptr.Personal_Info__c  }" style="min-width: 350px;"  styleClass="Hellpdsd"/>
+                                    
+                                    <!--<apex:column headervalue="Address" style="width: 160px; height: 40px
+</apex:column>-->
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_1__c}" var="colName" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_1__c }" headerValue="{!colName}"/>
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_2__c}" var="col1Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_2__c }" headerValue="{!col1Name}"/>
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_3__c}" var="col2Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_3__c }" headerValue="{!col2Name}"/>
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_4__c}" var="col3Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_4__c }" headerValue="{!col3Name}" rendered="{!IF(IsBlank(col3Name),False,True)}"/> <!--  -->
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_5__c}" var="col4Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_5__c }" headerValue="{!col4Name}" rendered="{!IF(IsBlank(col4Name),False,True)}" /> <!--  -->
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_6__c}" var="col36Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_6__c }" headerValue="{!col36Name}" rendered="{!IF(IsBlank(col36Name),False,True)}" /> <!--  -->
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_7__c}" var="col37Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_7__c }" headerValue="{!col37Name}" rendered="{!IF(IsBlank(col37Name),False,True)}" /> <!--  -->
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_8__c}" var="col38Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_8__c }" headerValue="{!col38Name}" rendered="{!IF(IsBlank(col38Name),False,True)}" /> <!--  -->
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_9__c}" var="col39Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_9__c }" headerValue="{!col39Name}" rendered="{!IF(IsBlank(col39Name),False,True)}" /> <!--  -->
+                                    
+                                    <apex:variable value="{!Drafts.ptr.Enlistment_Question_10__c}" var="col40Name" />
+                                    <apex:column value="{!Drafts.ptr.Enlistment_Answer_10__c }" headerValue="{!col40Name}" rendered="{!IF(IsBlank(col40Name),False,True)}" /> <!--  -->
+                                </apex:pageBlockTable> 
+                            </div>
+                            <apex:pagemessages id="pageMessage1"></apex:pagemessages>
+                            <br/>                                                          
+                            <div align="center" draggable="false" >
+                                
+                                <apex:commandButton status="fetchStatus" value="First Page" oncomplete="myselcount()" action="{!first}" 
+                                                    disabled="{!hasPreviousDraft == false}" title="First Page" rerender="table1,PaginationPanelId">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Draft"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Previous page" oncomplete="myselcount()" action="{!previous}" 
+                                                    disabled="{!hasPreviousDraft == false}" title="Previous Page" rerender="table1,PaginationPanelId">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Draft"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:outputText value="Page {!haspageNumberDraft} of {!CEILING(noOfRecordsDraft /size)}" />
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus"  value="Next page"  oncomplete="myselcount()" action="{!next}" 
+                                                    disabled="{!!hasNextDraft}" title="Next Page" rerender="table1,PaginationPanelId">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Draft"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Last Page" oncomplete="myselcount()" action="{!last}" 
+                                                    disabled="{!!hasNextDraft}" title="Last Page" rerender="table1,PaginationPanelId">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Draft"/>
+                                </apex:commandButton>
+                                
+                            </div>
+                        </apex:outputPanel>
+                    </div>
+                    
+                    <div id="tab-scoped-2" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-2__item" style="width: 100%">
+                        
+                        <!-- <apex:outputLabel rendered="{!If(ApprovedCount>0,True,False)}">Take Action &nbsp;&nbsp;</apex:outputLabel>
+<apex:selectList value="{!status1}" multiselect="False" size="1" rendered="{!If(ApprovedCount>0,True,False)}">
+<apex:selectOptions value="{!items1}"/>
+</apex:selectList>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<apex:commandbutton styleclass="slds-button slds-button--brand" value="Update Selected" 
+onclick="return confirm('Are you sure?');" action="{!UpdateTrackingNumber}" 
+rendered="{!If(ApprovedCount>0,True,False)}"/>
+<apex:commandlink styleclass="slds-button slds-button--brand" style="float: right;" value="Export" onclick="window.open('/00Ow0000004yCQU?pv0={!testalias}', '_blank');"  rendered="{!If((($Profile.Name=='CMS Country Admin'||$Profile.Name=='System Administrator' ||$Profile.Name=='CMS Super User'|| $Profile.Name=='Support Agent' || $Profile.Name=='Sr Business Manager'||$Profile.Name=='Consumer Experience Manager' || $Profile.Name=='BackLiner Agent'||$Profile.Name=='BL Content Specialist' || $Profile.Name=='Knowledge Manager'||$Profile.Name=='Operations Manager' || $Profile.Name=='Philips Reports Manager'||$Profile.Name=='Russia Support Agent')&& ApprovedCount>0),True,False)}"/>
+-->
+                        <!-- Adding search input box and Search,Refresh Button as per US280745 Author @Rahul Sharma -->
+                        <div class="slds-grid slds-wrap slds-grid--pull-padded">  
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12">
+                                <apex:outputLabel rendered="{!If(ApprovedCount>0,True,False)}">Take Action</apex:outputLabel>
+                                <apex:selectList onchange="takeActionFun('takeActionID2','updateBtn3','2')" id="takeActionID2" value="{!status1}" multiselect="False" size="1" rendered="{!If(ApprovedCount>0,True,False)}" styleclass="slds-m-left--x-small">
+                                    <apex:selectOptions value="{!items1}"/>
+                                </apex:selectList>
+                                
+                                <apex:commandbutton id="updateBtn3" styleclass="slds-button slds-button--brand slds-m-left--medium" value="Update Selected" onclick="return callLoaderFunction()" action="{!UpdateTrackingNumber}" rendered="{!If(ApprovedCount>0,True,False)}"/>
+                                <apex:outputText value="{!callValidationStatus}" escape="false"></apex:outputText>
+                                <apex:actionFunction name="callLoader"  status="counterStatus" rerender="PaginationPanelId"/>
+                                
+                            </div>
+                            
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12 slds-text-align_right " >
+                                <apex:outputPanel id="ApprovedInputText">  <apex:inputtext rendered="{!If(ApprovedCount>0,True,False)}" id="searchTextBox1" onkeydown="if(event.keyCode === 10 || event.keyCode==13){this.blur();actionFunction();}" html-placeholder="Search..." styleclass="slds-input" value="{!searchText1}" style="width: 30%;"> </apex:inputtext></apex:outputPanel>
+                                <apex:commandButton rendered="{!If(ApprovedCount>0,True,False)}" styleclass="slds-button slds-button--brand slds-m-left--xx-small" value="Search" oncomplete="myselcount1()" action="{!searchApproved}" status="counterStatus" rerender="ApprovedPanelId"  />
+                                <!-- Adding rendered condition US302114 in clear button-->
+                                <apex:commandButton rendered="{!If(OR(ApprovedCount>0,isClearEnabled == true),True,False)}" styleclass="slds-button slds-button--brand slds-m-left--xx-small" value="Clear" oncomplete="myselcount1()" action="{!clearApproved}" status="counterStatus" rerender="ApprovedInputText,ApprovedPanelId" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <apex:commandlink styleclass="slds-button slds-button--brand " value="Export" onclick="window.open('{!reportURL}{!$Label.B2C_PTP_Report_Registrations_Approved}{!reportPara1}{!testalias}', '_blank');" rendered="{!If((($Setup.ExtendPermission__c.PTP_ExtendPermission__c || $Permission.CMS_Country_Admin)&&ApprovedCount>0 && strLocale != 'en_US'),True,False)}"/>
+                                <apex:commandlink styleclass="slds-button slds-button--brand " value="Export" onclick="window.open('{!reportURL}{!$Label.B2C_PTP_Report_Registrations_Approved_US}{!reportPara1}{!testalias}', '_blank');" rendered="{!If((($Setup.ExtendPermission__c.PTP_ExtendPermission__c || $Permission.CMS_Country_Admin)&&ApprovedCount>0 && strLocale == 'en_US'),True,False)}"/>
+                            </div>
+                        </div> 
+                        <br/>
+                        
+                        <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12 slds-text-align_left">
+                            <div> <p id="myCheckbboxCount1"><apex:outputLabel rendered="{!If(ApprovedCount>0,True,False)}">#Records Selected: 0</apex:outputLabel></p>
+                            </div>
+                            <div>
+                                <p><apex:outputLabel rendered="{!If(AND(ApprovedCount>0,isHybris == true,isMultiProduct == false),True,False)}">#Stock in Hybris: {!hybrisCount}</apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(ApprovedCount>0,isHybris == true,isMultiProduct == true,hybrisProduct1 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct1}: {!hybrisCount}<br/></apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(ApprovedCount>0,isHybris == true,isMultiProduct == true,hybrisProduct2 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct2}: {!hybrisCount2}<br/></apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(ApprovedCount>0,isHybris == true,isMultiProduct == true,hybrisProduct3 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct3}: {!hybrisCount3}<br/></apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(ApprovedCount>0,isHybris == true,isMultiProduct == true,hybrisProduct4 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct4}: {!hybrisCount4}<br/></apex:outputLabel></p>
+                                <p><apex:outputLabel rendered="{!If(AND(ApprovedCount>0,isHybris == true,isMultiProduct == true,hybrisProduct5 !=null),True,False)}">#Stock in Hybris for {!hybrisProduct5}: {!hybrisCount5}<br/></apex:outputLabel></p>
+                            </div>
+                        </div>
+                        <br/>
+                        <apex:outputPanel id="ApprovedPanelId">
+                            <div class="tablePrCont tablePrContTTL">
+                                
+                                <apex:pageBlockTable value="{!LstApprovedEnlistments}" id="table2" rendered="{!If(ApprovedCount>0,True,False)}" 
+                                                     var="Review" >
+                                    
+                                    
+                                    <apex:column id="col2" style="width :5px;">
+                                        <apex:facet name="header">
+                                            <apex:inputCheckbox onclick="checkAll1(this)" id="parentCheckbox1"/>
+                                        </apex:facet>
+                                        <apex:inputCheckbox value="{!Review.rownumber}" id="tab2chck" styleClass="testingclass2"  onclick="countCheckedItems1(this)"/> 
+                                    </apex:column>
+                                    
+                                    <!-- <apex:column headerValue="Registration Date" style="width: 150px">
+<apex:outputlink value="/{!Review.ptr.Id}" style="width: 10px" target="_blank"><apex:outputText value="{0, date, MMMM d','  yyyy}">
+<apex:param value="{!Review.ptr.Registration_Date__c}" /> 
+</apex:outputText></apex:outputLink>
+</apex:column> -->
+                                    
+                                    
+                                    
+                                    
+                                    <apex:column headerValue="Registration Date" style="width: 150px">
+                                        <apex:outputlink value="/{!Review.ptr.Id}" style="width: 10px" target="_blank"><apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                            <apex:param value="{!Review.ptr.Registration_Date__c}" /> 
+                                            </apex:outputText></apex:outputLink>
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData1}" value="Registration Date{!IF(sortExpression=='Registration_Date__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ApprovedPanelId,table2"> 
+                                                <apex:param value="Registration_Date__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    <apex:column value="{!Review.ptr.Person_Account__r.UUID__c}" style="width: 300px"/>
+                                    <apex:column value="{!Review.ptr.PTP_Voucher_Code__c  }" style="width: 100px" headerValue="Coupon Code"/>
+                                    <!-- Column added to show assigned product US334087 @Rahul Sharma -->
+                                    <apex:column value="{!Review.ptr.Product_Assigned__c}" style="width: 150px" rendered="{!If(isMultiProduct == true,True,False)}"/>
+                                    <!-- end here -->
+                                    <!-- <apex:column value="{!Review.ptr.Candidate_Name__c}"/>-->
+                                    
+                                    <apex:column value="{!Review.ptr.Candidate_Name__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData1}" value="Candidate Name{!IF(sortExpression=='Candidate_Name__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ApprovedPanelId,table2">
+                                                <apex:param value="Candidate_Name__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    <!-- <apex:column value="{!Review.ptr.PTP_Hybris_Offer_Link__c}" style="width: 150px" rendered="{!if(isHybris == true,True,False)}"/>-->
+                                    <!-- <apex:column value="{!Review.ptr.First_Offerlink_Sent_Date__c}" style="width: 150px" rendered="{!if(isHybris == true,True,False)}"/>
+<apex:column value="{!Review.ptr.PTP_Hybris_Reason_Field__c}" style="width: 150px" rendered="{!if(isHybris == true,True,False)}"/>
+<apex:column value="{!Review.ptr.Offer_link_Assigned__c}" style="width: 150px" rendered="{!if(isHybris == true,True,False)}"/> -->
+                                    <apex:column value="{!Review.ptr.Country_Admin_Action__c}" style="width: 150px" rendered="{!if(isHybris == true,True,False)}"/> 
+                                    <!-- <apex:column value="{!Review.ptr.Shipping_Address__c}"/>-->
+                                    
+                                    <apex:column value="{!Review.ptr.Shipping_Address__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData1}" value="Shipping Address{!IF(sortExpression=='Shipping_Address__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ApprovedPanelId,table2">
+                                                <apex:param value="Shipping_Address__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    <!--  <apex:column headervalue="Status" ><apex:outputField value="{!Review.ptr.Status__c}" /></apex:column>-->
+                                    
+                                    <apex:column value="{!Review.ptr.Status__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData1}" value="Status{!IF(sortExpression=='Status__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ApprovedPanelId,table2">
+                                                <apex:param value="Status__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    
+                                    <apex:column headerClass="LastStatusChangeCls" styleClass="LastStatusChangeTDCls" value="{!Review.ptr.Status_Last_Changed__c  }" headerValue="Last status update"/>
+                                    <apex:column headervalue="Track and Trace Link" >
+                                        <!--<apex:outputField value="{!Review.ptr.Tracking_Number__c}">
+<apex:inlineEditSupport showOnEdit="saveButton,cancelButton" event="ondblClick" />
+</apex:outputField> -->
+                                        <!--  <apex:inputText style="width:80%" onfocus="changeBg(this)" value="{!Review.ptr.Tracking_Number__c}" />
+<!--  <apex:inputtext value="{!Review.ptr.Tracking_Number__c}"/>-->
+                                        <apex:inputText value="{!Review.ptr.Tracking_Number__c}"/>
+                                    </apex:column>
+                                </apex:pageBlockTable>
+                            </div>
+                            <apex:pagemessages id="pageMessage2"></apex:pagemessages> 
+                            <br/>
+                            <div align="center" draggable="false" >
+                                <apex:commandButton status="fetchStatus" value="First Page" oncomplete="myselcount1()" action="{!First}" 
+                                                    disabled="{!!hasPreviousApproved}" title="First Page" rerender="ApprovedPanelId,table2">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Approved"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Previous page" oncomplete="myselcount1()" action="{!previous}" 
+                                                    disabled="{!!hasPreviousApproved}" title="Previous Page" rerender="ApprovedPanelId,table2">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Approved"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:outputText value="Page {!haspageNumberApproved} of {!CEILING(noOfRecordsApproved /size)}" />
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Next page" oncomplete="myselcount1()" action="{!next}" 
+                                                    disabled="{!!hasNextApproved}" title="Next Page" rerender="ApprovedPanelId,table2">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Approved"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Last Page" oncomplete="myselcount1()" action="{!last}" 
+                                                    disabled="{!!hasNextApproved}" title="Last Page" rerender="ApprovedPanelId,table2">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Approved"/>
+                                </apex:commandButton>
+                                
+                            </div>
+                        </apex:outputPanel>
+                    </div>
+                    
+                    <div id="tab-scoped-3" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-3__item" style="width: 100%">
+                        <!--<apex:outputLabel rendered="{!If(ReviewCount>0,True,False)}">Take Action &nbsp;&nbsp;</apex:outputLabel>
+<apex:selectList value="{!status2}" multiselect="False" size="1" rendered="{!If(ReviewCount>0,True,False)}">
+<apex:selectOptions value="{!items2}"/>
+</apex:selectList>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+<apex:commandbutton styleclass="slds-button slds-button--brand" value="Update Selected" onclick="return confirm('Are you sure?');" action="{!Blacklist}" rendered="{!If(ReviewCount>0,True,False)}" />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<apex:commandbutton styleclass="slds-button slds-button--brand" style="float: right;" value="Export" onclick="window.open('/00Ow0000004yCQT?pv0={!testalias}', '_blank');" rendered="{!If((ReviewCount>0 && ($Profile.Name=='CMS Country Admin' || $Profile.Name=='CMS Super User'||$Profile.Name=='System Administrator'|| $Profile.Name=='Support Agent' || $Profile.Name=='Sr Business Manager'||$Profile.Name=='Consumer Experience Manager' || $Profile.Name=='BackLiner Agent'||$Profile.Name=='BL Content Specialist' || $Profile.Name=='Knowledge Manager'||$Profile.Name=='Operations Manager' || $Profile.Name=='Philips Reports Manager'||$Profile.Name=='Russia Support Agent')),True,False)}" />
+-->
+                        
+                        <!-- Adding search input box and Search,Refresh Button as per US280745 Author @Rahul Sharma -->
+                        
+                        <div class="slds-grid slds-wrap slds-grid--pull-padded">  
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12">
+                                <apex:outputLabel rendered="{!If(ReviewCount>0,True,False)}">Take Action</apex:outputLabel>
+                                <apex:selectList onchange="takeActionFun('takeActionID3','updateBtn4','3')" id="takeActionID3" value="{!status2}" multiselect="False" size="1" rendered="{!If(ReviewCount>0,True,False)}" styleclass="slds-m-left--x-small">
+                                    <apex:selectOptions value="{!items2}"/>
+                                </apex:selectList>
+                                
+                                <apex:commandbutton id="updateBtn4" styleclass="slds-button slds-button--brand slds-m-left--medium" reRender="jsPanel" value="Update Selected" onclick="if(!callBlacklistAlertJS1()){return false}; callLoaderFunction()" action="{!Blacklist}" rendered="{!If(ReviewCount>0,True,False)}"/> <!-- Rakshita -->
+                                <apex:actionFunction name="callLoader"  status="counterStatus" rerender="PaginationPanelId"/>
+                            </div>
+                            
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12 slds-text-align_right " >
+                                <apex:outputPanel id="ReviewInputText"><apex:inputtext rendered="{!If(ReviewCount>0,True,False)}" id="searchTextBox2" onkeydown="if(event.keyCode === 10 || event.keyCode==13){this.blur();actionFunction();}" html-placeholder="Search..." styleclass="slds-input" value="{!searchText2}" style="width: 30%;"></apex:inputtext></apex:outputPanel>
+                                <apex:commandButton rendered="{!If(ReviewCount>0,True,False)}" styleclass="slds-button slds-button--brand slds-m-left--xx-small" value="Search" oncomplete="myselcount2()" action="{!searchReview}" status="counterStatus" rerender="ReviewPanelId" />
+                                <!-- Adding rendered condition US302114 in clear button-->
+                                <apex:commandButton rendered="{!If(OR(ReviewCount>0,isClearEnabled == true),True,False)}" styleclass="slds-button slds-button--brand slds-m-left--xx-small" value="Clear" oncomplete="myselcount2()" action="{!clearReview}" status="counterStatus" rerender="ReviewInputText,ReviewPanelId" />
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <apex:commandlink styleclass="slds-button slds-button--brand" value="Export Review Links" onclick="window.open('{!reportURL}{!$Label.B2C_PTP_Report_Registration_Review_Links}{!reportPara1}{!testalias}', '_blank');" rendered="{!If((($Setup.ExtendPermission__c.PTP_ExtendPermission__c || $Permission.CMS_Country_Admin)&&ReviewCount>0),True,False)}"/>
+                            </div>
+                        </div> 
+                        <br/>
+                        <div class="slds-grid slds-wrap slds-grid--pull-padded">
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12">
+                                <p id="myCheckbboxCount2"><apex:outputLabel rendered="{!If(ReviewCount>0,True,False)}">#Records Selected: 0</apex:outputLabel></p>
+                            </div>
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12 slds-text-align_right">
+                                <apex:commandlink styleclass="slds-button slds-button--brand" value="Export Quiestionnaire Answers" onclick="window.open('{!reportURL}{!$Label.B2C_PTP_PDLM_Questionnaire_Report}{!reportPara1}{!testalias}', '_blank');" rendered="{!If((($Setup.ExtendPermission__c.PTP_ExtendPermission__c || $Permission.CMS_Country_Admin) && ReviewCount>0 && isPDLMTest == true),True,False)}"/>
+                            </div>
+                        </div>
+                        <br/>
+                        <apex:outputPanel id="ReviewPanelId">
+                            <div class="tablePrCont scrollableTableDiv">
+                                <apex:pageBlockTable styleClass="scrollableTable" value="{!LstReviewEnlistments}" id="table3" rendered="{!If(ReviewCount>0,True,False)}" var="Appr" >
+                                    <apex:column id="col3" style="width :5px;">
+                                        <apex:facet name="header">
+                                            <apex:inputCheckbox onclick="checkAll2(this)" id="parentCheckbox2"/>
+                                        </apex:facet>
+                                        <apex:inputCheckbox value="{!Appr.rownumber}" id="tab3chck" styleClass="testingclass3" onclick="countCheckedItems2(this)"> 
+                                            
+                                        </apex:inputCheckbox>   
+                                    </apex:column>
+                                    
+                                    <!--   <apex:column headerValue="Registration Date" style="width: 150px">
+<apex:outputlink value="/{!Appr.ptr.Id}" style="width: 10px" target="_blank">
+<apex:outputText value="{0, date, MMMM d','  yyyy}">
+<apex:param value="{!Appr.ptr.Registration_Date__c}" /> 
+</apex:outputText>
+</apex:outputLink>
+</apex:column>-->
+                                    
+                                    <apex:column headerValue="Registration Date" style="width: 150px">
+                                        <apex:outputlink value="/{!Appr.ptr.Id}" style="width: 10px" target="_blank"><apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                            <apex:param value="{!Appr.ptr.Registration_Date__c}" /> 
+                                            </apex:outputText></apex:outputLink>
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData2}" value="Registration Date{!IF(sortExpression=='Registration_Date__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ReviewPanelId,table3"> 
+                                                <apex:param value="Registration_Date__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    <apex:column value="{!Appr.ptr.Personal_Info__c}" style="min-width: 350px;" />
+                                    <!-- Column added to show assigned product US334087 @Rahul Sharma -->
+                                    <apex:column value="{!Appr.ptr.Product_Assigned__c}" style="width: 150px" rendered="{!If(isMultiProduct == true,True,False)}"/>
+                                    <!--end here-->  
+                                    <!-- <apex:column title="Candidate Name" value="{!Appr.ptr.Status__c}" style="width: 100px"/>-->
+                                    
+                                    <apex:column value="{!Appr.ptr.Status__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData2}" value="Status{!IF(sortExpression=='Status__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ReviewPanelId,table3">
+                                                <apex:param value="Status__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    <apex:column headerClass="LastStatusChangeCls" styleClass="LastStatusChangeTDCls" value="{!Appr.ptr.Status_Last_Changed__c  }" headerValue="Last status update"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Voucher_Assigned__c}" style="width: 150px" rendered="{!If(isVoucherEnabled == true,True,False)}"/>
+                                    <!-- <apex:column value="{!Appr.ptr.Number_of_Reviews_Left__c}" style="width: 200px"/>-->
+                                    
+                                    
+                                    <apex:column value="{!Appr.ptr.Number_of_Reviews_Left__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData2}" value="Number of Reviews Pending{!IF(sortExpression=='Number_of_Reviews_Left__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ReviewPanelId,table3">
+                                                <apex:param value="Number_of_Reviews_Left__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    <!-- <apex:column value="{!Appr.ptr.Number_of_Reminders_Sent__c}" style="width: 200px"/>-->
+                                    
+                                    
+                                    <apex:column value="{!Appr.ptr.Number_of_Reminders_Sent__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData2}" value="Number of Reminders Sent{!IF(sortExpression=='Number_of_Reminders_Sent__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ReviewPanelId,table3">
+                                                <apex:param value="Number_of_Reminders_Sent__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    <!-- Last reminder sent -->
+                                    <apex:column value="{!Appr.ptr.B2C_PTP_Review_Reminder_Sent_Date__c}" headerValue="Last Reminder Sent"  style="width: 200px;    min-width: 150px;" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.PDLM_Questionnaire_Status__c}" headerValue="PDLM Questionnaire Status"  style="width: 200px" rendered="{!If(recordTypeName == 'Unknown Products',True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Response_Submitted__c}" headerValue="Questionnaire 1"  style="width: 200px" rendered="{!If(recordTypeName == 'Unknown Products',True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Response_Submitted_2__c}" headerValue="Questionnaire 2"  style="width: 200px" rendered="{!If(recordTypeName == 'Unknown Products',True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Response_Submitted_3__c}" headerValue="Questionnaire 3"  style="width: 200px" rendered="{!If(recordTypeName == 'Unknown Products',True,False)}"/>
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_1__c}" var="col11Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_1__c}" headerValue="{!col11Name}"  style="width: 200px" rendered="{!If(AND(Not(IsBlank(col11Name)),Appr.ptr.Philips_Review_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Philips_Review_Submitted__c}" headerValue="{!col11Name}"  style="width: 200px" rendered="{!If(AND(Not(IsBlank(col11Name)),Appr.ptr.Philips_Review_Submitted__c == true),True,False)}"/>
+                                    
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_2__c}" var="col12Name"  />                           
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_2__c}" headerValue="{!col12Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col12Name)),Appr.ptr.Review_2_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_2_Submitted__c}" headerValue="{!col12Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col12Name)),Appr.ptr.Review_2_Submitted__c == true),True,False)}"/>
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_3__c}" var="col13Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_3__c}" headerValue="{!col13Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col13Name)),Appr.ptr.Review_3_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_3_Submitted__c}" headerValue="{!col13Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col13Name)),Appr.ptr.Review_3_Submitted__c == true),True,False)}"/>
+                                    
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_4__c}" var="col14Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_4__c}" headerValue="{!col14Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col14Name)),Appr.ptr.Review_4_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_4_Submitted__c}" headerValue="{!col14Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col14Name)),Appr.ptr.Review_4_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_5__c}" var="col15Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_5__c}" headerValue="{!col15Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col15Name)),Appr.ptr.Review_5_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_5_Submitted__c}" headerValue="{!col15Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col15Name)),Appr.ptr.Review_5_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_6__c}" var="col31Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_6__c}" headerValue="{!col31Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col31Name)),Appr.ptr.Review_6_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_6_Submitted__c}" headerValue="{!col31Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col31Name)),Appr.ptr.Review_6_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_7__c}" var="col32Name" />
+                                    v<apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_7__c}" headerValue="{!col32Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col32Name)),Appr.ptr.Review_7_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_7_Submitted__c}" headerValue="{!col32Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col32Name)),Appr.ptr.Review_7_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_8__c}" var="col33Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_8__c}" headerValue="{!col33Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col33Name)),Appr.ptr.Review_8_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_8_Submitted__c}" headerValue="{!col33Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col33Name)),Appr.ptr.Review_8_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_9__c}" var="col34Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_9__c}" headerValue="{!col34Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col34Name)),Appr.ptr.Review_9_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_9_Submitted__c}" headerValue="{!col34Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col34Name)),Appr.ptr.Review_9_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Appr.ptr.Product_Test__r.Platform_Name_10__c}" var="col35Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_10__c}" headerValue="{!col35Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col35Name)),Appr.ptr.Review_10_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Appr.ptr.Review_10_Submitted__c}" headerValue="{!col35Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col35Name)),Appr.ptr.Review_10_Submitted__c == true),True,False)}"/>
+                                </apex:pageBlockTable>
+                            </div>
+                            <apex:pagemessages id="pageMessage3"></apex:pagemessages>
+                            <br/>
+                            <div align="center" draggable="false" >
+                                <apex:commandButton status="fetchStatus" value="First Page" oncomplete="myselcount2()" action="{!first}" 
+                                                    disabled="{!!hasPreviousReview}" title="Fisrt Page" rerender="ReviewPanelId,table3">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Review"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Previous page" oncomplete="myselcount2()" action="{!previous}" 
+                                                    disabled="{!!hasPreviousReview}" title="Previous Page" rerender="ReviewPanelId,table3">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Review"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:outputText value="Page {!haspageNumberReview} of {!CEILING(noOfRecordsReview /size)}" />
+                                &nbsp;
+                                <!-- <apex:outputText >{!(pageNumber * size)+1-size}-{!IF((pageNumber * size)>noOfRecords,noOfRecords,(pageNumber * size))} of {!noOfRecords}</apex:outputText>-->
+                                
+                                <apex:commandButton status="fetchStatus" value="Next Page" oncomplete="myselcount2()" action="{!next}" disabled="{!!hasNextReview}"
+                                                    title="Next Page" rerender="ReviewPanelId,table3">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Review"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Last Page" oncomplete="myselcount2()" action="{!last}" disabled="{!!hasNextReview}" title="Last Page" rerender="ReviewPanelId,table3">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Review"/>
+                                </apex:commandButton>
+                                
+                            </div>
+                        </apex:outputPanel>
+                        
+                    </div>
+                    <div id="tab-scoped-4" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-4__item" style="width: 100%">
+                        <!-- Adding search input box and Search,Refresh Button as per US280745 Author @Rahul Sharma -->
+                        <div class="slds-grid slds-wrap slds-grid--pull-padded">  
+                            <div class="slds-col slds-size_5-of-12">
+                                <apex:outputLabel rendered="{!If(AND(ClosedCount>0,isVoucherEnabled == true,isReturnProduct == '0'),True,False)}">Take Action</apex:outputLabel>
+                                <apex:selectList value="{!Status3}" multiselect="False" size="1" rendered="{!If(AND(ClosedCount>0,isVoucherEnabled == true,isReturnProduct == '0'),True,False)}" styleclass="slds-m-left--x-small">
+                                    <apex:selectOptions value="{!Items3}"/>
+                                </apex:selectList>
+                                <apex:commandbutton styleclass="slds-button slds-button--brand slds-m-left--medium" value="Update Selected" onclick="return callLoaderFunction()" action="{!UpdateCompleteTab}" rendered="{!If(AND(ClosedCount>0,isVoucherEnabled == true,isReturnProduct == '0'),True,False)}"/>
+                                <apex:actionFunction name="callLoader"  status="counterStatus" rerender="PaginationPanelId"/>
+                            </div>
+                            <div class="slds-col slds-size_7-of-12">
+                                <apex:outputPanel id="CompleteInputText">  <apex:inputtext rendered="{!If(ClosedCount>0,True,False)}" id="searchTextBox3" onkeydown="if(event.keyCode === 10 || event.keyCode==13 ){this.blur();actionFunction();}" html-placeholder="Search..." styleclass="slds-input" value="{!searchText3}" style="width: 30%;"></apex:inputtext></apex:outputPanel>
+                                <apex:commandButton rendered="{!If(ClosedCount>0,True,False)}" styleclass="slds-button slds-button--brand slds-m-left--xx-small" value="Search" action="{!searchCompleted}" status="counterStatus" rerender="ClosedPanelId" />
+                                <!-- Adding rendered condition US302114 in clear button-->
+                                <apex:commandButton rendered="{!If(OR(ClosedCount>0,isClearEnabled == true),True,False)}" styleclass="slds-button slds-button--brand slds-m-left--xx-small" value="Clear" action="{!clearCompleted}" status="counterStatus" rerender="CompleteInputText,ClosedPanelId"/>
+                                &nbsp;
+                                <apex:commandlink styleclass="slds-button slds-button--brand" value="Export Philips Reviews" onclick="window.open('{!reportURL}{!$Label.B2C_PTP_Ratings_and_Review}{!reportPara1}{!testalias}', '_blank');" rendered="{!If((($Setup.ExtendPermission__c.PTP_ExtendPermission__c || $Permission.CMS_Country_Admin)&& ClosedCount>0 ),True,False)}"/>
+                                &nbsp;
+                                <apex:commandlink styleclass="slds-button slds-button--brand" value="Export Closed/Incomplete" onclick="window.open('{!reportURL}{!$Label.B2C_PTP_Report_Closed_Incomplete}{!reportPara1}{!testalias}', '_blank');" rendered="{!If((($Setup.ExtendPermission__c.PTP_ExtendPermission__c || $Permission.CMS_Country_Admin)&& ClosedCount>0 ),True,False)}"/>
+                            </div>
+                            <!-- <div class="slds-col-/-padded slds-size-/-1-of-1 slds-medium-size-/-1-of-4 slds-large-size-/-6-of-12">
+</div>
+<div class="slds-col-/-padded slds-size-/-1-of-1 slds-medium-size-/-1-of-4 slds-large-size-/-6-of-12 slds-text-align_right" >
+</div> -->
+                        </div> 
+                        <br/>
+                        <div class="slds-grid slds-wrap slds-grid--pull-padded">
+                            <div class="slds-col--padded slds-size--1-of-1 slds-medium-size--1-of-4 slds-large-size--6-of-12">
+                                <p id="myCheckbboxCount4"><apex:outputLabel rendered="{!If(AND(ClosedCount>0,isVoucherEnabled == true,isReturnProduct == '0'),True,False)}">#Records Selected: 0</apex:outputLabel></p>
+                            </div>
+                        </div>
+                        <apex:outputPanel id="ClosedPanelId">
+                            <br/><br/>
+                            <div class="tablePrCont">
+                                <apex:pageBlockTable value="{!LstClosedEnlistments}" id="table4" rendered="{!If(ClosedCount>0,True,False)}" var="Closed" >
+                                    
+                                    <!--<apex:column title="Select" >
+<apex:inputCheckbox value="{!Drafts.rownumber}" title="Select"/>
+</apex:column>-->
+                                    
+                                    <!--<apex:column headerValue="Registration Date" style="width: 150px">
+<apex:outputlink value="/{!Closed.ptr.Id}" style="width: 10px" target="_blank">
+<apex:outputText value="{0, date, MMMM d','  yyyy}">
+<apex:param value="{!Closed.ptr.Registration_Date__c}" /> 
+</apex:outputText></apex:outputLink>
+</apex:column>-->
+                                    <apex:column id="col4" style="width :5px;" rendered="{!If(AND(isVoucherEnabled == true,isReturnProduct == '0'),True,False)}">
+                                        <apex:facet name="header">
+                                            <apex:inputCheckbox onclick="checkAll4(this)" id="parentCheckbox4"/>
+                                        </apex:facet>
+                                        <apex:inputCheckbox value="{!Closed.rownumber}" id="tab4chck" styleClass="testingclass4" onclick="countCheckedItems4(this)"/> 
+                                    </apex:column>
+                                    <apex:column headerValue="Registration Date" style="width: 150px">
+                                        <apex:outputlink value="/{!Closed.ptr.Id}" style="width: 10px" target="_blank"><apex:outputText value="{0, date, MMMM d','  yyyy}">
+                                            <apex:param value="{!Closed.ptr.Registration_Date__c}" /> 
+                                            </apex:outputText></apex:outputLink>
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData3}" value="Registration Date{!IF(sortExpression=='Registration_Date__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ClosedPanelId,table4"> 
+                                                <apex:param value="Registration_Date__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    <apex:column value="{!Closed.ptr.Person_Account__r.UUID__c}" style="width: 150px"/>
+                                    <!-- Column added to show assigned product US334087 @Rahul Sharma -->
+                                    <apex:column value="{!Closed.ptr.Product_Assigned__c}" style="width: 150px" rendered="{!If(isMultiProduct == true,True,False)}"/>
+                                    <!-- end here -->
+                                    <!--     <apex:variable var="c" value="{!Closed.ptr.Status__c}" /> -->
+                                    
+                                    <!-- <apex:column value="{!Closed.ptr.Voucher_Assigned__c}" headerValue="Voucher Sent" style="width: 150px" rendered="{!If(AND(isVoucherEnabled == true,c == 'Send Voucher'),True,False)}" /> -->
+                                    <apex:column value="{!Closed.ptr.PTP_Voucher_Code__c}" style="width: 100px" headerValue="Coupon Code"/>
+                                    <!-- <apex:column value="{!Closed.ptr.Voucher_Assigned__c}" style="width: 150px" rendered="{!If(isVoucherEnabled == true,True,False)}"/> -->
+                                    <!-- <apex:column value="{!Closed.ptr.Voucher_Assigned__c}" headerValue="Voucher Sent" style="width: 150px" rendered="{!If(AND(isVoucherEnabled == true,c == 'Closed',isReturnProduct == true),True,False)}" /> -->
+                                    
+                                    
+                                    
+                                    <!--  <apex:column value="{!Closed.ptr.Candidate_Name__c}" style="width: 150px"/>-->
+                                    <apex:column value="{!Closed.ptr.Status__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData3}" value="Status{!IF(sortExpression=='Status__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ClosedPanelId,table4">
+                                                <apex:param value="Status__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    <apex:column headerClass="LastStatusChangeCls" styleClass="LastStatusChangeTDCls" value="{!Closed.ptr.Status_Last_Changed__c  }" headerValue="Last status update"/>
+                                    <apex:column value="{!Closed.ptr.Candidate_Name__c}">
+                                        <apex:facet name="header">
+                                            <apex:commandLink action="{!ViewData3}" value="Candidate Name{!IF(sortExpression=='Candidate_Name__c',IF(sortDirection='ASC','?','?'),'')}" reRender="ClosedPanelId,table4">
+                                                <apex:param value="Candidate_Name__c" name="column" assignTo="{!sortExpression}" ></apex:param>
+                                            </apex:commandLink>
+                                        </apex:facet>
+                                    </apex:column>
+                                    
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_1__c}" var="col21Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_1__c}" headerValue="{!col21Name}"  style="width: 200px" rendered="{!If(AND(Not(IsBlank(col21Name)),Closed.ptr.Philips_Review_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Philips_Review_Submitted__c}" headerValue="{!col21Name}"  style="width: 200px" rendered="{!If(AND(Not(IsBlank(col21Name)),Closed.ptr.Philips_Review_Submitted__c == true),True,False)}"/>
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_2__c}" var="col22Name"  />                           
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_2__c}" headerValue="{!col22Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col22Name)),Closed.ptr.Review_2_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_2_Submitted__c}" headerValue="{!col22Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col22Name)),Closed.ptr.Review_2_Submitted__c == true),True,False)}"/>
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_3__c}" var="col23Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_3__c}" headerValue="{!col23Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col23Name)),Closed.ptr.Review_3_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_3_Submitted__c}" headerValue="{!col23Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col23Name)),Closed.ptr.Review_3_Submitted__c == true),True,False)}"/>
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_4__c}" var="col24Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_4__c}" headerValue="{!col24Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col24Name)),Closed.ptr.Review_4_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_4_Submitted__c}" headerValue="{!col24Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col24Name)),Closed.ptr.Review_4_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_5__c}" var="col25Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_5__c}" headerValue="{!col25Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col25Name)),Closed.ptr.Review_5_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_5_Submitted__c}" headerValue="{!col25Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col25Name)),Closed.ptr.Review_5_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_6__c}" var="col26Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_6__c}" headerValue="{!col26Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col26Name)),Closed.ptr.Review_6_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_6_Submitted__c}" headerValue="{!col26Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col26Name)),Closed.ptr.Review_6_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_7__c}" var="col27Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_7__c}" headerValue="{!col27Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col27Name)),Closed.ptr.Review_7_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_7_Submitted__c}" headerValue="{!col27Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col27Name)),Closed.ptr.Review_7_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_8__c}" var="col28Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_8__c}" headerValue="{!col28Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col28Name)),Closed.ptr.Review_8_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_8_Submitted__c}" headerValue="{!col28Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col28Name)),Closed.ptr.Review_8_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_9__c}" var="col29Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_9__c}" headerValue="{!col29Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col29Name)),Closed.ptr.Review_9_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_9_Submitted__c}" headerValue="{!col29Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col29Name)),Closed.ptr.Review_9_Submitted__c == true),True,False)}"/>
+                                    
+                                    
+                                    <apex:variable value="{!Closed.ptr.Product_Test__r.Platform_Name_10__c}" var="col30Name" />
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_10__c}" headerValue="{!col30Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col30Name)),Closed.ptr.Review_10_Submitted__c == false ),True,False)}"/>
+                                    <apex:column headerClass="CheckBoxCls" styleClass="CheckBoxTdCls" value="{!Closed.ptr.Review_10_Submitted__c}" headerValue="{!col30Name}"  style="width: 200px" rendered="{!IF(AND(Not(IsBlank(col30Name)),Closed.ptr.Review_10_Submitted__c == true),True,False)}"/>
+                                </apex:pageBlockTable>
+                            </div>
+                            <apex:pagemessages id="pageMessage4"></apex:pagemessages>
+                            <br/>
+                            <div align="center" draggable="false" >
+                                <apex:commandButton status="fetchStatus" value="First Page" action="{!first}" disabled="{!!hasPreviousClosed}" title="first Page" rerender="ClosedPanelId,table4">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Closed"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:commandButton status="fetchStatus" value="Previous page" action="{!previous}" disabled="{!!hasPreviousClosed}" title="Previous Page" rerender="ClosedPanelId,table4">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Closed"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                <apex:outputText value="Page {!haspageNumberClosed} of {!CEILING(noOfRecordsClosed /size)}" />
+                                &nbsp;
+                                <!--<apex:outputText >{!(pageNumber * size)+1-size}-{!IF((pageNumber * size)>noOfRecords,noOfRecords,(pageNumber * size))} of {!noOfRecords}</apex:outputText>-->
+                                
+                                <apex:commandButton status="fetchStatus" value="Next Page"  action="{!next}" disabled="{!!hasNextClosed}" title="Next Page" rerender="ClosedPanelId,table4">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Closed"/>
+                                </apex:commandButton>
+                                &nbsp;
+                                
+                                <apex:commandButton status="fetchStatus" value="Last Page" action="{!last}" disabled="{!!hasNextClosed}" title="Last Page" rerender="ClosedPanelId,table4">
+                                    <apex:param assignTo="{!selectedStatus}" name="status" value="Closed"/>
+                                </apex:commandButton>
+                                
+                            </div> 
+                        </apex:outputPanel>
+                    </div>
+                    
+                </div>
+            </apex:pageBlock>
+        </div>
+    </apex:form>   
+</apex:page>

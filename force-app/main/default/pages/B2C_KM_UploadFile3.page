@@ -1,0 +1,67 @@
+<apex:page showHeader="False" sidebar="False">
+    <apex:slds />
+   <!-- Add the static resource to page's <head> -->
+    <apex:includeScript value="{! $Resource.jQueryDAM }" />
+    <!--script src="//code.jquery.com/jquery-1.12.0.min.js"></script--> 
+    
+    <style>
+        .contentPublisherSlideDown
+        {
+        background:none !important;
+        
+        }
+    </style>
+    
+    <script>
+    $(function() {
+        $('#publisherAttachContentPost').trigger('click');
+        $('#chatterUploadFileAction').trigger('click');
+        $('.uploadFileSizeLimit').hide();                   
+        $('.contentPublisherSlideDown.customPanel.alignTop').css('border', '0');
+        $('.clearContentPanelButtonContainer').hide();
+        $('.publisherFeedItemTypeChoices').hide();      
+        $('.cxfeedinnerwrapper').hide();  
+        $('.publisherBottomBarPlaceholder').hide();
+        $('.publisherTextAreaPlaceholder.alignCenter').hide();
+        $('.publisherTextAreaPlaceholder').hide();           
+    });
+    function uploadFile() {
+        $('input[type=file]').each(function()
+                                   {
+                                       if(typeof this.files[0] !== 'undefined')
+                                       {
+                                           
+                                           var filename = this.files[0].type;
+                                           //alert('File Name-->'+filename );
+                                           if(filename == 'application/pdf' || filename == 'text/pdf')
+                                           {
+                                               $('.publisherTextAreaPlaceholder').hide();    
+                                               $('#publishersharebutton').trigger('click');
+                                               $('.publisherTextAreaPlaceholder').hide();  
+                                               $('.uploadProgressDialog_buttons').hide(); 
+                                               $('.filesupload').html('Upload of the Attachment was successful.');
+                                               
+                                           }
+                                           else
+                                           {
+                                               alert('You selected an incorrect file format for the attachment,Please try again.If the problem persists please contact your system administrator.');
+                                               
+                                           }
+                                       } 
+                                       
+                                       
+                                       
+                                   });
+        
+    }
+    
+    </script>
+    <div style="background-color:white;padding:20px">
+        <chatter:feed entityId="{!$CurrentPage.Parameters.id}"/>
+        <div class="filesupload" style="float:left;background-color:white;">
+            <button onclick="uploadFile()"> Upload File </button>  
+        </div>
+    </div>
+    
+    
+</apex:page>

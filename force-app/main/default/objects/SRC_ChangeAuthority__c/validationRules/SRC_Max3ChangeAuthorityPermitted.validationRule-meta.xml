@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_Max3ChangeAuthorityPermitted</fullName>
+    <active>true</active>
+    <description>US 450700 - Allows to track change authority records for each lead / account. capped to permit only three</description>
+    <errorConditionFormula>AND(
+NOT(CONTAINS($Profile.Name,&apos;System Administrator&apos;)),
+CONTAINS(SRC_RelatedLead__r.RecordType.Name , &apos;SRC&apos;),
+ISNEW(),
+LEFT(TEXT(SRC_RelatedLead__r.SRC_ChangeAuthorityCount__c),1)=TEXT(3)
+)</errorConditionFormula>
+    <errorMessage>You cannot have more than three Change Authority, please remove one and try again.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__OverageCalculationOption__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Determines when to calculate overage charges.</description>
+    <label>Overage Calculation Option</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>End Of Smoothing Period</fullName>
+                <default>false</default>
+                <label>End Of Smoothing Period</label>
+            </value>
+            <value>
+                <fullName>Per Billing Period</fullName>
+                <default>false</default>
+                <label>Per Billing Period</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

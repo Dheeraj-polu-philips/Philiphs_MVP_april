@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Condition_Currency__c</fullName>
+    <label>Condition Currency</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>KW00</fullName>
+                <default>false</default>
+                <label>KW00</label>
+            </value>
+            <value>
+                <fullName>YCIP</fullName>
+                <default>false</default>
+                <label>YCIP</label>
+            </value>
+            <value>
+                <fullName>YICP</fullName>
+                <default>false</default>
+                <label>YICP</label>
+            </value>
+            <value>
+                <fullName>YLLP</fullName>
+                <default>false</default>
+                <label>YLLP</label>
+            </value>
+            <value>
+                <fullName>PNTP</fullName>
+                <default>false</default>
+                <label>PNTP</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>None</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

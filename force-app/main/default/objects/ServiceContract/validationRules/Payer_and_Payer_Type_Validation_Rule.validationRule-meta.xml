@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payer_and_Payer_Type_Validation_Rule</fullName>
+    <active>true</active>
+    <description>Payer and Payer Type validation Rule</description>
+    <errorConditionFormula>IF((ISCHANGED(Program__c)  &amp;&amp; !Payer_and_Payer_Type_Checked__c) &amp;&amp; RecordType.DeveloperName=&apos;Medical_Alert_Service&apos; &amp;&amp; !Payer_Change_Tracked__c,true,false)</errorConditionFormula>
+    <errorMessage>Please Verify you have Deativated the previous payer and created a new Active payer after Program change by clicking the &quot;Payer Change Verified check box&quot;</errorMessage>
+</ValidationRule>

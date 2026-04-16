@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Classification__c</fullName>
+    <description>this field is used by finance/consumer care to set a customer to a certain classification. Used for reporting</description>
+    <label>Classification</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Default</fullName>
+                <default>true</default>
+                <label>Default</label>
+            </value>
+            <value>
+                <fullName>Validated</fullName>
+                <default>false</default>
+                <label>Validated</label>
+            </value>
+            <value>
+                <fullName>Fraud</fullName>
+                <default>false</default>
+                <label>Fraud</label>
+            </value>
+            <value>
+                <fullName>External Credit Collection</fullName>
+                <default>false</default>
+                <label>External Credit Collection</label>
+            </value>
+            <value>
+                <fullName>Philips Credit Collection</fullName>
+                <default>false</default>
+                <label>Philips Credit Collection</label>
+            </value>
+            <value>
+                <fullName>Prefraud</fullName>
+                <default>false</default>
+                <label>Prefraud</label>
+            </value>
+            <value>
+                <fullName>Uncollectable</fullName>
+                <default>false</default>
+                <label>Uncollectable</label>
+            </value>
+            <value>
+                <fullName>US phase out subscriptions</fullName>
+                <default>false</default>
+                <label>US phase out subscriptions</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RatePlanReturnDelayDays__c</fullName>
+    <defaultValue>TEXT(5)</defaultValue>
+    <description>This field is used to store the return delay days.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <inlineHelpText>The amount of days it usually take before Philips has processed the return and has updated the subscription.</inlineHelpText>
+    <label>Return Delay Days</label>
+    <length>3</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

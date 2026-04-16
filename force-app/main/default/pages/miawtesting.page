@@ -1,0 +1,25 @@
+<apex:page >
+<script type='text/javascript'>
+    function initEmbeddedMessaging() {
+        try {
+            embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+            window.addEventListener("onEmbeddedMessagingReady", () => {
+                embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({"country" : "gb", "domain" : "care", "language" : "en_US"});
+            });
+            embeddedservice_bootstrap.init(
+                '00Dw0000000Cp29',
+                'Philips_Chat_Deployment',
+                'https://philipsb2c.my.site.com/ESWPhilipsChatDeploymen1727947253160',
+                {
+                    scrt2URL: 'https://philipsb2c.my.salesforce-scrt.com'
+                }
+            );
+        } catch (err) {
+            console.error('Error loading Embedded Messaging: ', err);
+        }
+    };
+</script>
+<script type='text/javascript' src='
+https://philipsb2c.my.site.com/ESWPhilipsChatDeploymen1727947253160/assets/js/bootstrap.min.js'
+onload='initEmbeddedMessaging()'></script>
+</apex:page>

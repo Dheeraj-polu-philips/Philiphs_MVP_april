@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>KM Feedback Queue</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>KM_Feedback</publicGroup>
+        </publicGroups>
+        <users>
+            <user>alex.stamoulis1@philips.com</user>
+            <user>shahmala.puranachandran@philips.com</user>
+            <user>yogesh.negi@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACG_Restrict_Active_Responde_ServiceRole</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( ISNEW() , 
+     (Service_Agreement__r.No_of_responder_Service_Role_1__c +  
+    Service_Agreement__r.No_of_responder_Service_Role_2__c )&gt;4,
+     RecordType.DeveloperName = &apos;Responder&apos;)</errorConditionFormula>
+    <errorMessage>There can be only 5 Active Responder. Deactivate an active Responder to create a new record for type Responder.</errorMessage>
+</ValidationRule>

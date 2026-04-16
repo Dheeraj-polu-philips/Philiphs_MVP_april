@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Contract_Type__c</fullName>
+    <description>B2C:R2: This field will be used to store the Type Of the Service Contract</description>
+    <label>Service Contract Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Medical Alert Service</fullName>
+                <default>false</default>
+                <label>Medical Alert Service</label>
+            </value>
+            <value>
+                <fullName>Application Solution</fullName>
+                <default>false</default>
+                <label>Application Solution</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

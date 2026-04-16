@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Claimer_Reviewer_Validation_Rule</fullName>
+    <active>true</active>
+    <description>Either Claimer or Reviewer should be populate not both.</description>
+    <errorConditionFormula>AND(!ISBLANK( WC_Reviewer__c ), !ISBLANK(WC_Claimer__c))</errorConditionFormula>
+    <errorMessage>Please fill either Reviewer or Claimer not both.</errorMessage>
+</ValidationRule>

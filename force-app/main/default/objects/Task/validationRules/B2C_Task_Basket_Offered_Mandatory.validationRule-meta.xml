@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Task_Basket_Offered_Mandatory</fullName>
+    <active>true</active>
+    <description>If Type field is Sales PH then Sales Offered field is mandatory.(US232153)
+If Type field is &quot;Leniency PH&quot; then Sales Offered field is mandatory.(US256835)</description>
+    <errorConditionFormula>(ISPICKVAL(  Type , &quot;Sales PH&quot; ) || ISPICKVAL(  Type ,&quot;Leniency PH&quot;)) &amp;&amp;  ISPICKVAL(Sales_Offered__c, &quot;&quot;)</errorConditionFormula>
+    <errorDisplayField>Sales_Offered__c</errorDisplayField>
+    <errorMessage>Please Select a value</errorMessage>
+</ValidationRule>

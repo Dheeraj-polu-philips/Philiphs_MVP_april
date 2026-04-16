@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__BillCycleDay__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Sets the bill cycle day (BCD) for the charge. The BCD determines which day of the month customer is billed. The BCD value in the account can override the BCD in this object.</description>
+    <label>Bill Cycle Day</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Auto-set</fullName>
+                <default>false</default>
+                <label>Auto-set</label>
+            </value>
+            <value>
+                <fullName>1st of the month</fullName>
+                <default>false</default>
+                <label>1st of the month</label>
+            </value>
+            <value>
+                <fullName>2nd of the month</fullName>
+                <default>false</default>
+                <label>2nd of the month</label>
+            </value>
+            <value>
+                <fullName>3rd of the month</fullName>
+                <default>false</default>
+                <label>3rd of the month</label>
+            </value>
+            <value>
+                <fullName>4th of the month</fullName>
+                <default>false</default>
+                <label>4th of the month</label>
+            </value>
+            <value>
+                <fullName>5th of the month</fullName>
+                <default>false</default>
+                <label>5th of the month</label>
+            </value>
+            <value>
+                <fullName>6th of the month</fullName>
+                <default>false</default>
+                <label>6th of the month</label>
+            </value>
+            <value>
+                <fullName>7th of the month</fullName>
+                <default>false</default>
+                <label>7th of the month</label>
+            </value>
+            <value>
+                <fullName>8th of the month</fullName>
+                <default>false</default>
+                <label>8th of the month</label>
+            </value>
+            <value>
+                <fullName>9th of the month</fullName>
+                <default>false</default>
+                <label>9th of the month</label>
+            </value>
+            <value>
+                <fullName>10th of the month</fullName>
+                <default>false</default>
+                <label>10th of the month</label>
+            </value>
+            <value>
+                <fullName>11th of the month</fullName>
+                <default>false</default>
+                <label>11th of the month</label>
+            </value>
+            <value>
+                <fullName>12th of the month</fullName>
+                <default>false</default>
+                <label>12th of the month</label>
+            </value>
+            <value>
+                <fullName>13th of the month</fullName>
+                <default>false</default>
+                <label>13th of the month</label>
+            </value>
+            <value>
+                <fullName>14th of the month</fullName>
+                <default>false</default>
+                <label>14th of the month</label>
+            </value>
+            <value>
+                <fullName>15th of the month</fullName>
+                <default>false</default>
+                <label>15th of the month</label>
+            </value>
+            <value>
+                <fullName>16th of the month</fullName>
+                <default>false</default>
+                <label>16th of the month</label>
+            </value>
+            <value>
+                <fullName>17th of the month</fullName>
+                <default>false</default>
+                <label>17th of the month</label>
+            </value>
+            <value>
+                <fullName>18th of the month</fullName>
+                <default>false</default>
+                <label>18th of the month</label>
+            </value>
+            <value>
+                <fullName>19th of the month</fullName>
+                <default>false</default>
+                <label>19th of the month</label>
+            </value>
+            <value>
+                <fullName>20th of the month</fullName>
+                <default>false</default>
+                <label>20th of the month</label>
+            </value>
+            <value>
+                <fullName>21st of the month</fullName>
+                <default>false</default>
+                <label>21st of the month</label>
+            </value>
+            <value>
+                <fullName>22nd of the month</fullName>
+                <default>false</default>
+                <label>22nd of the month</label>
+            </value>
+            <value>
+                <fullName>23rd of the month</fullName>
+                <default>false</default>
+                <label>23rd of the month</label>
+            </value>
+            <value>
+                <fullName>24th of the month</fullName>
+                <default>false</default>
+                <label>24th of the month</label>
+            </value>
+            <value>
+                <fullName>25th of the month</fullName>
+                <default>false</default>
+                <label>25th of the month</label>
+            </value>
+            <value>
+                <fullName>26th of the month</fullName>
+                <default>false</default>
+                <label>26th of the month</label>
+            </value>
+            <value>
+                <fullName>27th of the month</fullName>
+                <default>false</default>
+                <label>27th of the month</label>
+            </value>
+            <value>
+                <fullName>28th of the month</fullName>
+                <default>false</default>
+                <label>28th of the month</label>
+            </value>
+            <value>
+                <fullName>29th of the month</fullName>
+                <default>false</default>
+                <label>29th of the month</label>
+            </value>
+            <value>
+                <fullName>30th of the month</fullName>
+                <default>false</default>
+                <label>30th of the month</label>
+            </value>
+            <value>
+                <fullName>EOM(End of Month)</fullName>
+                <default>false</default>
+                <label>EOM(End of Month)</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

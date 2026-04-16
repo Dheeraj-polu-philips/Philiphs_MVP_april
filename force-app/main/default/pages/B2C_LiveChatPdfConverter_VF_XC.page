@@ -1,0 +1,14 @@
+<!--****************************************************************************************
+* Create By     :   Cognizant
+* Create Date   :   28-Jun-2018
+* Description   :   VF page to Send PDF file as an attachment after live chat ends and need transcript is checked
+* Modification Log:
+*   -------------------------------------------------------------------------------------
+*   * Developer           Date          Description
+*   *-----------------------------------------------------------------------------------
+*   * Vishal          28-Jun-2018       Created  
+*****************************************************************************************-->
+<apex:page standardController="LiveChatTranscript" renderAs="pdf">
+    <apex:image value="{!$Resource.philipslogopdf}" /> 
+    <apex:outputText value="{!LiveChatTranscript.body}" escape="false"/>
+</apex:page>

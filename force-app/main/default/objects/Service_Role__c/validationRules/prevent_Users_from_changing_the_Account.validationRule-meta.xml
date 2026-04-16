@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>prevent_Users_from_changing_the_Account</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR( 
+AND( $RecordType.Name=&quot;Caregiver&quot;, ISCHANGED(Person_Account__c)) ,
+AND( $RecordType.Name=&quot;Administrator&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Case Manager&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Household Member&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Multi-Sub&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Notify&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Payer&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Preferred Hospital&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Primary Physician&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Referral Source&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Responder&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Ship To&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Third Party Notify&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Third Party Notify-Organization&quot;, ISCHANGED(Person_Account__c)),
+AND( $RecordType.Name=&quot;Triage Service Provider&quot;, ISCHANGED(Person_Account__c))
+)</errorConditionFormula>
+    <errorMessage>Account cannot be changed</errorMessage>
+</ValidationRule>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Permission sets assigned to NAM Market BP Managers</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>BP Manager NAM</label>
+    <permissionSets>BP_Admin_NAM</permissionSets>
+    <permissionSets>BP_Create_Report</permissionSets>
+    <permissionSets>BP_Export_Report_Data</permissionSets>
+    <permissionSets>BP_NAM_Market_Users</permissionSets>
+    <permissionSets>BP_NAM_Users</permissionSets>
+    <permissionSets>BP_SubscribeReports</permissionSets>
+    <permissionSets>Lightning_Enablement_Default</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

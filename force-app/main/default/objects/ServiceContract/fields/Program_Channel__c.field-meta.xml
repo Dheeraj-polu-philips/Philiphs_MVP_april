@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program_Channel__c</fullName>
+    <description>B2C:R4:US134913 : This is a custom field to show business channel the consumer is associated to on the Service Contract</description>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(Program__r.Program_Channel__c, &apos;Base&apos;),IMAGE(&quot;/resource/BlueIndicator&quot;, &quot;0&quot;, 30, 30),
+IF(ISPICKVAL(Program__r.Program_Channel__c, &apos;GSD&apos;), IMAGE(&quot;/resource/GreenIndicator&quot;,&quot;0&quot;, 30, 30),
+IF(ISPICKVAL(Program__r.Program_Channel__c, &apos;OneSource&apos;),IMAGE(&quot;/resource/OrangeIndicator&quot;, &quot;0&quot;, 30, 30),
+&quot;&quot;
+)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Program Channel</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>testq</fullName>
+    <columns>NAME</columns>
+    <columns>SDL_TMS__Downloaded__c</columns>
+    <columns>SDL_TMS__ManualDownload__c</columns>
+    <columns>SDL_TMS__PartialDownload__c</columns>
+    <columns>SDL_TMS__Status__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>NAME</field>
+        <operation>contains</operation>
+        <value>DA_E37_AIRFRYER</value>
+    </filters>
+    <label>testq</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>B2C_KM_Manager_Group</group>
+    </sharedTo>
+</ListView>

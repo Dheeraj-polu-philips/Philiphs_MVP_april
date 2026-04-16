@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Oppotunity_Closed_Check</fullName>
+    <active>true</active>
+    <description>If opportunity is closed then user can&apos;t modify any data.</description>
+    <errorConditionFormula>IF( !($Profile.Name == &apos;BP_OHC Integration Agent&apos; || $Profile.Name == &apos;BP_Administrator&apos; || $Profile.Name == &apos;System Administrator&apos; &amp;&amp;  $Setup.BP_OHC_ByPassSetting__c.BP_Opportunity_ValidationByPass__c ) , IF((Account.BP_is_OHC_Account__c &amp;&amp; PRIORVALUE(IsClosed)), (ISCHANGED(CloseDate) || ISCHANGED(AccountId) || ISCHANGED(Amount)
+ || ISCHANGED(BP_Win_Loss__c) || ISCHANGED(BP_Win_Loss_Reason__c) || ISCHANGED(StageName) || ISCHANGED(TotalOpportunityQuantity) || ISCHANGED(Probability)) , false), false)</errorConditionFormula>
+    <errorMessage>Closed Opportunities can not be modified.</errorMessage>
+</ValidationRule>

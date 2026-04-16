@@ -1,0 +1,134 @@
+<apex:page controller="B2C_KM_MassOperationController" sidebar="false" showHeader="false" lightningStylesheets="true" action="{!CreateMethod}">
+  <apex:form id="form">
+  
+  <style> 
+    .pbSubheader
+        {
+            background-color:#7EC0EE;
+        } 
+  </style>
+  <style>
+   .headerRow .TableTitle {
+    background-color: #7EC0EE !important;
+    background-image: none !important; //This is needed if you want to overwrite the header background
+    color: black !important; 
+    font-weight:bold !important;     
+  }   
+  
+  </style>
+  <script type = "text/javascript">
+      function checkAll(ele) {
+         var checkboxes = document.getElementsByTagName('input');
+         if (ele.checked) 
+         {
+             for (var i = 0; i < checkboxes.length; i++) {
+                 if (checkboxes[i].type == 'checkbox') {
+                     checkboxes[i].checked = true;
+                 }
+             }
+         } else 
+         {
+             for (var i = 0; i < checkboxes.length; i++) {
+                 if (checkboxes[i].type == 'checkbox') {
+                     checkboxes[i].checked = false;
+                 }
+             }
+         }
+  }
+  </script>
+      <apex:pageBlock id="form1" title="KM Article selection for Product - {!selectedprod.Name}">
+          <apex:pageBlockSection collapsible="False"  title="Search Parameter" showHeader="true">
+              <apex:inputText label="CTN:" value="{!CTN}" id="CTN" title="Enter the Master Product CTN you want to search"/>
+              <apex:outputField value="{!searchedprod[0].Article_Group_Name__c}" rendered="{!showsearchprod}"/>
+              <apex:outputField value="{!searchedprod[0].Main_Article_Group_Name__c}" rendered="{!showsearchprod}"/>
+              <apex:outputField value="{!searchedprod[0].Business_Group_Name__c}" rendered="{!showsearchprod}"/>
+          </apex:pageBlockSection>  
+          <apex:pageBlockButtons location="bottom">
+              <apex:actionStatus id="actStatusId"  >
+                <apex:facet name="start"  >
+                  <img src="/img/loading.gif" />                    
+                </apex:facet>
+               </apex:actionStatus>
+             <!--  <apex:commandButton value="Cancel" action="{!Close}" oncomplete="closeTab()" status="actStatusId" style="float:right;width: 100px;"/>-->
+             <apex:commandButton value="Search Articles" action="{!searchArticles}" status="actStatusId" style="float:right;width: 150px;"/>&nbsp;&nbsp;
+              </apex:pageBlockButtons>        
+      </apex:pageBlock>
+      <apex:pageMessages id="errorMessages"/>
+      <apex:pageBlock rendered="{!showRefNo}">
+        <apex:pageBlockSection collapsible="False" showHeader="true">
+            <apex:inputText label="Controlled Content Ref. No" value="{!refNo}" id="refNo"/>
+          </apex:pageBlockSection>
+      </apex:pageBlock>
+
+      <apex:pageBlock rendered="{!showtable}" title="Search Results ({!searchArticleSize} records displayed)" id="pgblock" >
+          <apex:pageBlockTable value="{!ArticleWrapperList}" var="ArticleDetails">
+               <apex:column headerClass="TableTitle">
+               <apex:facet name="header">
+               <apex:inputCheckbox onclick="checkAll(this)"/>
+               </apex:facet>
+               <apex:inputCheckbox value="{!ArticleDetails.checked}" rendered="{!IF(ArticleDetails.disablecheckbox==False || ArticleDetails.Translationstatus=='Draft' , False,True)}"/> 
+               </apex:column>
+               <apex:column value="{!ArticleDetails.Articlever.ArticleNumber}" headerClass="TableTitle"/>
+               <apex:column headerValue="Title" headerClass="TableTitle"> 
+                <a href="{!ArticleDetails.Articlever.Lightning_Record_URL__c}" target="_blank"><apex:outputText value="{!ArticleDetails.Articlever.Title}" /></a>
+               <apex:image url="{!IF(ArticleDetails.disablecheckbox,'', $Resource.DraftIndicator)}" title="{!IF(ArticleDetails.disablecheckbox,'', 'This article has a draft version')}"/>
+               <!--"/{!ArticleDetails.Articlever.Id}"-->
+              
+               </apex:column>
+               <apex:column value="{!ArticleDetails.Articlever.Article_category__c}" headerClass="TableTitle"/>
+               <apex:column value="{!ArticleDetails.Articlever.Main_Article_Group_Code__c}" headerValue="MAG Code" headerClass="TableTitle"/>
+                <apex:column value="{!ArticleDetails.Articlever.Owner_Name__c}" headerClass="TableTitle"/>
+                <apex:column value="{!ArticleDetails.Articlever.LastPublishedDate}" headerClass="TableTitle"/>
+                
+              <apex:column headerValue="Translation Status" headerClass="TableTitle">
+               
+                <apex:image url="{!IF(ArticleDetails.Translationstatus=='Draft', '/img/msg_icons/error16.png','')}" title="{!IF(ArticleDetails.Translationstatus=='Draft','Translation is in Progress. Please add products after Translation is Completed.', '')}"/>
+               
+               </apex:column>
+               
+               
+                
+                 
+          </apex:pageBlockTable>
+          <apex:pageBlockButtons location="bottom">
+              <apex:actionStatus id="actStatusId1"  >
+                <apex:facet name="start"  >
+                  <img src="/img/loading.gif" />                    
+                </apex:facet>
+               </apex:actionStatus>
+              <apex:commandButton value="Assign Articles" action="{!addproduct}" status="actStatusId1" oncomplete="onControllerReturn()" rerender="form" onclick="if(!confirm('Are you sure? This will add the new Product to all the selected articles')){return false};" style="float:right;width: 100px;"/>
+              <apex:outputPanel id="jspanel"> 
+              <script>      
+              function onControllerReturn() 
+              {
+                   if ('{!isfailure}'!="true") 
+                   {
+                       closeTab();
+                   }
+              }
+              </script>
+              </apex:outputPanel>
+          </apex:pageBlockButtons>      
+      </apex:pageBlock>
+	  <apex:actionFunction name="callSearchAgain" action="{!searchArticles}" reRender="pgblock"/>
+      <script>
+      function closeTab()
+      {
+          
+          //window.top.location.href="/{!selectedprod.ID}";
+         // window.close();
+          alert('CTN added successfully.');
+		  callSearchAgain();
+          
+      }
+      
+      function confirmClose() {
+     
+            Close();
+        
+      }
+      
+     
+      </script>
+  </apex:form>
+</apex:page>

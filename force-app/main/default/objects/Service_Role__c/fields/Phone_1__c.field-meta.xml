@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone_1__c</fullName>
+    <description>B2C R2 US91357: 
+This is a field to store Contact number.</description>
+    <label>Phone 1</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Home</fullName>
+                <default>false</default>
+                <label>Home</label>
+            </value>
+            <value>
+                <fullName>Cellular</fullName>
+                <default>false</default>
+                <label>Cellular</label>
+            </value>
+            <value>
+                <fullName>Additional Phone</fullName>
+                <default>false</default>
+                <label>Additional Phone</label>
+            </value>
+            <value>
+                <fullName>Primary</fullName>
+                <default>false</default>
+                <label>Primary</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

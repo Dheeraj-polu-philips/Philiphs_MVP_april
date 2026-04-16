@@ -1,0 +1,13 @@
+<apex:page standardController="MessagingSession" recordSetVar="MS"  extensions="PassSelectedIdsToFlowVFController" lightningStylesheets="true">
+    <apex:stylesheet value="{!$Resource.standartStyle}" />
+    
+    <flow:interview name="Send_Reminder_Messages1" rendered="true" reRender="Messagingscreen" finishLocation="{!listView}" buttonLocation="bottom">
+        
+        <apex:param name="MSIdcollection" value="{!SelectedMSIDs}" />
+        <apex:param name="DisplayUnprocessedMSRecord" value="{!UnprocessedMSIDs}" />
+        <apex:param name="CountOfRecords" value="{!CountOfRecords}" />
+        
+        
+    </flow:interview>
+
+</apex:page>

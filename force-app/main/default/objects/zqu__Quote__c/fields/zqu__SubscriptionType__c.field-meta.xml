@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__SubscriptionType__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Subscription Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>New Subscription</fullName>
+                <default>false</default>
+                <label>New Subscription</label>
+            </value>
+            <value>
+                <fullName>Amend Subscription</fullName>
+                <default>false</default>
+                <label>Amend Subscription</label>
+            </value>
+            <value>
+                <fullName>Renew Subscription</fullName>
+                <default>false</default>
+                <label>Renew Subscription</label>
+            </value>
+            <value>
+                <fullName>Cancel Subscription</fullName>
+                <default>false</default>
+                <label>Cancel Subscription</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

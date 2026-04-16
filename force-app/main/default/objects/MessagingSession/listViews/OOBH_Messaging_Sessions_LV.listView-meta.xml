@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OOBH_Messaging_Sessions_LV</fullName>
+    <columns>Owner</columns>
+    <columns>Name</columns>
+    <columns>MessagingChannel</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>Status</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <columns>PlatformType</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Has_Message_Sent__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>LV</value>
+    </filters>
+    <filters>
+        <field>MessagingChannel</field>
+        <operation>equals</operation>
+        <value>WhatsApp_LV_37122441324</value>
+    </filters>
+    <filters>
+        <field>Has_Session_Expired_or_Active__c</field>
+        <operation>equals</operation>
+        <value>Out of Business Hours</value>
+    </filters>
+    <label>OOBH Messaging Sessions LV</label>
+</ListView>

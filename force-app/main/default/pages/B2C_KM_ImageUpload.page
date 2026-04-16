@@ -1,0 +1,40 @@
+<apex:page controller="B2C_KM_ImageUploadController" showHeader="false" sidebar="false" action="{!GenerateKAID}" docType="html-5.0">
+    <script type="text/javascript">
+        function refreshAndClose() {
+            var translate = '{!LstArticle[0].IsMasterLanguage}';
+            if(translate == 'true') {
+                window.opener.location.href="/knowledge/publishing/articleDraftDetail.apexp?id={!LstArticle[0].KnowledgeArticleId}";
+            } else {
+                window.opener.location.href="/knowledge/publishing/articleTranslationDraftDetail.apexp?id={!LstArticle[0].KnowledgeArticleId}&lang={!LstArticle[0].Language}";
+            }
+            window.close();
+        }
+        function refreshAndCloseltng() {
+            alert('The asset was uploaded successfully!\n\nWhen complete with all actions needed in the wizard, close it and remember to refresh your console tab.\n\nTip: to easily refresh your tab, you can use the keyboard shortcut Shift+R.');
+        }
+    </script>
+    <style> 
+        .pbSubheader {
+            background-color:#0080FF;
+            width:80%;
+        } 
+    </style>
+    <apex:form > 
+        <apex:pagemessages ></apex:pagemessages>
+        <apex:pageBlock >
+            <apex:pageblockButtons >
+                <apex:commandButton action="{!RenameFileandGeneratURL}" value="Generate Digital Assets"  oncomplete="refreshAndCloseltng();" rendered="{! $User.UIThemeDisplayed == 'Theme3' }"/>
+                <apex:commandButton action="{!RenameFileandGeneratURL}" value="Generate Digital Assets"  oncomplete="refreshAndCloseltng();" rendered="{! $User.UIThemeDisplayed == 'Theme4d' }"/>
+            </apex:pageblockButtons>
+            <apex:pageblockSection title="Upload Image for {!LstArticle[0].Title}" collapsible="False" columns="1">
+                <apex:pageblockSection columns="1" title="Image (.jpeg/.png/.gif)" collapsible="False" id="ImageSection" >
+                    <apex:image url="{!$Resource.File_Image_Icon}"/>
+                    <apex:input label="Alt Tag Image" value="{!altTagImg}" />
+                    <apex:outputLink value="{!ImageName}" rendered="{!ImageName!=Null}" id="ImgName">{!ImageName}</apex:outputLink>
+                    <iframe src="/apex/B2C_KM_UploadFile1?id={!LstArticle[0].KnowledgeArticleId}" scrolling="no" width="80%" height="{!Iframe1Height}" frameBorder="5"/>
+                    <apex:commandButton value="Remove Image" rerender="ImageSection,ImgName" action="{!removeimage}"/>
+                </apex:pageblockSection>        
+            </apex:pageblockSection> 
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

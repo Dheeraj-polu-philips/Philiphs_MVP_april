@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ValidateCustomerAcceptanceDate</fullName>
+    <active>true</active>
+    <description>Validate whether Customer Acceptance Date is equal or after Service Activation Date</description>
+    <errorConditionFormula>AND
+     ( NOT ( ISNULL (   zqu__Customer_Acceptance_Date__c   ) ),
+       OR
+           (
+             zqu__Customer_Acceptance_Date__c &lt;   zqu__Service_Activation_Date__c,
+             zqu__Customer_Acceptance_Date__c &lt;    zqu__StartDate__c
+           )
+     )</errorConditionFormula>
+    <errorDisplayField>zqu__Customer_Acceptance_Date__c</errorDisplayField>
+    <errorMessage>Customer Acceptance Date cannot be before Service Activation Date or Start Date</errorMessage>
+</ValidationRule>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ZList__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <description>The list object this filter is applied to.</description>
+    <inlineHelpText>The list object this filter is applied to.</inlineHelpText>
+    <label>List</label>
+    <referenceTo>zqu__ZList__c</referenceTo>
+    <relationshipLabel>Filters</relationshipLabel>
+    <relationshipName>Filters</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

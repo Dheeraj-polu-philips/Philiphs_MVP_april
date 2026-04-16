@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__New_Quote_New</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Quote (New)</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>{!IF(ISBLANK(Opportunity.Id),
+URLFOR($Site.BaseRequestUrl+&apos;/apex/zqu__QuoteStudio&apos;,null,[crmAccountId=Account.Id,retUrl=&apos;/&apos;+Account.Id]),
+URLFOR($Site.BaseRequestUrl+&apos;/apex/zqu__QuoteStudio&apos;,null,[crmOpportunityId=Opportunity.Id,retUrl=&apos;/&apos;+Opportunity.Id])
+)}</url>
+</WebLink>

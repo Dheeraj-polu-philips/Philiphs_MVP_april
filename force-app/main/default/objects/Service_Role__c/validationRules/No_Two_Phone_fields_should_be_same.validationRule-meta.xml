@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Two_Phone_fields_should_be_same</fullName>
+    <active>true</active>
+    <description>B2C R2 US95220: This validation rule is to restrict a user from selecting same phone type in Phone 1, 2  and 3.</description>
+    <errorConditionFormula>(Text(Phone_1__c) = Text(Phone_2__c)) &amp;&amp; NOT(ISPICKVAL(Phone_1__c,&apos;&apos;) || ISPICKVAL(Phone_2__c,&apos;&apos;))
+||
+(Text(Phone_1__c) = Text(Phone_3__c)) &amp;&amp; NOT(ISPICKVAL(Phone_1__c,&apos;&apos;) || ISPICKVAL(Phone_3__c,&apos;&apos;))
+||
+(Text(Phone_3__c) = Text(Phone_2__c)) &amp;&amp; NOT(ISPICKVAL(Phone_2__c,&apos;&apos;) || ISPICKVAL(Phone_3__c,&apos;&apos;))</errorConditionFormula>
+    <errorMessage>&quot;Please select different values for Phone1, Phone2 and Phone3&quot;</errorMessage>
+</ValidationRule>

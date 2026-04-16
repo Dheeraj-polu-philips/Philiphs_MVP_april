@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Region__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Region</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>PH Central &amp; Eastern Europe Region</fullName>
+                <default>false</default>
+                <label>PH Central &amp; Eastern Europe Region</label>
+            </value>
+            <value>
+                <fullName>PH Greater China Region</fullName>
+                <default>false</default>
+                <label>PH Greater China Region</label>
+            </value>
+            <value>
+                <fullName>PH Growth Region</fullName>
+                <default>false</default>
+                <label>PH Growth Region</label>
+            </value>
+            <value>
+                <fullName>PH North America Region</fullName>
+                <default>false</default>
+                <label>PH North America Region</label>
+            </value>
+            <value>
+                <fullName>PH Western Europe Region</fullName>
+                <default>false</default>
+                <label>PH Western Europe Region</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

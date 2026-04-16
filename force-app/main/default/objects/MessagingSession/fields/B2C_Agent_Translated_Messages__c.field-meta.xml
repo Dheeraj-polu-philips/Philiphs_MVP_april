@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Agent_Translated_Messages__c</fullName>
+    <description>This field holds translated messages send from agent.Have created this field to bypass sendTextMessage in Translate Chat LWC to bypass LMS from triggering again. So that UI does not render with Original and Translated values.</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>B2C Agent Translated Messages</label>
+    <length>131072</length>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ParentQuote__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <deprecated>false</deprecated>
+    <description>This is a lookup field for the Sub-Quote to look up for it&apos;s parent Quote,  the Primary Quote.</description>
+    <inlineHelpText>This is a lookup field for the Sub-Quote to look up for it&apos;s parent Quote,  the Primary Quote.</inlineHelpText>
+    <label>Parent Quote</label>
+    <referenceTo>zqu__Quote__c</referenceTo>
+    <relationshipLabel>SubQuotes</relationshipLabel>
+    <relationshipName>SubQuotes</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

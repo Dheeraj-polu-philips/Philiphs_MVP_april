@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Cluster__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Cluster</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>true</sorted>
+            <value>
+                <fullName>BENELUX</fullName>
+                <default>false</default>
+                <label>BENELUX</label>
+            </value>
+            <value>
+                <fullName>Brasil</fullName>
+                <default>false</default>
+                <label>Brasil</label>
+            </value>
+            <value>
+                <fullName>Brazil</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Brazil</label>
+            </value>
+            <value>
+                <fullName>Canada</fullName>
+                <default>false</default>
+                <label>Canada</label>
+            </value>
+            <value>
+                <fullName>CEE North</fullName>
+                <default>false</default>
+                <label>CEE North</label>
+            </value>
+            <value>
+                <fullName>CEE South</fullName>
+                <default>false</default>
+                <label>CEE South</label>
+            </value>
+            <value>
+                <fullName>China</fullName>
+                <default>false</default>
+                <label>China</label>
+            </value>
+            <value>
+                <fullName>DACH</fullName>
+                <default>false</default>
+                <label>DACH</label>
+            </value>
+            <value>
+                <fullName>France</fullName>
+                <default>false</default>
+                <label>France</label>
+            </value>
+            <value>
+                <fullName>Hong Kong</fullName>
+                <default>false</default>
+                <label>Hong Kong</label>
+            </value>
+            <value>
+                <fullName>Hong Kong &amp; Macau</fullName>
+                <default>false</default>
+                <label>Hong Kong &amp; Macau</label>
+            </value>
+            <value>
+                <fullName>Iberia</fullName>
+                <default>false</default>
+                <label>Iberia</label>
+            </value>
+            <value>
+                <fullName>IIG</fullName>
+                <default>false</default>
+                <label>IIG</label>
+            </value>
+            <value>
+                <fullName>India Subcontinent</fullName>
+                <default>false</default>
+                <label>India Subcontinent</label>
+            </value>
+            <value>
+                <fullName>JAPAC</fullName>
+                <default>false</default>
+                <label>JAPAC</label>
+            </value>
+            <value>
+                <fullName>MERA</fullName>
+                <default>false</default>
+                <label>MERA</label>
+            </value>
+            <value>
+                <fullName>META</fullName>
+                <default>false</default>
+                <label>META</label>
+            </value>
+            <value>
+                <fullName>Mexico</fullName>
+                <default>false</default>
+                <label>Mexico</label>
+            </value>
+            <value>
+                <fullName>NORDICS</fullName>
+                <default>false</default>
+                <label>NORDICS</label>
+            </value>
+            <value>
+                <fullName>North LATAM</fullName>
+                <default>false</default>
+                <label>North LATAM</label>
+            </value>
+            <value>
+                <fullName>Russia &amp; Central Asia</fullName>
+                <default>false</default>
+                <label>Russia &amp; Central Asia</label>
+            </value>
+            <value>
+                <fullName>South LATAM</fullName>
+                <default>false</default>
+                <label>South LATAM</label>
+            </value>
+            <value>
+                <fullName>Taiwan</fullName>
+                <default>false</default>
+                <label>Taiwan</label>
+            </value>
+            <value>
+                <fullName>UKI</fullName>
+                <default>false</default>
+                <label>UKI</label>
+            </value>
+            <value>
+                <fullName>USA</fullName>
+                <default>false</default>
+                <label>USA</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

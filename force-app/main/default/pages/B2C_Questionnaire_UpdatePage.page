@@ -1,0 +1,61 @@
+<apex:page standardController="Questionnaire__c" extensions="B2C_PTP_Questionnaire_Update" showHeader="false">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- SLDS Static Resource-->
+
+    <head>
+        <apex:stylesheet value="{!URLFOR($Resource.B2C_SLDS, 'assets/styles/salesforce-lightning-design-system-vf.css')}" />
+    </head>
+    <!-- JavaScript--->
+    
+    <script type="text/javascript">
+            function Redirect() {
+            var isRedirect = true;
+                var errorMsg = document.getElementsByClassName('MessageDivClass')[0].firstChild.innerHTML;
+                if(errorMsg != ''){
+                    isRedirect = false;
+                }
+                if(isRedirect != false){
+                    window.location="/apex/B2C_PTP_NewQuestionnaire?id={!ProductTestId}";    
+                }         
+            }
+      </script>
+
+    <apex:form >
+     <div class="B2C_ProductTesterProgram"> 
+         <div class="MessageDivClass">
+             <apex:pagemessages id="pageMessage"></apex:pagemessages>
+     </div>
+    <apex:pageBlock >
+       <!-- <div class="MessageDivClass">
+        <apex:pageMessages />
+        </div>-->
+           
+                <apex:commandButton value="Save" action="{!Savemethod}" styleclass="slds-button slds-button--brand" oncomplete="Redirect();" reRender="pageMessage" />
+                <apex:commandButton value="Cancel" styleclass="slds-button slds-button--brand" oncomplete="Redirect();" />
+                <!--<apex:commandButton value="Save" action="{!Savemethod}" oncomplete="window.top.location='/'+'{!ProductTestId}'; return false"/>
+                <apex:commandButton value="Cancel" onclick="window.top.location='/'+'{!ProductTestId}'; return false"/>-->
+                <apex:pageblockTable value="{!updateQuestionList  }" var="quest" styleClass="slds-m-top--medium">
+                    <apex:column headerValue="Type of Question">
+                        <apex:outputPanel >
+                          <div class="requiredInput">
+                            <div class="requiredBlock"></div>
+                            <apex:inputField value="{!quest.Type_of_Question__c}" />
+                          </div>
+                        </apex:outputPanel>
+                    </apex:column>
+                    <apex:column headerValue="Question" style="width:40%;">
+                    <apex:outputPanel >
+                          <div class="requiredInput">
+                            <div class="requiredBlock"></div>
+                                <apex:inputField value="{!quest.Question__c}" style="width:426px;" />
+                            </div>
+                    </apex:outputPanel>
+                    </apex:column>
+                    <apex:column headerValue="Answering Options" style="width:40%;">
+                        <apex:inputField value="{!quest.Answering_Options__c}" style="width:426px;" />
+                    </apex:column>
+                </apex:pageblockTable>
+            </apex:pageBlock>
+        </div>
+    </apex:form>
+</apex:page>

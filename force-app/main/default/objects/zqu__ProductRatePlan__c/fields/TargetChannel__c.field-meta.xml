@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TargetChannel__c</fullName>
+    <label>Target Channel</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Hybris</fullName>
+                <default>false</default>
+                <label>Hybris</label>
+            </value>
+            <value>
+                <fullName>.Net Portal</fullName>
+                <default>false</default>
+                <label>.Net Portal</label>
+            </value>
+            <value>
+                <fullName>Hybris_BCBS</fullName>
+                <default>false</default>
+                <label>Hybris_BCBS</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

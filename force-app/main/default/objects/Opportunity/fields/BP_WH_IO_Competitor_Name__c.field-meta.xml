@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_WH_IO_Competitor_Name__c</fullName>
+    <label>WH IO Competitor Name</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>BP_Market__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Opalescence Boost</fullName>
+                <default>false</default>
+                <label>Opalescence Boost</label>
+            </value>
+            <value>
+                <fullName>Korr</fullName>
+                <default>false</default>
+                <label>Korr</label>
+            </value>
+            <value>
+                <fullName>Glo</fullName>
+                <default>false</default>
+                <label>Glo</label>
+            </value>
+            <value>
+                <fullName>Pola</fullName>
+                <default>false</default>
+                <label>Pola</label>
+            </value>
+            <value>
+                <fullName>Saphire</fullName>
+                <default>false</default>
+                <label>Saphire</label>
+            </value>
+            <value>
+                <fullName>Sinsational</fullName>
+                <default>false</default>
+                <label>Sinsational</label>
+            </value>
+            <value>
+                <fullName>Dash</fullName>
+                <default>false</default>
+                <label>Dash</label>
+            </value>
+            <value>
+                <fullName>Spa Dent</fullName>
+                <default>false</default>
+                <label>Spa Dent</label>
+            </value>
+            <value>
+                <fullName>Iveri</fullName>
+                <default>false</default>
+                <label>Iveri</label>
+            </value>
+            <value>
+                <fullName>Venus</fullName>
+                <default>false</default>
+                <label>Venus</label>
+            </value>
+            <value>
+                <fullName>Lumibrite</fullName>
+                <default>false</default>
+                <label>Lumibrite</label>
+            </value>
+            <value>
+                <fullName>Brilliance 20</fullName>
+                <default>false</default>
+                <label>Brilliance 20</label>
+            </value>
+            <value>
+                <fullName>Wicked White</fullName>
+                <default>false</default>
+                <label>Wicked White</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Opalescence</fullName>
+                <default>false</default>
+                <label>Opalescence</label>
+            </value>
+            <value>
+                <fullName>Enlighten</fullName>
+                <default>false</default>
+                <label>Enlighten</label>
+            </value>
+            <value>
+                <fullName>Blanc One</fullName>
+                <default>false</default>
+                <label>Blanc One</label>
+            </value>
+            <value>
+                <fullName>Pola SDI</fullName>
+                <default>false</default>
+                <label>Pola SDI</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Opalescence Boost</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Korr</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Glo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Pola</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Saphire</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Sinsational</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Dash</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Spa Dent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Iveri</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Venus</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Lumibrite</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Brilliance 20</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Wicked White</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Other</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>None</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Opalescence</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Enlighten</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Blanc One</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>Pola SDI</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

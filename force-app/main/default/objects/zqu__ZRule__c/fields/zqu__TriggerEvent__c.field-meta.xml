@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__TriggerEvent__c</fullName>
+    <deprecated>false</deprecated>
+    <label>Trigger Event</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Everytime</fullName>
+                <default>true</default>
+                <label>Trigger Rule whenever criteria for the Rule is met</label>
+            </value>
+            <value>
+                <fullName>SaveSubmit</fullName>
+                <default>false</default>
+                <label>Trigger Rule only when Save or Submit buttons are selected in Quote Studio UI</label>
+            </value>
+            <value>
+                <fullName>InitialLoad</fullName>
+                <default>false</default>
+                <label>Trigger Rule only when Quote Studio Initially loads.</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

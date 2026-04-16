@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Sitel Sofia</name>
+    <queueMembers>
+        <roleAndSubordinates>
+            <roleAndSubordinate>Sitel_Sofia_Bosnia_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Bulgaria_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Croatia_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Czech_Republic_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Estonia_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Hungary_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Latvia_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Lithuania_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Poland_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Romania_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Serbia_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Slovenia_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Sitel_Sofia_Ukraine_Manager</roleAndSubordinate>
+        </roleAndSubordinates>
+        <roleAndSubordinatesInternal>
+            <roleAndSubordinateInternal>SITEL_Bosnia_Croatia_Serbia_Manager</roleAndSubordinateInternal>
+            <roleAndSubordinateInternal>SITEL_Hungary_Agent</roleAndSubordinateInternal>
+            <roleAndSubordinateInternal>SITEL_Slovakia_Agent</roleAndSubordinateInternal>
+        </roleAndSubordinatesInternal>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

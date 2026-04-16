@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Address_status_1__c</fullName>
+    <description>B2CR2 US91357-The &apos;Address Status&apos; field indicates a status of &apos;Active&apos; or &apos;Inactive&apos; or &apos;Deactive&apos; for consideration of PERS &apos;Snowbird&apos; accounts where the Account contact has multiple service addresses (usually seasonal) and rotates from one address to the other address. The address where PERS is &apos;hooked up&apos; is &apos;Active&apos; while the other address is &apos;Inactive&apos;</description>
+    <label>Address status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Active</fullName>
+                <default>true</default>
+                <label>Active</label>
+            </value>
+            <value>
+                <fullName>Inactive</fullName>
+                <default>false</default>
+                <label>Inactive</label>
+            </value>
+            <value>
+                <fullName>Deactive</fullName>
+                <default>false</default>
+                <label>Deactive</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

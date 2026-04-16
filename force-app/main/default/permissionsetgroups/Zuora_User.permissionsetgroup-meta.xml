@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Contains Zuora_Custom_Object_PermissionSet, Zuora_Quotes_End_User, Zuora_Rules_End_User PS</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Zuora User</label>
+    <permissionSets>Zuora_Custom_Object_PermissionSet</permissionSets>
+    <permissionSets>zqu__Zuora_Quotes_End_User</permissionSets>
+    <permissionSets>zqu__Zuora_Rules_End_User</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

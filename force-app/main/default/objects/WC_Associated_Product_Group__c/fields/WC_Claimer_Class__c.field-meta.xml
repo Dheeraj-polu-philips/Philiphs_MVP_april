@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Claimer_Class__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Lookup Field to Claimer Class</description>
+    <label>Claimer Class</label>
+    <referenceTo>WC_Claimer_Class__c</referenceTo>
+    <relationshipLabel>Associated Product Group</relationshipLabel>
+    <relationshipName>Associated_Product_Group</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

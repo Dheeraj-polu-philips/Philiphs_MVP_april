@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Contract_Rollup__c</fullName>
+    <description>B2C R2 US101203 This field is used to check service contract is primary sub or not.</description>
+    <label>Service Contract Rollup</label>
+    <summaryFilterItems>
+        <field>Service_Role__c.RecordTypeId</field>
+        <operation>equals</operation>
+        <value>Multi-Sub</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Service_Role__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Service_Role__c.Service_Agreement__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

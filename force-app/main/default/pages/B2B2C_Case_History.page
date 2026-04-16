@@ -1,0 +1,18 @@
+<apex:page standardController="ServiceContract" sidebar="False" showHeader="false">
+<head>
+<!--<apex:stylesheet value="{!URLFOR($Resource.B2C_SLDS, 'assets/styles/salesforce-lightning-design-system-vf.css')}"/>-->
+</head>
+ <apex:includeLightning />
+<div id="lightning" />
+
+    <script>
+        $Lightning.use("c:B2B2C_CaseHistoryApp1", function() {
+          $Lightning.createComponent("c:B2B2C_CaseHistory",
+          { subscriberId : "{!ServiceContract.Accountid}" },
+          "lightning",
+          function(cmp) {
+            // do some stuff
+          });
+        });
+    </script>
+</apex:page>

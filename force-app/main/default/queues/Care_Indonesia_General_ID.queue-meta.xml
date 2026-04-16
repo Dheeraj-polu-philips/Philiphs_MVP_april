@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Care_Indonesia_General_ID</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>OCPG_Care_Indonesia_General_ID</publicGroup>
+        </publicGroups>
+    </queueMembers>
+    <queueRoutingConfig>Care_Indonesia_General_ID</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveAgentSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+    </queueSobject>
+</Queue>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_OrderItemNumber__c</fullName>
+    <label>OrderItemNumber</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>00010</fullName>
+                <default>false</default>
+                <label>00010</label>
+            </value>
+            <value>
+                <fullName>00020</fullName>
+                <default>false</default>
+                <label>00020</label>
+            </value>
+            <value>
+                <fullName>00030</fullName>
+                <default>false</default>
+                <label>00030</label>
+            </value>
+            <value>
+                <fullName>00040</fullName>
+                <default>false</default>
+                <label>00040</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

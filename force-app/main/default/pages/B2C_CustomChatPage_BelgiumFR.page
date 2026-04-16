@@ -1,0 +1,623 @@
+<apex:page showHeader="false" controller="B2C_CustomChatWindowController" language="fr_be">
+        
+<script language="JavaScript1.2" src="/js/functions.js"></script>
+<script src="/soap/ajax/58.0/connection.js" type="text/javascript"></script>
+
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+    <script src="https://www.crsc.philips.com/crsc/scripts/_page.webfont.all.js"></script>
+
+<script>
+_page.webfont.load ("centrale_sans_book", function (fontname, isNotActive) {
+        console.log("font loaded:" + fontname);
+    });
+    </script>
+    <script>
+_page.webfont.load ("Centrale_Sans_Light", function (fontname, isNotActive) {
+        console.log("font loaded:" + fontname);
+    });
+    </script>
+    <script type="text/javascript"> 
+      
+    var jq = $.noConflict();
+    jq(document).ready(function(){
+   
+        var url = window.location.href;
+       
+        var foo = getParameterByName('button_id',url);
+        
+        console.log('***Button***'+foo);
+        
+              
+          Visualforce.remoting.Manager.invokeAction(
+                '{!$RemoteAction.B2C_CustomChatWindowController.getwaittime}', 
+                foo, 
+                function(result, event){
+                    if (event.status) { 
+                        console.log('**result&&**'+result);                          
+                       document.getElementById("waittimes").innerHTML = result;
+                       console.log('*6^^^&'+result);
+                    } 
+                },
+                {escape: true}
+            );    
+           
+   jq('#fileSelectInput').change(function () {
+            var ext = jq('#fileSelectInput').val().split('.').pop().toLowerCase();
+            if(jq.inArray(ext, ['gif','png','jpg','jpeg','pdf']) == -1) {
+                alert('This is not an allowed file type.');
+                this.value = "";
+            } 
+        });   
+         
+    }); 
+    
+  
+   function getParameterByName(name, url) {
+     
+    name = name.replace(/[\[\]]/g, '\\$&');
+    var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+        results = regex.exec(url);
+    if (!results) return null;
+    if (!results[2]) return '';
+     return decodeURIComponent(results[2].replace(/\+/g, ' '));
+     
+   } 
+           
+    </script>
+   
+    <script type='text/javascript'>  
+    
+    liveagent.addEventListener(liveagent.chasitor.Events.CHAT_ESTABLISHED, newagent);
+    liveagent.addEventListener(liveagent.chasitor.Events.AGENT_CHAT_TRANSFERRED,newagent);
+    
+    
+    function newagent() { 
+        var hour = new Date().getHours();
+        var minute = new Date().getMinutes();
+        console.log('***Hour***'+hour+'***minute***'+minute);
+        document.getElementById("list1").innerHTML = '{!$Label.WelcomeChatPage} '+hour+':'+minute;
+        document.getElementById("list2").innerHTML = '{!$Label.AgentTransfer} '+hour+':'+minute;
+        document.getElementById("list3").innerHTML = '{!$Label.AgentJoin} '+hour+':'+minute;
+        
+        var newagentId;
+        var details = liveagent.chasitor.getDetails();          
+        for(var key in details) {                       
+            if (key == 'agent'){                    
+                newagentId = details[key].userId;
+                //alert(newagentId);
+            }
+        }
+        if (newagentId != null ){  
+            console.log('calling method');             
+            Visualforce.remoting.Manager.invokeAction(
+                '{!$RemoteAction.B2C_CustomChatWindowController.getName}', 
+                newagentId, 
+                function(result, event){
+                    if (event.status) { 
+                        console.log('****'+result);                          
+                        // jq("#agentName").attr("src",result);
+                        insertName(event.target,result);
+                        agentImg = result;
+                        
+                        //alert('**&&'+result);
+                    } else if (event.type === 'exception') {                        
+                        console.log(event.message);
+                    } else {
+                        console.log(event.message);
+                    }
+                },
+                {escape: true}
+            );         
+        }
+    }
+    function insertName(elem, src){
+        var imagetag = src;
+        document.getElementById("agentName").innerHTML = '{!$Label.ChatWith} '+imagetag;
+        
+    }
+    </script>
+    
+    
+    
+    <head>
+         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style>
+            
+            @font-face {
+            font-family: myFont;
+            src: url({!URLFOR($Resource.CentralSans, '/root/to/CentraleSansCnd-Light.otf')});
+            }
+            
+            
+            @font-face {
+            font-family: bodyFont;
+            src: url({!URLFOR($Resource.CentralSans, '/root/to/CentraleSansCnd-Book.otf')});
+            }
+            
+            #waitingMessage { height: 100%; width: 100%; vertical-align: middle; text-align: center; display: none; font-family: centrale_sans_book}
+            #liveAgentClientChat.liveAgentStateWaiting #waitingMessage { display: table; }
+            body{
+            background-color:  #176397;  
+            font-family: centrale_sans_book;
+            }
+            #container{
+            max-width:500px;
+            height:100%;
+            padding: 0px 12px 10px 10px;    
+            margin-left: 5%;
+            margin-right: 5%;
+            }
+            #header{
+            height:80px;
+            /*  width:300px;*/
+            }
+            
+            .header-logo{
+            position:relative;
+            height:100%;
+            width:100%;
+            margin-left: 5%;
+            text-align: left;
+            }
+            
+            
+            #background {
+            position: relative;
+            top: 0;
+            left: 0;
+            width: 100%;
+            float: left;
+            
+            padding-right: 150px;
+            display: block;
+            height: auto;
+            /*background-color: #0b5aa5; */
+            background-color: #186f9b;
+            }
+            .header-title{
+            padding-top: 10px;
+            float:right;
+            color:white;
+            height:inherit;
+            font-family: Centrale_Sans_Light;
+            font-size:36px;
+            line-height:44px;
+            max-width:300px;        
+            }
+            #bodycontainer{
+            padding: 10px 20px 0 20px;
+            border: 5px none white;
+            margin-top:100px;
+            height:358px;
+            background-color: white;
+            position: relative;
+            }
+            #agentName{
+            margin-left: 10%;
+            font-family: centrale_sans_book;
+            font-size: 17px;
+            margin-top: 0%; 
+            line-height: 19px;
+            }
+            #liveAgentSaveButton, #liveAgentEndButton { z-index: 2; }
+            .liveAgentChatInput {
+            height: 25px;
+            border-width: 1px;
+            border-style: solid none none none;
+            border-color: #C4C4C4;
+            padding: 2px 0 2px 4px;
+            background: #fff;
+            display: block;
+            width: 99%;
+            color: black;
+            }
+            .liveAgentSendButton {
+            display: block;
+            width: 60px;
+            height: 31px;
+            padding: 0 0 3px;
+            position: absolute;
+            top: 0px;
+            right: -67px;
+            color: #fff;
+            background: #54a2c9;
+            font-family: centrale_sans_book;
+            font-size: 14px;
+            }
+            #liveAgentChatLog {
+            width: auto;
+            height: auto;
+            top: 0px;
+            position: absolute;
+            overflow-y: auto;
+            overflow-x: hidden !important;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 1px none #000;
+            /*overflow-y: scroll;*/
+            }
+            
+            #close {
+            right: 32px;
+            top: 32px;
+            width: 26px;
+            margin-top: -1%;
+            /* height: 1px; */
+            float: right;
+            }
+            
+            #close:hover {
+            opacity: 1;
+            }
+            #close:before, #close:after {
+            position: absolute;
+            content: ' ';
+            height: 30px;
+            width: 2px;
+            background-color: #333;
+            padding-top: 5px;
+            }
+            #close:before {
+            transform: rotate(45deg);
+            }
+            #close:after {
+            transform: rotate(-45deg);
+            }
+            ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #E8E8E8 ;
+            }
+            
+            li {
+            float: right;
+            }
+            
+            li h2 {
+            display: block;
+            color: black;
+            float: left;
+            text-align: center;
+            text-decoration: none;
+            font-size: 15px;
+            font-family: centrale_sans_book;
+            position: relative;
+            margin-left: 10%;
+            }
+            
+            li a {
+            display: block;
+            color: black;
+            text-align: center;
+            text-decoration: none;
+            float:left;
+            }
+            
+            .iwc-participants-panel {
+            border: solid 1px #666;
+            background-color: #fff;
+            /* margin: 0px; */
+            width: 100%;
+            padding-top: 2%;
+            min-height: 32px;
+            float: right;
+            border-style: none;
+            background-color: #E8E8E8;
+            }
+            body button, body .x-btn, body .btn, body .btnDisabled, body .btnCancel, body .menuButton .menuButtonButton {
+            color: #333;
+            margin: 1px;
+            padding: 2px 3px;
+            font-size: .9em;
+            -moz-border-radius: 3px;
+            -webkit-border-radius: 3px;
+            border-radius: 3px;
+            
+            }
+            h3 {
+            font-weight : normal; 
+            padding-bottom: 20px;
+            }
+            #information{
+            background-color:white;
+            }
+            #list1{
+            padding-bottom: 8px;
+            font-size: 13px;
+            font-family: centrale_sans_book;
+            }
+            #list2{
+            padding-bottom: 8px;
+            font-size: 13px;
+            font-family: centrale_sans_book;
+            }
+            #list3{
+            padding-bottom: 8px;
+            font-size: 13px;
+            font-family: centrale_sans_book;
+            }
+            #liveAgentChatFileTransfer
+            {
+            background-color: white;
+            margin-left: -5px;
+            margin-right: -72px;
+            margin-top: -6.5px;
+            text-align: center;
+            }
+           <!-- #fileSelectInput
+            {
+            display: none;
+            }-->
+            ul li, ol li {
+            margin-left: 0.5em;
+            padding-left: 0;
+            }
+            span.liveAgentQueuePosition:empty::before { content: '1'; }
+            em {
+            font-weight: normal;
+            color: black;
+            margin: 0 auto;
+            float: left;
+            margin-right: 70px;    
+            width: 200px;
+            display: block;
+            }
+            #liveAgentChatLog {
+            width: auto;
+            height: auto;
+            position: absolute;
+            overflow-y: auto;
+            left: 0;
+            right: 0;
+            border :none;
+            background: white;
+            }
+            #liveAgentChatLogText .name{
+            display: inherit;
+            margin-left:45px;
+            color: #54a2c9;
+            }
+            #liveAgentChatLogText .image{
+            position: absolute;
+            height: 35px;
+            width:35px;
+            border-radius: 20px;
+            }
+            
+            #liveAgentChatLogText .messageText {
+            position: relative;
+            padding: 0px;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            border-radius: 10px;
+            line-height: 22px;
+            font-size: 15px;
+            display: block;
+            margin: 0px 0px 0px 45px;
+            font-family: centrale_sans_book;
+            }
+            
+            #liveAgentChatLogText .client .messageText {
+            position: relative;
+            padding: 0px;
+            -webkit-border-radius: 5px;
+            -moz-border-radius: 5px;
+            border-radius: 10px;
+            line-height: 22px;
+            font-size: 14px;
+            display: block;
+            margin: 0px 0px 0px 45px;
+            font-family: centrale_sans_book;
+            }
+            
+            span.timestamp {
+            margin-left: 44px;
+            color: #979797;
+            }
+            
+            <!--#liveAgentChatLogText .client .image{
+            
+            display: none;
+            }-->
+            #liveAgentChatLogText .client .name{
+            color: #54a2c9;
+            }
+            
+            #liveAgentChatLogText span {
+            display: block;
+            padding-top: 4px;
+            }
+            em {
+              font-weight: normal;
+              color: black;
+              margin: 0 auto;
+              float: left;
+              margin-right: 70px;    
+              width: 363px;
+              display: block;
+              padding-top: 10px;
+              text-align: left;
+        }
+            span.system {
+            clear: both;
+            width: 100%;
+            height: 30px;
+            text-align: center;
+            font-size: smaller;
+            }
+            #iTag {
+              font-weight: normal;
+              color: white;
+              margin-top: -10px;
+              float: left;
+              margin-right: 70px;    
+              width: 100%;
+              display: block;
+              padding-top: 12px;
+              font-size: 11px
+            }
+        </style>
+        
+    </head>
+    
+     
+
+    <body1>
+        <div id="background" style="height:50px">
+            <table style="width:100%;text-align:center; vertical-align:middle align:center" >
+                <tbody>
+                    <tr >
+                        <div class="header-logo" style="max-width:100%;text-align:left; vertical-align:middle align:center">
+                            <apex:image url="{!$Resource.LandPhilips}" />
+                        </div>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body1>
+    
+    <body  style="overflow-x: hidden !important;">
+        <div id="container">
+            <div id="header">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td> <div class="header-title">{!$Label.ChatHeader}</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="bodycontainer"> 
+                <div style="top: 0; left: 0; right: 0; bottom: 0; position: absolute;">
+                    <liveAgent:clientChat >
+                        
+                        <div class="iwc-participants-panel">
+                            <!--<liveAgent:clientChatSaveButton id="savecss"/>-->
+                            <!-- <liveAgent:clientChatEndButton id="close"/> -->
+                            <table>
+                                <div><a href="#" id="close" onClick="SfdcApp.LiveAgent.Chasitor.endChat();" /></div>
+                                <!-- <li><a href="#" id="down"  onClick="SfdcApp.LiveAgent.Chasitor.saveChat();" /></li>-->
+                                <div><h2 id="agentName" ></h2></div>
+                            </table>
+                        </div>
+                        
+                        <div id="information" style="top: 43px; left: 5px; right: 5px; bottom: 5px; position: absolute; z-index:0; border-style:none;">
+                            <table>
+                                <tr><div id="list1"></div></tr>
+                                <tr><div id="list2"></div></tr>   
+                                <tr><div id="list3"></div></tr>
+                            </table>
+                        </div>
+                        
+                        <div style="top: 43px; left: 5px; right: 5px; bottom: 5px; position: absolute; z-index:0; border-style:none;">
+                            <liveAgent:clientChatAlertMessage />
+                            <liveAgent:clientChatStatusMessage />
+<liveAgent:clientChatLogAlertMessage />
+                            <table id="waitingMessage" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <!--<td>Please wait while you are connected to an available agent.<br></br>Today Average Waiting Time is "{!avgTime}" seconds <liveAgent:clientChatQueuePosition /></td> -->
+                                    <td>{!$Label.WaitConnect}.<br></br>{!$Label.WaitTime}:<div id="waittimes"></div><br></br>{!$Label.QueuePosition}<span> <liveAgent:clientChatQueuePosition /></span> </td>
+                    
+                    </tr>
+                    
+                </table>
+                
+                
+                
+                <div style="top: 65px; right: 0; bottom: 50px; left: 0; padding: 0; position: absolute;
+                            word-wrap: break-word; z-index: 0;">
+                    
+                    
+                    
+                    <liveAgent:clientChatLog showTimeStamp="true"  />
+                </div>
+                <div style="position: absolute; height: auto; right: 0; bottom: 6px; left: 0; margin-right:
+                            67px;top:280px;">
+                    <table>
+                        <tr><liveagent:clientChatInput /></tr>
+                        <tr><liveAgent:clientChatSendButton /></tr>
+                        <br></br>
+                    <div style="position: absolute; height: auto; right: 0; bottom: 0; left: 0; margin-right:
+                                67px;">
+                        
+                        <tr><liveAgent:clientChatFileTransfer /></tr>
+                            <i id="iTag"> {!$Label.FileSize}</i>
+                        </div>
+                </table>
+            </div>
+        </div>
+        <script>
+        
+        var agentImg = "{!$Resource.logo}";
+        var visiImg;
+        var imgSrc;
+        
+        container = document.getElementById ("liveAgentChatLogText");
+        container.addEventListener('DOMNodeInserted', function(event) {
+            var nestedElement = document.getElementById('liveAgentChatLog');
+			nestedElement.scrollTo(0, nestedElement.scrollHeight);
+            var agentImg = "{!$Resource.logo}";
+            if(event.target.nodeName == 'SPAN' && (event.target.className == 'operator')){
+                
+                if(event.target.className == 'operator'){
+                    imgSrc = agentImg;
+                }
+                if(imgSrc){
+                    insertImage(event.target,imgSrc);
+                }else{
+                    getAgentDetails(event.target,liveagent.chasitor.getDetails().agent.userId);
+                }
+                
+            }
+        }, false);
+        
+        function getAgentDetails(elem,userid){
+            var agentImg = "{!$Resource.logo}";
+            Visualforce.remoting.Manager.invokeAction(
+                '{!$RemoteAction.B2C_CustomChatWindowController.getImage}', 
+                userid, 
+                function(result, event){
+                    if (event.status) {
+                        insertImage(elem,result);
+                        agentImg = result;
+                    } else if (event.type === 'exception') {
+                        
+                    } else {
+                        
+                    }
+                }, 
+                {escape: true}
+            );
+        }
+        
+        function insertImage(elem, src){
+            
+            var imagetag = document.createElement("img");
+            imagetag.setAttribute("src", src);
+            imagetag.setAttribute("class", 'image');
+            
+            var spantag = document.createElement("span");
+            spantag.appendChild(imagetag);
+            
+            elem.insertBefore(spantag, elem.firstChild);
+        }
+        
+        </script>
+        
+    </liveAgent:clientChat>
+</div>
+
+</div>
+
+
+</div>
+</body>
+
+
+
+
+
+</apex:page>

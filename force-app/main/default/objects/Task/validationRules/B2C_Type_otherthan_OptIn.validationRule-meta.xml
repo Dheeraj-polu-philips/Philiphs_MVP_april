@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Type_otherthan_OptIn</fullName>
+    <active>true</active>
+    <description>R7_US228656. If Activity type is not Opt-In: Opt-In Status must be empty.</description>
+    <errorConditionFormula>IF(NOT(ISPICKVAL( Type , &quot;Opt-In&quot;)),
+NOT(
+
+ISPICKVAL( Opt_In_Status__c , &quot;&quot;)) 
+
+,
+false)</errorConditionFormula>
+    <errorDisplayField>Opt_In_Status__c</errorDisplayField>
+    <errorMessage>If Activity type is not Opt-In: Opt-In Status must be empty.</errorMessage>
+</ValidationRule>

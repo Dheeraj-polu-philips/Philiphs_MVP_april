@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_status_and_auxillary_status_Comb</fullName>
+    <active>true</active>
+    <description>saves the new Service Contract in a status combination other than New / Pending Unit Assignment, a validation error is thrown</description>
+    <errorConditionFormula>AND( $Profile.Name != &quot;Integration Agent 2&quot; , $Profile.Name != &quot;Integration Agent&quot; , $Profile.Name != &quot;HC Consumer Experience Manager&quot;, NOT(ByPass_Validation__c), OR(
+
+AND(ISNEW(),
+ISPICKVAL(Service_Status__c,&apos;New&apos;) , 
+ISPICKVAL(Auxillary_Status__c,&apos;Pending Installation&apos;)),
+ 
+ AND(ISNEW(),
+ISPICKVAL(Service_Status__c,&apos;New&apos;) , 
+ISPICKVAL(Auxillary_Status__c,&apos;&apos;)),
+ 
+AND(ISNEW(),ISPICKVAL(Service_Status__c,&apos;Active&apos;))  ,
+
+AND(ISNEW(),ISPICKVAL(Service_Status__c,&apos;Deactive&apos;))  ,
+
+AND(ISNEW(),ISPICKVAL(Service_Status__c,&apos;Cancel&apos;))
+)
+)</errorConditionFormula>
+    <errorMessage>Please ensure Service Contract Status is &apos;New&apos; and Auxillary Status is &apos;Pending Unit Assignment</errorMessage>
+</ValidationRule>

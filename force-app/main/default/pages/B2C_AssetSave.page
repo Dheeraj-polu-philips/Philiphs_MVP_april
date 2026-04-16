@@ -1,0 +1,16 @@
+<apex:page standardController="Asset" extensions="B2C_SaveAssetController" tabStyle="Asset"  showHeader="false">
+    <apex:form >
+        <apex:pageBlock mode="edit" title="Asset Edit" >
+            <apex:pageMessages id="showmsg"></apex:pageMessages>
+            <apex:pageBlockButtons >
+                <apex:commandButton action="{!B2C_Save_Asset_Method}" value="Save"/>
+                <apex:commandButton action="{!Cancel}" value="Cancel"/>
+            </apex:pageBlockButtons>
+            <apex:pageBlockSection columns="2" title="Asset Information">
+                <apex:repeat value="{!$ObjectType.Asset.FieldSets.B2C_SaveAsset}" var="f">  
+                <apex:inputfield value="{!Asset[f]}" required="{!f.Required}"/>
+                </apex:repeat>  
+           </apex:pageBlockSection>
+       </apex:pageBlock>
+   </apex:form>
+</apex:page>

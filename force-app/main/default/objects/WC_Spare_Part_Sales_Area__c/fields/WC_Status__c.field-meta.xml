@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Hold</fullName>
+                <default>false</default>
+                <label>Hold</label>
+            </value>
+            <value>
+                <fullName>EO</fullName>
+                <default>false</default>
+                <label>EO</label>
+            </value>
+            <value>
+                <fullName>IP</fullName>
+                <default>false</default>
+                <label>IP</label>
+            </value>
+            <value>
+                <fullName>LT</fullName>
+                <default>false</default>
+                <label>LT</label>
+            </value>
+            <value>
+                <fullName>ON</fullName>
+                <default>false</default>
+                <label>ON</label>
+            </value>
+            <value>
+                <fullName>RE</fullName>
+                <default>false</default>
+                <label>RE</label>
+            </value>
+            <value>
+                <fullName>SU</fullName>
+                <default>false</default>
+                <label>SU</label>
+            </value>
+            <value>
+                <fullName>01</fullName>
+                <default>false</default>
+                <label>01</label>
+            </value>
+            <value>
+                <fullName>02</fullName>
+                <default>false</default>
+                <label>Discontd w Replacemt</label>
+            </value>
+            <value>
+                <fullName>03</fullName>
+                <default>false</default>
+                <label>Technical Defect</label>
+            </value>
+            <value>
+                <fullName>04</fullName>
+                <default>false</default>
+                <label>Test Part</label>
+            </value>
+            <value>
+                <fullName>11</fullName>
+                <default>false</default>
+                <label>Under Development</label>
+            </value>
+            <value>
+                <fullName>99</fullName>
+                <default>false</default>
+                <label>Block for delivery</label>
+            </value>
+            <value>
+                <fullName>EH</fullName>
+                <default>false</default>
+                <label>Engineering hold</label>
+            </value>
+            <value>
+                <fullName>IM</fullName>
+                <default>false</default>
+                <label>Impound article</label>
+            </value>
+            <value>
+                <fullName>MG</fullName>
+                <default>false</default>
+                <label>Magnetic good</label>
+            </value>
+            <value>
+                <fullName>NL</fullName>
+                <default>false</default>
+                <label>No longer available</label>
+            </value>
+            <value>
+                <fullName>RC</fullName>
+                <default>false</default>
+                <label>Customized repair</label>
+            </value>
+            <value>
+                <fullName>RN</fullName>
+                <default>false</default>
+                <label>Normal repair</label>
+            </value>
+            <value>
+                <fullName>RO</fullName>
+                <default>false</default>
+                <label>Repair only mat.</label>
+            </value>
+            <value>
+                <fullName>SA</fullName>
+                <default>false</default>
+                <label>Actual</label>
+            </value>
+            <value>
+                <fullName>SB</fullName>
+                <default>false</default>
+                <label>Blocked in sales doc</label>
+            </value>
+            <value>
+                <fullName>SD</fullName>
+                <default>false</default>
+                <label>Phased out</label>
+            </value>
+            <value>
+                <fullName>SE</fullName>
+                <default>false</default>
+                <label>Sold-out</label>
+            </value>
+            <value>
+                <fullName>SF</fullName>
+                <default>false</default>
+                <label>F.O.C. only</label>
+            </value>
+            <value>
+                <fullName>SN</fullName>
+                <default>false</default>
+                <label>SN</label>
+            </value>
+            <value>
+                <fullName>SO</fullName>
+                <default>false</default>
+                <label>Supplied by others</label>
+            </value>
+            <value>
+                <fullName>SP</fullName>
+                <default>false</default>
+                <label>Planning</label>
+            </value>
+            <value>
+                <fullName>SR</fullName>
+                <default>false</default>
+                <label>Sales info required</label>
+            </value>
+            <value>
+                <fullName>SS</fullName>
+                <default>false</default>
+                <label>Sell-out only</label>
+            </value>
+            <value>
+                <fullName>SW</fullName>
+                <default>false</default>
+                <label>SDE procedure SL.</label>
+            </value>
+            <value>
+                <fullName>SX</fullName>
+                <default>false</default>
+                <label>Sales info req. done</label>
+            </value>
+            <value>
+                <fullName>WT</fullName>
+                <default>false</default>
+                <label>Restricted use</label>
+            </value>
+            <value>
+                <fullName>XP</fullName>
+                <default>false</default>
+                <label>Exchange to rep.add.</label>
+            </value>
+            <value>
+                <fullName>XR</fullName>
+                <default>false</default>
+                <label>Exchange to Serv.Log</label>
+            </value>
+            <value>
+                <fullName>Z1</fullName>
+                <default>false</default>
+                <label>Strategic material</label>
+            </value>
+            <value>
+                <fullName>Z2</fullName>
+                <default>false</default>
+                <label>PCD article</label>
+            </value>
+            <value>
+                <fullName>Z3</fullName>
+                <default>false</default>
+                <label>Blocked article</label>
+            </value>
+            <value>
+                <fullName>Z4</fullName>
+                <default>false</default>
+                <label>Blocked article war</label>
+            </value>
+            <value>
+                <fullName>ZA</fullName>
+                <default>false</default>
+                <label>Additional mat info</label>
+            </value>
+            <value>
+                <fullName>ZN</fullName>
+                <default>false</default>
+                <label>No more released</label>
+            </value>
+            <value>
+                <fullName>ZP</fullName>
+                <default>false</default>
+                <label>Special Promotion</label>
+            </value>
+            <value>
+                <fullName>ZR</fullName>
+                <default>false</default>
+                <label>Not yet released</label>
+            </value>
+            <value>
+                <fullName>ZW</fullName>
+                <default>false</default>
+                <label>Discontd wi warnings</label>
+            </value>
+            <value>
+                <fullName>ZX</fullName>
+                <default>false</default>
+                <label>Discontd w/o replace</label>
+            </value>
+            <value>
+                <fullName>ZY</fullName>
+                <default>false</default>
+                <label>Quote only</label>
+            </value>
+            <value>
+                <fullName>ZZ</fullName>
+                <default>false</default>
+                <label>Obsolete</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

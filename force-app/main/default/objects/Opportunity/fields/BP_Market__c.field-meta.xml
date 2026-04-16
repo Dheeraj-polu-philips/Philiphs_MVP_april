@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Market__c</fullName>
+    <defaultValue>IF(ISPICKVAL( $User.BP_Market__c ,&quot;NAM&quot;),&quot;NAM&quot;,IF(ISPICKVAL($User.BP_Market__c, &quot;UKI&quot;),&quot;UKI&quot;,null))</defaultValue>
+    <label>OHC Market</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetName>BP_Market_Value</valueSetName>
+    </valueSet>
+</CustomField>

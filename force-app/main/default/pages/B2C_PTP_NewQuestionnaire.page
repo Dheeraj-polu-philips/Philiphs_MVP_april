@@ -1,0 +1,126 @@
+<apex:page id="test" standardController="Product_Test__c" extensions="B2C_PTP_NewQuestionnaireController"   showHeader="false" sidebar="false">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+ 
+  <!-- SLDS Static Resource-->
+    <head> 
+      <apex:stylesheet value="{!URLFOR($Resource.B2C_SLDS, 'assets/styles/salesforce-lightning-design-system-vf.css')}" />
+    </head>
+    
+    <!-- JavaScript--->
+ <script type="text/javascript">
+            function Redirect() {
+            var isRedirect = true;
+                var errorMsg = document.getElementsByClassName('MessageDivClass')[0].firstChild.innerHTML;
+                if(errorMsg != ''){
+                    isRedirect = false;
+                }
+                if(isRedirect != false){
+                    window.location="/apex/B2C_PTP_NewQuestionnaire?id={!testalias.Id}&batch={!batch}";    
+                }         
+            }
+      </script>
+      
+    <apex:form id="fm" >
+     <div class="B2C_ProductTesterProgram" style="overflow: scroll; width: 1250px; height: 500px;"> 
+     <div class="MessageDivClass">
+         <apex:pagemessages id="pageMessage"></apex:pagemessages>
+     </div>
+    <apex:pageBlock id="pb" rendered="{!renderTable1}" >
+        <div class="MessageDivClass">
+        <apex:pageMessages />
+        </div>
+         <apex:variable var="rowNumber" value="{!0}"/>
+         
+        <apex:pageBlockTable value="{!QuestionWrapper}" var="quest" id="pbtab" rendered="{!visible}">
+            
+            <apex:column headerValue="Action" style="width:10%;" styleclass="slds-text-align--center">
+                
+                <apex:commandButton value="Remove" action="{!deleteRow}" rerender="pb" styleclass="slds-button slds-button--brand" >
+               <apex:param name="rowIndex" value="{!rowNumber}"/> 
+               </apex:commandButton> 
+               <apex:variable var="rowNumber" value="{!rowNumber+1}"/>&nbsp;&nbsp;
+                
+               </apex:column>
+    <apex:column headerValue="Type of Question" style="width:20%;" id="col1"> 
+     <apex:outputPanel >
+      <div class="requiredInput">
+        <div class="requiredBlock"></div>  
+        <apex:inputField value="{!quest.questalias.Type_of_Question__c}" id="field" styleClass="RemoveNoneValue">
+         <apex:actionSupport event="onchange" action="{!makeVisible}"/>
+       </apex:inputField>
+         </div>
+      </apex:outputPanel>
+         
+            </apex:column>
+          
+  
+    <apex:column headerValue="Question" style="width:40%;" headerClass="centertext">
+    <apex:outputPanel >
+      <div class="requiredInput">
+        <div class="requiredBlock"></div>
+           <apex:inputField value="{!quest.questalias.Question__c}"  style="width:426px;" />
+     </div>
+      </apex:outputPanel>
+           </apex:column>
+ 
+            <apex:column headerValue="Answering Options" style="width:40%;" id="Options2">
+                              
+               <apex:inputfield value="{!quest.questalias.Answering_Options__c}" style="width:426px;" id="options1" rendered="{!quest.rows}"/>   
+   
+   </apex:column> 
+               </apex:pageBlockTable>
+    
+   <center>
+       <apex:pageBlockButtons >
+            <apex:commandButton action="{!addRow}" value="Add Question" rerender="pb" immediate="true" styleclass="slds-button slds-button--brand" />
+            <apex:commandButton value="Save" title="Save" action="{!save1}" styleclass="slds-button slds-button--brand" rendered="{!visible}" oncomplete="Redirect();" reRender="pageMessage,pb3"/>
+       </apex:pageBlockButtons>
+       </center> 
+   
+    </apex:pageBlock>
+    <apex:pageBlock id="pb3"  rendered="{!rendertable1}">
+    <apex:pageblockTable value="{!ExistingQuestionList}" var="quest" id="questid">
+    <apex:column headerValue="Action" style="width:10%;" styleclass="slds-text-align--center">
+    <apex:commandLink action="{!updatequestion}" reRender="test">Edit&nbsp;|&nbsp;
+    <apex:param value="{!quest.Id}" name="idToUpdate" assignTo="{!Updatequestionid}"/>
+    </apex:commandLink>
+    <apex:commandLink action="{!deletequestion}" onclick="if(!confirm('Are you sure?')) return false;" oncomplete="Redirect();">Delete
+    <apex:param value="{!quest.Id}" name="idToDel" assignTo="{!questionid}" />
+    </apex:commandLink>
+    </apex:column>
+    <apex:column headerValue="Type of Question">
+    <apex:outputField value="{!quest.Type_of_Question__c}" />
+    </apex:column>
+    
+    <apex:column headerValue="Question">
+    <apex:outputField value="{!quest.Question__c}"/>
+    </apex:column>
+    
+    <apex:column headerValue="Answering Options">
+    <apex:outputField value="{!quest.Answering_Options__c}"/>
+    </apex:column>
+    </apex:pageblockTable>
+    
+    
+    </apex:pageBlock>
+    <apex:pageBlock id="pb2" rendered="{!rendertable2}">
+    <apex:pageblockTable value="{!updateQuestionList  }" var="quest"  id="questid1" >
+ 
+    <apex:commandButton value="Save" styleclass="slds-button slds-button--brand" oncomplete="Redirect();"/>
+     <!--<apex:commandButton value="Save" oncomplete="window.top.location='/'+'{!testalias.id}'; return false"/>-->
+    
+    <apex:column headerValue="Type of Question">
+    <apex:inputField value="{!quest.Type_of_Question__c}"/>
+    </apex:column>
+    <apex:column headerValue="Question">
+    <apex:inputField value="{!quest.Question__c}"/>
+    </apex:column>
+    <apex:column headerValue="Answering Options">
+    <apex:inputField value="{!quest.Answering_Options__c}"/>
+    </apex:column>
+    </apex:pageblockTable>
+    </apex:pageBlock>
+    </div> 
+    </apex:form>   
+    
+</apex:page>

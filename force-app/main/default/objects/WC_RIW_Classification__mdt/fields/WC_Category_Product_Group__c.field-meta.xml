@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Category_Product_Group__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Category Product Group</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>6300</fullName>
+                <default>true</default>
+                <label>6300</label>
+            </value>
+            <value>
+                <fullName>6310</fullName>
+                <default>false</default>
+                <label>6310</label>
+            </value>
+            <value>
+                <fullName>6320</fullName>
+                <default>false</default>
+                <label>6320</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

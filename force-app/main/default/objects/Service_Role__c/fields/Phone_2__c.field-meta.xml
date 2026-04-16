@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Phone_2__c</fullName>
+    <description>B2C R2 US91357: 
+This is a field for Additional phone number</description>
+    <label>Phone 2</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Phone_1__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Home</fullName>
+                <default>false</default>
+                <label>Home</label>
+            </value>
+            <value>
+                <fullName>Cellular</fullName>
+                <default>false</default>
+                <label>Cellular</label>
+            </value>
+            <value>
+                <fullName>Additional Phone</fullName>
+                <default>false</default>
+                <label>Additional Phone</label>
+            </value>
+            <value>
+                <fullName>Secondary</fullName>
+                <default>false</default>
+                <label>Secondary</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Home</controllingFieldValue>
+            <controllingFieldValue>Additional Phone</controllingFieldValue>
+            <valueName>Cellular</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Home</controllingFieldValue>
+            <controllingFieldValue>Cellular</controllingFieldValue>
+            <valueName>Additional Phone</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cellular</controllingFieldValue>
+            <controllingFieldValue>Additional Phone</controllingFieldValue>
+            <valueName>Home</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

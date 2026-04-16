@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Personal_Information_US__c</fullName>
+    <externalId>false</externalId>
+    <formula>if(  Locale1__r.Loacle_ID__c = &apos;en_US&apos;,  Person_Account__r.FirstName &amp;&quot; &quot;&amp; Person_Account__r.LastName  &amp;&quot;, &quot;&amp; Person_Account__r.ShippingStreet &amp;&quot;, &quot;&amp; Person_Account__r.ShippingCity &amp;&quot;, &quot;&amp; Person_Account__r.ShippingState &amp;&quot;, &quot;&amp; Person_Account__r.ShippingPostalCode,&apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Personal Information</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

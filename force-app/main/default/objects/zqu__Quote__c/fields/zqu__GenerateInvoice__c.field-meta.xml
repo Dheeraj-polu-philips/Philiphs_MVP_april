@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__GenerateInvoice__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>The flag to control whether the invoice will be generated with current quote when the quote is sent to Zuora.</description>
+    <inlineHelpText>The flag to control whether the invoice will be generated with current quote when the quote is sent to Zuora</inlineHelpText>
+    <label>Generate Invoice</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

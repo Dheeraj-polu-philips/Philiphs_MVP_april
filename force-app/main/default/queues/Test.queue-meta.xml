@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Test</name>
+    <queueMembers>
+        <users>
+            <user>navaneet.pujar@philips.com</user>
+            <user>rohan.rajendra@philips.com</user>
+            <user>partner.seshaphani.bysani@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>Care_US_General</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveAgentSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Product_Test__c</sobjectType>
+    </queueSobject>
+</Queue>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ProductRatePlanOptionCount__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Quantity of Product Rate Plan Option object</description>
+    <inlineHelpText>Quantity of Product Rate Plan Option object</inlineHelpText>
+    <label>Product Rate Plan Option Count</label>
+    <summaryForeignKey>zqu__ProductRatePlanOption__c.zqu__ProductOption__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

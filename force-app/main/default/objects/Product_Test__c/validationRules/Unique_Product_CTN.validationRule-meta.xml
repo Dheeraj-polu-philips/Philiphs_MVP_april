@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unique_Product_CTN</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+OR(
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product2__c != null),Product2__r.Name = Product__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product3__c != null),Product3__r.Name = Product__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product3__c != null),Product3__r.Name = Product2__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product4__c != null),Product4__r.Name = Product__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product4__c != null),Product4__r.Name = Product2__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product4__c != null),Product4__r.Name = Product3__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product5__c != null),Product5__r.Name = Product__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product5__c != null),Product5__r.Name = Product2__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product5__c != null),Product5__r.Name = Product3__r.Name,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product5__c != null),Product5__r.Name = Product4__r.Name,false)),
+($Setup.B2C_PTP_ByPassSetting__c.Validation_Bypass__c = false)
+)</errorConditionFormula>
+    <errorMessage>2 or more Product Have Same Product CTN, Please ensure product CTNS are unique</errorMessage>
+</ValidationRule>

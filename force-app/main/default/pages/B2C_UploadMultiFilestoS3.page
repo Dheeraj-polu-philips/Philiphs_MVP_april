@@ -1,0 +1,426 @@
+<apex:page controller="B2C_FetchFilesandUploadtoS3" showHeader="false" sidebar="false" readOnly="true">
+    <apex:includeScript value="https://sdk.amazonaws.com/js/aws-sdk-2.503.0.min.js"/>
+    <apex:includeScript value="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"/>
+    <apex:includeScript value="/soap/ajax/64.0/connection.js"/> 
+    <apex:includeScript value="https://code.jquery.com/jquery-3.6.0.min.js"/>    
+    <apex:includeScript value="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.0/xlsx.full.min.js"/>
+
+    <apex:slds /> 
+
+    <style>
+        
+        .link-button {
+        background: none;
+        border: none;
+        color: blue;
+        text-decoration: underline;
+        cursor: pointer; /* Optional: Change cursor to pointer on hover */
+        }
+       
+         /* Style for the blue button */
+        .blueButton {
+        background-color: #306fb2 !important; /* Blue color */
+        color:  #0056b3 !important; /* White text color */            
+        cursor: pointer !important; /* Cursor style */            
+        font-size: 14px !important; /* Font size */
+        }
+        
+        /* Hover effect */
+        .blueButton:hover {
+        background-color: #306fb2 !important; /* Darker blue color on hover */
+        }
+        
+        /* Disabled state */
+        .blueButton:disabled {
+        background-color: #dcdcdc !important; /* Light gray background */
+        color: #a9a9a9 !important; /* Light gray text color */
+        cursor: not-allowed !important; /* Disabled cursor */
+        }
+        
+        .loader {
+        border: 5px solid #f3f3f3;
+        border-radius: 50%;
+        border-top: 5px solid #3498db;
+        width: 10px;
+        height: 10px;
+        -webkit-animation: spin 2s linear infinite; /* Safari */
+        animation: spin 2s linear infinite;
+        }
+        
+        /* Safari */
+        @-webkit-keyframes spin {
+          0% { -webkit-transform: rotate(0deg); }
+          100% { -webkit-transform: rotate(360deg); }
+        }
+        
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+    </style>
+    
+    <script>
+        var contentMap = new Map();
+        var count = 0;
+        var totalcount = '';
+        var errorlist =[];
+        var recordlst = [];
+        var Locationurl = [];
+        var uploadfiles = [];
+        var totalFiles;
+        var inputTextarea ='';
+    
+        // Configure AWS SDK with your credentials and region
+         AWS.config.update({
+            accessKeyId: '{!AwsaccessKeyId}',
+            secretAccessKey: '{!AwssecretAccessKey}',
+            region: '{!AwsRegion}'    
+        });  
+
+        // Function to upload ContentVersion to S3
+        function uploadToS3(record, progressBar, progress) {
+            
+            var base64String = record[0].VersionData;  
+            var byteArray = base64ToUint8Array(base64String);
+            var caseID = contentMap.get(record[0].ContentDocumentId).LinkedEntityId;           
+            var query2 = 'SELECT id,Archive_Name__c from Case where Id = \''+ caseID +'\'';
+            sforce.connection.sessionId = '{!$Api.Session_ID}'; 
+            var caseresult = sforce.connection.query(query2); 
+            var caserecords = caseresult.getArray('records');             
+            var foldername = caserecords[0].Archive_Name__c+'/';            
+             var fileName;
+            var filetype;
+            if(record[0].FileType == 'WORD_X'){
+                fileName = foldername+ record[0].Title+'.docx';  
+                 filetype = getFileContentType('DOCX');
+            }
+             else if(record[0].FileType == 'EXCEL_X'){
+                 fileName = foldername+ record[0].Title+'.xlsx';  
+                  filetype = getFileContentType('XLSX');
+            }else{
+                 fileName = foldername+ record[0].Title+'.'+record[0].FileType;
+                 filetype = getFileContentType(record[0].FileType);
+            }
+            
+            var s3 = new AWS.S3();
+            var params = {
+                Bucket: '{!AwsBucket}',
+                Key: fileName,
+                Body: byteArray,
+                ContentType: filetype
+            };
+
+            return new Promise(function(resolve, reject) {
+                document.getElementById('progressIndicator').style.display = 'none';
+                document.getElementById('loader').style.display = 'none';
+                // Upload file to S3 with progress tracking
+                s3.upload(params)
+                    .on('httpUploadProgress', function(event) {                      
+                        var percent = (event.loaded / event.total) * 100;
+                        progress.width(percent + '%');
+                        progress.html(percent.toFixed(2) + '%');
+                    })
+                    .send(function(error, data) {
+                        if (error) {
+                            // console.error('Error uploading file: ', error);
+                            errorlist.push(record[0].ContentDocumentId + fileName +' is failed to upload by this'+ error.message);
+                        
+                            reject(error);
+                        } else { 
+                            if (Locationurl.length === 0 || !Locationurl.includes(data.Location)) {
+                                    Locationurl.push(data.Location);
+                                    count++;
+                                    document.getElementById('countDisplay').innerText = count +'/'+ totalFiles;
+                                } 
+                                else {
+                                     console.log('location is already created');
+                                }
+                            //document.getElementById("showmsg")..style.display = "none";
+                            console.log('File uploaded successfully: ', record[0].ContentDocumentId + fileName + data.Location);
+                            resolve(data.Location);
+                        }
+                    });
+            });
+        }
+    
+        function base64ToUint8Array(base64String) {
+            var binaryString = atob(base64String);
+            var byteArray = new Uint8Array(binaryString.length);
+            for (var i = 0; i < binaryString.length; i++) {
+                byteArray[i] = binaryString.charCodeAt(i);
+            }
+            return byteArray;
+        }
+        
+        function getFileContentType(extension) {
+            
+            var lowerCaseString = extension.toLowerCase();
+            
+            switch (lowerCaseString) {
+               case 'csv':
+                    return 'text/csv';      
+                 case 'xlsx':
+                    return 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+                case 'docx':
+                    return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+                case 'wav':
+                    return 'audio/wav';
+                case 'pdf':
+                    return 'application/pdf';
+                case 'png':
+                    return 'image/png';
+                case 'jpg':
+                    return 'image/png';
+                case 'avi':
+                    return 'video/x-msvideo';
+                case 'ppt':
+                    return 'application/vnd.ms-powerpoint';
+                case 'doc':
+                    return 'application/msword';
+                case 'mov':
+                    return 'video/mpeg';
+                case 'wmv':
+                    return 'video/mpeg';
+                case 'pptx':
+                    return 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+                default:
+                    return 'text/plain';
+            }
+        }
+        
+        function fetchDocIds() {
+            document.getElementById('progressIndicator').style.display = 'block';
+            document.getElementById('Nodata').style.display =  'none';
+            
+            var divElement = document.getElementById("showmsg");
+            if (divElement.style.display === "none") {
+                divElement.style.display = "block";
+            } else {
+                divElement.style.display = "none";
+            }  
+                        
+            console.log(inputTextarea);            
+            B2C_FetchFilesandUploadtoS3.getdocIds(inputTextarea, function(result, event) {
+                if (event.status) {                    
+                    result.forEach((obj)=>{ 
+                        contentMap.set(obj.ContentDocumentId,obj);
+                    });
+                        console.log('contentMap',contentMap);
+                     if(contentMap.size > 0){ 
+                        uploadMultipleFilesToS3();
+                    } else{
+                        document.getElementById('progressIndicator').style.display = 'none';
+                        document.getElementById("showmsg").style.display = "none";      
+                        document.getElementById('Nodata').style.display =  'block';
+                    }
+                 } else {
+                        document.getElementById('progressIndicator').style.display = 'none';
+                        document.getElementById("showmsg").style.display = "none";  
+                        document.getElementById('errormsg').innerText = event.message + 'Reopen the Tab';
+                    }
+             });
+        }  
+                        
+        function assignValueToJS(value) { 
+              inputTextarea = value;
+        }         
+                       
+        async function executeBatchTransactions(recordsBatch) {
+            try {
+                    var progressBar ;
+                    var progress ;
+                    // Perform transactions for each record in the batch
+                    for (const record of recordsBatch) {
+                        // Execute your transaction logic here for each record
+                        (async () => {
+                            try {
+                                var recrdstring = recordsBatch.join(',');                                
+                                const queryString = 'SELECT Id, Title,FileType,VersionData,ContentDocumentId FROM ContentVersion WHERE IsLatest = TRUE AND ContentDocumentId =  \'' + recrdstring + '\'';
+                                var queryResult = await executeSOQLQuery(queryString);
+                                if(queryResult != undefined) {
+                                    var cvrecords = queryResult.getArray('records'); 
+                                    recordlst.push(cvrecords);
+                                        if(recordlst.length > 0)
+                                        {  
+                                            document.getElementById('countDisplay').innerText = count +'/'+ totalFiles;                                
+                                            var uploadPromises = [];
+                                            // Upload the file with progress bar and return promise
+                                            var promise = uploadToS3(cvrecords, progressBar, progress);
+                                            uploadPromises.push(promise);
+                                        
+                                            // Wait for all uploads to complete
+                                            var uploadresults = await Promise.all(uploadPromises);
+                                
+                                            if(uploadresults.length > 0 ){
+                                                uploadfiles.push(uploadresults);  
+                        //console.log('All files uploaded successfully:', uploadfiles.length);
+                                                 showdownloadlink();
+                                            }
+                                    } 
+                                }
+                                    
+                            } catch (error) {
+                        //console.error("Error executing SOQL query:");
+                                errorlist.push(recrdstring + ' is failed to upload by this'+ error.message);
+                                if(errorlist.length) { showdownloadlink(); }
+                            }
+                        })();
+                    }        
+                       
+            } catch (error) {
+                        // console.error("Error executing batch transactions:", error);
+                        errorlist.push(recordsBatch + ' is failed to upload by this'+ error.message);
+                        if(errorlist.length) { showdownloadlink(); }
+            }     
+                        
+        }
+        
+         function showdownloadlink(){
+              var sum = uploadfiles.length + errorlist.length;                        
+              if(totalFiles == sum){
+                    document.getElementById('exportExcel').style.display = 'block'; 
+                    document.getElementById('queryScreen').style.display = 'none';
+                    document.getElementById('uploadingindication').innerText = '';
+
+               }else{
+                   document.getElementById('uploadingindication').innerText = 'Please wait Files are uploading now';
+              }
+        }
+    
+        // Execute a SOQL query asynchronously using AJAX Toolkit
+        function executeSOQLQuery(queryString) {
+            return new Promise((resolve, reject) => {
+                sforce.connection.sessionId = '{!GETSESSIONID()}'; // Set the session ID
+                var result = sforce.connection.query(queryString);
+                if (result.error) {
+                        reject(result.error);
+                } else { 
+                        resolve(result);
+                }
+            });
+        }
+                        
+        // Function to fetch and upload multiple ContentVersions
+        async function uploadMultipleFilesToS3() {
+                document.getElementById('loader').style.display = 'block';        
+                const batchSize = 1;
+                var progressBar ;
+                var progress ;              
+                var docsId = [ ...contentMap.keys() ];
+                totalFiles = docsId.length;
+                document.getElementById('countDisplay').innerText = count +'/'+ totalFiles;
+                var records = [];
+                var docIdString = "'" + docsId.join("','") + "'";                        
+                for (let i = 0; i < docsId.length; i += batchSize) {
+                 const batch = docsId.slice(i, i + batchSize);
+                  await executeBatchTransactions(batch);
+                }
+        }
+         
+        // Convert string to array buffer
+        function s2ab(s) {
+            var buf = new ArrayBuffer(s.length);
+            var view = new Uint8Array(buf);
+            for (var i = 0; i < s.length; i++) {view[i] = s.charCodeAt(i) & 0xFF; }
+            return buf;
+        }
+                        
+        function exportToExcel() {
+            try {
+                // Sample data (replace with your actual data)
+                   var dataA=[]; 
+                   var dataB=[];
+                   var currentDate = new Date(); //CurrentDate 
+                   var formattedDate = (currentDate.getDate()).toString() + '-' + (currentDate.getMonth() + 1).toString() + '-' + currentDate.getFullYear();
+                   
+                      if(uploadfiles.length > 0){
+                           var uniqueList = [...new Set(uploadfiles)];
+                           var locationurl = ['S3 Locationurl(Successfully Uploaded)'];
+                           dataA  = uniqueList;
+                           dataA.unshift(locationurl);
+                       } 
+                         if(errorlist.length > 0){
+                               dataB = errorlist;
+                               dataB.unshift(['Errors']);
+                            } 
+                        
+                        var rows = [];
+                        for (var i = 0; i < Math.max(dataA.length, dataB.length); i++) {
+                            var row = [];
+                            row.push(dataA[i] || ''); 
+                            row.push(dataB[i] || ''); 
+                            rows.push(row);
+                        }
+                        
+                        var ws = XLSX.utils.aoa_to_sheet(rows);
+                        var wb = XLSX.utils.book_new();
+                        XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+                        
+                        var wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'binary' });
+                        var blob = new Blob([s2ab(wbout)], { type: 'application/octet-stream' });
+                        var url = URL.createObjectURL(blob);                    
+                        var link = document.createElement('a');  
+                        link.target = '_blank'
+                        link.href = url;
+                        link.download = 'Success_Error_Above_6MB_Files_'+ formattedDate +'.xlsx'; 
+                        document.body.appendChild(link);                            
+                        link.click();
+            } catch (error) {
+                document.getElementById('exportExcelErr').innerText = error.message;
+                }
+        }
+                                                          
+         function backtoEport(){
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(link);
+                
+            }
+                                                  
+    </script>
+     <apex:form >
+        <apex:pageBlock tabStyle="account" rendered="{!$Permission.Data_Archival_PermissionSet}" >
+            <div style="padding-bottom:1rem; color:#306fb2; font-weight: bold;" > <h2>Files upload to S3 only above 6MB and Upto 500MB</h2></div>
+            <div>  </div>
+            <div style="margin:5px;  display: block;" id="queryScreen">
+                <div class="row" style="padding-bottom:1rem;">
+                    <div class="column">
+                        <apex:outputLabel value="Export query" for="inputText" style="color:#306fb2; padding-right:1rem"/>
+                    </div>
+                    <div class="column">
+                        <apex:inputTextArea id="inputText" onchange="assignValueToJS(this.value);" cols="120" rows="3"> 
+                        </apex:inputTextArea>                       
+                    </div>
+                </div>
+                <div> <apex:commandButton value="Upload Files to S3" styleClass="blueButton" onclick="fetchDocIds(); return false;" />  </div>
+               
+            </div>
+             Count: <span id="countDisplay"></span>  
+            <div id="exportExcel" style="display: none;">    
+                <a href="#" onclick="exportToExcel()"  class="link-button">Please click here to download the result</a>            
+                <span id="exportExcelErr"></span>
+                <span id="uploadingindication"></span>
+                <div> <apex:commandButton value="Back" styleClass="blueButton" onclick="backtoEport()" /> </div>
+            </div>
+        </apex:pageBlock>
+        <apex:pageBlock tabStyle="contact" rendered="{!!$Permission.Data_Archival_PermissionSet}" >
+            <h1>
+                Please Add  <b>Data Archival PermissionSet</b> permissionset to access the page.
+            </h1>   
+        </apex:pageBlock>
+        <apex:pageBlock >
+            <div id="progressIndicator" style="display: none;">
+               Query in progress... <div class="loader" id="loader">   </div>  
+            </div>      
+            <div id="Nodata" style="display: none;"> 
+                No data exported
+            </div>
+            <div id="showmsg" style="display: none;">                              
+                <h1 style="padding-bottom:1rem; color:red;"> 
+                    Please donot close the page.</h1> 
+                <span id="progressIndication"></span>                               
+            </div> 
+            <span id="errormsg"></span>                  
+        </apex:pageBlock>
+
+    </apex:form>
+</apex:page>

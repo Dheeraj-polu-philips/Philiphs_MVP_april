@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SRC_MaxOnePOAAuthority</fullName>
+    <active>true</active>
+    <description>US 450700 - Allows to track POA on each change authority records for per lead / account. capped to permit only 1</description>
+    <errorConditionFormula>AND(
+NOT(CONTAINS($Profile.Name,&apos;System Administrator&apos;)),
+CONTAINS(SRC_RelatedLead__r.RecordType.Name , &apos;SRC&apos;),
+OR(
+AND(ISCHANGED(SRC_PowerofAttorney__c),SRC_PowerofAttorney__c),
+AND(ISNEW(),SRC_PowerofAttorney__c)
+),
+IF(CONTAINS(Text(SRC_RelatedLead__r.SRC_ChangeAuthorityCount__c), &apos;.1&apos;),true,false)
+)</errorConditionFormula>
+    <errorMessage>You cannot have more than one Power of Attorney for Change Authority, please remove one and try again</errorMessage>
+</ValidationRule>

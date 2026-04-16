@@ -1,0 +1,56 @@
+<apex:page controller="B2C_KM_DAM_Controller" showHeader="false" sidebar="false" action="{!GenerateKAID}"  docType="html-5.0">
+    <apex:slds />
+    <script type="text/javascript">
+    function refreshAndClose() {
+        var translate = '{!LstArticle[0].IsMasterLanguage}';
+        if(translate == 'true') {
+            window.opener.location.href="/knowledge/publishing/articleDraftDetail.apexp?id={!LstArticle[0].KnowledgeArticleId}";
+        } else {
+            window.opener.location.href="/knowledge/publishing/articleTranslationDraftDetail.apexp?id={!LstArticle[0].KnowledgeArticleId}&lang={!LstArticle[0].Language}";
+        }
+        window.close();
+    }
+    function refreshAndCloseltng() {
+        alert('The asset was uploaded successfully!\n\nWhen complete with all actions needed in the wizard, close it and remember to refresh your console tab.\n\nTip: to easily refresh your tab, you can use the keyboard shortcut Shift+R.');
+    }
+    </script>
+    <style> 
+        .pbSubheader {
+            background-color:#0080FF;
+            width:80%;
+        } 
+    </style>
+    <apex:form > 
+        <apex:pagemessages ></apex:pagemessages>
+        <apex:pageBlock >
+            <apex:pageblockButtons >
+                <apex:commandButton action="{!RenameFileandGeneratURL}" value="Generate Digital Assets"  oncomplete="refreshAndCloseltng();" rendered="{! $User.UIThemeDisplayed == 'Theme3' }"/>
+                <apex:commandButton action="{!RenameFileandGeneratURL}" value="Generate Digital Assets"  oncomplete="refreshAndCloseltng();" rendered="{! $User.UIThemeDisplayed == 'Theme4d' }"/>
+            </apex:pageblockButtons>
+            <apex:pageblockSection title="Upload Files for {!LstArticle[0].Title}" collapsible="False" columns="1">
+                <apex:pageblockSection columns="1" title="Image (.jpeg/.png/.gif)" collapsible="False" id="ImageSection" >
+                    <apex:image url="{!$Resource.File_Image_Icon}"/>
+                    <apex:input label="Alt Tag Image" value="{!altTagImg}" />
+                    <apex:outputLink value="{!ImageName}" rendered="{!ImageName!=Null}" id="ImgName">{!ImageName}</apex:outputLink>
+                    <iframe src="/apex/B2C_KM_UploadFile1?id={!LstArticle[0].KnowledgeArticleId}" scrolling="no" width="80%" height="{!Iframe1Height}" frameBorder="5"/>
+                    <apex:commandButton value="Remove Image" rerender="ImageSection,ImgName" action="{!removeimage}"/>
+                </apex:pageblockSection>        
+                
+                <apex:pageblockSection columns="1" title="Video (.mp4)" collapsible="False" id="VideoSection">
+                    <apex:image url="{!$Resource.File_Video_Icon}"/>
+                    <apex:outputLink value="{!VideoName}" rendered="{!VideoName!=Null}" id="VidName">{!VideoName}</apex:outputLink>
+                    <iframe src="/apex/B2C_KM_UploadFile2?id={!LstArticle[0].KnowledgeArticleId}"  scrolling="no" width="80%" height="{!Iframe2Height}" frameBorder="5"  />
+                    <apex:commandButton value="Remove Video" rerender="VideoSection,VidName" action="{!removevideo}"/>
+                </apex:pageblockSection> 
+                
+                <apex:pageblockSection columns="1" title="Attachment (.pdf)" collapsible="False" id="AttchmntSection"> 
+                    <apex:image url="{!$Resource.File_PDF_Icon}"/>  
+                    <apex:input label="Alt Tag Attachment" value="{!altTagAttachment}" />
+                    <apex:outputLink value="{!AttchName}" rendered="{!AttchName!=Null}" id="AttchName">{!AttchName}</apex:outputLink>
+                    <iframe src="/apex/B2C_KM_UploadFile3?id={!LstArticle[0].KnowledgeArticleId}"  scrolling="no" width="80%" height="{!Iframe3Height}" frameBorder="5" />
+                    <apex:commandButton value="Remove Attachment" rerender="AttchmntSection,AttchName" action="{!removeattchmnt}"/>
+                </apex:pageblockSection>      
+            </apex:pageblockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

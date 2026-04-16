@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_Email_On_Account__c</fullName>
+    <formula>IF(Person_Account__r.PersonEmail &lt;&gt; NULL, true, false)</formula>
+    <label>Has Email On Account</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Pipeline_Distribution_channel_05</fullName>
+    <active>false</active>
+    <errorConditionFormula>OR( (WC_Pipeline_Distribution_channel_05__c &gt; 5), ISBLANK( WC_Pipeline_Distribution_channel_05__c ), (WC_Pipeline_Distribution_channel_05__c &lt; 1) )</errorConditionFormula>
+    <errorDisplayField>WC_Pipeline_Distribution_channel_05__c</errorDisplayField>
+    <errorMessage>Pipeline Distribution channel 05 isrequired</errorMessage>
+</ValidationRule>

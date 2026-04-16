@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Skipping_Stages</fullName>
+    <active>false</active>
+    <description>Rule to prevent skipping stages.</description>
+    <errorConditionFormula>AND(
+    NOT(ISNEW()),
+OR(
+   AND(ISPICKVAL(Stage__c, &quot;Arrival of product at Service Center&quot;), NOT(ISPICKVAL(PRIORVALUE(Stage__c),&quot;Case and consumer information&quot;
+   )),
+OR(
+ISBLANK(Shipment_Tracking_Number__c),
+ISBLANK(Shipment_Label_sent_date__c),
+ISBLANK(Shipment_Tracking_URL__c),
+ISBLANK(Date_received_at_service_center__c),
+ISBLANK(Received_Product_Name__c),
+NOT(ISBLANK(TEXT(Reference_Product_Group__c))),
+NOT(ISBLANK(TEXT(Destination_Address__c))),
+NOT(ISBLANK(Carrier_Tracking_Number__c)),
+NOT(ISBLANK(Carrier_name__c)),
+NOT(ISBLANK(Date_Dispatch__c)),
+NOT(ISBLANK(Date_of_refund_or_exchange__c))
+)
+),
+AND(
+ISPICKVAL(Stage__c, &quot;Product shipment to BG&quot;),
+OR(
+   ISBLANK(TEXT(Reference_Product_Group__c)),
+   ISBLANK(TEXT(Destination_Address__c)),
+   NOT(ISBLANK(Carrier_name__c)),
+   NOT(ISBLANK(Carrier_Tracking_Number__c)),
+   NOT(ISBLANK(Date_Dispatch__c)),
+   NOT(ISBLANK(Date_of_refund_or_exchange__c))),
+AND(
+ISPICKVAL(Stage__c, &quot;Product shipment details&quot;),
+OR(
+  ISBLANK(Carrier_name__c),
+  ISBLANK(Carrier_Tracking_Number__c),
+  ISBLANK(Date_Dispatch__c),
+  NOT(ISBLANK(Date_of_refund_or_exchange__c)),
+  NOT(ISBLANK(TEXT(Check_Mark__c))))
+),
+AND(
+ISPICKVAL(Stage__c, &quot;Acknowledment of Product receipt at BG&quot;),
+OR(
+   ISBLANK(Date_of_refund_or_exchange__c),
+   ISBLANK(TEXT(Check_Mark__c)))
+)
+)
+)
+)</errorConditionFormula>
+    <errorMessage>Please complete the previous stage before moving forward / Please fill all the required details.</errorMessage>
+</ValidationRule>

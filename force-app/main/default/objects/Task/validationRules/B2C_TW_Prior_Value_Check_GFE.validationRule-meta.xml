@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_TW_Prior_Value_Check_GFE</fullName>
+    <active>true</active>
+    <description>Product Return Expected value is editable based on prior field value</description>
+    <errorConditionFormula>AND(OR(ISPICKVAL(PRIORVALUE(Product_Return_Expected__c), &apos;Consumer confirmed product return&apos;),ISPICKVAL(PRIORVALUE(Product_Return_Expected__c), &apos;Consumer confirmed product will not be returned&apos;)),ISCHANGED(Product_Return_Expected__c),OR(CONTAINS(Subject, &quot;Good Faith Attempt Week 1&quot;),CONTAINS(Subject, &quot;Good Faith Attempt Week 2&quot;),CONTAINS(Subject, &quot;Good Faith Attempt Week 3&quot;)))</errorConditionFormula>
+    <errorMessage>Product Return Expected value can&apos;t be changed</errorMessage>
+</ValidationRule>

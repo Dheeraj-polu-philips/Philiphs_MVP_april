@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alert_Message_2__c</fullName>
+    <description>B2C:R2:US135160 : This field is created to display visual indicators if Township/Borough is not entered</description>
+    <externalId>false</externalId>
+    <formula>IF((ISBLANK( Township_Borough_Municipality_2__c ) &amp;&amp; RecordType.DeveloperName = &apos;Medical_Alert_Service&apos; &amp;&amp; (ISPICKVAL(State_2__c, &apos;NJ&apos; ) || ISPICKVAL(State_2__c,&apos;PA&apos;)|| ISPICKVAL(State_2__c,&apos;MI&apos;) || ISPICKVAL(State_2__c,&apos;WI&apos;) || ISPICKVAL(State_2__c,&apos;OH&apos;)) &amp;&amp; $Profile.Name &lt;&gt; &apos;Integration Agent&apos; &amp;&amp;
+($Profile.Name = &apos;HC Consumer Experience Manager&apos; || $Profile.Name = &apos;HC Support Agent&apos; ||
+$Profile.Name = &apos;HC Operations Manager&apos; || $Profile.Name = &apos;System Administrator&apos; ||
+$Profile.Name = &apos;HC Reporting Manager&apos;)),&apos;Please add Township/ Borough&apos; + &apos;&apos; + IMAGE(&quot;/resource/TownshipIndicator&quot;, &quot;0&quot;, 30, 30),
+&quot;&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Alert Message</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

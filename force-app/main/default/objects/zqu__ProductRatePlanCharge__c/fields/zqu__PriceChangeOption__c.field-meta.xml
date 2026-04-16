@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__PriceChangeOption__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Applies an automatic price change when a termed subscription is renewed.</description>
+    <label>Price Change Option</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No Change</fullName>
+                <default>false</default>
+                <label>No Change</label>
+            </value>
+            <value>
+                <fullName>Percentage Increase</fullName>
+                <default>false</default>
+                <label>Percentage Increase</label>
+            </value>
+            <value>
+                <fullName>Use Latest Product Catalog Pricing</fullName>
+                <default>false</default>
+                <label>Use Latest Product Catalog Pricing</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__IsPrepaid__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>Indicates whether this charge is a prepayment (topup) charge or a drawdown charge.</description>
+    <inlineHelpText>Indicates whether this charge is a prepayment (topup) charge or a drawdown charge.</inlineHelpText>
+    <label>IsPrepaid</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PTP_Locales</fullName>
+    <columns>NAME</columns>
+    <columns>PTP_Public_Group_Name__c</columns>
+    <columns>Cookie_Enabled__c</columns>
+    <columns>BV_Server_Name__c</columns>
+    <columns>Translated_Country__c</columns>
+    <columns>Translated_Language__c</columns>
+    <columns>Region__c</columns>
+    <columns>PTP_Enabled__c</columns>
+    <columns>Column__c</columns>
+    <columns>PTP_Region_Order__c</columns>
+    <columns>Process__c</columns>
+    <columns>Instructions__c</columns>
+    <columns>PTP_Old_Login__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PTP_Enabled__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>PTP Locales</label>
+    <language>en_US</language>
+</ListView>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Center__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Service Center</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Claimer</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.WC_Claimer_Category__c</field>
+            <operation>equals</operation>
+            <value>&quot;CA01-ASC, Authorized Service Centre&quot;, &quot;CA06-Hub, Main Service Provider&quot;, &quot;CA07-Spoke, Authorized Service Center&quot;</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.WC_Status__c</field>
+            <operation>equals</operation>
+            <value>Active</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.WC_Applicable_For_SQ__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Safety Quality Informations</relationshipLabel>
+    <relationshipName>Safety_Quality_Informations</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

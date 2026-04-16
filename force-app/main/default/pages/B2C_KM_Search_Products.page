@@ -1,0 +1,231 @@
+<apex:page lightningStylesheets="true" controller="B2C_KM_SelectMasterProductController" showHeader="false" sidebar="false" title="Product selection for {!chosenArticle.Title}" action="{!UpdateProdCounterMigratedArticles}" docType="html-5.0">
+    <style> 
+        .pbSubheader
+        {
+        background-color:#e39321;
+        } 
+    </style>
+    <apex:form id="form"  >
+        <apex:pageBlock id="pageBlock1">
+            <apex:pageBlockSection id="pageBlockSection"  collapsible="False"  title="Product selection for {!chosenArticle.Title}" showHeader="true" columns="2"> 
+                <apex:inputText label="CTN:" value="{!CTN}" id="CTN" title="Enter the Master Product CTN you want to search"/>
+                <apex:inputText label="MAG Code: "  value="{!magCode}" id="magCode" title="Enter the Master Product MAG Code you want to search"/>
+                <apex:inputText label="AG Code:"  value="{!agCode}" id="agCode" title="Enter the Master Product AG Code you want to search"/>
+                <apex:inputText label="MAG Name:" value="{!magName}" id="magName" title="Enter the Master Product MAG Name you want to search"/>
+                <apex:inputText label="Product Name:" value="{!ProdName}" id="ProdName" title="Enter the Master Product Name you want to search"/>
+                <apex:input label="Commercial Release date:" value="{!datename}" id="datename"  type="date" title="Filters Products Post Selected Commercial Realease Date"/>
+                
+                
+                <!--<label for="Date">Commercial Release date:</label>
+<input type="date" id="Da te"  value="2007-01-01" size="10" onfocus="DatePicker.pickDate(false, this , false);" /> -->
+            </apex:pageBlockSection>
+            <apex:actionFunction name="Search" status="actStatusId" action="{!searchAssignedMasterProducts}" rerender="form"/>
+            <apex:actionFunction action="{!setValueNA}" status="actStatusId"  name="NAfunct" oncomplete="onControllerReturn(); return false;" rerender="form,pbSearchButton" id="actionFunctionNA"/>    
+            <apex:actionFunction action="{!removeAllCtns}" status="actStatusId" name="removeAllCTN" oncomplete="onControllerReturn(); return false;" rerender="form,pbSearchButton" id="actionFunction"/>
+            <apex:actionFunction action="{!removeSelectedCtns}" status="actStatusId" name="removeSelectedCTN"  rerender="form,pbSearchButton" id="actionFunctionRemoveSelected" oncomplete="onControllerReturnRemoveOnly(); return false;"/>
+            <apex:actionFunction action="{!removeSelectedCtns}" status="actStatusId" name="removeCloseSelectedCTN"  rerender="form,pbSearchButton" id="actionFunctionRemoveSelectedClose" oncomplete="onControllerReturn(); return false;"/>
+            <apex:actionFunction action="{!addSelectedProducts}" status="actStatusId" name="addValues" oncomplete="onControllerReturn(); return false;" rerender="form,pbSearchButton" id="actionFunctionaddall"/>
+            <apex:actionFunction action="{!addSelectedProducts}" status="actStatusId" name="addValuesOnly" oncomplete="onControllerReturnAddOnly(); return false;" rerender="form,pbSearchButton" id="actionFunctionaddonly"/>
+            <apex:actionFunction action="{!close}" name="Close" oncomplete="onControllerReturn()" id="Close"/>
+            <apex:actionFunction name="loadmanage" action="{!manageMasterProducts}" reRender="form"/>
+            <apex:outputPanel id="jspanel"> 
+                <script>  
+                function onControllerReturn() {
+                    if ('{!isfailure}'!="true" && '{!getUItheme}' == 'Theme3') {
+                        closeTab();
+                    }
+                    else if('{!isfailure}'!="true" && '{!getUItheme}' == 'Theme4d'){
+                        redirectltng();    
+                    }
+                }
+                function onControllerReturnAddOnly() {
+                    if ('{!isfailure}'!="true"){
+                        location.reload();
+					}
+                }
+                
+                function onControllerReturnRemoveOnly() {
+                    if ('{!isfailure}'!="true"){
+                        loadmanage();
+                        //location.reload();
+                    }
+                }
+                </script>
+            </apex:outputPanel>
+            <apex:pageBlockButtons location="bottom" id="pbSearchButton"> 
+                <apex:actionStatus id="actStatusId"  >
+                    <apex:facet name="start" >
+                        <img src="/img/loading.gif" />                    
+                    </apex:facet>
+                </apex:actionStatus>
+                <apex:pageBlockSection rendered="{!batchStatusBool}" id="newPB">
+                    <!--apex:actionStatus id="act" startText="Please wait....." /-->
+                    <img src="/img/loading.gif" /> <font size="" color="#FF0000" bold="true">{!batchStatus}... Please don't close the browser until the process complete.</font>   
+                    <apex:actionPoller interval="5" action="{!checkBatchStatus}" enabled="{!pollerBool}" oncomplete="onControllerReturnAddOnly();" reRender="newPB,jspanel" />
+                </apex:pageBlockSection>
+                <div style="float:right;">
+                    <apex:commandButton value="Search" disabled="{!IF(batchStatusBool,true,false)}" title="Click this button to search for Assinged Master Products" status="actStatusId" style="width: 100px;" accesskey="A" action="{!searchAssignedMasterProducts}" reRender="form" id="assignedsearch" rendered="{!isManaeProducts}"/> <!--onclick="return Search();"/>-->
+                    <apex:commandButton value="Search" disabled="{!IF(batchStatusBool,true,false)}" title="Click this button to search for Master Products" status="actStatusId" style="width: 100px;" accesskey="Z" action="{!searchMasterProducts}" reRender="form" id="search" oncomplete="uncheck()" rendered="{!Not(isManaeProducts)}"/>
+                    <apex:commandButton value="N/A"   title="Click this button if you want to set value to N/A" style="" reRender="form,productsPanel"  accesskey="N" onclick="NAfunctConfirm();"/>
+                    <apex:commandButton value="Remove Products" disabled="{!IF(batchStatusBool,true,false)}"   title="Click this button if you want to manage current product article assignments " status="actStatusId" style="" action="{!manageMasterProducts}" reRender="form,productsPanel" accesskey="M"   id="manageAssignments" rendered="{!Not(isManaeProducts)}"/>
+                    <apex:commandButton value="Remove All" disabled="{!IF(batchStatusBool,true,false)}"  title="Click this button if you want to remove all Master Products associated with this article " style="width: 100px;" onclick="RemoveAll();" reRender="jspanel"  accesskey="R"   id="removeAll1"/> 
+                    <!--<apex:commandButton value="Close Wizard" title="Click this button to close wizard" style="width: 120px;" accesskey="C"  id="closewizard" onclick="confirmClose();"/>-->
+                    <apex:commandButton value="Add Products" disabled="{!IF(batchStatusBool,true,false)}"  title="Click this button if you want to go back to product search " status="actStatusId" style="" action="{!toggleMode}" reRender="form,productsPanel"  accesskey="A"   id="addProducts" rendered="{!isManaeProducts}"/>
+                </div>
+            </apex:pageblockbuttons>
+            <apex:pageMessages id="errorMessages"  />
+        </apex:pageBlock>
+        <apex:pageBlock rendered="{!isSearchResult}" id="pageBlock2" title="Search Results ({!searchResultSize} Product{!IF(searchResultSize>1,'s','')} Found)">
+            <apex:pageBlockTable value="{!masterProductWrapperList}" var="productDetails" id="searchResultList"> 
+                <apex:column >
+                    <apex:facet name="header">
+                        <apex:inputCheckbox onclick="checkAll(this);"   id="isSelectAll"/>
+                    </apex:facet>
+                    <apex:inputCheckbox value="{!productDetails.IsSelected}" id="isSelected"/>
+                </apex:column>
+                <apex:column value="{!productDetails.masterProduct.Name}" id="CtnResultList" />
+                <apex:column value="{!productDetails.masterProduct.Product_Name__c}"  id="poductNameResultList"/>
+                <apex:column value="{!productDetails.masterProduct.Article_Group_Code__c}" id="articleGroupCodeResultList" />
+                <apex:column value="{!productDetails.masterProduct.Main_Article_Group_Name__c}" id="MAGNameResultList"/>  
+                <apex:column value="{!productDetails.masterProduct.Main_Article_Group_Code__c}" id="MAGCodeResultList"/> 
+                <apex:column value="{!productDetails.masterProduct.CRDate__c}" id="CRDateResultList"/> 
+            </apex:pageBlockTable>
+            <apex:outputLabel id="resultSize">{!searchResultSize}</apex:outputLabel>
+            <apex:outputLabel value="{! If(searchResultSize==1 , '  Product Found', '  Products Found') }"/>
+            <apex:pageBlockButtons id="pbResultButton">
+                <!--<apex:commandButton value="Add Selection and Close"  title="Click this button if you want to add all selected Master Products" status="actStatusId" style="float:right;width: 150px;"  onclick="addselected();" accesskey="A"  reRender="jspanel" id="addSelection" />-->
+                <apex:commandButton value="Add Selection"  title="Click this button if you want to add all selected Master Products" status="actStatusId" style="float:right;width: 100px;"  onclick="addselectedOnly();" accesskey="A"  reRender="jspanel" id="addSelectionOnly" />
+                <!--<apex:commandButton value="Remove All"   title="Click this button if you want to remove all Master Products associated with this article " style="float:right;width: 100px;" onclick="RemoveAll();" reRender="jspanel"  accesskey="R"   id="removeAll"/>-->
+                
+            </apex:pageblockbuttons>
+        </apex:pageBlock>
+		
+        <!-- New Sectiion - -->
+        
+        <apex:pageBlock rendered="{!isManaeProducts}" id="productsPanel" title="{!manageProductSize} Assigned Product{!IF(manageProductSize>1,'s','')} Found">
+            <apex:pageBlockTable value="{!manageProductWrapperList}" var="productDetails" id="manageProductList"> 
+                <apex:column >
+                    <apex:facet name="header">
+                        <!--<apex:inputCheckbox onclick="checkAllProds(this)"   id="isSelectAllProds"/>-->
+                        <apex:inputCheckbox onclick="checkAll(this);"   id="isSelectAll"/>
+                    </apex:facet>
+                    <apex:inputCheckbox value="{!productDetails.IsSelected}" id="isSelected"/>
+                </apex:column>
+                <apex:column value="{!productDetails.masterProduct.Name}" id="CtnProductList" />
+                <apex:column value="{!productDetails.masterProduct.Product_Name__c}"  id="poductNameProductList"/>
+                <apex:column value="{!productDetails.masterProduct.Article_Group_Code__c}" id="articleGroupCodeProductList" />
+                <apex:column value="{!productDetails.masterProduct.Main_Article_Group_Name__c}" id="MAGNameProductList"/>  
+                <apex:column value="{!productDetails.masterProduct.Main_Article_Group_Code__c}" id="MAGCodeProductList"/> 
+                <apex:column value="{!productDetails.masterProduct.CRDate__c}" id="CRDateProductList"/> 
+            </apex:pageBlockTable>
+            <apex:outputLabel id="manageProductSize">{!manageProductSize}</apex:outputLabel>
+            <apex:outputLabel value="{! If(manageProductSize==1 , '  Product Found', '  Products Found') }"/>
+            <apex:pageBlockButtons id="pbResultButton">
+                <!--<apex:commandButton value="Remove Selection and Close"  title="Click this button if you want to remove selected Master Products and Close the Wizard" status="actStatusId" style="float:right;width: 150px;"  onclick="RemoveSelectedClose();" accesskey="A"  reRender="jspanel" id="removeSelectionClose" />-->
+                <apex:commandButton value="Remove Selection"  title="Click this button if you want to remove selected Master Products" status="actStatusId" style="float:right;width: 100px;" onclick="RemoveSelected();"  accesskey="A"  reRender="jspanel" id="removeSelection" />
+            </apex:pageBlockButtons>
+        </apex:pageBlock>
+        
+        
+        <!-- Ends Here -->
+        
+        <script src="/soap/ajax/32.0/connection.js" type="text/javascript"/>
+        <script src="/soap/ajax/32.0/apex.js" type="text/javascript"/>
+            <script>
+            function closeTab(){
+            
+            //var workspaceAPI = component.find("workspace");
+            // window.top.location="/lightning/r/Knowledge_Article__kav/{!KnowledgeId}/view";
+            alert('Please close the Assign Products wizard and refresh the colsole tab.');   
+        }
+        function redirectltng(){
+            
+            //window.setTimeout(function(){window.location.reload()}, 3000);
+            window.top.location = "/lightning/r/Knowledge_Article__kav/{!KnowledgeId}/view";
+            //window.location.reload();
+            
+        }
+        function RemoveAll() {
+            if (confirm("Are you sure? This will remove all CTN's on the Article.")==true)    {
+                removeAllCTN();
+            }
+        }
+        function NAfunctConfirm() {
+            if (confirm("Are you sure? This will add 'N/A' on the Article and remove all other already assigned CTNs.")==true)    {
+                NAfunct();
+            }
+        }
+        function confirmClose() {
+            if (confirm("Are you sure? This will close CTN assignment wizard.")==true)    {
+                onControllerReturn();
+                //Close();
+            }
+        }
+        function addselected() {
+            if (confirm("Are you sure? This will add all selected CTN's on the Article and close the wizard.")==true)    {
+                addValues();
+                
+            }
+        }
+        function addselectedOnly() {
+            if (confirm("Are you sure? This will add all selected CTN's on the Article.")==true)  {
+                addValuesOnly();
+                
+            }
+            
+        }
+        
+        function uncheck(){
+            var Unselectcheckbox=document.getElementById("j_id0:form:pageBlock2:searchResultList:isSelectAll");
+            Unselectcheckbox.checked=false;           
+        }
+        function checkAll(ele) {
+            var checkboxes = document.getElementsByTagName('input');
+            if (ele.checked) 
+            {
+                for (var i = 0; i < checkboxes.length; i++) {
+                    if (checkboxes[i].type == 'checkbox') {
+                        checkboxes[i].checked = true;
+                    }
+                }
+            } else 
+            {
+                for (var i = 0; i < checkboxes.length; i++) {
+                    console.log(i)
+                    if (checkboxes[i].type == 'checkbox') {
+                        checkboxes[i].checked = false;
+                    }
+                }
+            }
+        }
+        function RemoveSelected() {
+            if (confirm("Are you sure? This Will remove selected CTN's on the Article")==true)    {
+                removeSelectedCTN();
+                <!--window.location.reload();-->
+                    
+            }
+            }
+            
+            function RemoveSelectedClose() {
+                if (confirm("Are you sure? This Will remove selected CTN's on the Article and close the wizard")==true)    {
+                    removeCloseSelectedCTN();
+                    <!--window.location.reload();-->
+                        
+                }
+                }
+                
+                
+                
+                function noenter(ev)  {
+                    if (window.event && window.event.keyCode == 13 || ev.which == 13) {
+                        Search();
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+                
+                
+                </script>
+    </apex:form>
+</apex:page>

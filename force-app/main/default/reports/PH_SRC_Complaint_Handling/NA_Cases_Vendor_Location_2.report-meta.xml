@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>User.Case$LastModifiedById$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>User.Case$LastModifiedById$Main_Article_Group__c</field>
+    </columns>
+    <columns>
+        <field>User*User$Vendor_Location__c</field>
+    </columns>
+    <columns>
+        <field>User.Case$LastModifiedById$Main_Article_Group_Code__c</field>
+    </columns>
+    <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>User.Case$LastModifiedById$Case_Owner_Role__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>contains</operator>
+            <value>Teleperformance – United States,Teleperformance – Canada,Teleperformance – North America</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>User.Case$LastModifiedById$Status</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Closed,Closed-resolved,Closed-max attempts,Closed - Feedback to agent,Closed - Published,Closed - No Action Required</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>User.Case$LastModifiedById$Business_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>PH</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>NA Cases Vendor Location 2</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Users_with_Cases__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>User.Case$LastModifiedById$CreatedDate</dateColumn>
+        <interval>INTERVAL_LASTWEEK</interval>
+    </timeFrameFilter>
+</Report>

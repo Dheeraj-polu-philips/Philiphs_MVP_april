@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Household_Warnings_2__c</fullName>
+    <description>B2CR2 .US91357</description>
+    <label>Household Warnings</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None Reported</fullName>
+                <default>false</default>
+                <label>None Reported</label>
+            </value>
+            <value>
+                <fullName>Alert: after dispatching EMS, call R1</fullName>
+                <default>false</default>
+                <label>Alert: after dispatching EMS, call R1</label>
+            </value>
+            <value>
+                <fullName>Alert: Home Instead Call Protocol</fullName>
+                <default>false</default>
+                <label>Alert: Home Instead Call Protocol</label>
+            </value>
+            <value>
+                <fullName>Alert: State-GSD SOL after dispatching</fullName>
+                <default>false</default>
+                <label>Alert: State-GSD SOL after dispatching</label>
+            </value>
+            <value>
+                <fullName>Alert: Use Nurse Call Service Protocol</fullName>
+                <default>false</default>
+                <label>Alert: Use Nurse Call Service Protocol</label>
+            </value>
+            <value>
+                <fullName>ANI will never match household #</fullName>
+                <default>false</default>
+                <label>ANI will never match household #</label>
+            </value>
+            <value>
+                <fullName>Ask to speak with sub</fullName>
+                <default>false</default>
+                <label>Ask to speak with sub</label>
+            </value>
+            <value>
+                <fullName>Call R1 on every signal</fullName>
+                <default>false</default>
+                <label>Call R1 on every signal</label>
+            </value>
+            <value>
+                <fullName>Captel</fullName>
+                <default>false</default>
+                <label>Captel</label>
+            </value>
+            <value>
+                <fullName>Child in Home</fullName>
+                <default>false</default>
+                <label>Child in Home</label>
+            </value>
+            <value>
+                <fullName>Do not give EMS # to public</fullName>
+                <default>false</default>
+                <label>Do not give EMS # to public</label>
+            </value>
+            <value>
+                <fullName>Do not let the pet(s) out</fullName>
+                <default>false</default>
+                <label>Do not let the pet(s) out</label>
+            </value>
+            <value>
+                <fullName>Hospice patient</fullName>
+                <default>false</default>
+                <label>Hospice patient</label>
+            </value>
+            <value>
+                <fullName>List of medications on refrigerator</fullName>
+                <default>false</default>
+                <label>List of medications on refrigerator</label>
+            </value>
+            <value>
+                <fullName>Live in with disabilities</fullName>
+                <default>false</default>
+                <label>Live in with disabilities</label>
+            </value>
+            <value>
+                <fullName>Oxygen in home</fullName>
+                <default>false</default>
+                <label>Oxygen in home</label>
+            </value>
+            <value>
+                <fullName>PACE protocol: Before calling 911</fullName>
+                <default>false</default>
+                <label>PACE protocol: Before calling 911</label>
+            </value>
+            <value>
+                <fullName>Pet:Sub has cat(s)</fullName>
+                <default>false</default>
+                <label>Pet:Sub has cat(s)</label>
+            </value>
+            <value>
+                <fullName>Pet:Sub has dog(s)</fullName>
+                <default>false</default>
+                <label>Pet:Sub has dog(s)</label>
+            </value>
+            <value>
+                <fullName>Pet:Sub has dog(s), bite</fullName>
+                <default>false</default>
+                <label>Pet:Sub has dog(s), bite</label>
+            </value>
+            <value>
+                <fullName>Sub cannot hear</fullName>
+                <default>false</default>
+                <label>Sub cannot hear</label>
+            </value>
+            <value>
+                <fullName>Sub does not speak</fullName>
+                <default>false</default>
+                <label>Sub does not speak</label>
+            </value>
+            <value>
+                <fullName>Sub has a secondary phone number</fullName>
+                <default>false</default>
+                <label>Sub has a secondary phone number</label>
+            </value>
+            <value>
+                <fullName>Sub has gun(s)</fullName>
+                <default>false</default>
+                <label>Sub has gun(s)</label>
+            </value>
+            <value>
+                <fullName>Weapon(s) in home</fullName>
+                <default>false</default>
+                <label>Weapon(s) in home</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

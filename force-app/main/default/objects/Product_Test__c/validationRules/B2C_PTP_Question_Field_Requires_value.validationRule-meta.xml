@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_PTP_Question_Field_Requires_value</fullName>
+    <active>true</active>
+    <description>Question Field Requires value</description>
+    <errorConditionFormula>(( ISPICKVAL(Type_of_Question4__c, &apos;Open-Ended&apos;) || ISPICKVAL(Type_of_Question4__c, &apos;Multiple Response&apos;) || ISPICKVAL(Type_of_Question4__c, &apos;Multiple Choice&apos;)) 
+&amp;&amp; 
+(ISBLANK( Enlistment_Question_4__c))) 
+|| 
+((ISPICKVAL(Type_of_Question5__c, &apos;Open-Ended&apos;) || ISPICKVAL(Type_of_Question5__c, &apos;Multiple Response&apos;) || ISPICKVAL(Type_of_Question5__c, &apos;Multiple Choice&apos;) ) 
+&amp;&amp; 
+(ISBLANK( Enlistment_Question_5__c))) 
+|| 
+((ISPICKVAL(Type_of_Question6__c, &apos;Open-Ended&apos;) || ISPICKVAL(Type_of_Question6__c, &apos;Multiple Response&apos;) || ISPICKVAL(Type_of_Question6__c, &apos;Multiple Choice&apos;) ) 
+&amp;&amp; 
+(ISBLANK( Enlistment_Question_6__c))) 
+|| 
+((ISPICKVAL(Type_of_Question7__c, &apos;Open-Ended&apos;) || ISPICKVAL(Type_of_Question7__c, &apos;Multiple Response&apos;) || ISPICKVAL(Type_of_Question7__c, &apos;Multiple Choice&apos;) ) 
+&amp;&amp; 
+(ISBLANK( Enlistment_Question_7__c))) 
+|| 
+((ISPICKVAL(Type_of_Question8__c, &apos;Open-Ended&apos;) || ISPICKVAL(Type_of_Question8__c, &apos;Multiple Response&apos;) || ISPICKVAL(Type_of_Question8__c, &apos;Multiple Choice&apos;) ) 
+&amp;&amp; 
+(ISBLANK( Enlistment_Question_8__c))) 
+|| 
+((ISPICKVAL(Type_of_Question9__c, &apos;Open-Ended&apos;) || ISPICKVAL(Type_of_Question9__c, &apos;Multiple Response&apos;) || ISPICKVAL(Type_of_Question9__c, &apos;Multiple Choice&apos;) ) 
+&amp;&amp; 
+(ISBLANK( Enlistment_Question_9__c))) 
+|| 
+((ISPICKVAL(Type_of_Question10__c, &apos;Open-Ended&apos;) || ISPICKVAL(Type_of_Question10__c, &apos;Multiple Response&apos;) || ISPICKVAL(Type_of_Question10__c, &apos;Multiple Choice&apos;) ) 
+&amp;&amp; 
+(ISBLANK( Enlistment_Question_10__c)))</errorConditionFormula>
+    <errorMessage>Type of question and Question requires value.</errorMessage>
+</ValidationRule>

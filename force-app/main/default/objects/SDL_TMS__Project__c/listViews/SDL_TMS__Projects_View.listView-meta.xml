@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SDL_TMS__Projects_View</fullName>
+    <columns>NAME</columns>
+    <columns>SDL_TMS__Tms_Project_Id__c</columns>
+    <columns>SDL_TMS__WSStatus__c</columns>
+    <columns>SDL_TMS__ManualDownload__c</columns>
+    <columns>SDL_TMS__PartialDownload__c</columns>
+    <columns>SDL_TMS__Downloaded__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SDL_TMS__WSStatus__c</field>
+        <operation>notEqual</operation>
+        <value>null</value>
+    </filters>
+    <filters>
+        <field>SDL_TMS__WSStatus__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>Projects View</label>
+    <language>en_US</language>
+</ListView>

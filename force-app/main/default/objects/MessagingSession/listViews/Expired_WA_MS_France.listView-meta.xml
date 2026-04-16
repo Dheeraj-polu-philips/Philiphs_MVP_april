@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expired_WA_MS_France</fullName>
+    <columns>Owner</columns>
+    <columns>Name</columns>
+    <columns>MessagingChannel</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>Status</columns>
+    <columns>Has_Session_Expired_or_Active__c</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <columns>PlatformType</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Has_Session_Expired_or_Active__c</field>
+        <operation>equals</operation>
+        <value>expired</value>
+    </filters>
+    <filters>
+        <field>Has_Message_Sent__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Owner</field>
+        <operation>equals</operation>
+        <value>autoproc</value>
+    </filters>
+    <filters>
+        <field>PlatformType</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>MessagingChannel</field>
+        <operation>equals</operation>
+        <value>WHATSAPP_FR_33788313608</value>
+    </filters>
+    <label>Expired WA MS France</label>
+</ListView>

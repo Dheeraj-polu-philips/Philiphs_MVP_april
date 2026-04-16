@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACG_RECORD_TYPE_UPDATE_PREVENTION_IN_SR</fullName>
+    <active>true</active>
+    <description>Prevent users from changing the Record Type of a Service Role after it is initially created so that data integrity is maintained.</description>
+    <errorConditionFormula>ISCHANGED(RecordTypeId) &amp;&amp; 
+($Profile.Name=&apos;HC Support Agent&apos; ||
+$Profile.Name==&apos;ACG Content Specialist&apos; ||
+$Profile.Name=&apos;HC Reporting Manager&apos; ||
+$Profile.Name=&apos;PHM Read Only&apos; ||
+$Profile.Name=&apos;HC B2B Manager&apos; ||
+$Profile.Name=&apos;HC B2B Support&apos; ||
+$Profile.Name=&apos;SRC Consumer Administrator&apos; || $Profile.Name=&apos;SRC Consumer Experience Manager&apos; || $Profile.Name=&apos;SRC Consumer Sales Agent&apos; || $Profile.Name=&apos;HC Partner Admin&apos; ||
+$Profile.Name=&apos;HC Partner Admin Login Based&apos; || $Profile.Name=&apos;HC Partner Agent&apos; ||
+$Profile.Name=&apos;HC Partner Agent Login Based&apos; )</errorConditionFormula>
+    <errorMessage>The Record Type of the Role created cannot be changed or updated. Please create a new Role with the desired Record Type.</errorMessage>
+</ValidationRule>

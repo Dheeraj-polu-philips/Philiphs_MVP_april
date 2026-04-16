@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WhatsApp_Messaging_Netherland_Care_OOBHs</fullName>
+    <columns>Owner</columns>
+    <columns>Name</columns>
+    <columns>Has_Message_Sent__c</columns>
+    <columns>MessagingChannel</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>Status</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <columns>PlatformType</columns>
+    <columns>Has_Session_Expired_or_Active__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ChannelName</field>
+        <operation>equals</operation>
+        <value>WHATSAPP_FR_33788313608</value>
+    </filters>
+    <filters>
+        <field>Has_Session_Expired_or_Active__c</field>
+        <operation>equals</operation>
+        <value>Out Of Business Hours</value>
+    </filters>
+    <filters>
+        <field>Has_Message_Sent__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>PlatformType</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>WhatsApp_Messaging_Netherland_Care_OOBHs</label>
+</ListView>

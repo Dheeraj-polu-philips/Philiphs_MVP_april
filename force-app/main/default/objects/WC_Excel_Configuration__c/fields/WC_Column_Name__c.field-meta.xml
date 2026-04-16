@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Column_Name__c</fullName>
+    <label>Column Name</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Claimer Batch Identification</fullName>
+                <default>false</default>
+                <label>Claimer Batch Identification</label>
+            </value>
+            <value>
+                <fullName>Claimer Claim Identification</fullName>
+                <default>false</default>
+                <label>Claimer Claim Identification</label>
+            </value>
+            <value>
+                <fullName>Claimer Reference Identification</fullName>
+                <default>false</default>
+                <label>Claimer Reference Identification</label>
+            </value>
+            <value>
+                <fullName>Type of Claim</fullName>
+                <default>false</default>
+                <label>Type of Claim</label>
+            </value>
+            <value>
+                <fullName>Business Partner Ship-to</fullName>
+                <default>false</default>
+                <label>Business Partner Ship-to</label>
+            </value>
+            <value>
+                <fullName>Selling Dealer Ship-to</fullName>
+                <default>false</default>
+                <label>Selling Dealer Ship-to</label>
+            </value>
+            <value>
+                <fullName>Ship to Consumer</fullName>
+                <default>false</default>
+                <label>Ship to Consumer</label>
+            </value>
+            <value>
+                <fullName>Model Number</fullName>
+                <default>false</default>
+                <label>Model Number</label>
+            </value>
+            <value>
+                <fullName>Serial Number</fullName>
+                <default>false</default>
+                <label>Serial Number</label>
+            </value>
+            <value>
+                <fullName>Purchase Date</fullName>
+                <default>false</default>
+                <label>Purchase Date</label>
+            </value>
+            <value>
+                <fullName>Repair Type</fullName>
+                <default>false</default>
+                <label>Repair Type</label>
+            </value>
+            <value>
+                <fullName>Date Received from Consumer</fullName>
+                <default>false</default>
+                <label>Date Received from Consumer</label>
+            </value>
+            <value>
+                <fullName>Date Received by Repairer</fullName>
+                <default>false</default>
+                <label>Date Received by Repairer</label>
+            </value>
+            <value>
+                <fullName>Repair Completed Date</fullName>
+                <default>false</default>
+                <label>Repair Completed Date</label>
+            </value>
+            <value>
+                <fullName>Service Location</fullName>
+                <default>false</default>
+                <label>Service Location</label>
+            </value>
+            <value>
+                <fullName>Exchanged Product Number</fullName>
+                <default>false</default>
+                <label>Exchanged Product Number</label>
+            </value>
+            <value>
+                <fullName>Exchange Production Number</fullName>
+                <default>false</default>
+                <label>Exchange Production Number</label>
+            </value>
+            <value>
+                <fullName>Name</fullName>
+                <default>false</default>
+                <label>Name</label>
+            </value>
+            <value>
+                <fullName>Address</fullName>
+                <default>false</default>
+                <label>Address</label>
+            </value>
+            <value>
+                <fullName>Phone Number</fullName>
+                <default>false</default>
+                <label>Phone Number</label>
+            </value>
+            <value>
+                <fullName>Country</fullName>
+                <default>false</default>
+                <label>Country</label>
+            </value>
+            <value>
+                <fullName>City</fullName>
+                <default>false</default>
+                <label>City</label>
+            </value>
+            <value>
+                <fullName>Zip Code</fullName>
+                <default>false</default>
+                <label>Zip Code</label>
+            </value>
+            <value>
+                <fullName>Email Address</fullName>
+                <default>false</default>
+                <label>Email Address</label>
+            </value>
+            <value>
+                <fullName>Extended Warranty Code</fullName>
+                <default>false</default>
+                <label>Extended Warranty Code</label>
+            </value>
+            <value>
+                <fullName>Consumer Complaint</fullName>
+                <default>false</default>
+                <label>Consumer Complaint</label>
+            </value>
+            <value>
+                <fullName>Symptom Code</fullName>
+                <default>false</default>
+                <label>Symptom Code</label>
+            </value>
+            <value>
+                <fullName>Condition Code</fullName>
+                <default>false</default>
+                <label>Condition Code</label>
+            </value>
+            <value>
+                <fullName>Section Code</fullName>
+                <default>false</default>
+                <label>Section Code</label>
+            </value>
+            <value>
+                <fullName>Defect Code</fullName>
+                <default>false</default>
+                <label>Defect Code</label>
+            </value>
+            <value>
+                <fullName>Repair Code</fullName>
+                <default>false</default>
+                <label>Repair Code</label>
+            </value>
+            <value>
+                <fullName>Pick up service per Unit</fullName>
+                <default>false</default>
+                <label>Pick up service per Unit</label>
+            </value>
+            <value>
+                <fullName>Transport per Unit</fullName>
+                <default>false</default>
+                <label>Transport per Unit</label>
+            </value>
+            <value>
+                <fullName>Sparepart sundries per Unit</fullName>
+                <default>false</default>
+                <label>Sparepart sundries per Unit</label>
+            </value>
+            <value>
+                <fullName>Pick up service per Value</fullName>
+                <default>false</default>
+                <label>Pick up service per Value</label>
+            </value>
+            <value>
+                <fullName>Transport per Value</fullName>
+                <default>false</default>
+                <label>Transport per Value</label>
+            </value>
+            <value>
+                <fullName>Sparepart sundries per Value</fullName>
+                <default>false</default>
+                <label>Sparepart sundries per Value</label>
+            </value>
+            <value>
+                <fullName>Others per value</fullName>
+                <default>false</default>
+                <label>Others per value</label>
+            </value>
+            <value>
+                <fullName>Others per Unit</fullName>
+                <default>false</default>
+                <label>Others per Unit</label>
+            </value>
+            <value>
+                <fullName>Additional Labour</fullName>
+                <default>false</default>
+                <label>Additional Labour</label>
+            </value>
+            <value>
+                <fullName>Refund Per Unit</fullName>
+                <default>false</default>
+                <label>Refund Per Unit</label>
+            </value>
+            <value>
+                <fullName>Public Transport Consumer</fullName>
+                <default>false</default>
+                <label>Public Transport Consumer</label>
+            </value>
+            <value>
+                <fullName>Home Service</fullName>
+                <default>false</default>
+                <label>Home Service</label>
+            </value>
+            <value>
+                <fullName>NTF Check</fullName>
+                <default>false</default>
+                <label>NTF Check</label>
+            </value>
+            <value>
+                <fullName>Part Number</fullName>
+                <default>false</default>
+                <label>Part Number</label>
+            </value>
+            <value>
+                <fullName>Quantity</fullName>
+                <default>false</default>
+                <label>Quantity</label>
+            </value>
+            <value>
+                <fullName>Position</fullName>
+                <default>false</default>
+                <label>Position</label>
+            </value>
+            <value>
+                <fullName>Claim Number</fullName>
+                <default>false</default>
+                <label>Claim Number</label>
+            </value>
+            <value>
+                <fullName>Claimer Name</fullName>
+                <default>false</default>
+                <label>Claimer Name</label>
+            </value>
+            <value>
+                <fullName>Claimer Id</fullName>
+                <default>false</default>
+                <label>Claimer Id</label>
+            </value>
+            <value>
+                <fullName>Claimer Address</fullName>
+                <default>false</default>
+                <label>Claimer Address</label>
+            </value>
+            <value>
+                <fullName>Claim Status</fullName>
+                <default>false</default>
+                <label>Claim Status</label>
+            </value>
+            <value>
+                <fullName>Claimed Product</fullName>
+                <default>false</default>
+                <label>Claimed Product</label>
+            </value>
+            <value>
+                <fullName>Exchange by Product</fullName>
+                <default>false</default>
+                <label>Exchange by Product</label>
+            </value>
+            <value>
+                <fullName>Voucher Number</fullName>
+                <default>false</default>
+                <label>Voucher Number</label>
+            </value>
+            <value>
+                <fullName>Dealer - Ship to Name</fullName>
+                <default>false</default>
+                <label>Dealer - Ship to Name</label>
+            </value>
+            <value>
+                <fullName>Dealer - Ship to Identification</fullName>
+                <default>false</default>
+                <label>Dealer - Ship to Identification</label>
+            </value>
+            <value>
+                <fullName>Dealer - Ship to Address</fullName>
+                <default>false</default>
+                <label>Dealer - Ship to Address</label>
+            </value>
+            <value>
+                <fullName>Dealer - Ship to City</fullName>
+                <default>false</default>
+                <label>Dealer - Ship to City</label>
+            </value>
+            <value>
+                <fullName>Dealer - Ship to Country</fullName>
+                <default>false</default>
+                <label>Dealer - Ship to Country</label>
+            </value>
+            <value>
+                <fullName>Dealer - Ship to Zip code</fullName>
+                <default>false</default>
+                <label>Dealer - Ship to Zip code</label>
+            </value>
+            <value>
+                <fullName>Dealer - Sold to Name</fullName>
+                <default>false</default>
+                <label>Dealer - Sold to Name</label>
+            </value>
+            <value>
+                <fullName>Dealer - Sold to Identification</fullName>
+                <default>false</default>
+                <label>Dealer - Sold to Identification</label>
+            </value>
+            <value>
+                <fullName>Dealer - Sold to Address</fullName>
+                <default>false</default>
+                <label>Dealer - Sold to Address</label>
+            </value>
+            <value>
+                <fullName>Dealer - Sold to City</fullName>
+                <default>false</default>
+                <label>Dealer - Sold to City</label>
+            </value>
+            <value>
+                <fullName>Dealer - Sold to Country</fullName>
+                <default>false</default>
+                <label>Dealer - Sold to Country</label>
+            </value>
+            <value>
+                <fullName>Dealer - Sold to Zip code</fullName>
+                <default>false</default>
+                <label>Dealer - Sold to Zip code</label>
+            </value>
+            <value>
+                <fullName>Selling - Ship to Name</fullName>
+                <default>false</default>
+                <label>Selling - Ship to Name</label>
+            </value>
+            <value>
+                <fullName>Selling - Ship to Identification</fullName>
+                <default>false</default>
+                <label>Selling - Ship to Identification</label>
+            </value>
+            <value>
+                <fullName>Selling - Ship to Address</fullName>
+                <default>false</default>
+                <label>Selling - Ship to Address</label>
+            </value>
+            <value>
+                <fullName>Selling - Ship to City</fullName>
+                <default>false</default>
+                <label>Selling - Ship to City</label>
+            </value>
+            <value>
+                <fullName>Selling - Ship to Country</fullName>
+                <default>false</default>
+                <label>Selling - Ship to Country</label>
+            </value>
+            <value>
+                <fullName>Selling - Ship to Zip code</fullName>
+                <default>false</default>
+                <label>Selling - Ship to Zip code</label>
+            </value>
+            <value>
+                <fullName>Selling - Sold to Name</fullName>
+                <default>false</default>
+                <label>Selling - Sold to Name</label>
+            </value>
+            <value>
+                <fullName>Selling - Sold to Identification</fullName>
+                <default>false</default>
+                <label>Selling - Sold to Identification</label>
+            </value>
+            <value>
+                <fullName>Selling - Sold to Address</fullName>
+                <default>false</default>
+                <label>Selling - Sold to Address</label>
+            </value>
+            <value>
+                <fullName>Selling - Sold to City</fullName>
+                <default>false</default>
+                <label>Selling - Sold to City</label>
+            </value>
+            <value>
+                <fullName>Selling - Sold to Country</fullName>
+                <default>false</default>
+                <label>Selling - Sold to Country</label>
+            </value>
+            <value>
+                <fullName>Selling - Sold to Zip code</fullName>
+                <default>false</default>
+                <label>Selling - Sold to Zip code</label>
+            </value>
+            <value>
+                <fullName>Exchange Product to Consumer</fullName>
+                <default>false</default>
+                <label>Exchange Product to Consumer</label>
+            </value>
+            <value>
+                <fullName>Consumer District</fullName>
+                <default>false</default>
+                <label>Consumer District</label>
+            </value>
+            <value>
+                <fullName>Consumer Region</fullName>
+                <default>false</default>
+                <label>Consumer Region</label>
+            </value>
+            <value>
+                <fullName>CreatedDate</fullName>
+                <default>false</default>
+                <label>CreatedDate</label>
+            </value>
+            <value>
+                <fullName>Errors</fullName>
+                <default>false</default>
+                <label>Errors</label>
+            </value>
+            <value>
+                <fullName>Repair Description</fullName>
+                <default>false</default>
+                <label>Repair Description</label>
+            </value>
+            <value>
+                <fullName>Miscellaneous</fullName>
+                <default>false</default>
+                <label>Miscellaneous</label>
+            </value>
+            <value>
+                <fullName>Proven Purchase Date</fullName>
+                <default>false</default>
+                <label>Proven Purchase Date</label>
+            </value>
+            <value>
+                <fullName>Part Price</fullName>
+                <default>false</default>
+                <label>Part Price</label>
+            </value>
+            <value>
+                <fullName>PCB</fullName>
+                <default>false</default>
+                <label>PCB</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

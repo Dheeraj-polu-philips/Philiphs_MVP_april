@@ -1,0 +1,6 @@
+<apex:page standardController="Case" extensions="B2C_AssignToMeExtension" action="{!caseOwner}"  showHeader="false">
+<apex:form >
+<apex:pagemessages />
+<apex:inputHidden value="{!case.OwnerId}"/>
+</apex:form>
+</apex:page>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Product_Class__c</fullName>
+    <label>Product Class</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SC dispensing</fullName>
+                <default>false</default>
+                <label>SC dispensing</label>
+            </value>
+            <value>
+                <fullName>WH in office kits</fullName>
+                <default>false</default>
+                <label>WH in office kits</label>
+            </value>
+            <value>
+                <fullName>WH take home</fullName>
+                <default>false</default>
+                <label>WH take home</label>
+            </value>
+            <value>
+                <fullName>ZM Lamp</fullName>
+                <default>false</default>
+                <label>ZM Lamp</label>
+            </value>
+            <value>
+                <fullName>SC trials</fullName>
+                <default>false</default>
+                <label>SC trials</label>
+            </value>
+            <value>
+                <fullName>Airfloss</fullName>
+                <default>false</default>
+                <label>Airfloss</label>
+            </value>
+            <value>
+                <fullName>Power Flosser</fullName>
+                <default>false</default>
+                <label>Power Flosser</label>
+            </value>
+            <value>
+                <fullName>OH products</fullName>
+                <default>false</default>
+                <label>OH products</label>
+            </value>
+            <value>
+                <fullName>Sonicare</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Sonicare</label>
+            </value>
+            <value>
+                <fullName>Whitening</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Whitening</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

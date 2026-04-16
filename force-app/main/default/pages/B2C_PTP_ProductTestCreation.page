@@ -1,0 +1,1925 @@
+<apex:page standardController="Product_Test__c" extensions="B2C_PTP_ProductTestCreationExtension"
+           showHeader="false" sidebar="false" docType="html-5.0">
+    <!-- SLDS Static Resource-->
+    <!-- Modified for handling mutiple product setup US300931 and 334081 @ Rahul Sharma -->
+    
+    <head>
+
+        <apex:stylesheet value="{!URLFOR($Resource.B2C_SLDS, 'assets/styles/salesforce-lightning-design-system-vf.css')}"
+                         />
+        <apex:stylesheet value="{!URLFOR($Resource.B2C_PTP_jQueryMin,'jQueryMin.js')}" />
+        <apex:includeScript value="{!URLFOR($Resource.B2C_PTP_jQueryMin,'jQueryMin.js')}" />
+        
+    </head>
+    <!-- CSS -->
+    <style>
+        .disabledTab {
+        pointer-events: none;
+        opacity: 0.6;
+        }
+        
+        .discountCls {width: auto!important;}
+        .discountCls tr td {padding:4px 0 !important;}
+        .discountCls tr td input{margin:0 13px !important;}
+        .discountCls tr td select {width:225px!important;min-height:76px!important;}
+        .discountSelectCls1::before{content:"Available";font-weight: bold;display:block;text-align:center;}
+        .discountSelectCls2::before{content:"Selected";font-weight: bold;display:block;text-align:center;}
+        
+        .nonClickableTab {
+        pointer-events: none;
+        }
+        
+        .textWidth {
+        width: 500px;
+        }
+        table tr td.empty{display: none;}
+        .paddingBottom{padding-bottom: 12px;}
+        .messageCell div br{display:none;}
+        .message.errorM3 table tr td span ul li{padding-top:0!important;}
+        /* .message.errorM3 table tr td span ul li:last-child{padding-top: 9px !important;font-weight: bold;color: #cc0000;}*/
+        div.message.errorM3 table tr td:first-child{width: 30px;}
+        div.message.errorM3 table tr td:last-child{width: auto;}
+    </style>
+    <!-- JS -->
+    <script type="text/javascript">
+    window.onload = function() {
+        var tabArray = ["tabGI", "tabProduct", "tabFiles", "tabEnlistment",
+                        "tabQuestionnaire", "tabReviewPlatform"
+                       ];
+        if ("{!Product_Test__c.Id}" == "") {
+            var firstTabElement = document.getElementById(tabArray[0]);
+            firstTabElement.className += " nonClickableTab ";
+            for (i = 1; i < tabArray.length; i++) {
+                var tabElement = document.getElementById(tabArray[i]);
+                tabElement.className += " disabledTab ";
+            }
+        }
+        
+        if ('{!$CurrentPage.parameters.tab}' == 1) {
+            onTabClick('tabGI', 'tab-scoped-1');
+        } else if ('{!$CurrentPage.parameters.tab}' == 2) {
+            onTabClick('tabProduct', 'tab-scoped-2');
+        } else if ('{!$CurrentPage.parameters.tab}' == 4) {
+            onTabClick('tabEnlistment', 'tab-scoped-4');
+        } else if ('{!$CurrentPage.parameters.tab}' == 6) {
+            onTabClick('tabReviewPlatform', 'tab-scoped-6');
+        }
+    }
+    
+    function onTabClick(tabId, divId) {
+        //tabs array
+        var tabArray = ["tabGI", "tabProduct", "tabFiles", "tabEnlistment",
+                        "tabQuestionnaire", "tabReviewPlatform","Batch1", "Batch2", "Batch3"
+                       ];
+        
+        //area control div array
+        var divArray = ["tab-scoped-1", "tab-scoped-2", "tab-scoped-3",
+                        "tab-scoped-4", "tab-scoped-5", "tab-scoped-6","tab-scoped-7","tab-Batch1", "tab-Batch2", "tab-Batch3"
+                       ];
+        
+        for (i = 0; i < tabArray.length; i++) {
+            var tabElement = document.getElementById(tabArray[i]);
+            tabElement.className =
+                " slds-tabs--scoped__item slds-text-heading--label ";
+        }
+        
+        for (i = 0; i < divArray.length; i++) {
+            var divElement = document.getElementById(divArray[i]);
+            divElement.className = " slds-tabs--scoped__content slds-hide ";
+        }
+        
+        var tabElement = document.getElementById(tabId);
+        tabElement.className += " slds-active ";
+        
+        var divElement = document.getElementById(divId);
+        divElement.className += " slds-show ";
+    }
+    function onQuestionnaireTabClick(tabId, divId) {
+        //  alert('hi'+divId);
+        //tabs array
+        var tabArray = ["Batch1", "Batch2", "Batch3"
+                       ];
+        
+        //area control div array
+        var divArray = ["tab-Batch1", "tab-Batch2", "tab-Batch3"
+                       ];
+        
+        for (i = 0; i < tabArray.length; i++) {
+            var tabElement = document.getElementById(tabArray[i]);
+            tabElement.className =
+                " slds-tabs--scoped__item slds-text-heading--label ";
+        }
+        
+        for (i = 0; i < divArray.length; i++) {
+            var divElement = document.getElementById(divArray[i]);
+            divElement.className = " slds-tabs--scoped__content slds-hide ";
+        }
+        
+        var tabElement = document.getElementById(tabId);
+        tabElement.className += " slds-active ";
+        
+        var divElement = document.getElementById(divId);
+        divElement.className += " slds-show ";
+    }
+    function isNumber(evt) {
+        evt = (evt) ? evt : window.event;
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+        if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+            return false;
+        }
+        return true;
+    }
+    function validateTCAttachment() {
+        
+        $('.inputfile').each(function() {
+            if (typeof this.files[0] !== 'undefined') {
+                var fileType = this.files[0].type;
+                fileType = fileType.trim();
+                if (fileType == 'application/pdf') {
+                    var fileSize = this.files[0].size;
+                    if (fileSize == 0) {
+                        alert('TnC upload was not successful. Please try again');
+                        $(this).val('').clone(true);
+                    }
+                    
+                    if (fileSize > 10485760) {
+                        alert('File size should be within 10 mb.');
+                        $(this).val('').clone(true);
+                    }
+                } else {
+                    alert('Please upload only PDF file.');
+                    $(this).val('').clone(true);
+                }
+            }
+        });
+    }
+    
+    function validateProductImageAttachment() {
+        $('.inputImagefile').each(function() {
+            if (typeof this.files[0] !== 'undefined') {
+                var fileType = this.files[0].type;
+                if (fileType != null || fileType != '')
+                    fileType = fileType.trim();
+                if (fileType != null && fileType != '' && (fileType ==
+                                                           'image/jpg' || fileType == 'image/jpeg' ||
+                                                           fileType == 'image/png' || fileType ==
+                                                           'image/gif' || fileType == 'image/bmp')) {
+                    var fileSize = this.files[0].size;
+                    if (fileSize > 5242880) {
+                        alert('File size should be within 5 mb.');
+                        $(this).val('').clone(true);
+                    }
+                } else {
+                    alert(
+                        'Please upload only image of type JPG , JPEG, PNG or GIF.'
+                    );
+                    $(this).val('').clone(true);
+                }
+            }
+        });
+    }
+    
+    
+    </script>
+    <apex:form id="ProductTestForm">
+        <!-- REQUIRED SLDS WRAPPER -->
+        <div class="B2C_ProductTesterProgram">
+            <apex:sectionHeader title="{!IF(Product_Test__c.Name == null,$Label.B2C_PTP_CreateNewTest,Product_Test__c.Name)}"
+                                />
+            <apex:outputLabel styleClass="slds-m-left--xx-large">{!$Label.B2C_PTP_SubtitleCreateProductTest}</apex:outputLabel><br/>
+            <apex:outputLabel style="padding-top: 9px !important;font-weight: bold;color: #cc0000;margin-left: 3rem;" rendered="{!redText}">
+                Your changes were not saved!
+            </apex:outputLabel>
+            <apex:pagemessages id="pageMessage"></apex:pagemessages>
+            
+            <apex:pageBlock >
+                <!-- Tabs For Product Test Creation -->
+                <div class="slds-tabs--scoped">
+                    <ul class="slds-tabs--scoped__nav" role="tablist">
+                        <li id="tabGI" class="slds-tabs--scoped__item slds-text-heading--label slds-active"
+                            role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick('tabGI','tab-scoped-1');"
+                               href="javascript:void(0);" role="tab" tabindex="0" aria-selected="true"
+                               aria-controls="tab-scoped-1" id="tab-scoped-1__item">{!$Label.B2C_PTP_TabGeneralInformation}</a>
+                        </li>
+                        <li id="tabProduct" class="slds-tabs--scoped__item slds-text-heading--label" role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick('tabProduct','tab-scoped-2');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-2" id="tab-scoped-2__item">{!$Label.B2C_PTP_TabProduct}</a>
+                        </li>
+                        <li id="tabFiles" class="slds-tabs--scoped__item slds-text-heading--label "
+                            role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick('tabFiles','tab-scoped-3');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-3" id="tab-scoped-3__item">{!$Label.B2C_PTP_TabFiles}</a>
+                        </li>
+                        <li id="tabEnlistment" class="slds-tabs--scoped__item slds-text-heading--label "
+                            role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick('tabEnlistment','tab-scoped-4');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-4" id="tab-scoped-4__item">Enlistment</a>
+                        </li>
+                        <li id="tabQuestionnaire" class="slds-tabs--scoped__item slds-text-heading--label "
+                            role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick('tabQuestionnaire','{!QuestionnaireTab}');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-5" id="tab-scoped-5__item">{!$Label.B2C_PTP_TabQuestionnaire}</a>
+                        </li>
+                        <li id="tabReviewPlatform" class="slds-tabs--scoped__item slds-text-heading--label "
+                            role="presentation">
+                            <a class="slds-tabs--scoped__link" onclick="onTabClick('tabReviewPlatform','tab-scoped-6');"
+                               href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                               aria-controls="tab-scoped-6" id="tab-scoped-6__item">{!$Label.B2C_PTP_TabReviewPlatform}</a>
+                        </li>
+                    </ul>
+                    <!-- area control div for respective tabs -->
+                    <div id="tab-scoped-1" class="slds-tabs--scoped__content slds-show" role="tabpanel"
+                         aria-labelledby="tab-scoped-1__item">
+                        <!-- GI Section -->
+                        <apex:actionRegion >
+                            <apex:pageBlockSection id="GIPGSection" columns="1">
+                                <apex:pageblockSectionItem >
+                                    <apex:outputLabel value="Product Test Name" />
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputField value="{!productTestWrapperObj.productTestObj.Name}" styleClass="textWidth"
+                                                             />
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                <apex:inputField value="{!productTestWrapperObj.productTestObj.Test_Start_Date__c}">
+                                    <apex:actionSupport event="onchange" rerender="durationWeeks,pageMessage" action="{!calculateDuration}"
+                                                        />
+                                </apex:inputField>
+                                <apex:pageblockSectionItem >
+                                    <apex:outputLabel value="Test End Date" />
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputField value="{!productTestWrapperObj.productTestObj.Test_End_Date__c}">
+                                                <apex:actionSupport event="onchange" rerender="durationWeeks,pageMessage" action="{!calculateDuration}"
+                                                                    />
+                                            </apex:inputField>
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                
+                                <apex:outputField id="durationWeeks" value="{!productTestWrapperObj.productTestObj.Duration_In_Days__c}"
+                                                  />
+                                <apex:pageblockSectionItem >
+                                   <!-- <apex:outputLabel value="Product will be tested (in days)" /> -->
+                                    <span class="helpButtonOn">Product will be tested (in days) <img src="/s.gif" alt="Help" id="" class="helpIcon" title="Specify for how many days you expect testers to use the product before they are moved to review stage. They will automatically receive an email requesting their feedback."/></span>
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputField html-placeholder="Enter between 1 and 30" value="{!productTestWrapperObj.productTestObj.Product_will_be_tested_in_days__c}" styleClass="" />
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection columns="1" id="StatusID">
+                                
+                                <apex:pageblockSectionItem helpText="{!$ObjectType.Product_Test__c.Fields.Status__c.inlineHelpText}">
+                                    <apex:outputLabel value="Status" />
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:actionRegion >
+                                                <apex:inputField id="status1" value="{!productTestWrapperObj.productTestObj.Status__c}"
+                                                                 styleClass="textWidth">
+                                                    <apex:actionSupport event="onchange" action="{!checkStatusForClosed}" rerender="pageMessage,TestSummary1,HybrisStockRefresh"  />
+                                                </apex:inputfield>
+                                            </apex:actionRegion>
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection id="TestSummary1" rendered="true" columns="1">
+                                
+                                <apex:pageblockSectionItem id="TestSummary" rendered="{!IF(productTestWrapperObj.productTestObj.Status__c = 'Closed - Published',false,false)}">
+                                    <apex:outputLabel value="Test Summary" />
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputField value="{!productTestWrapperObj.productTestObj.Test_Summary__c}"
+                                                             styleClass="textWidth" />
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                
+                            </apex:pageBlockSection>
+                            <apex:pageBlockSection columns="1">
+                                
+                                <apex:pageblockSectionItem >
+                                    <apex:outputLabel value="Description" />
+                                    <apex:outputPanel >
+                                        <div class="requiredInput" style="width:500px" >
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputField value="{!productTestWrapperObj.productTestObj.Test_Description__c}"
+                                                             styleClass="textWidth" />
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection columns="1">
+                                <apex:pageblockSectionItem id="DiscountPageblockId">
+                                    <span class="helpButtonOn">Send discount code <img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="You can select one or multiple discount codes to be shared with the testers at different stages of this product test."/></span>
+                                    <apex:outputPanel >
+                                        
+                                        <apex:panelGrid columns="3"  styleClass="discountCls" id="abcd">
+                                            <apex:selectList styleClass="discountSelectCls1" id="sel1" value="{!leftselected}" multiselect="true"  style="width:120px" size="3">
+                                                <apex:selectOptions value="{!unselectedvalues}" />
+                                            </apex:selectList>
+                                            <apex:panelGroup >
+                                                <apex:commandButton value=">>" action="{!selectclick}" reRender="abcd,addPrdtBtn,voucherRedemptionURL,pageMessage"/>            
+                                                <br/><br/>
+                                                <apex:commandButton value="<<"  action="{!unselectclick}" reRender="abcd,addPrdtBtn,voucherRedemptionURL,pageMessage"/>
+                                            </apex:panelGroup>
+                                            
+                                            <apex:selectList styleClass="discountSelectCls2" id="sel2" value="{!rightselected}" multiselect="true" style="width:120px"  size="3">
+                                                <apex:selectOptions value="{!SelectedValues}" />
+                                            </apex:selectList>
+                                        </apex:panelGrid>
+                                        
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                            <apex:pageBlockSection columns="1" id="voucherRedemptionURL">
+                                <apex:pageblockSectionItem rendered="{!IF(OR(displayVoucherText,displayVoucherRejectedText), TRUE, FALSE)}" >
+                                    <span class="helpButtonOn">Voucher Redemption URL<img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="By entering the URL in the textbox the voucher can be redeemed in the specified URL"/></span>
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputField value="{!productTestWrapperObj.productTestObj.Send_Voucher_Retailer_link__c}" styleClass="textWidth"/>
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                            <apex:pageBlockSection columns="1">
+                                
+                                <!--   <apex:pageblockSectionItem >
+<span class="helpButtonOn">Do you want to send vouchers? <img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="By checking this checkbox, system will automatically assign voucher to users once they complete their testing and you have to upload the vouchers into the system before review stage of product testing." value= "By checking this checkbox, system will automatically assign voucher to users once they complete their testing and you have to upload the vouchers into the system before review stage of product testing."/></span>
+<apex:outputPanel >
+<apex:inputField value="{!productTestWrapperObj.productTestObj.Do_you_want_to_send_vouchers__c}"
+/>
+<apex:actionSupport event="onchange" rerender="voucherRedemptionURL"
+action="{!onchangeProductType}" />
+</apex:outputPanel>
+</apex:pageblockSectionItem>-->
+                                <apex:pageblockSectionItem >
+                                    <span class="helpButtonOn"> Would you like to enable the Product Return phase for this product test? <img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="By selecting this checkbox, the product return email can be sent to the product testers and the relevant phase will be visible to testers on My test page." value= "By selecting this checkbox, the product return email can be sent to the product testers and the relevant phase will be visible to testers on My test page."/></span>
+                                    <apex:inputField value="{!productTestWrapperObj.productTestObj.PDLM_Return_Product__c}"
+                                                     />
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                            
+                            <!--  <apex:pageBlockSection columns="1">
+
+<apex:pageblockSectionItem >
+<span class="helpButtonOn">Sent vouchers to rejected users? <img src="/s.gif" alt="Help" id="type2" class="helpIcon" title="By checking this checkbox, system will automatically assign voucher to users who are manually rejected." value= "By checking this checkbox, system will automatically assign voucher to users who are manually rejected."/></span>
+<apex:outputPanel >
+<apex:inputField value="{!productTestWrapperObj.productTestObj.Send_Vouchers_to_Rejected_Users__c}"
+/>
+<apex:actionSupport event="onchange" rerender="voucherRedemptionURL"
+action="{!onchangeProductType}" />
+</apex:outputPanel>
+</apex:pageblockSectionItem>
+</apex:pageBlockSection>-->
+                            
+                            <!--  <apex:pageBlockSection columns="1">
+
+<apex:pageblockSectionItem >
+<span class="helpButtonOn">Do you wish to send Voucher to Specific retailer? <img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="By checking this checkbox, system will allow to enter the URL to which voucher needs to be sent"/></span>
+<apex:outputPanel >
+<apex:inputField value="{!productTestWrapperObj.productTestObj.Send_Voucher_to_specific_retailer__c}"
+/>
+<apex:actionSupport event="onchange" rerender="voucherRedemptionURL"
+action="{!onchangeProductType}" />
+</apex:outputPanel>
+</apex:pageblockSectionItem>                                 
+</apex:pageBlockSection> -->
+                            <apex:pageBlockSection columns="1">
+                                <apex:pageblockSectionItem id="selectListOutputPanelId">
+                                    <span class="helpButtonOn"> {!$Label.B2C_PTP_ProductRT} <img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="{!$Label.B2C_PTP_HelpText_RecordType}" value= "{!$Label.B2C_PTP_HelpText_RecordType}"/></span>
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:selectList value="{!strProductTestType}" size="1" multiselect="false" id="productTestTypeSelectList"
+                                                             styleClass="textWidth" required="true">
+                                                <apex:selectOptions value="{!listProductTestTypes}" />
+                                                <apex:actionSupport event="onchange" rerender="productTypePanelId,productDetailLinkPanelId,pageMessage,StatusID"
+                                                                    action="{!onchangeProductType}" />
+                                                
+                                            </apex:selectList>
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                            <apex:pageBlockSection columns="1">
+                                
+                            </apex:pageBlockSection>
+                            <apex:pageBlockSection columns="1" id="productTypePanelId" >
+                                <apex:pageblockSectionItem rendered="{!displayLookup}"> 
+                                    <apex:outputLabel value="{!$Label.B2C_PTP_Product}" title="Select Product from assigned countries only."
+                                                      /> 
+                                    <apex:inputField value="{!productTestWrapperObj.productTestObj.Product__c}" styleClass="textWidth"
+                                                     />
+                                </apex:pageblockSectionItem>
+                                
+                                <!--<apex:pageblockSectionItem rendered="{!displayLookup}">
+<apex:outputLabel value="{!$Label.B2C_PTP_Product}" title="Select Product from assigned countries only."
+/>
+<apex:inputField value="{!productTestWrapperObj.productTestObj.Product3__c}" styleClass="textWidth"
+/>
+
+</apex:pageblockSectionItem>
+<apex:pageblockSectionItem rendered="{!displayLookup}">
+<apex:outputLabel value="{!$Label.B2C_PTP_Product}" title="Select Product from assigned countries only."
+/>
+<apex:inputField value="{!productTestWrapperObj.productTestObj.Product4__c}" styleClass="textWidth"
+/>
+</apex:pageblockSectionItem>
+<apex:pageblockSectionItem rendered="{!displayLookup}">
+<apex:outputLabel value="{!$Label.B2C_PTP_Product}" title="Select Product from assigned countries only."
+/>
+<apex:inputField value="{!productTestWrapperObj.productTestObj.Product5__c}" styleClass="textWidth"
+/>
+</apex:pageblockSectionItem> -->
+                                <apex:pageblockSectionItem rendered="{!displayText}">
+                                    <apex:outputLabel value="Locale" />
+                                    <apex:selectList value="{!strSelectedCountry}" size="1" multiselect="false" id="countrySelectList"
+                                                     styleClass="textWidth">
+                                        <apex:selectOptions value="{!listAvailableCountries}" />
+                                        <apex:actionSupport event="onchange" rerender="productTypePanelId,productDetailLinkPanelId,pageMessage,StatusID"
+                                                                    action="{!onchangeProductType}" />
+                                    </apex:selectList>
+                                </apex:pageblockSectionItem>
+                                <apex:pageblockSectionItem rendered="{!displayBusinessGroupSelection}" id="BusinessGroupPanelId">
+                                    <apex:outputLabel value="Product Business Group" />
+                                    <apex:selectList value="{!strBusinessGroup}" size="1" multiselect="false" id="BusinessGroupSelectList"
+                                                     styleClass="textWidth">
+                                        <apex:selectOptions value="{!listDAPHOptions}" />
+                                    </apex:selectList>
+                                </apex:pageblockSectionItem>
+                                
+                                <apex:pageblockSectionItem rendered="{!displayText}">
+                                    <apex:outputLabel value="{!$Label.B2C_PTP_Product}" />
+                                    <apex:inputText value="{!unknownProductNameGI}" styleClass="textWidth" />
+                                </apex:pageblockSectionItem>
+                                <apex:pageblockSectionItem rendered="{!displayText}">
+                                    <span class="helpButtonOn">Product CTN<img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="Please enter CTN of the product" value= "Please enter CTN of the product"/></span>
+                                    <apex:outputPanel >    
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            
+                                            
+                                            <apex:inputText value="{!unknownProductCTN}"
+                                                            />
+                                        </div>
+                                    </apex:outputPanel>  
+                                </apex:pageblockSectionItem>
+                                <apex:pageblockSectionItem rendered="{!displayInviteText}" >
+                                    <span class="helpButtonOn">Do you want to send test activation mail?<img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="If this option is selected, an email will be sent to the product testers who have opted-in to receive invitations to product tests informing them that a new test has been launched" value= "If this option is selected, an email will be sent to the product testers who have opted-in to receive invitations to product tests informing them that a new test has been launched"/></span>
+                                    <apex:outputPanel >
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Do_you_want_to_send_test_activation_mail__c}"/>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                <apex:pageblockSectionItem rendered="{!ShowDisableForOtherLocale }" >
+                                    <span class="helpButtonOn">Disable for other locale/language<img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="By checking this box the product test will be visible and open for enlistment only for the locale and language selected in the previous steps."/></span>
+                                    <apex:outputPanel >
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Disable_for_other_locale__c}"/>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                
+                                <apex:pageblockSectionItem rendered="{!ShowHybrisEnabled}">
+                                    <span class="helpButtonOn">Enable Hybris<img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="By selecting this checkbox you can enable the �Philips Online Store Integration� feature. The order fulfilment for the product/s will leverage the checkout flow in place for your Philips Online Store by sending out to testers a discount offerlink."/></span>
+                                    <apex:outputPanel >
+                                        
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Hybris_Enabled__c}"/>
+                                        <apex:actionSupport event="onchange" rerender="productTypePanelId"
+                                                            action="{!onchangeHybris}" />
+                                        
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                
+                                <apex:pageblockSectionItem rendered="{!ShowHybrisDiscount}"  >
+                                    
+                                    <span class="helpButtonOn">Hybris Discount<img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="Here you can set up the discount percentage that will be enabled on the Philips Online Store checkout. No decimals nor special characters are allowed in this input field. By inserting �100� you will activate a �0 value� order, the offerlink will cover the entire product/s cost."/></span>
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputField html-min="0" html-max="100" value="{!productTestWrapperObj.productTestObj.Hybris_Discount__c}" onkeypress="return isNumber(event)"/>
+                                            
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                
+                                <apex:pageblockSectionItem id="maxEnlist" rendered="{!displayMaxEnlistField}">
+                                    <apex:outputLabel value="Maximum Allowed Enlistments">
+                                        <span class="helpButtonOn"><img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="The maximum number of enlistments allowed per product test cannot exceed 10,000. Once the limit has been reached the product test will automatically move to status 'Enlistment closed'."/></span>
+                                    </apex:outputLabel>
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputField value="{!productTestWrapperObj.productTestObj.Maximum_Number_of_Eligible_Enlistments__c}"
+                                                             styleClass="textWidth"/>
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                        </apex:actionRegion>
+                        <apex:pageBlockSection id="TAndCPanelId" columns="1">
+                            
+                            <apex:pageBlockSectionItem >
+                                <apex:outputPanel styleclass="slds-grid slds-grid--align-end" id="HybrisStockRefresh">
+                                    <apex:commandLink styleclass="slds-button slds-button--brand " 
+                                                      style="width: 75px;float:right;" action="{!returnToPage}"  immediate="true" > Back
+                                    </apex:commandLink>
+                                    
+                                    <!-- Changes made as per @US300931 - Draft Product Test -->
+                                    
+                                    <apex:commandLink styleclass="slds-button slds-button--brand" style="width: 75px;" id="hide"
+                                                      action="{!cloneProductTest}" rendered="{!IF(isClone!=false, TRUE, TRUE)}">
+                                        <apex:param assignTo="{!tabnumber}" value="1" name="tabnumber"/>Clone
+                                    </apex:commandLink>
+                                    
+                                    <!-- Changes made as per @US210650 - Draft Product Test -->
+                                    <apex:commandLink styleclass="slds-button slds-button--brand" value="{!strPreviewURL}"
+                                                      style="width: 75px;" target="_blank" action="{!PreviewLink}"
+                                                      rendered="{!IF(AND(AND(NOT(productTestWrapperObj.productTestObj.Status__c == 'Closed - Archived'),NOT(productTestWrapperObj.productTestObj.Status__c =='Closed - Published')),Product_Test__c.Id!=null), TRUE, FALSE)}"> Preview
+                                    </apex:commandLink>
+                                    
+                                    <!-- Changes ends for  @US210650 - Draft Product Test -->
+                                    
+                                    <apex:commandLink styleclass="slds-button slds-button--brand" style="width: 75px;" onclick="return confirm ('There are users which are just approved or in review phase. Are you sure you want to Close the test? This action will move the test to the Test Archive Page.');"
+                                                      action="{!saveProductTest}"   rendered="{!closedStageAlert }" >
+                                        <apex:param assignTo="{!useGITab}" value="true" name="DelRow" />
+                                        <apex:param assignTo="{!disableGIT}" value="false" name="DelRow" />
+                                        <apex:param assignTo="{!tabnumber}" value="1" name="tabnumber" /> Save
+                                    </apex:commandLink>
+                                        
+                                    
+                                    <apex:commandLink styleclass="slds-button slds-button--brand" style="width: 75px;" 
+                                                      action="{!saveProductTest}" rendered="{!IF(closedStageAlert !=true, TRUE, FALSE)}" > 
+                                        <apex:param assignTo="{!useGITab}" value="true" name="DelRow" />
+                                        <apex:param assignTo="{!disableGIT}" value="true" name="DelRow" />
+                                        <apex:param assignTo="{!tabnumber}" value="1" name="tabnumber" /> Save
+                                    </apex:commandLink>
+                                    
+                                    
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                        </apex:pageBlockSection>
+                    </div>
+                    <div id="tab-scoped-2" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-2__item">
+                        <!-- 
+* Description : Multiple product set up in Creation Page
+Multiple product set up - Creation Page (Known/Private Mode)
+* User Story  : US300931 and 334081
+* Modified By : Rahul Sharma
+-->
+                        <apex:pageBlockSection id="ProductPGSection" columns="1">
+                            <apex:pageblockSectionItem rendered="{!If(addMoreProduct == false ,True,False)}">
+                                <apex:outputLabel value="Product Name" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <div class="requiredBlock"></div>
+                                        <apex:inputText value="{!unknownProductName}" styleClass="textWidth" />
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <apex:pageblockSectionItem rendered="{!If(addMoreProduct == true ,True,False)}">
+                                <apex:outputLabel value="Master Product Name"/>
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <div class="requiredBlock"></div>
+                                        <apex:inputText value="{!unknownProductName}" styleClass="textWidth" />
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <!-- Changed end here -->
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Description" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <div class="requiredBlock"></div>
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Product_Description__c}"
+                                                         styleClass="textWidth" />
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Category" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <div class="requiredBlock"></div>
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Product_Category__c}"
+                                                         styleClass="textWidth" />
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image__c}"
+                                              />
+                            <apex:pageblockSectionItem id="ProductImgPanelId">
+                                <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                <span class="helpButtonOn"> Product Image Upload <img src="/s.gif" alt="Help" id="file1" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                <apex:outputPanel >
+                                    <apex:actionRegion >
+                                        <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage.id}"
+                                                         target="_blank" rendered="{!productTestWrapperObj.productImage.Id!=null}">{!productTestWrapperObj.productImage.Name}</apex:outputlink>
+                                    </apex:actionRegion>
+                                    <apex:inputfile value="{!productTestWrapperObj.productImage.body}" filename="{!productTestWrapperObj.productImage.Name}"
+                                                    styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                    />
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Number Of Products" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <div class="requiredBlock"></div>
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Number_of_Products__c}"
+                                                         styleClass="textWidth" />
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <!--
+* Description : Unknown - PDLM - Country admin to insert Product ID
+* User Story  : US354860
+* Modified By : Rahul Sharma
+-->
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Campaign Id" />
+                                <apex:outputPanel >
+                                    
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Campaign_ID__c}" styleClass="textWidth"
+                                                      />
+                                    
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <!-- End Here -->
+                            <apex:pageblockSectionItem >
+                                <apex:outputPanel ></apex:outputPanel>
+                                <apex:outputLink styleclass="slds-button slds-button--brand" target="_blank" value="{!productTestWrapperObj.productTestObj.Preview_Link__c}"  rendered="{!IF(AND((productTestWrapperObj.productTestObj.Campaign_ID__c != null),(productTestWrapperObj.productTestObj.No_Philips_Review__c != true)),true,false)}">BV Preview</apex:outputLink>
+                            </apex:pageblockSectionItem>
+                            <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Manual__c}"
+                                              styleClass="textWidth" rendered="{!displayManualLink}"
+                                              />
+                            <apex:pageblockSectionItem id="ManualPanelId" rendered="{!!displayManualLink}">
+                                <apex:outputLabel value="Product Manual" />
+                                <apex:outputPanel >
+                                    <apex:outputLink value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.manualAttachment.id}"
+                                                     target="_blank" rendered="{!productTestWrapperObj.manualAttachment.Id!=null}">{!productTestWrapperObj.manualAttachment.Name}</apex:outputlink>
+                                    <apex:inputfile value="{!productTestWrapperObj.manualAttachment.body}" filename="{!productTestWrapperObj.manualAttachment.Name}"
+                                                    styleClass="border0" />
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            
+                            <!-- Changes made as per @US210706 - Product Tester - Learn more about this product -->
+                            
+                            <apex:pageBlockSection columns="1" id="productDetailLinkPanelId" rendered="true">
+                                <apex:pageblockSectionItem rendered="{!displayOutput}">
+                                    <apex:outputLabel value="Product Info Link" />
+                                    <apex:inputText value="{!productTestWrapperObj.productTestObj.Product_Detail_Page__c}" styleClass="textWidth"/>
+                                </apex:pageblockSectionItem>
+                                
+                                <apex:pageblockSectionItem rendered="{!displayInput}">
+                                    <apex:outputLabel value="Product Info Link" />
+                                    <apex:outputPanel >
+                                        <apex:inputText value="{!productTestWrapperObj.productTestObj.Product_Detail_Page__c}" styleClass="textWidth" />
+                                        
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                            <apex:pageblockSectionItem >
+                                <span class="helpButtonOn"> {!$Label.B2C_PTP_TANDC} <img src="/s.gif" alt="Help" id="file1" class="helpIcon" title="Please upload file with .pdf extention only and size within 10 mb." value= "Please upload file with .pdf extention only and size within 10 mb."/></span>
+                                <!--  <apex:outputLabel value="Terms & Conditions" />-->
+                                <apex:outputPanel id="pgblckID">
+                                    <apex:outputLink value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.termsAndCondition.id}"
+                                                     target="_blank" rendered="{!productTestWrapperObj.termsAndCondition.Id!=null}">{!productTestWrapperObj.termsAndCondition.Name}</apex:outputlink>
+                                    <apex:inputFile id="tcAttachment" value="{!productTestWrapperObj.termsAndCondition.body}"
+                                                    filename="{!productTestWrapperObj.termsAndCondition.Name}"
+                                                    styleClass="inputfile" onchange="validateTCAttachment();"
+                                                    />
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            
+                            <apex:pageblockSectionItem id="TestDetail">
+                                <apex:outputLabel value="Test Detail Page URL" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <!-- <apex:inputField value="{!productTestWrapperObj.productTestObj.Test_Detail_Page_URL__c}"
+styleClass="textWidth" />
+-->
+                                        <apex:outputLink target="_blank" value="{!productTestWrapperObj.productTestObj.Test_Detail_Page_URL__c}">{!productTestWrapperObj.productTestObj.Test_Detail_Page_URL__c}</apex:outputLink>
+                                        
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="How Does It Work Page URL" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <!--  <apex:inputField value="{!productTestWrapperObj.productTestObj.How_It_Works_Page_URL__c}"
+styleClass="textWidth" />
+-->
+                                        <apex:outputLink target="_blank" value="{!productTestWrapperObj.productTestObj.How_It_Works_Page_URL__c}">{!productTestWrapperObj.productTestObj.How_It_Works_Page_URL__c}</apex:outputLink>
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Contact Page URL" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <!--  <apex:inputField value="{!productTestWrapperObj.productTestObj.How_It_Works_Page_URL__c}"
+styleClass="textWidth" />
+-->
+                                        <apex:outputLink target="_blank" value="{!productTestWrapperObj.productTestObj.Contact_Page_URL__c}">{!productTestWrapperObj.productTestObj.Contact_Page_URL__c}</apex:outputLink>
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Registration Page URL" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <!--  <apex:inputField value="{!productTestWrapperObj.productTestObj.How_It_Works_Page_URL__c}"
+styleClass="textWidth" />
+-->
+                                        <apex:outputLink target="_blank" value="{!productTestWrapperObj.productTestObj.Registration_Page_URL__c}">{!productTestWrapperObj.productTestObj.Registration_Page_URL__c}</apex:outputLink>
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                             <apex:pageblockSectionItem >
+                                <apex:outputLabel value="FAQ Page URL" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <!--  <apex:inputField value="{!productTestWrapperObj.productTestObj.How_It_Works_Page_URL__c}"
+styleClass="textWidth" />
+-->
+                                        <apex:outputLink target="_blank" value="{!productTestWrapperObj.productTestObj.FAQ_Page_URL__c}">{!productTestWrapperObj.productTestObj.FAQ_Page_URL__c}</apex:outputLink>
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+      
+                            
+                            <apex:pageblockSectionItem id="TestArchive" rendered="{!IF(OR((productTestWrapperObj.productTestObj.Status__c =='Closed - Archived'),(productTestWrapperObj.productTestObj.Status__c =='Closed - Published')),true,false)}">
+                                <apex:outputLabel value="Test Archive Page URL" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <!--  <apex:inputField value="{!productTestWrapperObj.productTestObj.How_It_Works_Page_URL__c}"
+styleClass="textWidth" />
+-->
+                                        <apex:outputLink target="_blank" value="{!productTestWrapperObj.productTestObj.Test_Archive_Page_URL__c}">{!productTestWrapperObj.productTestObj.Test_Archive_Page_URL__c}</apex:outputLink>
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <!-- 
+* Description : Multiple product set up in Creation Page
+Multiple product set up - Creation Page (Known/Private Mode)
+* User Story  : US300931 and 334081
+* Modified By : Rahul Sharma
+-->
+                            <apex:repeat value="{!listMultiPrdt}" var="MultiProduct" >
+                                <apex:pageBlockSection id="AddMoreProduct" columns="1" rendered="{!If(addMoreProduct == true ,True,False)}">
+                                    <apex:pageblockSectionItem rendered="{!IF(MultiProduct.prdtNo == 1,true,false)}"> 
+                                        <apex:outputLabel style="font-weight:bold;" value="Product 2" styleClass="textWidth"
+                                                          /> 
+                                    </apex:pageblockSectionItem>    
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtNo == 1),true,false)}"> 
+                                        <apex:outputLabel value="Product" title="Select Product from assigned countries only."
+                                                          /> 
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Product2__c}" styleClass="textWidth"
+                                                         />
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(MultiProduct.prdtNo == 2,true,false)}"> 
+                                        <apex:outputLabel style="font-weight:bold;" value="Product 3" 
+                                                          /> 
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtNo == 2),true,false)}"> 
+                                        <apex:outputLabel value="Product" title="Select Product from assigned countries only."
+                                                          /> 
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Product3__c}" styleClass="textWidth"
+                                                         />
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(MultiProduct.prdtNo == 3,true,false)}"> 
+                                        <apex:outputLabel style="font-weight:bold;" value="Product 4" 
+                                                          /> 
+                                    </apex:pageblockSectionItem>  
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtNo == 3),true,false)}"> 
+                                        <apex:outputLabel value="Product" title="Select Product from assigned countries only."
+                                                          /> 
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Product4__c}" styleClass="textWidth"
+                                                         />
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(MultiProduct.prdtNo == 4,true,false)}"> 
+                                        <apex:outputLabel style="font-weight:bold;" value="Product 5" 
+                                                          /> 
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtNo == 4),true,false)}"> 
+                                        <apex:outputLabel value="Product" title="Select Product from assigned countries only."
+                                                          /> 
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Product5__c}" styleClass="textWidth"
+                                                         />
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(strProductTestType == 'Unknown Products',true,false)}">
+                                        <apex:outputLabel value="Product Name" />
+                                        <apex:outputPanel >
+                                            <div class="requiredInput">
+                                                <div class="requiredBlock"></div>
+                                                <apex:inputText value="{!MultiProduct.prdtName}" styleClass="textWidth" />
+                                            </div>  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),true,false)}">
+                                        
+                                        <apex:outputLabel value="Product Name" />
+                                        <apex:outputPanel >
+                                            <div class="requiredInput">
+                                                <div class="requiredBlock"></div>
+                                                <apex:inputText value="{!MultiProduct.prdtName}" styleClass="textWidth" />
+                                            </div>  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem rendered="{!IF(strProductTestType == 'Unknown Products',true,false)}">
+                                        <span class="helpButtonOn">Product CTN<img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="Please enter CTN of the product" value= "Please enter CTN of the product"/></span>
+                                        <apex:outputPanel >    
+                                            <div class="requiredInput">
+                                                <div class="requiredBlock"></div>
+                                                <apex:inputText value="{!MultiProduct.prdtCTN}"
+                                                                />
+                                            </div>
+                                        </apex:outputPanel>  
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(strProductTestType == 'Unknown Products',true,false)}">
+                                        <apex:outputLabel value="Product Description" />
+                                        <apex:outputPanel >
+                                            <div class="requiredInput">
+                                                <div class="requiredBlock"></div>
+                                                <apex:inputText value="{!MultiProduct.prdtDes}" styleClass="textWidth" />
+                                            </div>  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),true,false)}">
+                                        
+                                        <apex:outputLabel value="Product Description"/>
+                                        <apex:outputPanel >
+                                            <div class="requiredInput">
+                                                <div class="requiredBlock"></div>
+                                                <apex:inputText value="{!MultiProduct.prdtDes}" styleClass="textWidth" />
+                                            </div>  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(strProductTestType == 'Unknown Products',true,false)}">
+                                        <apex:outputLabel value="Product Category" />
+                                        <apex:outputPanel >
+                                            <div class="requiredInput">
+                                                <apex:inputText value="{!MultiProduct.prdtCategory}" styleClass="textWidth" />
+                                            </div>  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),true,false)}">
+                                        
+                                        <apex:outputLabel value="Product Category"/>
+                                        <apex:outputPanel >
+                                            <div class="requiredInput">
+                                                <apex:inputText value="{!MultiProduct.prdtCategory}" styleClass="textWidth" />
+                                            </div>  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>  
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image_1__c}" label="Product Image" rendered="{!If(AND(MultiProduct.prdtNo == 1,strProductTestType == 'Unknown Products'),True,False)}"
+                                                      />
+                                    
+                                    <apex:pageblockSectionItem id="ProductImgPanelId1" rendered="{!If(AND(MultiProduct.prdtNo == 1,strProductTestType == 'Unknown Products'),True,False)}">
+                                        <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                        <span class="helpButtonOn">Product Image Upload <img src="/s.gif" alt="Help" id="imgfile1" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                        <apex:outputPanel >
+                                            <apex:actionRegion >
+                                                <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage1.id}"
+                                                                 target="_blank" rendered="{!productTestWrapperObj.productImage1.Id!=null}">{!productTestWrapperObj.productImage1.Name}</apex:outputlink>
+                                            </apex:actionRegion>
+                                            <apex:inputfile value="{!productTestWrapperObj.productImage1.body}" filename="{!productTestWrapperObj.productImage1.Name}"
+                                                            styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                            />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem> 
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image_2__c}" label="Product Image" rendered="{!If(AND(MultiProduct.prdtNo == 2,strProductTestType == 'Unknown Products'),True,False)}"
+                                                      />
+                                    <apex:pageblockSectionItem id="ProductImgPanelId2" rendered="{!If(AND(MultiProduct.prdtNo == 2,strProductTestType == 'Unknown Products'),True,False)}">
+                                        <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                        <span class="helpButtonOn">Product Image Upload <img src="/s.gif" alt="Help" id="imgfile2" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                        <apex:outputPanel >
+                                            <apex:actionRegion >
+                                                <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage2.id}"
+                                                                 target="_blank" rendered="{!productTestWrapperObj.productImage2.Id!=null}">{!productTestWrapperObj.productImage2.Name}</apex:outputlink>
+                                            </apex:actionRegion>
+                                            <apex:inputfile value="{!productTestWrapperObj.productImage2.body}" filename="{!productTestWrapperObj.productImage2.Name}"
+                                                            styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                            />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image_3__c}" label="Product Image" rendered="{!If(AND(MultiProduct.prdtNo == 3,strProductTestType == 'Unknown Products'),True,False)}"
+                                                      /> 
+                                    <apex:pageblockSectionItem id="ProductImgPanelId3" rendered="{!If(AND(MultiProduct.prdtNo == 3,strProductTestType == 'Unknown Products'),True,False)}">
+                                        <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                        <span class="helpButtonOn">Product Image Upload <img src="/s.gif" alt="Help" id="imgfile3" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                        <apex:outputPanel >
+                                            <apex:actionRegion >
+                                                <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage3.id}"
+                                                                 target="_blank" rendered="{!productTestWrapperObj.productImage3.Id!=null}">{!productTestWrapperObj.productImage3.Name}</apex:outputlink>
+                                            </apex:actionRegion>
+                                            <apex:inputfile value="{!productTestWrapperObj.productImage3.body}" filename="{!productTestWrapperObj.productImage3.Name}"
+                                                            styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                            />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem> 
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image_4__c}" label="Product Image" rendered="{!If(AND(MultiProduct.prdtNo == 4,strProductTestType == 'Unknown Products'),True,False)}"
+                                                      />
+                                    <apex:pageblockSectionItem id="ProductImgPanelId4" rendered="{!If(AND(MultiProduct.prdtNo == 4,strProductTestType == 'Unknown Products'),True,False)}">
+                                        <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                        <span class="helpButtonOn">Product Image Upload <img src="/s.gif" alt="Help" id="imgfile4" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                        <apex:outputPanel >
+                                            <apex:actionRegion >
+                                                <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage4.id}"
+                                                                 target="_blank" rendered="{!productTestWrapperObj.productImage4.Id!=null}">{!productTestWrapperObj.productImage4.Name}</apex:outputlink>
+                                            </apex:actionRegion>
+                                            <apex:inputfile value="{!productTestWrapperObj.productImage4.body}" filename="{!productTestWrapperObj.productImage4.Name}"
+                                                            styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                            />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem> 
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image_1__c}" label="Product Image" rendered="{!If(AND(MultiProduct.prdtNo == 1,strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),True,False)}"
+                                                      />
+                                    
+                                    <apex:pageblockSectionItem id="ProductImgPanelId5" rendered="{!If(AND(MultiProduct.prdtNo == 1,strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),True,False)}">
+                                        <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                        <span class="helpButtonOn">Product Image Upload <img src="/s.gif" alt="Help" id="imgfile1" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                        <apex:outputPanel >
+                                            <apex:actionRegion >
+                                                <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage1.id}"
+                                                                 target="_blank" rendered="{!productTestWrapperObj.productImage1.Id!=null}">{!productTestWrapperObj.productImage1.Name}</apex:outputlink>
+                                            </apex:actionRegion>
+                                            <apex:inputfile value="{!productTestWrapperObj.productImage1.body}" filename="{!productTestWrapperObj.productImage1.Name}"
+                                                            styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                            />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem> 
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image_2__c}" label="Product Image" rendered="{!If(AND(MultiProduct.prdtNo == 2,strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),True,False)}"
+                                                      />
+                                    <apex:pageblockSectionItem id="ProductImgPanelId6" rendered="{!If(AND(MultiProduct.prdtNo == 2,strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),True,False)}">
+                                        <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                        <span class="helpButtonOn">Product Image Upload <img src="/s.gif" alt="Help" id="imgfile2" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                        <apex:outputPanel >
+                                            <apex:actionRegion >
+                                                <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage2.id}"
+                                                                 target="_blank" rendered="{!productTestWrapperObj.productImage2.Id!=null}">{!productTestWrapperObj.productImage2.Name}</apex:outputlink>
+                                            </apex:actionRegion>
+                                            <apex:inputfile value="{!productTestWrapperObj.productImage2.body}" filename="{!productTestWrapperObj.productImage2.Name}"
+                                                            styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                            />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image_3__c}" label="Product Image" rendered="{!If(AND(MultiProduct.prdtNo == 3,strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),True,False)}"
+                                                      /> 
+                                    <apex:pageblockSectionItem id="ProductImgPanelId7" rendered="{!If(AND(MultiProduct.prdtNo == 3,strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),True,False)}">
+                                        <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                        <span class="helpButtonOn">Product Image Upload <img src="/s.gif" alt="Help" id="imgfile3" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                        <apex:outputPanel >
+                                            <apex:actionRegion >
+                                                <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage3.id}"
+                                                                 target="_blank" rendered="{!productTestWrapperObj.productImage3.Id!=null}">{!productTestWrapperObj.productImage3.Name}</apex:outputlink>
+                                            </apex:actionRegion>
+                                            <apex:inputfile value="{!productTestWrapperObj.productImage3.body}" filename="{!productTestWrapperObj.productImage3.Name}"
+                                                            styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                            />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem> 
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Product_Image_4__c}" label="Product Image" rendered="{!If(AND(MultiProduct.prdtNo == 4,strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),True,False)}"
+                                                      />
+                                    <apex:pageblockSectionItem id="ProductImgPanelId8" rendered="{!If(AND(MultiProduct.prdtNo == 4,strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),True,False)}">
+                                        <!-- <apex:outputLabel value="Product Image Upload" /> -->
+                                        <span class="helpButtonOn">Product Image Upload <img src="/s.gif" alt="Help" id="imgfile4" class="helpIcon" title="Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb." value= "Please upload only image of type JPG , JPEG, PNG or GIF and size within 5 mb."/></span>
+                                        <apex:outputPanel >
+                                            <apex:actionRegion >
+                                                <apex:outputLink id="imageLinkId" value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.productImage4.id}"
+                                                                 target="_blank" rendered="{!productTestWrapperObj.productImage4.Id!=null}">{!productTestWrapperObj.productImage4.Name}</apex:outputlink>
+                                            </apex:actionRegion>
+                                            <apex:inputfile value="{!productTestWrapperObj.productImage4.body}" filename="{!productTestWrapperObj.productImage4.Name}"
+                                                            styleClass="inputImagefile" onchange="validateProductImageAttachment();"
+                                                            />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem> 
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != ''),true,false)}">
+                                        <apex:outputLabel value="Product Info Link"/>
+                                        <apex:outputPanel >
+                                            <div class="requiredInput">
+                                                <apex:inputText value="{!MultiProduct.prdtInfoLink}" styleClass="textWidth" /> 
+                                            </div>  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem rendered="{!IF(strProductTestType == 'Unknown Products',true,false)}">
+                                        <apex:outputLabel value="Product Info Link"/>
+                                        <apex:outputPanel >
+                                            <div class="requiredInput">
+                                                <apex:inputText value="{!MultiProduct.prdtInfoLink}" styleClass="textWidth" />
+                                            </div>  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>  
+                                    <apex:pageblockSectionItem rendered="{!IF(MultiProduct.prdtCampgnId != '',true,false)}">
+                                        <apex:outputLabel value="Campaign Id"/>
+                                        <apex:outputPanel >
+                                            <apex:outputText value="{!MultiProduct.prdtCampgnId}" styleClass="textWidth" 
+                                                             />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem >
+                                        <apex:outputPanel ></apex:outputPanel>
+                                        <apex:outputLink styleclass="slds-button slds-button--brand" target="_blank" value="{!MultiProduct.prdtBVLink}"  rendered="{!IF(MultiProduct.prdtCampgnId != null,true,false)}">BV Preview</apex:outputLink>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem rendered="{!IF(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != '',MultiProduct.prdtManual != null),true,false)}">
+                                        <apex:outputLabel value="Product Manual"/>
+                                        <apex:outputPanel >
+                                            <apex:outputText value="{!MultiProduct.prdtManual }" styleClass="textWidth" />  
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>       
+                                    <apex:pageblockSectionItem id="ManualPanelId1" rendered="{!IF(OR(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != '',MultiProduct.prdtManual == null ,MultiProduct.prdtNo == 1),AND( strProductTestType == 'Unknown Products' ,MultiProduct.prdtNo == 1)),true,false)}">                                <apex:outputLabel value="Product Manual" />
+                                        <apex:outputPanel >
+                                            <apex:outputLink value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.manualAttachment1.id}"
+                                                             target="_blank" rendered="{!productTestWrapperObj.manualAttachment1.Id!=null}">{!productTestWrapperObj.manualAttachment1.Name}</apex:outputlink>
+                                            <apex:inputfile value="{!productTestWrapperObj.manualAttachment1.body}" filename="{!productTestWrapperObj.manualAttachment1.Name}"
+                                                            styleClass="border0" />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem id="ManualPanelId2" rendered="{!IF(OR(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != '',MultiProduct.prdtManual == null ,MultiProduct.prdtNo == 2),AND( strProductTestType == 'Unknown Products' ,MultiProduct.prdtNo == 2)),true,false)}">                                <apex:outputLabel value="Product Manual" />
+                                        <apex:outputPanel >
+                                            <apex:outputLink value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.manualAttachment2.id}"
+                                                             target="_blank" rendered="{!productTestWrapperObj.manualAttachment2.Id!=null}">{!productTestWrapperObj.manualAttachment2.Name}</apex:outputlink>
+                                            <apex:inputfile value="{!productTestWrapperObj.manualAttachment2.body}" filename="{!productTestWrapperObj.manualAttachment2.Name}"
+                                                            styleClass="border0" />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem id="ManualPanelId3" rendered="{!IF(OR(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != '',MultiProduct.prdtManual == null ,MultiProduct.prdtNo == 3),AND( strProductTestType == 'Unknown Products' ,MultiProduct.prdtNo == 3)),true,false)}">                                <apex:outputLabel value="Product Manual" />
+                                        <apex:outputPanel >
+                                            <apex:outputLink value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.manualAttachment3.id}"
+                                                             target="_blank" rendered="{!productTestWrapperObj.manualAttachment3.Id!=null}">{!productTestWrapperObj.manualAttachment3.Name}</apex:outputlink>
+                                            <apex:inputfile value="{!productTestWrapperObj.manualAttachment3.body}" filename="{!productTestWrapperObj.manualAttachment3.Name}"
+                                                            styleClass="border0" />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:pageblockSectionItem id="ManualPanelId4" rendered="{!IF(OR(AND(strProductTestType != 'Unknown Products',MultiProduct.prdtCampgnId != '',MultiProduct.prdtManual == null ,MultiProduct.prdtNo == 4),AND( strProductTestType == 'Unknown Products' ,MultiProduct.prdtNo == 4)),true,false)}">                                <apex:outputLabel value="Product Manual" />
+                                        <apex:outputPanel >
+                                            <apex:outputLink value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.manualAttachment4.id}"
+                                                             target="_blank" rendered="{!productTestWrapperObj.manualAttachment4.Id!=null}">{!productTestWrapperObj.manualAttachment4.Name}</apex:outputlink>
+                                            <apex:inputfile value="{!productTestWrapperObj.manualAttachment4.body}" filename="{!productTestWrapperObj.manualAttachment4.Name}"
+                                                            styleClass="border0" />
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:commandLink action="{!removeProduct}" 
+                                                      styleclass="slds-button slds-button--brand"
+                                                      style="float:right;width: 137px;" 
+                                                      >
+                                        <apex:param assignTo="{!delRowIndex2}" value="{!MultiProduct.prdtNo}" name="DelRow"
+                                                    /> Remove Product
+                                    </apex:commandLink>
+                                </apex:pageBlockSection>
+                            </apex:repeat>
+                            <!--apex:pageblockSection id="testId">
+<apex:pageblockSectionItem>
+
+<apex:outputPanel>
+<div>Hello</div>
+</apex:outputPanel>
+</apex:pageblockSectionItem>
+</apex:pageblockSection-->
+                            <apex:outputPanel >
+                                      <img style="float:right;margin: 8px;" src="/s.gif" alt="Help" id="imgfile2" class="helpIcon" title="It is not possible to add a product once it's been moved to Enlistment open stage" value= "It is not possible to add a product once it's been moved to Enlistment open stage"/>
+                                <apex:commandButton styleclass="slds-button slds-button--brand" style="float:right;"               
+                                                    value="Add Product" title="Add Product" 
+                                                    action="{!addProduct}" id="addPrdtBtn"
+                                                    disabled="{!disableAddPrdtBtn}" 
+                                                    ></apex:commandButton>
+                            </apex:outputPanel>
+                            <!--rendered="{!if(productTestWrapperObj.productTestObj.Status__c=='Draft',true,false)}" -->
+                            <!-- Changes end here -->
+                            <!-- Changes ends for  @US210706 - Product Tester - Learn more about this product -->
+                            
+                            <apex:outputPanel styleclass="slds-grid slds-grid--align-end">
+                                <apex:commandLink styleclass="slds-button slds-button--brand " 
+                                                  style="width: 75px;float:right;" action="{!returnToPage}"  immediate="true" > Back
+                                </apex:commandLink>
+                                <!-- Changes made as per @US210650 - Draft Product Test -->
+                                <apex:commandLink styleclass="slds-button slds-button--brand" value="{!strPreviewURL}"
+                                                  style="width: 75px;" target="_blank" action="{!PreviewLink}"
+                                                  rendered="{!IF(AND(AND(NOT(productTestWrapperObj.productTestObj.Status__c == 'Closed - Archived'),NOT(productTestWrapperObj.productTestObj.Status__c =='Closed - Published')),Product_Test__c.Id!=null), TRUE, FALSE)}"> Preview
+                                </apex:commandLink>
+                                
+                                <!-- Changes ends for  @US210650 - Draft Product Test -->
+                                
+                                <apex:commandLink styleclass="slds-button slds-button--brand" style="width: 75px;"
+                                                  action="{!saveProductTest}">
+                                    <apex:param assignTo="{!useProductTab}" value="true" name="saveRow" />
+                                    <apex:param assignTo="{!disableGIT}" value="false" name="DelRow" />
+                                    <apex:param assignTo="{!tabnumber}" value="2" name="tabnumber" /> Save
+                                </apex:commandLink>
+                                
+                            </apex:outputPanel>
+                        </apex:pageBlockSection>
+                        
+                    </div>
+                    <div id="tab-scoped-3" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-3__item">
+                        <!-- Add product list for assignment US371941 @Rahul Sharma -->
+                        <div style="border-bottom: 2px solid #000;">
+                            <apex:pageBlockSection columns="1">
+                                <apex:pageblockSectionItem >
+                                    <apex:outputLabel styleClass="slds-m-left-large"><span style="font-weight:bold;">Here you can upload additional product images and videos which will be displayed on the test detail page.</span></apex:outputLabel>
+                                </apex:pageblockSectionItem>
+                                <apex:pageblockSectionItem rendered="{!If(isMultiProduct == true,True,False)}">
+                                    <apex:outputLabel rendered="{!If(isMultiProduct == true,True,False)}">Choose Product:</apex:outputLabel>
+                                    <apex:selectList value="{!Product}" multiselect="False" size="1" rendered="{!If(isMultiProduct == true,True,False)}" styleclass="slds-m-left--x-small">
+                                        <apex:selectOptions value="{!products}"/>
+                                    </apex:selectList>
+                                </apex:pageblockSectionItem>
+                                <apex:pageblockSectionItem rendered="{!If(isMultiProduct == true,True,False)}">
+                                    <apex:outputLabel rendered="{!If(isMultiProduct == true,True,False)}">Chosen Product:</apex:outputLabel>
+                                    <apex:outputField value="{!productTestWrapperObj.productTestObj.Admin_use_product_ctn__c}" label="Choosen Product" rendered="{!If(isMultiProduct == true,True,False)}"/> 
+                                </apex:pageblockSectionItem>
+                                <apex:pageblockSectionItem >
+                                    <apex:outputPanel styleclass="slds-grid slds-grid--align-end">
+                                        <!--apex:actionRegion id="area51" renderRegionOnly="false" reRender="tab-scoped-3"-->
+                                        <apex:commandLink styleclass="slds-button slds-button--brand" rendered="{!If(isMultiProduct == true,True,False)}" style="width: 75px;"
+                                                          action="{!saveProductTest}" >
+                                            <apex:param assignTo="{!useFileTab}" value="true" name="saveRow" />
+                                            <apex:param assignTo="{!tabnumber}" value="3" name="tabnumber" /> Save
+                                        </apex:commandLink>
+                                        <!--/apex:actionRegion-->
+                                        <!-- end here -->
+                                        <apex:commandLink styleclass="slds-button slds-button--brand " style="width: 75px;float:right;" action="{!returnToPage}"  immediate="true" > Back
+                                        </apex:commandLink> 
+                                    </apex:outputPanel>
+                                </apex:pageblockSectionItem>
+                                <apex:pageblockSectionItem >
+                                    &nbsp;
+                                </apex:pageblockSectionItem>
+                            </apex:pageBlockSection>
+                        </div>
+                        <apex:iframe src="/apex/B2C_PTP_AddFilesRecord?id={!productTestWrapperObj.productTestObj.Id}" />
+                    </div>
+                    <div id="tab-scoped-4" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-4__item">
+                        <apex:pageBlockSection columns="1">
+                            <!-- US845621 -->
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Terms of participation" />
+                                <apex:outputPanel >
+                                    <!--  <div class="requiredInput">
+<div class="requiredBlock"></div> -->
+                                    <apex:inputField value="{!productTestWrapperObj.productTestObj.Terms_of_participation__c}"/>
+                                    <!--       </div> -->
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="PTP T&Cs" />
+                                <apex:outputPanel >
+                                    <!--  <div class="requiredInput">
+<div class="requiredBlock"></div>
+<apex:inputField value="{!productTestWrapperObj.productTestObj.PTP_T_C__c}" style="width:1200px;length:100px"/>                    
+</div> -->
+                                    
+                                    <apex:outputLink value="/servlet/servlet.FileDownload?file={!productTestWrapperObj.termsAndCondition.id}"
+                                                     target="_blank" rendered="{!productTestWrapperObj.termsAndCondition.Id!=null}">Read Terms &amp; Conditions</apex:outputlink>
+                                    
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            
+                            
+                            
+                            <!-- US845621 -->
+                            
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Profile" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <div class="requiredBlock"></div>
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Tester_Profile_Specification__c}"
+                                                         />
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <apex:pageblockSectionItem >
+                                <apex:outputLabel value="Process" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <div class="requiredBlock"></div>
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Test_Process__c}"
+                                                         />
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageblockSectionItem>
+                            <!--   <apex:pageblockSectionItem >
+<apex:outputLabel value="Instructions" />
+<apex:outputPanel >
+<div class="requiredInput">
+<div class="requiredBlock"></div>
+<apex:inputField value="{!productTestWrapperObj.productTestObj.Instruction__c}" />
+</div>
+</apex:outputPanel>
+</apex:pageblockSectionItem>
+-->
+                        </apex:pageBlockSection> <br/>
+                        <apex:actionRegion >
+                            <apex:pageBlockTable id="enlistmentSection" value="{!listEnlistmentQuestions}" var="enlistmentQ">
+                                
+                                
+                                <apex:column headerValue="Type of Question" style="width:20%;" id="col1">
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:selectList size="1" value="{!enlistmentQ.typeOfQuestion}">
+                                                <apex:actionSupport event="onchange" action="{!AnsweringOptionVisible}" reRender="enlistmentSection">
+                                                    <!--<apex:param name="tabNumber" assignTo="{!tabnumber1}" value="3"/> -->
+                                                </apex:actionSupport>
+                                                <apex:selectOptions value="{!QuestionOptions}">
+                                                </apex:selectOptions>
+                                            </apex:selectList>
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:column>
+                                
+                                <apex:column headerValue="Enlistment Question" style="width:35%;padding:5px;" headerClass="centertext">
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputTextArea value="{!enlistmentQ.enlistmentQuestion}" style="width:400px;"
+                                                                />
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:column>
+                                
+                                <apex:column headerValue="Answering Options" style="width:20%;padding:5px;cellpadding:20px;"
+                                             id="Options2">
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputTextArea value="{!enlistmentQ.answeringOptions}" style="width:300px;"
+                                                                id="options1" rendered="{!enlistmentQ.rows}"
+                                                                />
+                                            
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:column>
+                                <apex:column headerValue="Eligible Answers" style="width:20%;padding:5px;cellpadding:20px;"
+                                             id="Options3">
+                                    <apex:outputPanel >
+                                        <div class="requiredInput">
+                                            <div class="requiredBlock"></div>
+                                            <apex:inputTextArea value="{!enlistmentQ.eligibleAnswers}" style="width:300px;"
+                                                                id="options4" rendered="{!enlistmentQ.rows}"
+                                                                />
+                                            
+                                        </div>
+                                    </apex:outputPanel>
+                                </apex:column>
+                                <apex:column headerValue="Action" style="width:20%;" styleclass="slds-text-align--center">
+                                    <apex:commandLink styleclass="slds-button slds-button--brand" style="float:centre;width: 100px;"
+                                                      action="{!removeEnlistmentQuestion}" reRender="enlistmentQPanel,enlistmentSection,enlistmentButton"
+                                                      rendered="{!If(enlistmentQ.questionNumber > 3,true,false)}">
+                                        <apex:param assignTo="{!delRowIndex}" value="{!enlistmentQ.questionNumber}" name="DelRow"
+                                                    /> Delete
+                                    </apex:commandLink>
+                                </apex:column>
+                            </apex:pageBlockTable>
+                            <apex:pageBlockSection columns="1" id="enlistmentButton">
+                                <apex:commandButton styleclass="slds-button slds-button--brand" style="float:right;"
+                                                    value="Add question" title="Add question" action="{!addEnlistmentQuestion}"
+                                                    id="addQuestionBtn" disabled="{!disableAddQBtn}"
+                                                    reRender="enlistmentQPanel,enlistmentSection,enlistmentButton"
+                                                    />
+                                <apex:outputPanel styleclass="slds-grid slds-grid--align-end">
+                                    <apex:commandLink styleclass="slds-button slds-button--brand " 
+                                                      style="width: 75px;float:right;" action="{!returnToPage}"  immediate="true" > Back
+                                    </apex:commandLink> 
+                                    <!-- Changes made as per @US210650 - Draft Product Test -->
+                                    <apex:commandLink styleclass="slds-button slds-button--brand" value="{!strPreviewURL}"
+                                                      style="width: 75px;" target="_blank" action="{!PreviewLink}"
+                                                      rendered="{!Product_Test__c.Id!=null}"> Preview
+                                        <apex:param name="strCommmunityPage" value="B2C_PTP_EnlistComponent" assignTo="{!strCommmunityPage}"/>
+                                        
+                                    </apex:commandLink>
+                                    <!-- Changes ends for  @US210650 - Draft Product Test -->
+                                    <apex:commandLink styleclass="slds-button slds-button--brand" style="width: 75px;"
+                                                      action="{!saveProductTest}">
+                                        <apex:param assignTo="{!tabnumber}" value="3" name="tabnumber" />
+                                        <apex:param assignTo="{!disableGIT}" value="false" name="DelRow" />
+                                        <apex:param assignTo="{!useEnlistmentTab}" value="true" name="saveRow" /> Save
+                                    </apex:commandLink>
+                                    
+                                </apex:outputPanel>
+                            </apex:pageBlockSection>
+                        </apex:actionRegion>
+                        
+                    </div>
+                    <div id="tab-scoped-5" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-5__item">
+                        <div class="paddingBottom">
+                            <apex:outputPanel styleclass="slds-grid slds-grid--align-end ">
+                                <apex:commandLink styleclass="slds-button slds-button--brand" value="{!strPreviewURL}"
+                                                  style="float:right;width: 75px;" target="_blank"
+                                                  action="{!PreviewLink}" rendered="{!IF(AND(AND(NOT(productTestWrapperObj.productTestObj.Status__c == 'Closed - Archived'),NOT(productTestWrapperObj.productTestObj.Status__c =='Closed - Published')),Product_Test__c.Id!=null), TRUE, FALSE)}">
+                                    Preview
+                                    <apex:param name="strCommmunityPage" value="B2C_PTP_ProductReviewStage" assignTo="{!strCommmunityPage}"/>
+                                </apex:commandLink>  
+                                <apex:commandLink styleclass="slds-button slds-button--brand " 
+                                                  style="width: 75px;float:right;" action="{!returnToPage}"  immediate="true" > Back
+                                </apex:commandLink> 
+                            </apex:outputPanel>
+                        </div>
+                        <div class="">
+                            <apex:iframe src="/apex/B2C_PTP_NewQuestionnaire?id={!productTestWrapperObj.productTestObj.Id}"
+                                         />
+                        </div>
+                    </div>
+                    <div id="tab-scoped-7" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-5__item">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-2">
+                                <ul class="slds-tabs--scoped__nav" role="tablist">
+                                    <li id="Batch1" class="slds-tabs--scoped__item slds-text-heading--label "
+                                        role="presentation">
+                                        <a class="slds-tabs--scoped__link" onclick="onQuestionnaireTabClick('Batch1','tab-Batch1');"
+                                           href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                                           aria-controls="tab-Batch1" id="tab-Batch1__item">{!$Label.B2C_PTP_Questionnaire1}</a>
+                                    </li>
+                                    <li id="Batch2" class="slds-tabs--scoped__item slds-text-heading--label "
+                                        role="presentation">
+                                        <a class="slds-tabs--scoped__link" onclick="onQuestionnaireTabClick('Batch2','tab-Batch2');"
+                                           href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                                           aria-controls="tab-Batch2" id="tab-Batch2__item">{!$Label.B2C_PTP_Questionnaire2}</a>
+                                    </li>
+                                    <li id="Batch3" class="slds-tabs--scoped__item slds-text-heading--label "
+                                        role="presentation">
+                                        <a class="slds-tabs--scoped__link" onclick="onQuestionnaireTabClick('Batch3','tab-Batch3');"
+                                           href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false"
+                                           aria-controls="tab-Batch3" id="tab-Batch3__item">{!$Label.B2C_PTP_Questionnaire3}</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2" style="padding: 9px 13px 0;">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_3-of-4">
+                                        <!-- <apex:inputCheckbox label="Allow for more Questions" title="Allow for more Questions" value="{!productTestWrapperObj.productTestObj.Allow_More_PDLM_Question__c}" ><span>Allow for more Questions:&nbsp;&nbsp;</span></apex:inputCheckbox> -->
+                                        <apex:inputCheckbox label="Enable multiple questionnaires" title="Enable multiple questionnaires" value="{!productTestWrapperObj.productTestObj.Allow_More_PDLM_Question__c}" ><span>Enable multiple questionnaires:&nbsp;&nbsp;</span></apex:inputCheckbox>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-4" style="text-align: right;">
+                                        <apex:commandLink styleclass="slds-button slds-button--brand" style="width: 75px;" action="{!saveProductTest}">Save</apex:commandLink>
+                                        <apex:commandLink styleclass="slds-button slds-button--brand" value="{!strPreviewURL}"
+                                                          style="float:right;width: 75px;" target="_blank"
+                                                          action="{!PreviewLink}" rendered="{!IF(AND(AND(NOT(productTestWrapperObj.productTestObj.Status__c == 'Closed - Archived'),NOT(productTestWrapperObj.productTestObj.Status__c =='Closed - Published')),Product_Test__c.Id!=null), TRUE, FALSE)}">
+                                            Preview
+                                            <apex:param name="strCommmunityPage" value="B2C_PTP_ProductReviewStage" assignTo="{!strCommmunityPage}"/>
+                                        </apex:commandLink>                                       
+                                        <apex:commandLink styleclass="slds-button slds-button--brand " 
+                                                          style="width: 75px;" action="{!returnToPage}"  immediate="true" > Back
+                                        </apex:commandLink>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab-Batch1" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-Batch1__item">
+                        
+                        <apex:iframe src="/apex/B2C_PTP_NewQuestionnaire?id={!productTestWrapperObj.productTestObj.Id}&batch=Questionnaire 1"
+                                     />
+                    </div>
+                    <div id="tab-Batch2" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-Batch2__item">
+                        
+                        <apex:iframe src="/apex/B2C_PTP_NewQuestionnaire?id={!productTestWrapperObj.productTestObj.Id}&batch=Questionnaire 2"
+                                     />
+                    </div>
+                    <div id="tab-Batch3" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-Batch3__item">
+                        
+                        
+                        <apex:iframe src="/apex/B2C_PTP_NewQuestionnaire?id={!productTestWrapperObj.productTestObj.Id}&batch=Questionnaire 3"
+                                     />
+                    </div>
+                    
+                    <div id="tab-scoped-6" class="slds-tabs--scoped__content slds-hide" role="tabpanel"
+                         aria-labelledby="tab-scoped-6__item">
+                        <!--Instructions -->
+                        
+                        <apex:pageBlockSection columns="1">
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Product Testing Instructions" />
+                                <apex:outputPanel >
+                                    <div class="requiredInput">
+                                        <div class="requiredBlock"></div>
+                                        <apex:inputField value="{!productTestWrapperObj.productTestObj.Instruction__c}" />
+                                    </div>
+                                </apex:outputPanel>
+                            </apex:pageBlockSectionItem>
+                            <apex:actionRegion > 
+                                <apex:pageBlockSection columns="1" id="ReviewPlatformSection">
+                                    
+                                    
+                                    <apex:repeat value="{!listReviewPlatform}" var="ReviewPlatform1">
+                                        <apex:pageBlockSection id="ReviewPlatformPanel" columns="1">
+                                            <!-- 
+* Description : Multiple product set up in Creation Page
+Multiple product set up - Creation Page (Known/Private Mode)
+* User Story  : US300931 and 334081
+* Modified By : Rahul Sharma -->
+                                            
+                                            <apex:outputLabel rendered="{!ReviewPlatform1.ReviewNumber == 1}"><b>Philips Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 2}"><b>Retailer 1 Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 3}"><b>Retailer 2 Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 4}"><b>Retailer 3 Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 5}"><b>Retailer 4 Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 6}"><b>Retailer 5 Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 7}"><b>Retailer 6 Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 8}"><b>Retailer 7 Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 9}"><b>Retailer 8 Review</b></apex:outputLabel>
+                                            <apex:outputLabel style="padding-top: 12px;display: inline-block;" rendered="{!ReviewPlatform1.ReviewNumber == 10}"><b>Retailer 9 Review</b></apex:outputLabel>
+                                            <apex:pageblockSectionItem >
+                                                <apex:outputLabel value="Platform Name" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                    <apex:inputText value="{!ReviewPlatform1.ReviewName}" label="Platform Name" styleClass="textWidth"/>
+                                                    </div>
+                                                    </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(productTestWrapperObj.productTestObj.Product_Name_1__c == null, productTestWrapperObj.productTestObj.Product_Name_2__c == null,productTestWrapperObj.productTestObj.Product_Name_3__c == null,productTestWrapperObj.productTestObj.Product_Name_4__c == null) ,True,False)}">
+                                                <apex:outputLabel value="Submission URL" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewURL}" label="Submission URL" styleClass="textWidth" accesskey=""/> <!-- Platform URL && -->
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(OR(productTestWrapperObj.productTestObj.Product_Name_1__c != null, productTestWrapperObj.productTestObj.Product_Name_2__c != null,productTestWrapperObj.productTestObj.Product_Name_3__c != null,productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}">
+                                                <apex:outputLabel value="Submission URL Product 1" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewURL}" label="Submission URL Product 1" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!-- Review 1-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 1, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!productTestWrapperObj.productTestObj.Product_Review_links_for_retailers_1__c}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 1, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}">
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!productTestWrapperObj.productTestObj.Product_Review_links_for_retailers_2__c}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 1, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}">
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!productTestWrapperObj.productTestObj.Product_Review_links_for_retailers_3__c}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 1, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}">
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!productTestWrapperObj.productTestObj.Product_Review_links_for_retailers_4__c}" label="Submission URL Product 5" styleClass="textWidth" />   
+                                                        
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!--Added by sayali for US 1340124--Start-->
+                                            
+                                            <!-- Review 2-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 2, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 2, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 2, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 2, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            
+                                            <!-- Review 3-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 3, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 3, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 3, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 3, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                        
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!-- Review 4-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 4, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 4, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 4, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 4, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                        
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!-- Review 5-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 5, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 5, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 5, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 5, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                        
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!-- Review 6-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 6, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 6, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 6, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 6, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                        
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!-- Review 7-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 7, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 7, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 7, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 7, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                        
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!-- Review 8-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 8, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 8, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 8, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 8, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                        
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!-- Review 9-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 9, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 9, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 9, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 9, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                        
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <!-- Review 10-->
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 10, productTestWrapperObj.productTestObj.Product_Name_1__c != null) ,True,False)}">
+                                                <apex:outputLabel value="Submission URL Product 2" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd2}" label="Submission URL Product 2" styleClass="textWidth"  />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 10, productTestWrapperObj.productTestObj.Product_Name_2__c != null) ,True,False)}">
+                                                <apex:outputLabel value="Submission URL Product 3" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd3}" label="Submission URL Product 3" styleClass="textWidth"  />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 10, productTestWrapperObj.productTestObj.Product_Name_3__c != null) ,True,False)}">
+                                                <apex:outputLabel value="Submission URL Product 4" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd4}" label="Submission URL Product 4" styleClass="textWidth"  />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            <apex:pageblockSectionItem rendered="{!If(AND(ReviewPlatform1.ReviewNumber == 10, productTestWrapperObj.productTestObj.Product_Name_4__c != null) ,True,False)}" >
+                                                <apex:outputLabel value="Submission URL Product 5" />
+                                                <apex:outputPanel >
+                                                    <div class="requiredInput">
+                                                        <apex:outputPanel styleClass="requiredBlock" rendered="{!ReviewPlatform1.ReviewNumber != 1}"></apex:outputPanel>
+                                                        <apex:inputText value="{!ReviewPlatform1.ReviewPlatformURLPrd5}" label="Submission URL Product 5" styleClass="textWidth" />
+                                                    </div>
+                                                </apex:outputPanel>
+                                            </apex:pageblockSectionItem>
+                                            
+                                            <!--Added by sayali for US 1340124--End-->
+                                            <!-- changes end here -->
+                                            <apex:commandLink action="{!removeReviewPlatform}" reRender="ReviewPlatformSection,ReviewPlatformPanel" 
+                                                              styleclass="slds-button slds-button--brand"
+                                                              style="float:right;width: 106px;margin-top: -41px;" 
+                                                              rendered="{!If(ReviewPlatform1.ReviewNumber != 1 ,True,False)}">
+                                                <apex:param assignTo="{!delRowIndex1}" value="{!ReviewPlatform1.ReviewNumber}" name="DelRow"
+                                                            /> Delete
+                                            </apex:commandLink>
+                                        </apex:pageBlockSection>
+                                    </apex:repeat>
+                                    <apex:commandButton styleclass="slds-button slds-button--brand" style="float:right;"
+                                                        value="Add Platform" title="Add Review Platform"
+                                                        action="{!addReviewPlatform}" id="addReviewPlatformBtn"
+                                                        disabled="{!disableAddReviewBtn}" reRender="ReviewPlatformSection,ReviewPlatformPanel"
+                                                        />
+                                    <apex:pageblockSectionItem > 
+                                        
+                                        <apex:outputPanel >
+                                            <div style="text-align: right;">
+                                                <div class="requiredBlock"></div>
+                                                <div style="float: right;padding-top: 3px;">
+                                                    <apex:inputField value="{!productTestWrapperObj.productTestObj.No_Philips_Review__c}" />
+                                                </div>
+                                                <div style="padding-right: 6px;float: right;">
+                                                    <span class="helpButtonOn"> No Philips Review <img src="/s.gif" alt="Help" id="type1" class="helpIcon" title="By checking this box the �Philips review� option will not be enabled. This option can allow you to set up product tests and have exclusive content only for external retailers." value= "By checking this box the �Philips review� option will not be enabled.This option can allow you to set up product tests and have exclusive content only for external retailers."/></span>
+                                                </div>
+                                                <div style="clear:both;"></div>
+                                            </div>
+                                        </apex:outputPanel>
+                                    </apex:pageblockSectionItem>
+                                    <apex:outputPanel styleclass="slds-grid slds-grid--align-end">
+                                        <apex:commandLink styleclass="slds-button slds-button--brand " 
+                                                          style="width: 75px;float:right;" action="{!returnToPage}"  immediate="true" > Back
+                                        </apex:commandLink>
+                                        <!-- Changes made as per @US210650 - Draft Product Test -->
+                                        <apex:commandLink styleclass="slds-button slds-button--brand" value="{!strPreviewURL}"
+                                                          style="float:right;width: 75px;" target="_blank"
+                                                          action="{!PreviewLink}" rendered="{!IF(AND(AND(NOT(productTestWrapperObj.productTestObj.Status__c == 'Closed - Archived'),NOT(productTestWrapperObj.productTestObj.Status__c =='Closed - Published')),Product_Test__c.Id!=null), TRUE, FALSE)}">
+                                            Preview
+                                            <apex:param name="strCommmunityPage" value="B2C_PTP_ProductReviewStage" assignTo="{!strCommmunityPage}"/>
+                                        </apex:commandLink>
+                                        <!-- Changes ends for  @US210650 - Draft Product Test -->
+                                        <apex:commandLink styleclass="slds-button slds-button--brand" style="float:right;width: 75px;"
+                                                          action="{!saveProductTest}">
+                                            <apex:param assignTo="{!tabnumber}" value="5" name="tabnumber" />
+                                            <apex:param assignTo="{!disableGIT}" value="false" name="DelRow" />
+                                            <apex:param assignTo="{!useReviewTab}" value="true" name="saveRow" /> Save
+                                        </apex:commandLink>
+                                    </apex:outputPanel>
+                                    
+                                </apex:pageBlockSection>
+                            </apex:actionRegion>
+                        </apex:pageBlockSection>
+                        
+                    </div>
+                    
+                </div>
+                
+            </apex:pageBlock>
+        </div> 
+        
+    </apex:form>
+    
+</apex:page>

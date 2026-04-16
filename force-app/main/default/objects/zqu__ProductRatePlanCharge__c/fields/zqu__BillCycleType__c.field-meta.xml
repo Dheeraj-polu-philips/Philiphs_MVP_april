@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__BillCycleType__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Specifies how to determine the billing day for the charge. If you want to use the BillCycleDay field, then set this field value to SpecificDayofMonth.</description>
+    <label>Bill Cycle Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Default From Customer Account</fullName>
+                <default>false</default>
+                <label>Default From Customer Account</label>
+            </value>
+            <value>
+                <fullName>Specific Day of Month</fullName>
+                <default>false</default>
+                <label>Specific Day of Month</label>
+            </value>
+            <value>
+                <fullName>Subscription Start Day</fullName>
+                <default>false</default>
+                <label>Subscription Start Day</label>
+            </value>
+            <value>
+                <fullName>Charge Trigger Day</fullName>
+                <default>false</default>
+                <label>Charge Trigger Day</label>
+            </value>
+            <value>
+                <fullName>Specific Day of Week</fullName>
+                <default>false</default>
+                <label>Specific Day of Week</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

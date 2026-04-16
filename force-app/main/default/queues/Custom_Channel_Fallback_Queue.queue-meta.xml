@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Custom Channel Fallback Queue</name>
+    <queueMembers>
+        <users>
+            <user>partner.hyekyung.pyo@philips.com</user>
+            <user>jeayeon_kim@trans-cosmos.co.kr.b2c</user>
+            <user>kumin.jung@philips.com</user>
+            <user>partner.saikiran.putta@philips.com</user>
+            <user>sapark@philips-service.co.kr</user>
+            <user>partner.wonhye.chu@philips.com</user>
+            <user>wjchoi1@philips-service.co.kr</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>Care_Korea_General</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+</Queue>

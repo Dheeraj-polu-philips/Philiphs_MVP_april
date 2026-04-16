@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_MAGThreeChars</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(WC_MAG__c),LEN(WC_MAG__c) &lt;3)</errorConditionFormula>
+    <errorDisplayField>WC_MAG__c</errorDisplayField>
+    <errorMessage>MAG should be of 3 Characters</errorMessage>
+</ValidationRule>

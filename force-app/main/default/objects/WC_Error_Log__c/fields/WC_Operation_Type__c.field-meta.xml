@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Operation_Type__c</fullName>
+    <description>This field is use to store the value of Operation Type,
+FOC
+Credit  Order
+RIW
+PreScreening
+BusinessRules
+Valorisation
+SalesOrder
+Closure
+EC1
+Email Template
+Flow Error</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>Operation Type</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

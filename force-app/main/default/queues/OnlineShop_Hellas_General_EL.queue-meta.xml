@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>OnlineShop_Hellas_General_EL</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>OCPG_OnlineShop_Hellas_General_EL</publicGroup>
+        </publicGroups>
+    </queueMembers>
+    <queueRoutingConfig>OnlineShop_Hellas_General_EL</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveAgentSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+    </queueSobject>
+</Queue>

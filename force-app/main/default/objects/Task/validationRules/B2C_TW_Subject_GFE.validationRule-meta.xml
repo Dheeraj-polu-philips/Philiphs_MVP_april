@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_TW_Subject_GFE</fullName>
+    <active>true</active>
+    <description>Subject cannot be edited once Good Faith Effort task is created</description>
+    <errorConditionFormula>AND (ISCHANGED( Subject ),
+  OR(
+     CONTAINS(PRIORVALUE(Subject), &quot;Good Faith Attempt Week 1&quot;),
+     CONTAINS(PRIORVALUE(Subject), &quot;Good Faith Attempt Week 2&quot;),
+      CONTAINS(PRIORVALUE(Subject), &quot;Good Faith Attempt Week 3&quot;)
+       
+   )
+)</errorConditionFormula>
+    <errorMessage>Subject cannot be changed for Good Faith Attempt task</errorMessage>
+</ValidationRule>

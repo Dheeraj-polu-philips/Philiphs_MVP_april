@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FieldSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__Acceptance_Activation_Date</fullName>
+    <description>New Quote Customer Acceptance Date and Service Activation Date</description>
+    <displayedFields>
+        <field>zqu__Service_Activation_Date__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <displayedFields>
+        <field>zqu__Customer_Acceptance_Date__c</field>
+        <isFieldManaged>false</isFieldManaged>
+        <isRequired>false</isRequired>
+    </displayedFields>
+    <label>Acceptance and Activation Date</label>
+</FieldSet>

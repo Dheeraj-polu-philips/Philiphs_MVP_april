@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Name_Should_Not_Be_Changed</fullName>
+    <active>false</active>
+    <description>Name, should not be able to change by other than &apos;System Admin&apos; Profile</description>
+    <errorConditionFormula>AND((ISCHANGED(Name) &amp;&amp;
+$Profile.Name &lt;&gt; &apos;System Administrator&apos;) ,(ISCHANGED(Name) &amp;&amp; $Profile.Name&lt;&gt;&apos;Integration Agent 2&apos;))</errorConditionFormula>
+    <errorDisplayField>Name</errorDisplayField>
+    <errorMessage>Name Field is not editable</errorMessage>
+</ValidationRule>

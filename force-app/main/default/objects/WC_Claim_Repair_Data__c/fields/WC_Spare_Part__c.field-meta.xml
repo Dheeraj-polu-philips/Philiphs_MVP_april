@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Spare_Part__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Spare Part</label>
+    <referenceTo>WC_Spare_Part__c</referenceTo>
+    <relationshipLabel>Claim Repair Data</relationshipLabel>
+    <relationshipName>Claim_Repair_Data</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

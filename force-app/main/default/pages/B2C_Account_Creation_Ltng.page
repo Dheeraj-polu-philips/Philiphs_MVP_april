@@ -1,0 +1,84 @@
+<apex:page standardController="Case" lightningStylesheets="true"  extensions="B2C_AccountSearchControllerLtng" sidebar="false" showHeader="false">
+    <apex:stylesheet value="/sCSS/21.0/sprites/1297816277000/Theme3/default/gc/versioning.css" />   
+    <apex:stylesheet value="/sCSS/21.0/sprites/1297816277000/Theme3/default/gc/extended.css" />
+    
+    <script language = "javascript" src='/canvas/sdk/js/publisher.js'>
+    function validateFields(validateName){ 
+        alert(validateName);
+        if(validateName){
+            
+            Sfdc.canvas.publisher.publish({ name: "publisher.close", payload:{ refresh: "true" }});
+            
+        }
+    }
+    function backToSearch(){
+        if((typeof sforce != 'undefined') && sforce && (!!sforce.one))
+        {
+            
+            sforce.one.navigateToURL('/apex/B2C_Account_Search_Ltng');
+        }
+        else
+        {
+            windows.location.assign = '/apex/B2C_Account_Search';
+        }
+        
+    }
+    function refreshAndClose() {
+        alert('inside function');
+        //location.reload();
+        //sforce.one.navigateToSObject(caseId);
+        Sfdc.canvas.publisher.publish({ name: "publisher.close", payload:{ refresh: "true" }});
+    }
+    </script>
+    
+    
+    <script>
+    function validateonsave()
+    {
+        
+        var country = document.getElementById('j_id0:accCreationForm:pb1:pbs2:r1:0:j_id33').value;
+        var street = document.getElementById('j_id0:accCreationForm:pb1:pbs2:r1:2:j_id33').value;
+        
+        if(country == '' && street != '' )
+        {
+            alert('Please select Country as you have filled in the street.');
+            return false;
+        } 
+        return true;
+    }
+    </script>   
+    <apex:form id="accCreationForm">
+        
+        <apex:pageMessages ></apex:pageMessages>
+        <apex:pageBlock id="pb1">
+            <apex:inputField id="transactionId" value="{!account['DFGTransactionId__c']}" style="display:none"/>
+            
+            <apex:pageBlockSection id="pbs1" title="Account Information" collapsible="false">
+                <apex:repeat value="{!AccountFields}"  var="f"> 
+                    <apex:inputField value="{!account[f.fieldPath]}" rendered="{!If((f.fieldPath=='FirstName' || f.fieldPath=='LastName' || f.fieldPath=='Middle_Name__c' ),false,true)}"/>
+                    <apex:inputText value="{!account[f.fieldPath]}" label="{!If((f.label=='Middle_Name__c'),'Middle Name',f.label)}" rendered="{!If((f.fieldPath=='FirstName' || f.fieldPath=='LastName' || f.fieldPath=='Middle_Name__c' ),true,false)}"/>
+                </apex:repeat>
+            </apex:pageBlockSection>
+            <apex:pageBlockSection id="pbs2" title="Address Information" collapsible="false">
+                <apex:repeat value="{!AccountAddressFields}" var="f1" id="r1">
+                    <apex:inputField value="{!account[f1.fieldPath]}" label="{!If((f1.label=='Home Country Code'),'Home Country',f1.label)}" />
+                </apex:repeat>
+            </apex:pageBlockSection>
+            
+            <center>
+            <apex:actionStatus id="disablebtn">
+                   <apex:facet name="stop">
+                <apex:commandButton value="{!$Label.B2C_SaveAssociate}" action="{!saveAccount}" rerender="accCreationForm"  onClick="if(!validateonsave()) return false;" onComplete="validateFields({!validateName});" status="disablebtn" disabled="false"/>
+                </apex:facet>    
+                   <apex:facet name="start">
+                            <apex:commandButton style="margin-center: 450px" status="disablebtn" value="Processing.." disabled="true"/>
+                   </apex:facet>
+             </apex:actionStatus>
+               <!-- <apex:commandButton value="{!$Label.B2C_SaveAssociate}" action="{!saveAccount}" rerender="accCreationForm"  onClick="if(!validateonsave()) return false;" onComplete="validateFields({!validateName});"/> -->
+               <apex:commandButton value="{!$Label.B2C_Close}" action="{!close}"  style="width:60px" />
+                
+                
+            </center>
+        </apex:pageBlock>    
+    </apex:form>
+</apex:page>

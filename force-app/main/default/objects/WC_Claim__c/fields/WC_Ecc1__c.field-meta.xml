@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Ecc1__c</fullName>
+    <formula>wc_Labour_charges_cur__c+wc_Handling_repair_charges_cur__c+wc_Home_Service_charges_cur__c+wc_Handling_Product_Exchange_charges_cur__c+wc_Handling_Collection_Point_charges_cur__c+wc_Handling_Refund_Charges_cur__c+WC_Handling_Voucher_Charges__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Ecc1</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

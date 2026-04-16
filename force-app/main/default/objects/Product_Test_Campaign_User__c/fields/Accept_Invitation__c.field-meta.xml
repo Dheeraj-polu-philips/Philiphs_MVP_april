@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Accept_Invitation__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Product_Test__r.Locale__r.PTP_Unique_Langauge_ID__c != &apos;&apos;,$Setup.B2C_PTP_Community_URL__c.B2C_PTP_Community_URL_Address__c +&apos;?language=&apos;+Product_Test__r.Locale__r.PTP_Unique_Langauge_ID__c+&apos;&amp;locale=&apos;+Product_Test__r.Locale__r.Loacle_ID__c+&apos;&amp;action=accept&amp;cu=&apos;+Product_Test__r.Product_Test_Number__c+&apos;_&apos;+Id+&apos;&amp;status=InvitationOpen&apos;, 
+$Setup.B2C_PTP_Community_URL__c.B2C_PTP_Community_URL_Address__c +&apos;?language=&apos;+Product_Test__r.Locale__r.SFDC_Language_ID__c+&apos;&amp;locale=&apos;+Product_Test__r.Locale__r.Loacle_ID__c+&apos;&amp;action=decline&amp;cu=&apos;+Product_Test__r.Product_Test_Number__c+&apos;_&apos;+Id+&apos;&amp;status=InvitationOpen&apos; )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Accept Invitation</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

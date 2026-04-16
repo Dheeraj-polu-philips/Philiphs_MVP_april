@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Has_Session_Expired_or_Active__c</fullName>
+    <description>It shows messaging session status as &apos;Active&apos; or &apos;Ended&apos; or &apos;Responded&apos; based on Waiting time in Queue(Formula Field) before 24 hours and anything after 24 hours it shows &apos;Expired&apos; and for &apos;Out Of Business Hours&apos; it shows &apos;Out Of Business Hours&apos;.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+isOutOfBusinessHour__c == true,&apos;Out Of Business Hours&apos;,
+IF(
+AND(
+Waiting_Time_in_Queue__c &lt;24 ,ISBLANK(EndTime)),&apos;Active&apos;,
+IF
+(AND
+(Waiting_Time_in_Queue__c &gt;=24,ISBLANK(EndTime)),&apos;Expired&apos;,&apos;Responded&apos;)))</formula>
+    <label>Messaging Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

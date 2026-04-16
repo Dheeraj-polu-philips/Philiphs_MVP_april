@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Care_India_General</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>OCPG_Care_India_General</publicGroup>
+        </publicGroups>
+        <users>
+            <user>partner.saikiran.putta@philips.com</user>
+            <user>partner.vyshnavi.dakarapu@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>Care_India_General</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveAgentSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

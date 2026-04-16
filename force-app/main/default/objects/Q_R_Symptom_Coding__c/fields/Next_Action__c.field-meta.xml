@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Next_Action__c</fullName>
+    <description>US252471:Selecting Symptom Codes - Custom Object for coding matrix</description>
+    <label>Next Action</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No further action required</fullName>
+                <default>false</default>
+                <label>No further action required</label>
+            </value>
+            <value>
+                <fullName>Quality Escalation</fullName>
+                <default>false</default>
+                <label>Quality Escalation</label>
+            </value>
+            <value>
+                <fullName>Safety Escalation</fullName>
+                <default>false</default>
+                <label>Safety Escalation</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

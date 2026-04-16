@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>FK_NAME</field>
+    </columns>
+    <columns>
+        <field>Product_Test_Registration__c.Shipping_Address__c</field>
+    </columns>
+    <columns>
+        <field>Product_Test_Registration__c.Status__c</field>
+    </columns>
+    <columns>
+        <field>Product_Test_Registration__c.Tracking_Number__c</field>
+    </columns>
+    <description>Default filter for Product Test ID removed.</description>
+    <filter>
+        <criteriaItems>
+            <column>Product_Test_Registration__c.Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Approved,Product Sent,Product Test</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>Registrations approved_updated</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntityCustomEntity$Product_Test__c$Product_Test_Registration__c@Product_Test_Registration__c.Person_Account__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Product_Test__c.Publication_End_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

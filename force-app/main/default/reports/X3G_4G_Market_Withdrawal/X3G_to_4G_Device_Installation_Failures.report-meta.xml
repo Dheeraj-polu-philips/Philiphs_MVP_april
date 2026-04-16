@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ServiceContract.Cases__r$Program_Code__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Id</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Account.Id</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Id</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Account</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Street_of_Active_Service_Address__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$City_1__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$State_of_Active_Service_Address__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Zip_of_Active_Service_Address__c</field>
+    </columns>
+    <currency>USD</currency>
+    <description>This report is used to identify 3G to 4G swaps that were unsuccessful.</description>
+    <filter>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Origin</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>3G/4G Outreach</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Case_Domain__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Medical Alert Service</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Case_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Home Communicator</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Case_Reason__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Audio or Connectivity Problems</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract$Program_Code__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>MA777,MA778</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Case_Action_Resolution__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Pending follow-up call</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Status</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Closed</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Case_Detail__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Poor Cellular Coverage</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract$Service_Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>New,Active</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>z_3G to 4G Device Installation Failures</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Service_Contracts_with_Cases_and_Activities__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ServiceContract$ActivationDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

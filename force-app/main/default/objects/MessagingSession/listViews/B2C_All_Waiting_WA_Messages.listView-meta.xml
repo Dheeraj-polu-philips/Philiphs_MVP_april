@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_All_Waiting_WA_Messages</fullName>
+    <columns>Name</columns>
+    <columns>MessagingChannel</columns>
+    <columns>Status</columns>
+    <columns>Has_Session_Expired_or_Active__c</columns>
+    <columns>Country__c</columns>
+    <columns>Case_Status__c</columns>
+    <columns>Owner</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>StartTime</columns>
+    <columns>Waiting_Time_in_Queue__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status</field>
+        <operation>equals</operation>
+        <value>2</value>
+    </filters>
+    <filters>
+        <field>CreatedDate</field>
+        <operation>equals</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>ChannelType</field>
+        <operation>equals</operation>
+        <value>9,8</value>
+    </filters>
+    <label>All Waiting WA Messages</label>
+</ListView>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2B_Device_Fulfillment</fullName>
+    <active>true</active>
+    <description>Created for US274481</description>
+    <label>B2B Device Fulfillment</label>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Draft</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Ordered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Order Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Order Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sent for Account Managers Approval</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Prompt xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>New Article guidance Copy Copy</masterLabel>
+    <promptVersions>
+        <body>&lt;p&gt;&lt;u&gt;I want to create a new article&lt;/u&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;ol&gt;&lt;li&gt;Click on the &quot;&lt;b&gt;New&lt;/b&gt;&quot; button! If you are asked to choose a record type and not sure which one, always select the one named &quot;&lt;b&gt;Old&lt;/b&gt;&quot;.&lt;/li&gt;&lt;li&gt;A pop up will come up in the screen.&lt;/li&gt;&lt;li&gt;There, fill in at least the &lt;b&gt;&lt;i&gt;Title, Creator, Article Category and Grant Group fields&lt;/i&gt;&lt;/b&gt;. They are all under the General Information section. If not sure what to select for &lt;b&gt;Article category&lt;/b&gt;,&lt;b&gt; &lt;/b&gt;pick &quot;&lt;b&gt;Frequently Asked Question&lt;/b&gt;&quot;.&lt;/li&gt;&lt;li&gt;Save to proceed.&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;u&gt;I want to view or edit an existing article &lt;/u&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;You have at your disposal the list views functionality that enables you to search and view your existing articles. There are predefined list views for your own draft articles, your organization&apos;s draft and published articles, and you can create your own list views too. Watch the video as well to get a better understanding on how to best utilize list views.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;At this point, you can close this small pop-up window. In the knowledge article record page itself you will get further guidance via a new pop up.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</body>
+        <customApplication>Knowledge_Management_Console</customApplication>
+        <delayDays>1</delayDays>
+        <displayType>DockedComposer</displayType>
+        <endDate>2030-10-22</endDate>
+        <header>You are at the main knowledge screen</header>
+        <isPublished>true</isPublished>
+        <masterLabel>New Article guidance Copy Copy</masterLabel>
+        <publishedDate>2020-11-15</publishedDate>
+        <shouldDisplayActionButton>false</shouldDisplayActionButton>
+        <shouldIgnoreGlobalDelay>true</shouldIgnoreGlobalDelay>
+        <startDate>2020-10-09</startDate>
+        <targetPageKey1>Knowledge_Article__ka</targetPageKey1>
+        <targetPageKey2>list</targetPageKey2>
+        <targetPageType>standard__objectPage</targetPageType>
+        <timesToDisplay>1</timesToDisplay>
+        <title>Create new or view/edit existing ?</title>
+        <userAccess>Everyone</userAccess>
+        <userProfileAccess>Everyone</userProfileAccess>
+        <versionNumber>1</versionNumber>
+        <videoLink>https://www.youtube.com/embed/Q-d_lZJBYVM</videoLink>
+    </promptVersions>
+</Prompt>

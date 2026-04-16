@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <calculatedFormula>(Case.IsOptInAccount__c:SUM / RowCount ) * 100</calculatedFormula>
+        <datatype>number</datatype>
+        <description>This formula calculates % of accounts with Opt In is checked</description>
+        <developerName>FORMULA2</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>% of Accounts with Opt In checked</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <aggregates>
+        <calculatedFormula>(Case.IsOptOutAccount__c:SUM / RowCount ) * 100</calculatedFormula>
+        <datatype>number</datatype>
+        <description>This formula calculates % of accounts with Opt Out is checked</description>
+        <developerName>FORMULA3</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>% of Accounts with Opt Out checked</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <aggregates>
+        <calculatedFormula>(Case.IsUnderAgeAccount__c:SUM / RowCount ) * 100</calculatedFormula>
+        <datatype>number</datatype>
+        <description>This formula calculated the % of account with Under Age is checked</description>
+        <developerName>FORMULA4</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>% of Account with Under Age checked</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <aggregates>
+        <calculatedFormula>(Case.IsGenderAccount__c:SUM/RowCount) * 100</calculatedFormula>
+        <datatype>number</datatype>
+        <description>This formula field will calculate percent of accounts with gender filled</description>
+        <developerName>FORMULA6</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>% of Accounts with Gender</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <aggregates>
+        <calculatedFormula>(Case.IsBirthDateAccount__c:SUM/RowCount) * 100</calculatedFormula>
+        <datatype>number</datatype>
+        <description>This formula calculates percentage of account with date of birth not blank</description>
+        <developerName>FORMULA7</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>% of Accounts with DOB not blank</masterLabel>
+        <scale>2</scale>
+    </aggregates>
+    <columns>
+        <field>OWNER</field>
+    </columns>
+    <columns>
+        <field>CASE_NUMBER</field>
+    </columns>
+    <columns>
+        <field>Case.IsOptInAccount__c</field>
+    </columns>
+    <columns>
+        <field>Case.IsOptOutAccount__c</field>
+    </columns>
+    <columns>
+        <field>Case.IsUnderAgeAccount__c</field>
+    </columns>
+    <columns>
+        <field>Case.IsGenderAccount__c</field>
+    </columns>
+    <columns>
+        <field>Case.IsBirthDateAccount__c</field>
+    </columns>
+    <columns>
+        <field>SUBJECT</field>
+    </columns>
+    <columns>
+        <field>CREATED_DATE</field>
+    </columns>
+    <columns>
+        <field>AGE</field>
+    </columns>
+    <columns>
+        <field>OPEN</field>
+    </columns>
+    <columns>
+        <field>CLOSED</field>
+    </columns>
+    <columns>
+        <field>ACCOUNT.NAME</field>
+    </columns>
+    <columns>
+        <field>Case.Business_Type__c</field>
+    </columns>
+    <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>OWNER_ROLE</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>contains</operator>
+            <value>SITEL – Brazil</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ACCOUNT.OWNER</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notEqual</operator>
+            <value>,Admin User</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Month</dateGranularity>
+        <field>CREATED_DATEONLY</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Case.Country__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>ACCOUNT.OWNER</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>New Data Quality account report-Gr 2</name>
+    <params>
+        <name>units</name>
+        <value>h</value>
+    </params>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CaseList</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CREATED_DATEONLY</dateColumn>
+        <interval>INTERVAL_THISMONTH</interval>
+    </timeFrameFilter>
+</Report>

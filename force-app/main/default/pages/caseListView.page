@@ -1,0 +1,28 @@
+<apex:page standardController="Case" action="{!doSomething}" recordSetVar="Cases" extensions="ListCaseViewController">
+    <apex:includeLightning />
+    <apex:slds />
+    <style>
+        .close-btn{text-align: right;color: white;font-size: 20px;padding: 0.5%;cursor: pointer;}
+    </style>
+    <script src="{!$Label.jQuery_CDN}"></script>
+    <div id="lightning" />
+
+    <script>
+    
+    var caseIds = "{!caseIdStr}";
+    
+    $Lightning.use("c:CaseIdListViewApp", function() 
+        {
+            // Added JSENCODE by Anshuman Pratap Singh US ST-3361035
+            console.log('Case Id', '{!JSENCODE($CurrentPage.parameters.Id)}');
+            console.log('CaseId***'+caseIds);
+            $Lightning.createComponent("c:caseListViewIds",{"caseIds" : caseIds},"lightning",
+                                       function(cmp) 
+            							{
+                                            // sforce.one.navigateToURL("/500/o");
+                                           
+                });
+        });
+</script>
+    <input type="hidden" id="leadHiddenId" value="{!$CurrentPage.parameters.Id}"/>
+    </apex:page>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Teleperformance Dubai</name>
+    <queueMembers>
+        <roleAndSubordinates>
+            <roleAndSubordinate>Contactopia_UAE_Manager</roleAndSubordinate>
+        </roleAndSubordinates>
+        <roleAndSubordinatesInternal>
+            <roleAndSubordinateInternal>Teleperformance_Dubai_Middle_East</roleAndSubordinateInternal>
+            <roleAndSubordinateInternal>Teleperformance_Dubai_Middle_East_Agent</roleAndSubordinateInternal>
+            <roleAndSubordinateInternal>Teleperformance_Dubai_Middle_East_Manager</roleAndSubordinateInternal>
+        </roleAndSubordinatesInternal>
+        <roles>
+            <role>Contactopia_Global</role>
+            <role>Contactopia_UAE</role>
+            <role>Philips_Global</role>
+        </roles>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

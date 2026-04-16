@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__RevenueRecognitionRuleName__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Determines when to recognize the revenue for this charge.</description>
+    <label>Revenue Recognition Rule Name</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Recognize upon invoicing</fullName>
+                <default>false</default>
+                <label>Recognize upon invoicing</label>
+            </value>
+            <value>
+                <fullName>Recognize daily over time</fullName>
+                <default>false</default>
+                <label>Recognize daily over time</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

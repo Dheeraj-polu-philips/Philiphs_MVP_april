@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>WhatsApp_Messaging_Portugal_OS</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>OCPG_OnlineShop_Portugal_General</publicGroup>
+            <publicGroup>WhatsApp_Messaging_Portugal_OS</publicGroup>
+        </publicGroups>
+    </queueMembers>
+    <queueRoutingConfig>OnlineShop_Portugal_General</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+</Queue>

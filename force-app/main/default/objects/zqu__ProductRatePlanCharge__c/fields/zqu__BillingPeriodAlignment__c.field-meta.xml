@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__BillingPeriodAlignment__c</fullName>
+    <deprecated>false</deprecated>
+    <description>Aligns charges within the same subscription if multiple charges begin on different dates.</description>
+    <label>Billing Period Alignment</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Align To Charge</fullName>
+                <default>false</default>
+                <label>Align To Charge</label>
+            </value>
+            <value>
+                <fullName>Align To Subscription Start</fullName>
+                <default>false</default>
+                <label>Align To Subscription Start</label>
+            </value>
+            <value>
+                <fullName>Align To Term Start</fullName>
+                <default>false</default>
+                <label>Align To Term Start</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

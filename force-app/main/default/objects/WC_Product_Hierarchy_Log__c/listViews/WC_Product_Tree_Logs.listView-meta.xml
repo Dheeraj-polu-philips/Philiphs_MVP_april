@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Product_Tree_Logs</fullName>
+    <columns>NAME</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>WC_Rule_Id__c</columns>
+    <columns>WC_Message__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Product Hierarchy Logs</label>
+    <sharedTo>
+        <role>WCMS</role>
+    </sharedTo>
+</ListView>

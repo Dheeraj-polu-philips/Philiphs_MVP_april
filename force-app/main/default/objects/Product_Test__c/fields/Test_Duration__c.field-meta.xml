@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Test_Duration__c</fullName>
+    <description>Auto calculates - 3 weeks i,e 21 days from start date</description>
+    <formula>Test_Start_Date__c + 21</formula>
+    <inlineHelpText>Auto calculates - 3 weeks i,e 21 days from start date</inlineHelpText>
+    <label>Test Duration</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

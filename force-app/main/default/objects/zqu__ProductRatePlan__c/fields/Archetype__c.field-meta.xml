@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Archetype__c</fullName>
+    <label>Archetype</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BuyNow</fullName>
+                <default>false</default>
+                <label>BuyNow</label>
+            </value>
+            <value>
+                <fullName>Buy(Deferred Payments)</fullName>
+                <default>false</default>
+                <label>Buy(Deferred Payments)</label>
+            </value>
+            <value>
+                <fullName>Try&amp;Buy/Lease</fullName>
+                <default>false</default>
+                <label>Try&amp;Buy/Lease</label>
+            </value>
+            <value>
+                <fullName>Access</fullName>
+                <default>false</default>
+                <label>Access</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

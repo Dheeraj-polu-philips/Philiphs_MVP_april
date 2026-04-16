@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Small_Material_Amount__c</fullName>
+    <formula>if (WC_Claims__r.WC_In_Warranty__c =True,  WC_Associated_Product_Group__r.WC_Small_Material_In_Warranty__c ,WC_Associated_Product_Group__r.WC_Small_Material_Out_of_Warranty__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Small Material Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

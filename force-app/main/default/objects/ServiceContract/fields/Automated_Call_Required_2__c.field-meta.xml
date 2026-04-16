@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Automated_Call_Required_2__c</fullName>
+    <description>B2CR2 US91357 - The &apos;Perform Check-Ins?&apos; is a field in Vantive application with values of &apos;Yes&apos; and &apos;No&apos;. This is an indicator for a &apos;soundbite&apos; automated call to be made if there is no &apos;check in&apos; from PERS or PMD device.</description>
+    <label>Automated Call Required</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Yes</fullName>
+                <default>false</default>
+                <label>Yes</label>
+            </value>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ValidityPeriodType__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The period in which the prepayment units are valid to use as defined in a prepayment charge.</description>
+    <inlineHelpText>The period in which the prepayment units are valid to use as defined in a prepayment charge.</inlineHelpText>
+    <label>Validity Period Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Subscription Term</fullName>
+                <default>false</default>
+                <label>Subscription Term</label>
+            </value>
+            <value>
+                <fullName>Annual</fullName>
+                <default>false</default>
+                <label>Annual</label>
+            </value>
+            <value>
+                <fullName>Semi-Annual</fullName>
+                <default>false</default>
+                <label>Semi-Annual</label>
+            </value>
+            <value>
+                <fullName>Quarter</fullName>
+                <default>false</default>
+                <label>Quarter</label>
+            </value>
+            <value>
+                <fullName>Month</fullName>
+                <default>false</default>
+                <label>Month</label>
+            </value>
+            <value>
+                <fullName>Semi_Annual</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Semi_Annual</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

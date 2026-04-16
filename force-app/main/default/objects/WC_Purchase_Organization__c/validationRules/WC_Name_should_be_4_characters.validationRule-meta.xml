@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Name_should_be_4_characters</fullName>
+    <active>false</active>
+    <errorConditionFormula>LEN(Name)  &gt;= 5</errorConditionFormula>
+    <errorMessage>Purchase Organization Name can have length up to only 4 characters</errorMessage>
+</ValidationRule>

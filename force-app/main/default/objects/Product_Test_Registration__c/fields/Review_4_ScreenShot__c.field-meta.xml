@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Review_4_ScreenShot__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (ISBLANK(Review_4_AttachmentId__c),IF(ISBLANK(Review_4_Image_URL__c) , &quot;No Image Available&quot;, IMAGE(Review_4_Image_URL__c&amp;&quot;?hei=200&amp;$pnglarge$&quot;,&quot;Review 4 ScreenShot&quot;)),IF(ISBLANK(Review_4_Image_URL__c) , &quot;No Image Available&quot;, IMAGE(Review_4_Image_URL__c, &quot;Review 4 ScreenShot&quot;,300,300)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Review 4 ScreenShot</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

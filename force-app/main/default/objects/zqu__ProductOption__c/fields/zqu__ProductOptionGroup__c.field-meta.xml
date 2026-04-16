@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ProductOptionGroup__c</fullName>
+    <deleteConstraint>Cascade</deleteConstraint>
+    <deprecated>false</deprecated>
+    <description>The product group which contains this product option.</description>
+    <label>Product Option Group</label>
+    <referenceTo>zqu__ProductOptionGroup__c</referenceTo>
+    <relationshipLabel>Product Options</relationshipLabel>
+    <relationshipName>ProductOptions</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

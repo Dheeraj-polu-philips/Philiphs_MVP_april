@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Informatica_Updated_Products</fullName>
+    <columns>NAME</columns>
+    <columns>Business_Group_Name__c</columns>
+    <columns>Image_thumbnail__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ProductIdPFS__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>GrantGroup__c</field>
+        <operation>equals</operation>
+        <value>Funai,Woox</value>
+    </filters>
+    <label>Informatica Updated Products</label>
+    <language>en_US</language>
+</ListView>

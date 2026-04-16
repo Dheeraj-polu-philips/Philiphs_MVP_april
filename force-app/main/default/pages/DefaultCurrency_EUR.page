@@ -1,0 +1,5 @@
+<apex:page standardController="WC_Product_Service_Policy__c" >
+ <script>
+      window.top.location.href = '/lightning/o/WC_Product_Service_Policy__c/new?nooverride=1&defaultFieldValues=CurrencyIsoCode=EUR';
+  </script>
+</apex:page>

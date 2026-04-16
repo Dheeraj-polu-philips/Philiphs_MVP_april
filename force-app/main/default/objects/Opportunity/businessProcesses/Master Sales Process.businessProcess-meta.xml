@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BusinessProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Master Sales Process</fullName>
+    <isActive>true</isActive>
+    <values>
+        <fullName>Cancelled by customer</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Develop</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Identify</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Lost</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Not pursuing</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Order Booked</fullName>
+        <default>false</default>
+    </values>
+    <values>
+        <fullName>Qualify</fullName>
+        <default>false</default>
+    </values>
+</BusinessProcess>

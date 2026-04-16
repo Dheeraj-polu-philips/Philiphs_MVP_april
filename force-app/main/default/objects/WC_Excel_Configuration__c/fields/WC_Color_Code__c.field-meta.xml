@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Color_Code__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    TEXT(WC_Type__c) = &apos;All claims&apos;,
+    CASE(
+        WC_Section__c,
+        &apos;Claim Number&apos;, &apos;A8E7A6&apos;,
+        &apos;Claimer Information&apos;, &apos;CAD3DC&apos;,
+        &apos;Claim Identification&apos;, &apos;F7D8B9&apos;,
+        &apos;Status&apos;, &apos;A8E7A6&apos;,
+        &apos;Claimed Product&apos;, &apos;FFA518&apos;,
+        &apos;Business Partner&apos;, &apos;CAD3DC&apos;,
+        &apos;Selling Dealer&apos;, &apos;A8E7A6&apos;,
+        &apos;Consumer&apos;, &apos;FFA518&apos;,
+        &apos;IRIS Coding&apos;, &apos;CAD3DC&apos;,
+        &apos;Additional Details&apos;, &apos;FFFA66&apos;,
+        &apos;Additional Cost Category&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 1&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 2&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 3&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 4&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 5&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 6&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 7&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 8&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 9&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 10&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 11&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 12&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 13&apos;, &apos;7FC0ED&apos;,
+        &apos;Additional Cost Category 14&apos;, &apos;7FC0ED&apos;,
+        &apos;Repair Data&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 1&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 2&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 3&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 4&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 5&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 6&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 7&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 8&apos;, &apos;A8E7A6&apos;,
+        &apos;Repair Data 9&apos;, &apos;A8E7A6&apos;,
+        &apos;00BFFF&apos;
+    ),
+    CASE(
+        WC_Section__c,
+        &apos;Claim Identification&apos;, &apos;BFC9CA&apos;,
+        &apos;Business Partner&apos;, &apos;B6D0E2&apos;,
+        &apos;Selling Dealer&apos;, &apos;87CEEB&apos;,
+        &apos;Claimed Product&apos;, &apos;96DED1&apos;,
+        &apos;Consumer&apos;, &apos;F39C12&apos;,
+        &apos;IRIS Coding&apos;, &apos;FFFF00&apos;,
+        &apos;Additional Cost Category&apos;, &apos;AEEAFC&apos;,
+        &apos;00BFFF&apos;
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Color Code</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

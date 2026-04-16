@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Opportunity</entityName>
+    <fieldName>StageName</fieldName>
+    <masterLabel>BP_Opportunity_Path</masterLabel>
+    <pathAssistantSteps>
+        <info>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 516pt;&quot; width=&quot;688&quot;&gt;&lt;tbody&gt;&lt;tr height=&quot;20&quot; style=&quot;height: 15.0pt;&quot;&gt;&lt;td colspan=&quot;1&quot; rowspan=&quot;1&quot; class=&quot;xl65&quot; height=&quot;20&quot; width=&quot;688&quot; style=&quot;height: 15.0pt; width: 516pt;&quot;&gt;Customer changed their mind.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Cancelled by customer</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;Clarify the value and specifics of solution&lt;/li&gt;&lt;li&gt;Link your solution to the customers pain removal&lt;/li&gt;&lt;li&gt;Demonstrate the clinical, business and personal impact of your solution&lt;/li&gt;&lt;li&gt;Address Objections &lt;/li&gt;&lt;li&gt;Confirm agreement on the clinical, business, and personal pain&lt;/li&gt;&lt;li&gt;Confirm your solution will impact their clinical or practice pain points&lt;/li&gt;&lt;li&gt;Gain confirmation on solution acceptance&lt;/li&gt;&lt;li&gt;Propose next steps&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Develop</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;Review account, what is potential for upsell/cross sell&lt;/li&gt;&lt;li&gt;Review practice website and/or social media&lt;/li&gt;&lt;li&gt;What is the objective for the call?&lt;/li&gt;&lt;li&gt;Start the sales call via FSR or ISR&lt;/li&gt;&lt;li&gt;Establish Credibility and Trust&lt;/li&gt;&lt;li&gt;Identify decision makers, purchasing process and pain points&lt;/li&gt;&lt;li&gt;Propose specific time allocation for meeting (s) &lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Identify</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 516pt;&quot; width=&quot;688&quot;&gt;&lt;tbody&gt;&lt;tr height=&quot;20&quot; style=&quot;height: 15.0pt;&quot;&gt;&lt;td colspan=&quot;1&quot; rowspan=&quot;1&quot; class=&quot;xl65&quot; height=&quot;20&quot; width=&quot;688&quot; style=&quot;height: 15.0pt; width: 516pt;&quot;&gt;Opportunity is lost and closed.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Lost</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;table class=&quot;ql-table-blob&quot; border=&quot;0&quot; style=&quot;width: 516pt;&quot; width=&quot;688&quot;&gt;&lt;tbody&gt;&lt;tr height=&quot;20&quot; style=&quot;height: 15.0pt;&quot;&gt;&lt;td colspan=&quot;1&quot; rowspan=&quot;1&quot; class=&quot;xl65&quot; height=&quot;20&quot; width=&quot;688&quot; style=&quot;height: 15.0pt; width: 516pt;&quot;&gt;Opportunity is not progressing at this time.&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</info>
+        <picklistValueName>Not pursuing</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;p&gt;Opportunity is won via a purchase&lt;/p&gt;</info>
+        <picklistValueName>Order Booked</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <info>&lt;ul&gt;&lt;li&gt;Ask open ended questions (who,what,why,where,how)&lt;/li&gt;&lt;li&gt;Uncover objections&lt;/li&gt;&lt;li&gt;Focus on clinical and practice challenges&lt;/li&gt;&lt;li&gt;Paraphrase the content and pain back to the customer&lt;/li&gt;&lt;li&gt;Identify Philips unique solutions to address confirmed pain&lt;/li&gt;&lt;/ul&gt;</info>
+        <picklistValueName>Qualify</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>BP_Oral_Health_Opportunity</recordTypeName>
+</PathAssistant>

@@ -1,0 +1,645 @@
+<apex:page standardController="Knowledge_Article__kav" sidebar="False" showHeader="false" extensions="B2C_KnowledgeArticleController" tabStyle="Knowledge_Article__kav" action="{!insertArticle}" >
+<script>function setFocusOnLoad() {}</script>
+<apex:form id="form">  
+<apex:includeScript value="{!URLFOR($Resource.Showdown, '/showdown-master/dist/showdown.js')}"/>
+<apex:includeScript value="{!URLFOR($Resource.Showdown, '/showdown-master/dist/showdown.min.js')}"/>
+<apex:includeScript value="/soap/ajax/32.0/apex.js"/>
+<apex:includeScript value="/support/console/20.0/integration.js"/>
+<apex:includeScript value="/xdomain/xdomain.js"/>
+<apex:includeScript value="/soap/ajax/32.0/connection.js"/>
+<apex:includeScript value="/support/console/30.0/integration.js"/>
+  <apex:includeScript value="/support/console/25.0/integration.js"/>
+  <apex:includeScript value="/support/console/35.0/integration.js"/>
+   
+
+<script type="text/javascript">
+function openattachment(attachmenturl)
+{
+    window.open(attachmenturl);
+}
+</script>
+<script type="text/javascript">    
+    function getHTML(s)
+    {
+        var converter = new showdown.Converter(),
+        text = s;
+        html = converter.makeHtml(text);
+        showhtml(html);
+    }    
+</script>
+
+    <script type="text/javascript">
+        function testSetTabTitle() {
+            
+            sforce.console.setTabTitle('{!article.ArticleNumber}');
+        }
+        var pageLoad = window.onload;
+          window.onload = function() {
+                if (pageLoad) {
+                        pageLoad();
+                }
+                  testSetTabTitle();
+          }
+    </script>
+    <script type="text/javascript">
+  function func()
+  {
+  alert('Your feedback was processed successfully. Thank you for taking the time!');
+  }
+  </script>
+  <script type="text/javascript">
+  function func1()
+  {
+  alert('Please enter something to submit the Feedback.');
+  }
+  </script>
+ 
+  <script type="text/javascript">   
+         
+   function ReturntoCase(bool){
+       if(bool=='true'){ 
+         alert('You don\'t have permission to do this.');
+        }    
+           sforce.console.getPrimaryTabIds(showTabId);
+           sforce.console.getFocusedPrimaryTabId(showTabId,false);
+           //find the ID of the current tab
+           sforce.console.getEnclosingTabId(closeSubtab);
+     }  
+              var closeSubtab = function closeSubtab(result) {
+                      var tabId = result.id;
+                      sforce.console.closeTab(tabId);
+                       RefreshPrimaryTab();
+               }; 
+                 function RefreshPrimaryTab() 
+                {
+                  sforce.console.getFocusedPrimaryTabId(showTabId,false);
+                }
+               
+                var showTabId = function showTabId(result) 
+                {
+                    var ptabId = result.id;
+                //    alert('primaryTabId ' + ptabId );
+                    sforce.console.refreshPrimaryTabById(ptabId , true);
+               }; 
+   </script>
+   
+   <apex:pageBlock id="Block" title="{!article.Title}" tabStyle="Case">
+   
+            <apex:pageBlockSection title="Additional Information" columns="2" id="addInfo">
+            <apex:outputPanel >
+                <apex:outputText title="Last Modified By"> <b>Last Modified By: </b></apex:outputText>
+                <apex:outputText title="Last Modified By" value="{!article.LastModifiedBy.Name}, {!article.LastModifiedDate}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Grant Group: </b></apex:outputText><apex:outputText value="{!grantGrp}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Countries: </b></apex:outputText><apex:outputText value="{!Countries}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Version: </b></apex:outputText><apex:outputText value="{!Knowledge_Article__kav.VersionNumber}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Language: </b></apex:outputText><apex:outputText value="{!KAVLanguage}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Article category: </b></apex:outputText><apex:outputText value="{!Knowledge_Article__kav.Article_category__c}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Issue Type: </b></apex:outputText><apex:outputText value="{!Knowledge_Article__kav.Issue_Type__c}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Visible In Public Knowledge Base: </b></apex:outputText><apex:outputText value="{!IF(Knowledge_Article__kav.IsVisibleInPkb==True,'Yes','No')}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Controlled Content: </b></apex:outputText><apex:outputText value="{!IF(Knowledge_Article__kav.Controlled_Content__c==True,'Yes','No')}"/>
+            </apex:outputPanel>
+            <apex:outputPanel >
+                <apex:outputText ><b>Owner: </b></apex:outputText><apex:outputText value="{!Knowledge_Article__kav.Owner_Name__c}"/>
+            </apex:outputPanel>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="Internal Comments" rendered="{!article.Internal_Comments__c!=null}" collapsible="true" columns="1" id="comments">
+            <apex:outputPanel >
+                <apex:outputField value="{!article.Internal_Comments__c}"/>
+            </apex:outputPanel>
+        </apex:pageBlockSection>
+              
+        <apex:pageBlockSection title="{!article.Title}" columns="1" collapsible="true" id="section0">
+            <apex:pageBlockSectionItem id="secitem0">
+                <apex:outputPanel id="panel0">
+                    <apex:outputText id="textbox0" escape="True" title="Body"></apex:outputText>
+                        <script type="text/javascript">
+                            function showhtml(s)
+                            {
+                                  document.getElementById('{!JSINHTMLENCODE($Component.textbox0)}').innerHTML = s;
+
+                                 
+                            }
+                        </script>
+                        <apex:actionfunction name="getHTML('{!bodyList[0]}')" rerender="textbox0"/>
+                    <apex:outputField value="{!article.Main_Image_Scene__c}" rendered="{!article.Main_Image__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Main_Video__c!=null}">
+                    <Video controls="true" width="420" height="315"><source src="{!article.Main_Video__c}" /></video><br/><br/> 
+                    </apex:outputPanel>                 
+                    <!-- <apex:outputLink value="{!article.Main_Atachment__c}"  rendered="{!article.Main_Atachment__c!=Null}" target="_blank" onclick="openattachment('www.google.com')">Attachment</apex:outputLink> -->
+                    <apex:outputPanel rendered="{!article.Main_Atachment__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Main_Atachment__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+            </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>              
+                
+        <apex:pageBlockSection title="{!article.Title1__c}"  columns="1" collapsible="true" id="section1">
+            <apex:pageBlockSectionItem id="secitem1">
+            <apex:outputPanel id="panel1">
+            <apex:outputText id="textbox1"  title="Body"></apex:outputText>
+            <script type="text/javascript">
+                function showhtml(s)
+                {
+                    document.getElementById('{!$Component.textbox1}').innerHTML = s;
+                    
+                } 
+            </script>
+            
+            <apex:actionfunction name="getHTML('{!bodyList[1]}')" rerender="textbox1"/>
+            
+            <apex:outputField value="{!article.Scene7_Image1__c}" rendered="{!article.Image1__c!=null}" /><br/><br/>
+            <apex:outputPanel rendered="{!article.Video1__c!=null}">
+            <Video controls="true" width="420" height="315"><Source src="{!article.Video1__c}"/></Video><br/><br/>
+            </apex:outputPanel>
+            <!--<apex:outputLink value="{!article.Attachment1__c}" rendered="{!article.Attachment1__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+            <apex:outputPanel rendered="{!article.Attachment1__c!=Null}">
+            <a href="#" onclick="openattachment('{!article.Attachment1__c}'); return false;"> Attachment</a>
+            </apex:outputPanel>
+            </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        <apex:pageBlockSection title="{!article.Title2__c}" rendered="{!article.Title2__c!=null}" columns="1" collapsible="true" id="section2">
+            <apex:pageBlockSectionItem id="secitem2">
+                <apex:outputPanel id="panel2">
+                    <apex:outputText id="textbox2" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox2}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[2]}')" rerender="textbox2"/>
+                    <apex:outputField value="{!article.Scene7_Image2__c}" rendered="{!article.Image2__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video2__c!=null}">
+                    <Video controls="true" width="420" height="315" ><source src="{!article.Video2__c}" /></video><br/><br/>    
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment2__c}" rendered="{!article.Attachment2__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment2__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment2__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title3__c}" rendered="{!article.Title3__c!=null}" columns="1" collapsible="true" id="section3">
+            <apex:pageBlockSectionItem id="secitem3">
+                <apex:outputPanel id="panel3">
+                    <apex:outputText id="textbox3" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox3}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[3]}')" rerender="textbox3"/>
+                    <apex:outputField value="{!article.Scene7_Image3__c}" rendered="{!article.Image3__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video3__c!=null}">
+                    <Video controls="true" width="420" height="315" ><source src="{!article.Video3__c}"/></video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment3__c}" rendered="{!article.Attachment3__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment3__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment3__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title4__c}" rendered="{!article.Title4__c!=null}" columns="1" collapsible="true" id="section4">
+            <apex:pageBlockSectionItem id="secitem4">
+                <apex:outputPanel id="panel4">
+                    <apex:outputText id="textbox4" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox4}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[4]}')" rerender="textbox4"/>
+                    <apex:outputField value="{!article.Scene7_Image4__c}" rendered="{!article.Image4__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video4__c!=null}">
+                    <Video controls="true" width="420" height="315" ><source src="{!article.Video4__c}"/></video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment4__c}" rendered="{!article.Attachment4__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment4__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment4__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title5__c}" rendered="{!article.Title5__c!=null}" columns="1" collapsible="true" id="section5">
+            <apex:pageBlockSectionItem id="secitem5">
+                <apex:outputPanel id="panel5">
+                    <apex:outputText id="textbox5" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox5}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[5]}')" rerender="textbox5"/>
+                    <apex:outputField value="{!article.Scene7_Image5__c}" rendered="{!article.Image5__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video5__c!=null}">
+                    <Video controls="true" width="420" height="315" ><source src="{!article.Video5__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment5__c}" rendered="{!article.Attachment5__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment5__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment5__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title6__c}" rendered="{!article.Title6__c!=null}" columns="1" collapsible="true" id="section6">
+            <apex:pageBlockSectionItem id="secitem6">
+                <apex:outputPanel id="panel6">
+                    <apex:outputText id="textbox6" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox6}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[6]}')" rerender="textbox6"/>
+                    <apex:outputField value="{!article.Scene7_Image6__c}" rendered="{!article.Image6__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video6__c!=null}">
+                    <Video controls="true" width="420" height="315"><Source src="{!article.Video6__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment6__c}" rendered="{!article.Attachment6__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment6__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment6__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title7__c}" rendered="{!article.Title7__c!=null}" columns="1" collapsible="true" id="section7">
+            <apex:pageBlockSectionItem id="secitem7">
+                <apex:outputPanel id="panel7">
+                    <apex:outputText id="textbox7" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox7}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[7]}')" rerender="textbox7"/>
+                    <apex:outputField value="{!article.Scene7_Image7__c}" rendered="{!article.Image7__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video7__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video7__c}" /></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment7__c}" rendered="{!article.Attachment7__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment7__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment7__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title8__c}" rendered="{!article.Title8__c!=null}" columns="1" collapsible="true" id="section8">
+            <apex:pageBlockSectionItem id="secitem8">
+                <apex:outputPanel id="panel8">
+                    <apex:outputText id="textbox8" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox8}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[8]}')" rerender="textbox8"/>
+                    <apex:outputField value="{!article.Scene7_Image8__c}" rendered="{!article.Image8__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video8__c!=null}">
+                    <Video controls="true" width="420" height="315"  ><Source src="{!article.Video8__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment8__c}" rendered="{!article.Attachment8__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment8__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment8__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title9__c}" rendered="{!article.Title9__c!=null}" columns="1" collapsible="true" id="section9">
+            <apex:pageBlockSectionItem id="secitem9">
+                <apex:outputPanel id="panel9">
+                    <apex:outputText id="textbox9" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox9}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[9]}')" rerender="textbox9"/>
+                    <apex:outputField value="{!article.Scene7_Image9__c}" rendered="{!article.Image9__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video9__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video9__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment9__c}" rendered="{!article.Attachment9__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment9__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment9__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title10__c}" rendered="{!article.Title10__c!=null}" columns="1" collapsible="true" id="section10">
+            <apex:pageBlockSectionItem id="secitem10">
+                <apex:outputPanel id="panel10">
+                    <apex:outputText id="textbox10" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox10}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[10]}')" rerender="textbox10"/>
+                    <apex:outputField value="{!article.Scene7_Image10__c}" rendered="{!article.Image10__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video10__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video10__c}" /></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment10__c}" rendered="{!article.Attachment10__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment10__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment10__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title11__c}" rendered="{!article.Title11__c!=null}" columns="1" collapsible="true" id="section11">
+            <apex:pageBlockSectionItem id="secitem11">
+                <apex:outputPanel id="panel11">
+                    <apex:outputText id="textbox11" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox11}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[11]}')" rerender="textbox11"/>
+                    <apex:outputField value="{!article.Scene7_Image11__c}" rendered="{!article.Image11__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video11__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video11__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment11__c}" rendered="{!article.Attachment11__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment11__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment11__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title12__c}" rendered="{!article.Title12__c!=null}" columns="1" collapsible="true" id="section12">
+            <apex:pageBlockSectionItem id="secitem12">
+                <apex:outputPanel id="panel12">
+                    <apex:outputText id="textbox12" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox12}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[12]}')" rerender="textbox12"/>
+                    <apex:outputField value="{!article.Scene7_Image12__c}" rendered="{!article.Image12__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video12__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video12__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment12__c}" rendered="{!article.Attachment12__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment12__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment12__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title13__c}" rendered="{!article.Title13__c!=null}" columns="1" collapsible="true" id="section13">
+            <apex:pageBlockSectionItem id="secitem13">
+                <apex:outputPanel id="panel13">
+                    <apex:outputText id="textbox13" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox13}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[13]}')" rerender="textbox13"/>
+                    <apex:outputField value="{!article.Scene7_Image13__c}" rendered="{!article.Image13__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video13__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video13__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment13__c}" rendered="{!article.Attachment13__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment13__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment13__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title14__c}" rendered="{!article.Title14__c!=null}" columns="1" collapsible="true" id="section14">
+            <apex:pageBlockSectionItem id="secitem14">
+                <apex:outputPanel id="panel14">
+                    <apex:outputText id="textbox14" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox14}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[14]}')" rerender="textbox14"/>
+                    <apex:outputField value="{!article.Scene7_Image14__c}" rendered="{!article.Image14__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video14__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video14__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment14__c}" rendered="{!article.Attachment14__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment14__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment14__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title15__c}" rendered="{!article.Title15__c!=null}" columns="1" collapsible="true" id="section15">
+            <apex:pageBlockSectionItem id="secitem15">
+                <apex:outputPanel id="panel15">
+                    <apex:outputText id="textbox15" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox15}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[15]}')" rerender="textbox15"/>
+                    <apex:outputField value="{!article.Scene7_Image15__c}" rendered="{!article.Image15__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video15__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video15__c}" /></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment15__c}" rendered="{!article.Attachment15__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment15__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment15__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title16__c}" rendered="{!article.Title16__c!=null}" columns="1" collapsible="true" id="section16">
+            <apex:pageBlockSectionItem id="secitem16">
+                <apex:outputPanel id="panel16">
+                    <apex:outputText id="textbox16" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox16}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[16]}')" rerender="textbox16"/>
+                    <apex:outputField value="{!article.Scene7_Image16__c}" rendered="{!article.Image16__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video16__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video16__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment16__c}" rendered="{!article.Attachment16__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment16__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment16__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title17__c}" rendered="{!article.Title17__c!=null}" columns="1" collapsible="true" id="section17">
+            <apex:pageBlockSectionItem id="secitem17">
+                <apex:outputPanel id="panel17">
+                    <apex:outputText id="textbox17" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox17}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[17]}')" rerender="textbox17"/>
+                    <apex:outputField value="{!article.Scene7_Image17__c}" rendered="{!article.Image17__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video17__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video17__c}" /></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment17__c}" rendered="{!article.Attachment17__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment17__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment17__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title18__c}" rendered="{!article.Title18__c!=null}" columns="1" collapsible="true" id="section18">
+            <apex:pageBlockSectionItem id="secitem18">
+                <apex:outputPanel id="panel18">
+                    <apex:outputText id="textbox18" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox18}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[18]}')" rerender="textbox18"/>
+                    <apex:outputField value="{!article.Scene7_Image18__c}" rendered="{!article.Image18__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video18__c!=null}">
+                    <Video controls="true" width="420" height="315" ><Source src="{!article.Video18__c}" /></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment18__c}" rendered="{!article.Attachment18__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment18__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment18__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title19__c}" rendered="{!article.Title19__c!=null}" columns="1" collapsible="true" id="section19">
+            <apex:pageBlockSectionItem id="secitem19">
+                <apex:outputPanel id="panel19">
+                    <apex:outputText id="textbox19" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox19}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[19]}')" rerender="textbox19"/>
+                    <apex:outputField value="{!article.Scene7_Image19__c}" rendered="{!article.Image19__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video19__c!=null}">
+                    <Video controls="true" width="420" height="315"><Source src="{!article.Video19__c}" /></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment19__c}" rendered="{!article.Attachment19__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment19__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment19__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <apex:pageBlockSection title="{!article.Title20__c}" rendered="{!article.Title20__c!=null}" columns="1" collapsible="true" id="section20">
+            <apex:pageBlockSectionItem id="secitem20">
+                <apex:outputPanel id="panel20" >
+                    <apex:outputText id="textbox20" escape="false" title="Body"></apex:outputText>
+                    <script type="text/javascript">
+                        function showhtml(s)
+                        {
+                            document.getElementById('{!$Component.textbox20}').innerHTML = s;
+                        }
+                    </script>
+                    <apex:actionfunction name="getHTML('{!bodyList[20]}')" rerender="textbox20"/>
+                    <apex:outputField value="{!article.Scene7_Image20__c}" rendered="{!article.Image20__c!=null}"/><br/><br/>
+                    <apex:outputPanel rendered="{!article.Video20__c!=null}">
+                    <Video controls="true" width="420" height="315"  ><Source src="{!article.Video20__c}"/></Video><br/><br/>
+                    </apex:outputPanel>
+                    <!--<apex:outputLink value="{!article.Attachment20__c}" rendered="{!article.Attachment20__c!=Null}" target="_blank">Attachment</apex:outputLink>-->
+                    <apex:outputPanel rendered="{!article.Attachment20__c!=Null}">
+                    <a href="#" onclick="openattachment('{!article.Attachment20__c}'); return false;"> Attachment</a>
+                    </apex:outputPanel>
+                </apex:outputPanel>
+            </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+ 
+        
+        <apex:outputText value="{!callfunc1}" escape="false"></apex:outputText>
+       <apex:pageBlockSection title="Article Feedback" columns="1" rendered="{!Visible}">
+        
+         <apex:outputText value="{!callfunc2}" escape="false"></apex:outputText>
+        <apex:pageMessages id="errorMessages"/>
+        <apex:inputTextarea value="{!Feedback}" cols="150" rows="8" />
+         <apex:actionStatus id="actStatusId"  >
+           <apex:facet name="start"  >
+           <img src="/img/loading.gif" />                    
+           </apex:facet>
+         </apex:actionStatus>
+        
+      <!--   <apex:pageMessages id="showmsg"/> -->
+     <div align="left" draggable="false" >
+       <apex:outputPanel >
+
+        <apex:commandButton value="Submit Feedback" action="{!CreateFeedBack}"  status="actStatusId" styleClass="floated" style="margin-right:10px" />                        
+         <apex:commandbutton value="Attach to Case"  action="{!attachToCase}" onComplete="ReturntoCase('{!IsValid}');"  status="actStatusId"  style="display:{!IF(caseID != null && caseID !="" && caseID !=' ' , 'Block', 'none')}" /> 
+          <style type="text/css">
+          .floated {
+          float:left;         
+             }
+          </style>
+          
+          </apex:outputPanel>
+          </div>
+    </apex:pageBlockSection>   
+   </apex:pageBlock>
+</apex:form>      
+</apex:page>

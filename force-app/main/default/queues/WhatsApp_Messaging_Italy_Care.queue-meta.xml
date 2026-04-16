@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>WhatsApp_Messaging_Italy_Care</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>Whatsapp_Messaging_Care_Italy_General</publicGroup>
+        </publicGroups>
+        <users>
+            <user>ilaria.landi@gr.teleperformance.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>Whatsapp_Messaging_Care_Italy_General</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

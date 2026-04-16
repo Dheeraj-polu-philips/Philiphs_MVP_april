@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Country_Specific_APG_update</fullName>
+    <active>true</active>
+    <description>Business Admin can update only APG related to their specific country</description>
+    <errorConditionFormula>AND(
+NOT($Profile.Name = &apos;System Administrator&apos;),
+NOT(Contains($User.WC_Business_Admin_Country__c , &apos;All&apos;)),
+NOT(Contains($User.WC_Business_Admin_Country__c ,Text(WC_Product_Group_Country__r.WC_Country__c )))
+)</errorConditionFormula>
+    <errorMessage>You don&apos;t have permission to edit this record.</errorMessage>
+</ValidationRule>

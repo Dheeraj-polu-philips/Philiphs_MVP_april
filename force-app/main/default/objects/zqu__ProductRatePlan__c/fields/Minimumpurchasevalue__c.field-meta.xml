@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Minimumpurchasevalue__c</fullName>
+    <defaultValue>&quot;0&quot;</defaultValue>
+    <description>Use by the portal to force a minimum purchase value even if the total amount has been paid of what is set is &quot;Purchase value&quot;</description>
+    <encryptionScheme>None</encryptionScheme>
+    <externalId>false</externalId>
+    <label>Minimum purchase value</label>
+    <length>10</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

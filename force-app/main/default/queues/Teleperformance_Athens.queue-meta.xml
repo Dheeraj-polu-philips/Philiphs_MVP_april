@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>Teleperformance Athens</name>
+    <queueMembers>
+        <roleAndSubordinates>
+            <roleAndSubordinate>Teleperformance_Athens</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_DACH_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_Denmark_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_Finland_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_Greece_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_Italy_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_Norway_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_Sweden_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_UK_I_Agent</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Athens_UK_I_Manager</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Thessaloniki</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_DACH_B2B_Agent</roleAndSubordinate>
+        </roleAndSubordinates>
+        <roles>
+            <role>Teleperformance_Athens_Agent_FR</role>
+            <role>Teleperformance_Thessaloniki_Agent_BNL_DA</role>
+        </roles>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

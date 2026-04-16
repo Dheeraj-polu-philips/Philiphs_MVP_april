@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_OHC_Task</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <description>Record type for OHC profiles</description>
+    <label>OHC Task</label>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Normal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status</picklist>
+        <values>
+            <fullName>Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>In Progress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Started</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Undeliverable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waiting on someone else</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Subject</picklist>
+        <values>
+            <fullName>Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fax</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Follow up</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Product Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Request - FSR to visit office</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Webinar</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Alert Message</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automated Activity</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automated Outbound Email Vouchers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Inbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Outbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chat Inbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email Inbound</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Email Outbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Leniency PH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Opt-In</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RO2C</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales PH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Inbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Social Outbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Troubleshoot</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Whatsapp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>White Mail Inbound</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>White Mail Outbound</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

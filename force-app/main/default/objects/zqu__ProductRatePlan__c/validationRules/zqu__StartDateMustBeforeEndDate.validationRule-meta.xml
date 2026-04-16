@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__StartDateMustBeforeEndDate</fullName>
+    <active>true</active>
+    <description>The Effective Start Date should be earlier than the Effective End Date.</description>
+    <errorConditionFormula>zqu__EffectiveStartDate__c  &gt;=  zqu__EffectiveEndDate__c</errorConditionFormula>
+    <errorMessage>The Effective Start Date should be earlier than the Effective End Date.</errorMessage>
+</ValidationRule>

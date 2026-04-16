@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_PO_concat_fields__c</fullName>
+    <externalId>false</externalId>
+    <formula>WC_POCA__c+WC_Customer_Business_Area__c+WC_Functional_Area__c+WC_Product_Model__r.Main_Article_Group_Code__c+WC_Claim_Country__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>PO_concat_fields</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

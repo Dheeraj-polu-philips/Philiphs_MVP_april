@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Service_Policy</fullName>
+    <active>false</active>
+    <description>Service Policy is required.</description>
+    <errorConditionFormula>ISBLANK(TEXT( WC_Service_Policy__c ))</errorConditionFormula>
+    <errorMessage>Service Policy is required.</errorMessage>
+</ValidationRule>

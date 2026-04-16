@@ -1,0 +1,274 @@
+<apex:page standardController="Case" lightningStylesheets="true" extensions="B2C_AccountSearchController" sidebar="false" showHeader="false">
+<apex:stylesheet value="/sCSS/21.0/sprites/1297816277000/Theme3/default/gc/versioning.css" />   
+<apex:stylesheet value="/sCSS/21.0/sprites/1297816277000/Theme3/default/gc/extended.css" />
+<style>
+    .messageError { color: red; font-weight: strong;}
+</style>
+<script language = "javascript">
+    function captureRadioAccVal(){    
+        var selAccount = document.getElementsByName('inputRadio'); 
+        for (var x = 0; x < selAccount.length; x++) { 
+            if (selAccount[x].checked) { 
+                document.getElementById('{!$Component.formMerge.inputHidden}').value = selAccount[x].value; 
+            } 
+        }       
+    }
+    function captureRadioAccVal360(){    
+        var selAccount = document.getElementsByName('inputRadio360');
+        for (var x = 0; x < selAccount.length; x++) { 
+        //alert(selAccount[x].value);
+            if (selAccount[x].checked) { 
+                
+                document.getElementById('{!$Component.formMerge.inputHidden360}').value = selAccount[x].value; 
+                //alert(document.getElementById('{!$Component.formMerge.inputHidden360}').value);
+            } 
+        }       
+    }
+    
+</script>
+    <apex:form id="formMerge">
+    <apex:pageMessages ></apex:pageMessages>
+    <apex:inputHidden id="inputHidden" value="{!accountId}"/>
+    <apex:inputHidden id="inputHidden360" value="{!uuid}"/>
+        <apex:pageBlock id="pb">
+            <apex:inputField id="transactionId" value="{!account['DFGTransactionId__c']}" style="display:none"/>
+            <apex:actionFunction name="assignValue" action="{!selectedAccount}" reRender="hidden" > 
+                <apex:Param name="accountSelected" value=""/> 
+            </apex:actionFunction>
+            <apex:actionFunction name="assignValue360" action="{!selectedAccount360}" reRender="hidden" > 
+                <apex:Param name="accountSelected360" value=""/> 
+            </apex:actionFunction>
+            <apex:pageBlockSection id="pbs" title="{!$Label.B2C_Search_for_the_Accounts}" collapsible="true">
+                <!--<apex:inputText label="{!$Label.B2C_FirstName}" value="{!accFName}" id="fName"/>-->
+                <!--<apex:inputText label="{!$Label.B2C_LastName}" value="{!accLName}" id="lName"/>-->
+                <apex:inputText label="{!$Label.B2C_Case_Origin_Email}" value="{!accemail}" id="email" /> 
+                <apex:inputText label="{!$Label.B2C_Case_Origin_Phone}(91-9865214037)" value="{!accphone}" id="phone"/>
+                <!--<apex:inputText label="{!$Label.B2C_Account_Number}" value="{!accnum}" id="accNumber"/>-->
+                <!--<apex:inputText label="{!$Label.B2C_Postal_Code}" value="{!accpostalcode}" id="pCode"/>-->
+                <!--<apex:inputText label="{!$Label.B2C_City}" value="{!bcity}" id="city"/>-->
+                <!--<apex:inputText label="{!$Label.B2C_Street}" value="{!accstreet}" id="street"/>-->
+                <apex:inputCheckbox label="{!$Label.B2C_Contains}(only for Salesforce)" value="{!matchletters}" id="mLetters"/>
+            </apex:pageBlockSection>
+            <center><apex:commandButton value="{!$Label.B2C_Search}" action="{!getAccounts}"/>
+            <apex:commandButton value="{!$Label.B2C_Close}" onClick="top.window.close();"/>
+            <apex:commandButton value="{!$Label.B2C_Reset}" action="{!reset}"/>
+            <apex:commandButton value="{!$Label.B2C_CreateAccount}" action="{!createNewAccount}" rendered="{!If((errorFlag==true && errorFlag360== true) || (timedouterror==true && errorFlag==true),true,false)}"/>
+            </center>
+            </apex:pageBlock>
+            <apex:pageBlock id="pg2">
+                <apex:tabPanel switchType="client" selectedTab="SFDC" styleClass="theTabPanel" tabClass="theTabPanel" contentClass="tabContent" activeTabClass="activeTab" inactiveTabClass="inactiveTab"  id="tabPanel"  >
+                    <apex:tab label="Salesforce({!sizeSFDCList})" name="SFDC" id="tabOne" >
+                        <center>
+                        <apex:commandButton value="{!$Label.B2C_Associate_Accountto_Case}" action="{!associateAccount}" rendered="{!renderCheck}" onComplete="top.window.close();"/>
+                        
+                            <apex:panelGrid columns="7" rendered="{!renderCheck}">
+                                <apex:commandLink status="fetchStatus" value="{!$Label.B2C_First}" action="{!setPaginationSearchResults.first}" reRender="pg2" rendered="{!setPaginationSearchResults.HasPrevious}"/>
+                                    <apex:outputtext value="{!$Label.B2C_First}" rendered="{!!setPaginationSearchResults.HasPrevious}"/>
+                                    <apex:commandLink status="fetchStatus" value="{!$Label.B2C_Previous}" action="{!setPaginationSearchResults.previous}" reRender="pg2" rendered="{!setPaginationSearchResults.HasPrevious}"/>
+                                    <apex:outputtext value="{!$Label.B2C_Previous}" rendered="{!!setPaginationSearchResults.HasPrevious}"/>        
+                                    <apex:commandLink status="fetchStatus" value="{!$Label.B2C_Next}" action="{!setPaginationSearchResults.next}" reRender="pg2" rendered="{!setPaginationSearchResults.HasNext}"/>
+                                    <apex:outputtext value="{!$Label.B2C_Next}" rendered="{!!setPaginationSearchResults.HasNext}"/> 
+                                    <apex:commandLink status="fetchStatus" value="{!$Label.B2C_Last}" action="{!setPaginationSearchResults.last}" reRender="pg2" rendered="{!setPaginationSearchResults.HasNext}"/>
+                                    <apex:outputtext value="{!$Label.B2C_Last}" rendered="{!!setPaginationSearchResults.HasNext}"/>       
+                                    <apex:outputPanel style="color:green;">  
+                                    <apex:actionStatus id="fetchStatus1">
+                                        <apex:facet name="start">
+                                            <apex:outputPanel layout="none" style="float:center;">
+                                                <apex:image value="/img/loading.gif" style="position:fixed;top:50%;right:50%;" />
+                                            </apex:outputPanel>
+                                        </apex:facet>
+                                      </apex:actionStatus>
+                                    </apex:outputPanel>
+                                </apex:panelGrid>
+                        </center>
+      <apex:outputPanel rendered="{!errorFlag}">
+                        <div class="message warningM3" role="alert" render= "">
+                            <table border="0" cellpadding="0" cellspacing="0" class="messageTable" style="padding:0px;margin:0px;">
+                                <tbody>
+                                    <tr valign="top">
+                                        <td>
+                                            <img alt="WARNING" class="msgIcon" src="/s.gif" title="WARNING" />
+                                        </td>
+                                        <td class="messageCell">
+                                            <div id="div360id" class="messageText">
+                                            <span id="span360id">
+                                                <h4>{!$Label.B2C_Warning}</h4>
+                                            </span>{!messageString}<br />
+                                            </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td></td>
+                                        <td>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+</apex:outputPanel>
+                        <apex:pageBlockTable value="{!searchResultsList}" var="accListVar" rendered="{!renderCheck}">                         
+                            <apex:column headervalue="Select Account" style="width:2px;">                                             
+                                <input type="radio" id = "inputRadio" name = "inputRadio" onclick = "captureRadioAccVal();" value = "{!accListVar.Id}" />                                 
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Account_Name}</apex:facet>
+                                <apex:commandLink value="{!accListVar.Name}" action="/{!accListVar.id}" target="_blank" >
+                                </apex:commandlink>
+                            </apex:column> 
+                             <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Email_Address}</apex:facet>
+                                <apex:outputText value="{!accListVar.PersonEmail}"/><br/>
+                                <apex:outputText value="{!accListVar.Other_Email__c}"/>
+                            </apex:column>                           
+                            <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Home_Phone}</apex:facet>
+                                <apex:outputText value="{!accListVar.PersonHomePhone}"/>  
+                            </apex:column> 
+                            <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Mobile_Phone}</apex:facet>
+                                <apex:outputText value="{!accListVar.PersonMobilePhone}"/>
+                                  
+                            </apex:column> 
+                            <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Home_Address}</apex:facet>  
+                                <apex:outputText value="{!accListVar.PersonOtherStreet}" rendered="{!If((ISBlank(accListVar.PersonOtherStreet)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!accListVar.PersonOtherCity} " rendered="{!If((ISBlank(accListVar.PersonOtherCity)),false,true)}" escape="true"/>
+                                <apex:outputText value="{!accListVar.PersonOtherState}" rendered="{!If((ISBlank(accListVar.PersonOtherState)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!accListVar.PersonOtherPostalCode}" rendered="{!If((ISBlank(accListVar.PersonOtherPostalCode)),false,true)}" escape="true" /><br/>
+                                <apex:outputText value="{!accListVar.PersonOtherCountry}" rendered="{!If((ISBlank(accListVar.PersonOtherCountry)),false,true)}"  escape="true" /><br/>
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Billing_Address}</apex:facet>  
+                                <apex:outputText value="{!accListVar.BillingStreet}" rendered="{!If((ISBlank(accListVar.BillingStreet)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!accListVar.BillingCity} " rendered="{!If((ISBlank(accListVar.BillingCity)),false,true)}" escape="true"/>
+                                <apex:outputText value="{!accListVar.BillingState}" rendered="{!If((ISBlank(accListVar.PersonOtherState)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!accListVar.BillingPostalCode}" rendered="{!If((ISBlank(accListVar.BillingPostalCode)),false,true)}" escape="true" /><br/>
+                                <apex:outputText value="{!accListVar.BillingCountry}" rendered="{!If((ISBlank(accListVar.BillingCountry)),false,true)}"  escape="true" /><br/>
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Shipping_Address}</apex:facet>  
+                                <apex:outputText value="{!accListVar.ShippingStreet}" rendered="{!If((ISBlank(accListVar.ShippingStreet)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!accListVar.ShippingCity } " rendered="{!If((ISBlank(accListVar.ShippingCity )),false,true)}" escape="true"/>
+                                <apex:outputText value="{!accListVar.ShippingState}" rendered="{!If((ISBlank(accListVar.ShippingState)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!accListVar.ShippingPostalCode}" rendered="{!If((ISBlank(accListVar.ShippingPostalCode)),false,true)}" escape="true" /><br/>
+                                <apex:outputText value="{!accListVar.ShippingCountry}" rendered="{!If((ISBlank(accListVar.ShippingCountry)),false,true)}"  escape="true" /><br/>
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Mailing_Address}</apex:facet>  
+                                <apex:outputText value="{!accListVar.PersonMailingStreet}" rendered="{!If((ISBlank(accListVar.PersonMailingStreet)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!accListVar.PersonMailingCity} " rendered="{!If((ISBlank(accListVar.PersonMailingCity)),false,true)}" escape="true"/>
+                                <apex:outputText value="{!accListVar.PersonMailingState}" rendered="{!If((ISBlank(accListVar.PersonMailingState)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!accListVar.PersonMailingPostalCode}" rendered="{!If((ISBlank(accListVar.PersonMailingPostalCode)),false,true)}" escape="true" /><br/>
+                                <apex:outputText value="{!accListVar.PersonMailingCountry}" rendered="{!If((ISBlank(accListVar.PersonMailingCountry)),false,true)}"  escape="true" /><br/>
+                            </apex:column>               
+                        </apex:pageBlockTable>
+                    <center>
+                    <apex:panelGrid columns="7" rendered="{!renderCheck}">
+                    <apex:commandLink status="fetchStatus" value="{!$Label.B2C_First}" action="{!setPaginationSearchResults.first}" reRender="pg2" rendered="{!setPaginationSearchResults.HasPrevious}"/>
+                    <apex:outputtext value="{!$Label.B2C_First}" rendered="{!!setPaginationSearchResults.HasPrevious}"/>
+                    <apex:commandLink status="fetchStatus" value="{!$Label.B2C_Previous}" action="{!setPaginationSearchResults.previous}" reRender="pg2" rendered="{!setPaginationSearchResults.HasPrevious}"/>
+                    <apex:outputtext value="{!$Label.B2C_Previous}" rendered="{!!setPaginationSearchResults.HasPrevious}"/>        
+                    <apex:commandLink status="fetchStatus" value="{!$Label.B2C_Next}" action="{!setPaginationSearchResults.next}" reRender="pg2" rendered="{!setPaginationSearchResults.HasNext}"/>
+                    <apex:outputtext value="{!$Label.B2C_Next}" rendered="{!!setPaginationSearchResults.HasNext}"/> 
+                    <apex:commandLink status="fetchStatus" value="{!$Label.B2C_Last}" action="{!setPaginationSearchResults.last}" reRender="pg2" rendered="{!setPaginationSearchResults.HasNext}"/>
+                    <apex:outputtext value="{!$Label.B2C_Last}" rendered="{!!setPaginationSearchResults.HasNext}"/>       
+                    <apex:outputPanel style="color:green;">  
+                    <apex:actionStatus id="fetchStatus">
+                        <apex:facet name="start">
+                            <apex:outputPanel layout="none" style="float:center;">
+                                <apex:image value="/img/loading.gif" style="position:fixed;top:50%;right:50%;" />
+                            </apex:outputPanel>
+                        </apex:facet>
+                     </apex:actionStatus>
+                    </apex:outputPanel>
+                    </apex:panelGrid>
+                            <apex:commandButton value="{!$Label.B2C_Associate_Accountto_Case}" action="{!associateAccount}" rendered="{!renderCheck}" onComplete="top.window.close();"/>
+                    </center>              
+                    </apex:tab>   
+                    
+                    <apex:tab label="360 Degree View({!sizeJanrainList})" name="360 degree view" id="tabTwo"> 
+                    <center>
+                    <apex:commandButton value="{!$Label.B2C_Associate_Accountto_Case}" action="{!associateAccount360}" style="float:center" rendered="{!renderCheck360}" onComplete="top.window.close();"/>
+                    </center>
+                    <apex:outputPanel rendered="{!errorFlag360 || timedouterror}">
+                        <div class="message warningM3" role="alert" render= "">
+                            <table border="0" cellpadding="0" cellspacing="0" class="messageTable" style="padding:0px;margin:0px;">
+                                <tbody>
+                                    <tr valign="top">
+                                        <td>
+                                            <img alt="WARNING" class="msgIcon" src="/s.gif" title="WARNING" />
+                                        </td>
+                                        <td class="messageCell">
+                                            <div id="div360id" class="messageText" render="false">
+                                            <span id="span360id">
+                                                <h4>{!$Label.B2C_Warning}</h4>
+                                            </span>{!messageString360}<br />
+                                            </div>
+                                        </td>
+                                        </tr>
+                                        <tr>
+                                        <td></td>
+                                        <td>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </apex:outputPanel>
+
+                    <apex:PageBlockTable value="{!search360List}" var="search360" rendered="{!renderCheck360}">
+                    <apex:column headervalue="Select Account" style="width:2px;">                                             
+                                <input type="radio" id = "inputRadio360" name = "inputRadio360" onclick = "captureRadioAccVal360();" value = "{!search360.uuid360}"/>                                 
+                    </apex:column>
+                    <apex:column >
+                                <apex:facet name="header">First Name</apex:facet>
+                                <apex:outputText value="{!search360.givenname360}"/>
+                    </apex:column>
+                    <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_LastName}</apex:facet>
+                                <apex:outputText value="{!search360.LastName360}"/>
+                    </apex:column>
+                     
+                    <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Email_Address}</apex:facet>
+                                <apex:outputText value="{!search360.email360}"/>
+                    </apex:column>
+                     <apex:column >
+                                <apex:facet name="header">Phone Number</apex:facet>
+                                <apex:outputText value="{!search360.mobile360}"/>
+                    </apex:column>  
+ 
+                     <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Gender}</apex:facet>
+                                <apex:outputText value="{!search360.gender360}"/>
+                     </apex:column>  
+                     <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Birthday}</apex:facet>
+                                <apex:outputText value="{!search360.birthday360}"/>
+                     </apex:column> 
+                     <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_Primary_Address}</apex:facet> 
+                                
+                                <apex:outputText value="{!search360.primaryAddress1360}" rendered="{!If((ISBlank(search360.primaryAddress1360)),false,true)}" escape="true"/><br/>
+                                <apex:outputText value="{!search360.primaryAddress2360}" rendered="{!If((ISBlank(search360.primaryAddress2360)),false,true)}" escape="true"/>
+                                <apex:outputText value="{!search360.primaryAddress3360}" rendered="{!If((ISBlank(search360.primaryAddress3360)),false,true)}" escape="true"/>
+                                <apex:outputText value="{!search360.city360}" rendered="{!If((ISBlank(search360.city360)),false,true)}" escape="true" /><br/>
+                                <apex:outputText value="{!search360.zip360}" rendered="{!If((ISBlank(search360.zip360)),false,true)}"  escape="true" /><br/>
+                                <apex:outputText value="{!search360.country360}" rendered="{!If((ISBlank(search360.country360)),false,true)}" escape="true" /> <br/>
+                               <!-- <apex:outputText value="{!search360.mobile360}<br/>" rendered="{!If((ISBlank(search360.mobile360)),false,true)}"  escape="true" />-->
+                                
+                     </apex:column>
+                     <apex:column >
+                                <apex:facet name="header">{!$Label.B2C_UUID}</apex:facet>
+                                <apex:outputText value="{!search360.uuid360}"/>
+                    </apex:column>                          
+                    </apex:PageBlockTable>
+                    <center>
+                    
+                    <apex:commandButton value="{!$Label.B2C_Associate_Accountto_Case}" action="{!associateAccount360}" style="float:center" rendered="{!renderCheck360}" onComplete="top.window.close();"/></center>              
+                   </apex:tab>
+                </apex:tabPanel>
+                </apex:pageBlock>
+           
+    </apex:form>
+</apex:page>

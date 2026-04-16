@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__TCV__c</fullName>
+    <deprecated>false</deprecated>
+    <label>TCV (Deprecated)</label>
+    <summarizedField>zqu__QuoteCharge__c.zqu__TCVForRollup__c</summarizedField>
+    <summaryForeignKey>zqu__QuoteCharge__c.zqu__Quote__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auxillary_Status__c</fullName>
+    <description>B2CR2 US91357</description>
+    <label>Auxillary Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Service_Status__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending Cancellation</fullName>
+                <default>false</default>
+                <label>Pending Cancellation</label>
+            </value>
+            <value>
+                <fullName>Pending Unit Assignment</fullName>
+                <default>false</default>
+                <label>Pending Unit Assignment</label>
+            </value>
+            <value>
+                <fullName>Pending Installation</fullName>
+                <default>false</default>
+                <label>Pending Installation</label>
+            </value>
+            <value>
+                <fullName>Pending Deactivation</fullName>
+                <default>false</default>
+                <label>Pending Deactivation</label>
+            </value>
+            <value>
+                <fullName>Pending Conversion</fullName>
+                <default>false</default>
+                <label>Pending Conversion</label>
+            </value>
+            <value>
+                <fullName>Deactive</fullName>
+                <default>false</default>
+                <label>Deactive</label>
+            </value>
+            <value>
+                <fullName>Equipment returned</fullName>
+                <default>false</default>
+                <label>Equipment returned</label>
+            </value>
+            <value>
+                <fullName>Equipment not returned</fullName>
+                <default>false</default>
+                <label>Equipment not returned</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>&quot;&quot;</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>&quot;&quot;</label>
+            </value>
+            <value>
+                <fullName>&apos;</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>&apos;</label>
+            </value>
+            <value>
+                <fullName>--</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>--</label>
+            </value>
+            <value>
+                <fullName>--None--</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>--None--</label>
+            </value>
+            <value>
+                <fullName>30 Day Suspension</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>30 Day Suspension</label>
+            </value>
+            <value>
+                <fullName>60 Day Suspension</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>60 Day Suspension</label>
+            </value>
+            <value>
+                <fullName>90 Day Suspension</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>90 Day Suspension</label>
+            </value>
+            <value>
+                <fullName>DELETE</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DELETE</label>
+            </value>
+            <value>
+                <fullName>NULL</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>NULL</label>
+            </value>
+            <value>
+                <fullName>Pending Deactivationation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pending Deactivationation</label>
+            </value>
+            <value>
+                <fullName>Pending Install</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Pending Install</label>
+            </value>
+            <value>
+                <fullName>PendingDeactivation</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>PendingDeactivation</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>New</controllingFieldValue>
+            <valueName>Pending Unit Assignment</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>New</controllingFieldValue>
+            <controllingFieldValue>Disassociated</controllingFieldValue>
+            <valueName>Pending Installation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deactive</controllingFieldValue>
+            <controllingFieldValue>Disassociated</controllingFieldValue>
+            <valueName>Deactive</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deactive</controllingFieldValue>
+            <controllingFieldValue>Disassociated</controllingFieldValue>
+            <valueName>Equipment returned</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Deactive</controllingFieldValue>
+            <valueName>Equipment not returned</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Cancel</controllingFieldValue>
+            <valueName>Pending Deactivation</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Disabled</controllingFieldValue>
+            <valueName>Pending Conversion</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

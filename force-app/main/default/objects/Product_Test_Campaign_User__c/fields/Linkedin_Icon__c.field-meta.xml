@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Linkedin_Icon__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(Product_Test__r.Locale__r.Linkedin_Link__c !=Null , 
+&apos;https://philipsb2c.my.salesforce.com/servlet/servlet.ImageServer?id=0152X000006PjEC&amp;oid=00Dw0000000Cp29&apos;,&apos;&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Linkedin Icon</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>State_of_Active_Address__c</fullName>
+    <description>B2C : US61170 : used in report 6 :  list new orders goes active</description>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(Address_status_1__c, &apos;Active&apos;) , TEXT(State_1__c) , IF(ISPICKVAL(Address_status_2__c, &apos;Active&apos;) ,TEXT(State_2__c) , &apos;&apos;) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>State of Active Address</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

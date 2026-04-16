@@ -1,0 +1,149 @@
+<apex:page controller="B2C_PTP_CampaignUserSelcetionController" showHeader="false" sidebar="false" id="icu" docType="html-5.0">
+    <style>
+        .floatLeft{float:left;}
+        .clear{clear:both;}
+        .wd50{width:48%;padding:5px 1%;}
+        .headingTxt{background-color: #0089c4;padding: 6px 12px;border-radius: 4px;margin-bottom: 12px;background-image: linear-gradient(110deg, #0568a3, #5d9cd3);}
+        .headingTxt p{padding: 0;margin: 0;color: #fff;font-weight: bold;}
+        .datacol{margin-bottom: 10px;}
+        .datacol label{padding-right: 6px;padding-left: 13px;}
+        .filterBtn .filterBtn1{padding: 0 11px;}
+        body input.btn, body .btn1, input[type="submit"]{color: #fff;padding:6px 7px;background-color: #0089c4;border-radius: 2px;border-color: #0089c4;background-image: none;}
+        body input.btn:hover, body .btn1:hover, input[type="submit"]:hover{background-color: #0073b4;}
+        .marginTpBtm{margin: 9px 0;}
+        .userSelectionDiv{}
+        .userSelectionDiv div:nth-child(2) a, .userSelectionDiv div:nth-child(3) a{display: block;background-color: #0089c4;width: 21px;height: 12px;margin: 0 auto;border-radius: 3px;text-decoration: none;font-weight: bold;color: #fff;padding: 8px;}
+        .userSelectionDiv div:nth-child(2) a:hover, .userSelectionDiv div:nth-child(3) a:hover{background-color: #0073b4;}
+        .userSelectionDiv div:nth-child(2) a::before{content: "\003E";}
+        .userSelectionDiv div:nth-child(3) a::before{content: "\003C";}
+        .userSelectionDiv div:nth-child(2) a img, .userSelectionDiv div:nth-child(3) a img{display:none}
+        .tablePrCont thead{display:block;width: 100%;}
+        .tablePrCont tbody{display:block;overflow:scroll;max-height:350px;width: 100%;}
+        .tablePrCont thead tr, .tablePrCont tbody tr{width: 100%;display: flex;}
+        .tablePrCont thead th{width:50%;}
+        .tablePrCont tbody td:nth-child(1){width: 50.5%;}
+        .tablePrCont tbody td:nth-child(2){width: 49.5%;}
+        .searchTxtBox{margin-top: 3px;position: relative;width: 40%;}
+        .searchTxtBox span input[type="text"]{width: 80%;padding: 3px 20px 3px 3px;}
+        .searchTxtBox .searchClearBtn{display: none;position: absolute;top: 6px;font-weight: bold;text-decoration: none;color: #000;right: 12%;}
+        body .btn1{ext-decoration: none;float: right;margin: 10px;min-width: 49px;text-align: center;padding: 9px 1rem;border-radius: 0.25rem;}
+        
+    </style>
+    <apex:form >   
+     <apex:pagemessages />  
+        <apex:pageBlock rendered="{!checkPTStatus}">
+            <div>
+                <div class="wd50 floatLeft" >
+                    <apex:outputPanel id="pbsec1">
+                        <div class="headingTxt">
+                            <p>Filters:</p>    
+                        </div>
+                        <div class="datacol">
+                            <apex:outputLabel value="Registration Date" />
+                            <apex:outputPanel >
+                                <apex:outputLabel value="From: " />
+                                <apex:input type="date" value="{!regStartDate}"/>
+                                <apex:outputLabel value="To: " />
+                                <apex:input type="date" value="{!regEndDate}"/>
+                            </apex:outputPanel>
+                        </div>
+                        <div class="datacol">
+                            <apex:outputLabel value="Participated before?" />
+                            <apex:outputPanel >
+                                <apex:inputCheckbox value="{!partcipatedBefore}"/> 
+                            </apex:outputPanel>
+                        </div>
+                        <div class="datacol">
+                            <apex:outputLabel value="In Active Tests?" />
+                            <apex:outputPanel >
+                                <apex:inputCheckbox value="{!currentlyParticipating}"/> 
+                            </apex:outputPanel>
+                        </div>
+                    </apex:outputPanel>
+                    <div class="datacol filterBtn">
+                        <div class="floatLeft filterBtn1">
+                            <apex:commandButton value="Apply Filter" action="{!reduceUserResult}" rerender="userSelection">
+                            </apex:commandButton> 
+                        </div>
+                        <div class="floatLeft filterBtn1">
+                            <apex:commandButton value="Clear Filter" action="{!removeFilter}" rerender="userSelection,pbsec1">
+                            </apex:commandButton> 
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                <div class="wd50 floatLeft">
+                    <div class="headingTxt">
+                        <p>Search:</p>    
+                    </div>
+                    <div class="datacol">
+                        <div class="floatLeft searchTxtBox">
+                            <apex:outputPanel id="text1">  
+                                <apex:inputtext id="searchTextBox" onkeydown="if(event.keyCode === 10 || event.keyCode==13){this.blur();actionFunction();}" html-placeholder="Search Tester..." styleclass="slds-input searchInputBox" value="{!searchText}" style="width: 80%;"></apex:inputtext>
+                            </apex:outputPanel>
+                        </div>
+                        <div class="floatLeft">
+                            <apex:commandButton value="Search" action="{!reduceUserResult}" rerender="userSelection"/>
+                             <apex:commandButton value="Clear" action="{!clearSearchResults}" rerender="userSelection,text1"/>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                </div>
+                <div class="clear"></div>
+            </div>
+            <div>
+                <div class="userSelectionDiv">
+                
+                    <apex:outputPanel id="userSelection">  
+                        <apex:pagemessages id="pageMessage"></apex:pagemessages> 
+                        <div align="center">
+                        <apex:outputLabel value="Please invite Maximum of 50 user at a time." />  
+                        </div>            
+                        <c:B2C_PTP_CampaignUserSelectionCmp leftLabel="Available User"
+                                                            leftOption="{!allPTPUsers}"
+                                                            rightLabel="Selected User"
+                                                            rightOption="{!selectedPTPUsers}"
+                                                            size="10"
+                                                            width="200px"/>
+                    </apex:outputPanel>
+                </div>
+                <div class="marginTpBtm" align="center" draggable="false" >
+                    <apex:commandButton styleclass="btn slds-button slds-button--brand slds-text-align_left" action="{!saveUserSelection}"  value="Send Invitation" >
+                    </apex:commandButton> 
+                </div>
+            </div>
+            <div>
+                <apex:outputPanel id="PaginationPanelId">
+                    <div class="tablePrCont">
+                        <apex:pageBlockTable value="{!LstCampaignUser}" id="table1" var="cpgnUser">
+                            <apex:column value="{!cpgnUser.Name}">
+                                <apex:facet name="header">
+                                    <apex:commandLink value="Invited Tester Name">
+                                        <apex:param value="Name" name="column" ></apex:param>
+                                    </apex:commandLink>
+                                </apex:facet>
+                            </apex:column>
+                            <apex:column value="{!cpgnUser.cUser.Status__c }">
+                                <apex:facet name="header">
+                                    <apex:commandLink value="Status">
+                                        <apex:param value="Status__c" name="column" ></apex:param>
+                                    </apex:commandLink>
+                                </apex:facet>
+                            </apex:column>
+                            <!-- <apex:variable value="Selected " var="colName" />
+<apex:column value="{!Drafts.ptr.Enlistment_Answer_1__c }" headerValue="{!colName}"/> -->
+                        </apex:pageBlockTable> 
+                    </div>
+                    <apex:pagemessages id="pageMessage1"></apex:pagemessages>
+                    <br/>                                                          
+                </apex:outputPanel>  
+            </div>
+        </apex:pageBlock>
+        <apex:variable value="lightningEnable" var="lightning" rendered="{!lightningFlag}" >
+            
+            <apex:commandLink styleclass="slds-button slds-button--brand btn1" action="/{!$CurrentPage.parameters.id}"  immediate="true" > Back
+            </apex:commandLink>
+            <div style="clear:both;"></div>
+        </apex:variable>
+    </apex:form>
+</apex:page>

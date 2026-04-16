@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__PaymentGateway__c</fullName>
+    <deprecated>false</deprecated>
+    <description>This field is used to set the Gateway on New Billing Accounts in Zuora for New Subscription Quotes only.</description>
+    <inlineHelpText>This field is used to set the Gateway on New Billing Accounts in Zuora for New Subscription Quotes only. Values in this picklist must correspond to values in Zuora.</inlineHelpText>
+    <label>Payment Gateway</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Use Default Gateway</fullName>
+                <default>false</default>
+                <label>Use Default Gateway</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>PH-NA-US-DP-BOADMIN</name>
+    <queueMembers>
+        <users>
+            <user>cassandra.salazar@philips.com</user>
+            <user>jessica.jones@philips.com.b2c</user>
+            <user>jordan.conley@philips.com</user>
+            <user>lanesha.becton@philips.com</user>
+            <user>rickey.nickelberry@philips.com</user>
+            <user>tara.perry@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>BV2__Case_Creation_Rule__c</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

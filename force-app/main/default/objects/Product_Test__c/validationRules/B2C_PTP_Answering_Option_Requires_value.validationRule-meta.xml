@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_PTP_Answering_Option_Requires_value</fullName>
+    <active>true</active>
+    <description>Answering Option requires value when question type is Multiple Choice or Multiple Response</description>
+    <errorConditionFormula>((ISPICKVAL(Type_of_Question1__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question1__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options1__c )))
+ ||
+ ((ISPICKVAL(Type_of_Question2__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question2__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options2__c )))
+ ||
+ ((ISPICKVAL(Type_of_Question3__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question3__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options3__c )))
+ ||
+ ((ISPICKVAL(Type_of_Question4__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question4__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options4__c )))
+ ||
+ ((ISPICKVAL(Type_of_Question5__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question5__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options5__c )))
+	||
+ ((ISPICKVAL(Type_of_Question6__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question6__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options6__c )))
+	||
+ ((ISPICKVAL(Type_of_Question7__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question7__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options7__c )))
+	||
+ ((ISPICKVAL(Type_of_Question8__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question8__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options8__c )))
+	||
+ ((ISPICKVAL(Type_of_Question9__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question9__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options9__c )))
+	||
+ ((ISPICKVAL(Type_of_Question10__c  , &apos;Multiple Response&apos;)  || 
+ ISPICKVAL(Type_of_Question10__c  , &apos;Multiple Choice&apos;))
+ &amp;&amp;
+ (ISBLANK( Answering_Options10__c )))
+ &amp;&amp;
+ ($Setup.B2C_PTP_ByPassSetting__c.Validation_Bypass__c = false)</errorConditionFormula>
+    <errorMessage>Enlistment Tab: Answering Option requires value when Type of Question is Multiple Choice or Multiple Response</errorMessage>
+</ValidationRule>

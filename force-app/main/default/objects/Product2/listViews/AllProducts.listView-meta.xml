@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AllProducts</fullName>
+    <columns>PRODUCT2.NAME</columns>
+    <columns>Product_Country__c</columns>
+    <columns>PRODUCT2.CUSTOMER_PRODUCT_ID</columns>
+    <columns>SubCategory__c</columns>
+    <columns>Category__c</columns>
+    <columns>Group__c</columns>
+    <columns>Family__c</columns>
+    <columns>Prod_Alert_Message__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Products</label>
+    <sharedTo>
+        <roleAndSubordinates>Philips_Global</roleAndSubordinates>
+    </sharedTo>
+</ListView>

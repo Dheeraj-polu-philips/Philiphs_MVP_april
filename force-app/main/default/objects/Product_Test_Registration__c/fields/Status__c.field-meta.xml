@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <description>US210663</description>
+    <label>Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Draft</fullName>
+                <default>false</default>
+                <label>Draft</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Product Sent</fullName>
+                <default>false</default>
+                <label>Product Sent</label>
+            </value>
+            <value>
+                <fullName>Product Test</fullName>
+                <default>false</default>
+                <label>Product Test</label>
+            </value>
+            <value>
+                <fullName>Review</fullName>
+                <default>false</default>
+                <label>Review</label>
+            </value>
+            <value>
+                <fullName>Return Product</fullName>
+                <default>false</default>
+                <label>Return Product</label>
+            </value>
+            <value>
+                <fullName>Closed</fullName>
+                <default>false</default>
+                <label>Closed</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <label>Rejected</label>
+            </value>
+            <value>
+                <fullName>Closed - Incomplete</fullName>
+                <default>false</default>
+                <label>Closed - Incomplete</label>
+            </value>
+            <value>
+                <fullName>Send Voucher</fullName>
+                <default>false</default>
+                <label>Send Voucher</label>
+            </value>
+            <value>
+                <fullName>Sent Offerlink</fullName>
+                <default>false</default>
+                <label>Offerlink Sent</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

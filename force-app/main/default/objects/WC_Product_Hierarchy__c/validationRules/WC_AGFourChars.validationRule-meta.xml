@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_AGFourChars</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(WC_AG__c),LEN(WC_AG__c) &lt;4)</errorConditionFormula>
+    <errorDisplayField>WC_AG__c</errorDisplayField>
+    <errorMessage>AG should be of 4 Characters</errorMessage>
+</ValidationRule>

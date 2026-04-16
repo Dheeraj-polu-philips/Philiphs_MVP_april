@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ApplicationOrder__c</fullName>
+    <deprecated>false</deprecated>
+    <description>For Invoice Settlement, designate the order of application of existing Credit Memos and Unapplied Payments to an invoice</description>
+    <inlineHelpText>For Invoice Settlement, designate the order of application of existing Credit Memos and Unapplied Payments to an invoice</inlineHelpText>
+    <label>Credit Balance Application Order</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>CreditMemo,UnappliedPayment</fullName>
+                <default>true</default>
+                <label>Credit Memo then Unapplied Payment</label>
+            </value>
+            <value>
+                <fullName>UnappliedPayment,CreditMemo</fullName>
+                <default>false</default>
+                <label>Unapplied Payment then Credit Memo</label>
+            </value>
+            <value>
+                <fullName>CreditMemo</fullName>
+                <default>false</default>
+                <label>Only apply Credit Memo</label>
+            </value>
+            <value>
+                <fullName>UnappliedPayment</fullName>
+                <default>false</default>
+                <label>Only apply Unapplied Payment</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

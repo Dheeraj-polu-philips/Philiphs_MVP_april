@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Home_Service_Amount__c</fullName>
+    <formula>If ((WC_Associated_Product_Group__r.WC_Home_Service_Allowed__c=true &amp;&amp;  WC_Claims__r.Account__r.WC_Workshop__c =true), if (WC_Claims__r.WC_In_Warranty__c =True, WC_Associated_Product_Group__r.WC_Labour_IW_Amount_Field_Repair__c,   WC_Associated_Product_Group__r.WC_Labour_OW_Amount_Field_Repair__c),0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Home Service Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

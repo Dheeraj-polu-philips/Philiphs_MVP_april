@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WhatsApp_Messaging_Brazil_Care_MessagingSession</fullName>
+    <columns>Name</columns>
+    <columns>MessagingChannel</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>Has_Session_Expired_or_Active__c</columns>
+    <columns>Owner</columns>
+    <columns>PlatformType</columns>
+    <columns>Status</columns>
+    <columns>Has_Message_Sent__c</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ChannelName</field>
+        <operation>equals</operation>
+        <value>Whatsapp Brazil- +5511953086553</value>
+    </filters>
+    <label>WhatsApp_Messaging_Brazil_Care</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

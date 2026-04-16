@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__Child_Product_Not_Blank</fullName>
+    <active>true</active>
+    <description>Child Product cannot be null</description>
+    <errorConditionFormula>ISBLANK( zqu__ChildProduct__c )</errorConditionFormula>
+    <errorDisplayField>zqu__ChildProduct__c</errorDisplayField>
+    <errorMessage>Child Product field must have a value</errorMessage>
+</ValidationRule>

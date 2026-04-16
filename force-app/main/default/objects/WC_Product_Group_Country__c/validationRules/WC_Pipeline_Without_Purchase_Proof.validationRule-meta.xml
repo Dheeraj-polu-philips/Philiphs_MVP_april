@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Pipeline_Without_Purchase_Proof</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISBLANK(WC_Pipeline_Without_Purchase_Proof__c)</errorConditionFormula>
+    <errorDisplayField>WC_Pipeline_Without_Purchase_Proof__c</errorDisplayField>
+    <errorMessage>Pipeline Without Purchase Proof is required</errorMessage>
+</ValidationRule>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_AI_Translation_Used__c</fullName>
+    <description>if translation is used true else false</description>
+    <formula>IF(
+    TEXT(EndUserLanguage) &lt;&gt;  BLANKVALUE($User.B2C_AI_Language_Locale__c,&quot;en_US&quot;),
+    TRUE,
+    FALSE
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>B2C AI Translation Used</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

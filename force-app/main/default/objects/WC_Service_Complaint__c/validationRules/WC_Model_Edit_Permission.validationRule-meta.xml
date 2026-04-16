@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Model_Edit_Permission</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISCHANGED( WC_Model_Number__c )</errorConditionFormula>
+    <errorMessage>Product model can&apos;t be changed. Please delete this complaint and create a new one if necessary</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Net_Price__c</fullName>
+    <label>Net Price</label>
+    <summarizedField>WC_Purchase_OrderItem_Account__c.WC_Amount__c</summarizedField>
+    <summaryForeignKey>WC_Purchase_OrderItem_Account__c.WC_Purchase_Order_Line_Item__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

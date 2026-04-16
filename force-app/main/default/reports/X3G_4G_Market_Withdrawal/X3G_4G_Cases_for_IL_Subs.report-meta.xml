@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>ServiceContract.Cases__r$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Account</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Home_Phone_1__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Name</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$State_1__c</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Subject</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Id</field>
+    </columns>
+    <columns>
+        <field>ServiceContract$Account.Id</field>
+    </columns>
+    <columns>
+        <field>ServiceContract.Cases__r$Id</field>
+    </columns>
+    <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Case_Domain__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Medical Alert Service</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Origin</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>3G/4G Outreach</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Case_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>3G/4G Market Withdrawal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract.Cases__r$Subject</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Removed From Wave</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>ServiceContract$Program_Code__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>HW800</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Tabular</format>
+    <name>z_3G/4G Cases for IL Subs</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Service_Contracts_with_Cases_and_Activities__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>ServiceContract.Cases__r$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ForceStoreExistingProducts__c</fullName>
+    <defaultValue>false</defaultValue>
+    <deprecated>false</deprecated>
+    <description>This flag determines whether to trigger the job for fetching the original products from Zuora for Amendment and Renewal quote.</description>
+    <inlineHelpText>This flag determines whether to trigger the job for fetching the original products from Zuora for Amendment and Renewal quote.</inlineHelpText>
+    <label>Force Store Existing Products</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

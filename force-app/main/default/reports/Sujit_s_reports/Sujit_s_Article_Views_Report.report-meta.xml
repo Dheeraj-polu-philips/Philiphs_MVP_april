@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Article_View__c.Article_Title__c</field>
+    </columns>
+    <columns>
+        <field>Article_View__c.User__c</field>
+    </columns>
+    <columns>
+        <field>Article_View__c.User_Country__c</field>
+    </columns>
+    <columns>
+        <field>Article_View__c.User_Role_Name__c</field>
+    </columns>
+    <columns>
+        <field>Article_View__c.User_Vendor_Location__c</field>
+    </columns>
+    <columns>
+        <field>Article_View__c.Created_Date_Time__c</field>
+    </columns>
+    <currency>USD</currency>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Article_View__c.Article_Number__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Sujit&apos;s Article Views Report</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$Article_View__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Article_View__c.Created_Date_Time__c</dateColumn>
+        <interval>INTERVAL_CURFY</interval>
+    </timeFrameFilter>
+</Report>

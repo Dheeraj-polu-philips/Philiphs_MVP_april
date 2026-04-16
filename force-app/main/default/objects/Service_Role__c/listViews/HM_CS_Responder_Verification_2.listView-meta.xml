@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HM_CS_Responder_Verification_2</fullName>
+    <columns>NAME</columns>
+    <columns>Person_Account__c</columns>
+    <columns>Responder_Verified__c</columns>
+    <columns>Last_Verified_Date__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Pending</value>
+    </filters>
+    <label>HM - CS - Responder Verification</label>
+    <language>en_US</language>
+</ListView>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Price_Unit_of_Measure__c</fullName>
+    <label>Price Unit of Measure</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pce</fullName>
+                <default>false</default>
+                <label>Pce</label>
+            </value>
+            <value>
+                <fullName>Ea</fullName>
+                <default>false</default>
+                <label>Ea</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

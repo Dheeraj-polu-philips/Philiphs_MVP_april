@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Type_of_Opportunity__c</fullName>
+    <label>Type of Opportunity</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>BP_Market__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>LNL</fullName>
+                <default>false</default>
+                <label>LNL</label>
+            </value>
+            <value>
+                <fullName>Zoom Demo</fullName>
+                <default>false</default>
+                <label>Zoom Demo</label>
+            </value>
+            <value>
+                <fullName>Zoom Retrain</fullName>
+                <default>false</default>
+                <label>Zoom Retrain</label>
+            </value>
+            <value>
+                <fullName>Zoom Practice Builder</fullName>
+                <default>false</default>
+                <label>Zoom Practice Builder</label>
+            </value>
+            <value>
+                <fullName>LNL/Zoom Follow-Up</fullName>
+                <default>false</default>
+                <label>LNL/Zoom Follow-Up</label>
+            </value>
+            <value>
+                <fullName>New Customer Target</fullName>
+                <default>false</default>
+                <label>New Customer Target</label>
+            </value>
+            <value>
+                <fullName>New Customer Follow-Up</fullName>
+                <default>false</default>
+                <label>New Customer Follow-Up</label>
+            </value>
+            <value>
+                <fullName>Top Tier 1 Bleeder</fullName>
+                <default>false</default>
+                <label>Top Tier 1 Bleeder</label>
+            </value>
+            <value>
+                <fullName>New SC Incorporator</fullName>
+                <default>false</default>
+                <label>New SC Incorporator</label>
+            </value>
+            <value>
+                <fullName>New SC Dispensing</fullName>
+                <default>false</default>
+                <label>New SC Dispensing</label>
+            </value>
+            <value>
+                <fullName>In-Office Patient Trial (New)</fullName>
+                <default>false</default>
+                <label>In-Office Patient Trial (New)</label>
+            </value>
+            <value>
+                <fullName>In-Office Patient Trial (F/Up)</fullName>
+                <default>false</default>
+                <label>In-Office Patient Trial (F/Up)</label>
+            </value>
+            <value>
+                <fullName>New IO Whitening</fullName>
+                <default>false</default>
+                <label>New IO Whitening</label>
+            </value>
+            <value>
+                <fullName>New TH Whitening</fullName>
+                <default>false</default>
+                <label>New TH Whitening</label>
+            </value>
+            <value>
+                <fullName>Previous Customer SC</fullName>
+                <default>false</default>
+                <label>Previous Customer SC</label>
+            </value>
+            <value>
+                <fullName>Previous Customer WH</fullName>
+                <default>false</default>
+                <label>Previous Customer WH</label>
+            </value>
+            <value>
+                <fullName>Competitive Switch-out SC</fullName>
+                <default>false</default>
+                <label>Competitive Switch-out SC</label>
+            </value>
+            <value>
+                <fullName>Competitive Switch-out WH</fullName>
+                <default>false</default>
+                <label>Competitive Switch-out WH</label>
+            </value>
+            <value>
+                <fullName>New PTB</fullName>
+                <default>false</default>
+                <label>New PTB</label>
+            </value>
+            <value>
+                <fullName>New In Chair</fullName>
+                <default>false</default>
+                <label>New In Chair</label>
+            </value>
+            <value>
+                <fullName>New Take Home</fullName>
+                <default>false</default>
+                <label>New Take Home</label>
+            </value>
+            <value>
+                <fullName>New SC Dispenser or Incorporator</fullName>
+                <default>false</default>
+                <label>New SC Dispenser or Incorporator</label>
+            </value>
+            <value>
+                <fullName>New Endless Hygiene</fullName>
+                <default>false</default>
+                <label>New Endless Hygiene</label>
+            </value>
+            <value>
+                <fullName>New Endless Whitening</fullName>
+                <default>false</default>
+                <label>New Endless Whitening</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>LNL</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Zoom Demo</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Zoom Retrain</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Zoom Practice Builder</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>LNL/Zoom Follow-Up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New Customer Target</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New Customer Follow-Up</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Top Tier 1 Bleeder</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New SC Incorporator</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New SC Dispensing</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>In-Office Patient Trial (New)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>In-Office Patient Trial (F/Up)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New IO Whitening</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New TH Whitening</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Previous Customer SC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Previous Customer WH</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Competitive Switch-out SC</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>Competitive Switch-out WH</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New SC Dispenser or Incorporator</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New Endless Hygiene</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>NAM</controllingFieldValue>
+            <valueName>New Endless Whitening</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>New PTB</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>New In Chair</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>UKI</controllingFieldValue>
+            <controllingFieldValue>BNL</controllingFieldValue>
+            <controllingFieldValue>Iberia</controllingFieldValue>
+            <controllingFieldValue>DACH</controllingFieldValue>
+            <valueName>New Take Home</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

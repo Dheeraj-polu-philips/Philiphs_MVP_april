@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>UKI OHC Cases queue</name>
+    <queueMembers>
+        <users>
+            <user>david.tickle_1@philips.com</user>
+            <user>edyta.jarasiewicz@philips.com</user>
+            <user>julia.byler@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

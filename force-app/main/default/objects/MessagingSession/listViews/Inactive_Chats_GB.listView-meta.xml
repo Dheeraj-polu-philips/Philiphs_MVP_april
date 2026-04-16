@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Inactive_Chats_GB</fullName>
+    <columns>Owner</columns>
+    <columns>Name</columns>
+    <columns>MessagingChannel</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>Status</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <columns>PlatformType</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status</field>
+        <operation>equals</operation>
+        <value>5</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>GB,SE</value>
+    </filters>
+    <filters>
+        <field>ChannelType</field>
+        <operation>equals</operation>
+        <value>11</value>
+    </filters>
+    <label>Inactive Chats GB</label>
+    <sharedTo>
+        <group>OCPG_Care_UnitedKingdom_General</group>
+    </sharedTo>
+</ListView>

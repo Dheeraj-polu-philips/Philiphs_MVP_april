@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Number_of_Verified_Responders__c</fullName>
+    <description>B2C: R5: US162281: This field will show the number of verified responder.</description>
+    <label>Number of Verified Responders</label>
+    <summaryFilterItems>
+        <field>Service_Role__c.Responder_Verified__c</field>
+        <operation>equals</operation>
+        <value>True</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Service_Role__c.Service_Agreement__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

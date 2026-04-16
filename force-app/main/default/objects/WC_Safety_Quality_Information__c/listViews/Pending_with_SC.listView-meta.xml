@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pending_with_SC</fullName>
+    <columns>NAME</columns>
+    <columns>Case_Number__c</columns>
+    <columns>Consumer_Name__c</columns>
+    <columns>Next_Action__c</columns>
+    <columns>Service_Center__c</columns>
+    <columns>Type__c</columns>
+    <columns>Stage__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Next_Action__c</field>
+        <operation>equals</operation>
+        <value>Pending with SC</value>
+    </filters>
+    <label>Pending - Service Center</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

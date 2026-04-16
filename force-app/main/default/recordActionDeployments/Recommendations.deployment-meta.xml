@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordActionDeployment xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentContexts>
+        <entityName>Case</entityName>
+        <recommendationStrategy>Case_Strategy</recommendationStrategy>
+    </deploymentContexts>
+    <hasComponents>false</hasComponents>
+    <hasGuidedActions>false</hasGuidedActions>
+    <hasOmniscripts>false</hasOmniscripts>
+    <hasRecommendations>true</hasRecommendations>
+    <masterLabel>Recommendations</masterLabel>
+    <recommendation>
+        <hasDescription>true</hasDescription>
+        <hasImage>false</hasImage>
+        <hasRealtimeRecommendations>false</hasRealtimeRecommendations>
+        <hasRejectAction>true</hasRejectAction>
+        <hasTitle>false</hasTitle>
+        <maxDisplayRecommendations>4</maxDisplayRecommendations>
+        <shouldLaunchActionOnReject>true</shouldLaunchActionOnReject>
+    </recommendation>
+</RecordActionDeployment>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>WhatsApp_Messaging_Chile_Care</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>Whatsapp_Messaging_Care_Chile_Spanish</publicGroup>
+        </publicGroups>
+        <users>
+            <user>partner.mohammadnawaz.shareef@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>Whatsapp_Messaging_Care_Chile_Spanish</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>MessagingSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>Task</sobjectType>
+    </queueSobject>
+</Queue>

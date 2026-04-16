@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NAM_Waiting_for_Consumer</fullName>
+    <columns>Name</columns>
+    <columns>Case</columns>
+    <columns>Owner</columns>
+    <columns>MessagingEndUser</columns>
+    <columns>Routing_Priority__c</columns>
+    <columns>Status</columns>
+    <columns>StartTime</columns>
+    <columns>EndTime</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ChannelName</field>
+        <operation>equals</operation>
+        <value>WHATSAPP_US_14388585029</value>
+    </filters>
+    <filters>
+        <field>Case_Status__c</field>
+        <operation>equals</operation>
+        <value>Waiting for consumer</value>
+    </filters>
+    <label>NAM Waiting for Consumer</label>
+</ListView>

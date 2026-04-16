@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>This is to give the Quality and Regulatory department access to fields &quot;Added to Complaint Tracking System&quot; and &quot;QnR Review Completed&quot; on Case</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.Added_to_Complaint_Tracking_System__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.Complaint_Review_Completed__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.Cost_of_Complaint__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Case.QnR_Review_Completed__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Q&amp;R Permission Set</label>
+    <license>Salesforce</license>
+</PermissionSet>

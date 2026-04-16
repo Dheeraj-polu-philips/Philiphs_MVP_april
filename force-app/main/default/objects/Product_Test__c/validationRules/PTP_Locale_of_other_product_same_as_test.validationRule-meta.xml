@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PTP_Locale_of_other_product_same_as_test</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+OR(
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product2__c != null),Locale__c &lt;&gt; Product2__r.LocaleId__c,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product3__c != null),Locale__c &lt;&gt; Product3__r.LocaleId__c,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product4__c != null),Locale__c &lt;&gt; Product4__r.LocaleId__c,false),
+IF(AND(RecordType.DeveloperName!=&apos;Unknown_Products&apos;, Product5__c != null),Locale__c &lt;&gt; Product5__r.LocaleId__c,false)),
+($Setup.B2C_PTP_ByPassSetting__c.Validation_Bypass__c = false))</errorConditionFormula>
+    <errorMessage>Please add products of same locale and same business group as master product.</errorMessage>
+</ValidationRule>

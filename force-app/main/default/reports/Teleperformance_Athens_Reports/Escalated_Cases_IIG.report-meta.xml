@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <buckets>
+        <bucketType>text</bucketType>
+        <developerName>BucketField_13159819</developerName>
+        <masterLabel>Country/ Cluster</masterLabel>
+        <nullTreatment>n</nullTreatment>
+        <otherBucketLabel>Other</otherBucketLabel>
+        <sourceColumnName>Case.Country__c</sourceColumnName>
+        <useOther>true</useOther>
+        <values>
+            <sourceValues>
+                <sourceValue>FR</sourceValue>
+            </sourceValues>
+            <value>Fr</value>
+        </values>
+        <values>
+            <sourceValues>
+                <sourceValue>IT</sourceValue>
+            </sourceValues>
+            <value>It</value>
+        </values>
+        <values>
+            <sourceValues>
+                <sourceValue>ES</sourceValue>
+            </sourceValues>
+            <sourceValues>
+                <sourceValue>PT</sourceValue>
+            </sourceValues>
+            <value>Iberia</value>
+        </values>
+        <values>
+            <sourceValues>
+                <sourceValue>GR</sourceValue>
+            </sourceValues>
+            <value>Gr</value>
+        </values>
+    </buckets>
+    <buckets>
+        <bucketType>number</bucketType>
+        <developerName>BucketField_90046428</developerName>
+        <masterLabel>Date (Month) Created</masterLabel>
+        <nullTreatment>z</nullTreatment>
+        <sourceColumnName>AGE</sourceColumnName>
+        <useOther>false</useOther>
+        <values>
+            <sourceValues>
+                <to>25</to>
+            </sourceValues>
+            <value>August 22</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>25</from>
+                <to>55</to>
+            </sourceValues>
+            <value>July</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>55</from>
+                <to>85</to>
+            </sourceValues>
+            <value>June 22</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>85</from>
+                <to>115</to>
+            </sourceValues>
+            <value>May 22</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>115</from>
+                <to>145</to>
+            </sourceValues>
+            <value>April 22</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>145</from>
+                <to>175</to>
+            </sourceValues>
+            <value>March 22</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>175</from>
+                <to>205</to>
+            </sourceValues>
+            <value>February 22</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>205</from>
+                <to>235</to>
+            </sourceValues>
+            <value>January 22</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>235</from>
+                <to>265</to>
+            </sourceValues>
+            <value>December 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>265</from>
+                <to>295</to>
+            </sourceValues>
+            <value>November 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>295</from>
+                <to>325</to>
+            </sourceValues>
+            <value>October 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>325</from>
+                <to>355</to>
+            </sourceValues>
+            <value>September 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>355</from>
+                <to>385</to>
+            </sourceValues>
+            <value>August 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>385</from>
+                <to>415</to>
+            </sourceValues>
+            <value>July 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>415</from>
+                <to>445</to>
+            </sourceValues>
+            <value>June 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>445</from>
+                <to>475</to>
+            </sourceValues>
+            <value>May 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>475</from>
+                <to>505</to>
+            </sourceValues>
+            <value>April 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>505</from>
+                <to>535</to>
+            </sourceValues>
+            <value>March 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>535</from>
+                <to>565</to>
+            </sourceValues>
+            <value>February 21</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>565</from>
+            </sourceValues>
+            <value>January 21</value>
+        </values>
+    </buckets>
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1>
+        <backgroundColor2>#FFFFFF</backgroundColor2>
+        <backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartSummaries>
+            <axisBinding>y</axisBinding>
+            <column>RowCount</column>
+        </chartSummaries>
+        <chartType>VerticalColumnGrouped</chartType>
+        <enableHoverLabels>false</enableHoverLabels>
+        <expandOthers>true</expandOthers>
+        <groupingColumn>BucketField_90046428</groupingColumn>
+        <legendPosition>Right</legendPosition>
+        <location>CHART_BOTTOM</location>
+        <secondaryGroupingColumn>Case.Business_Type__c</secondaryGroupingColumn>
+        <showAxisLabels>false</showAxisLabels>
+        <showPercentage>false</showPercentage>
+        <showTotal>false</showTotal>
+        <showValues>true</showValues>
+        <size>Medium</size>
+        <summaryAxisRange>Auto</summaryAxisRange>
+        <textColor>#000000</textColor>
+        <textSize>12</textSize>
+        <titleColor>#000000</titleColor>
+        <titleSize>18</titleSize>
+    </chart>
+    <columns>
+        <field>CREATED_DATEONLY</field>
+    </columns>
+    <currency>USD</currency>
+    <filter>
+        <criteriaItems>
+            <column>STATUS</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>Escalated</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case.Case_Owner_Role__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>contains</operator>
+            <value>Teleperformance Athens Greece,Teleperformance Athens Italy</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case.Escalation_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Call Center,Commercial,Control Tower,Escalated to Philips,Legal,Logistical,Other,Refund,Safety Escalation,Technical</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Case.Business_Type__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>BucketField_90046428</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Escalated Cases IIG</name>
+    <params>
+        <name>units</name>
+        <value>d</value>
+    </params>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CaseList</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CREATED_DATEONLY</dateColumn>
+        <endDate>2022-12-31</endDate>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2021-01-01</startDate>
+    </timeFrameFilter>
+</Report>

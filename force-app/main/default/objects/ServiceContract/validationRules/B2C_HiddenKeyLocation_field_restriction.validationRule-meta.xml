@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_HiddenKeyLocation_field_restriction</fullName>
+    <active>true</active>
+    <description>Restricting the Character Limit of HiddenKeyLocation fields to 249</description>
+    <errorConditionFormula>LEN( Hidden_Key_Location_1__c) &gt; 249</errorConditionFormula>
+    <errorMessage>You cannot enter more than 249 characters in HiddenKeyLocation Field.</errorMessage>
+</ValidationRule>

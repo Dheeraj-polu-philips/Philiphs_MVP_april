@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Name_Should_Not_Be_Changed</fullName>
+    <active>false</active>
+    <description>Name, should not be able to change by other than &apos;System Admin&apos; Profile</description>
+    <errorConditionFormula>AND(ISCHANGED(Name),NOT($Profile.Name = &apos;System Administrator&apos;))</errorConditionFormula>
+    <errorDisplayField>Name</errorDisplayField>
+    <errorMessage>Name cannot be changed</errorMessage>
+</ValidationRule>

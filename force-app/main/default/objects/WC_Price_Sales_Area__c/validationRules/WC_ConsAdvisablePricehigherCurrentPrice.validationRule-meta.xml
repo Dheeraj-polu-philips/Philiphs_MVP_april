@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_ConsAdvisablePricehigherCurrentPrice</fullName>
+    <active>true</active>
+    <description>Restrict the Consumer Advisable Price Update when current price is less than the existing price for Product Sales Area type</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(WC_Type__c, &apos;Product Sales Area&apos;),
+    OR(
+        AND(
+            NOT(ISBLANK(PRIORVALUE(WC_YLGE_Price_Advised_Consumer_Price__c))),
+            ISBLANK(WC_YLGE_Price_Advised_Consumer_Price__c)
+        ),
+        WC_YLGE_Price_Advised_Consumer_Price__c &lt; PRIORVALUE(WC_YLGE_Price_Advised_Consumer_Price__c)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>WC_YLGE_Price_Advised_Consumer_Price__c</errorDisplayField>
+    <errorMessage>Consumer Advisable Price should be higher than the existing price value.</errorMessage>
+</ValidationRule>

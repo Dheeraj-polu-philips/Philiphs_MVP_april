@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BP_Close_date_cannot_be_in_past_month</fullName>
+    <active>true</active>
+    <description>Close date cannot be in the past month</description>
+    <errorConditionFormula>IF((((NOT($Setup.BP_OHC_ByPassSetting__c.BP_Opportunity_ValidationByPass__c)) &amp;&amp;
+ Account.BP_is_OHC_Account__c &amp;&amp; 
+ ((ISNEW() &amp;&amp; NOT(BP_Auto_Opportunity__c))
+	|| (NOT(ISNEW()) &amp;&amp; (NOT(ISCHANGED(BP_Actual_Quantity__c)) || NOT(ISCHANGED(BP_Actual_Sale_Amount1__c))) &amp;&amp; NOT(ISCHANGED(CurrencyIsoCode)))
+	)
+	)),(YEAR(CloseDate)=YEAR(TODAY()) &amp;&amp; MONTH(CloseDate)&lt; MONTH(Today())) || YEAR(CloseDate)&lt;YEAR(TODAY()), false)</errorConditionFormula>
+    <errorDisplayField>CloseDate</errorDisplayField>
+    <errorMessage>Close Date cannot be in the past month</errorMessage>
+</ValidationRule>

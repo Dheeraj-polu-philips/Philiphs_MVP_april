@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_External_System__c</fullName>
+    <description>This field is use to store the information regarding the name of the external system.
+Material Stock Price : SAP
+Janrain : Janrain
+Sales Order : SAP
+Shipment : FedEx/UPS</description>
+    <encryptionScheme>None</encryptionScheme>
+    <label>External System</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

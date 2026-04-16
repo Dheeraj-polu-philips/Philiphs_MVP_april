@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>PCCW Services Manila Queue</name>
+    <queueMembers>
+        <roleAndSubordinates>
+            <roleAndSubordinate>PCCW_Services_MSP_Manager</roleAndSubordinate>
+            <roleAndSubordinate>PCCW_Services_ANZ_Manager</roleAndSubordinate>
+            <roleAndSubordinate>PCCW_Services_IDN_Manager</roleAndSubordinate>
+        </roleAndSubordinates>
+        <roles>
+            <role>PCCW_Services_Global</role>
+            <role>PCCW_Services_Manila</role>
+            <role>Philips_Global</role>
+        </roles>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

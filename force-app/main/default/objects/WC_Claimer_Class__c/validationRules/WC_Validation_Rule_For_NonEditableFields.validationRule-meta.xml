@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Validation_Rule_For_NonEditableFields</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+ISCHANGED( Name )  &amp;&amp; $Profile.Name  &lt;&gt; &apos;System Administrator&apos;,
+ISCHANGED(  WC_Claimer_Class_Code__c  ) &amp;&amp; $Profile.Name  &lt;&gt; &apos;System Administrator&apos;
+)</errorConditionFormula>
+    <errorMessage>Record is not saved, Fields are not editable</errorMessage>
+</ValidationRule>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>HGS Queue</name>
+    <queueMembers>
+        <roleAndSubordinates>
+            <roleAndSubordinate>HGS_Global</roleAndSubordinate>
+            <roleAndSubordinate>Teleperformance_Manila</roleAndSubordinate>
+        </roleAndSubordinates>
+        <roles>
+            <role>Philips_Global</role>
+            <role>Teleperformance_Global</role>
+            <role>Teleperformance_Manila</role>
+        </roles>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+</Queue>

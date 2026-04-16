@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesSendEmailToMembers>false</doesSendEmailToMembers>
+    <name>OnlineShop_NewZealand_General</name>
+    <queueMembers>
+        <publicGroups>
+            <publicGroup>OCPG_OnlineShop_NewZealand_General</publicGroup>
+        </publicGroups>
+        <users>
+            <user>partner.trixiamae.cator@philips.com</user>
+        </users>
+    </queueMembers>
+    <queueRoutingConfig>OnlineShop_NewZealand_General</queueRoutingConfig>
+    <queueSobject>
+        <sobjectType>Case</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveAgentSession</sobjectType>
+    </queueSobject>
+    <queueSobject>
+        <sobjectType>LiveChatTranscript</sobjectType>
+    </queueSobject>
+</Queue>

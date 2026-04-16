@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Test_Page_URL__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( Locale__c != &apos;en_SA&apos;, $Setup.B2C_PTP_Community_URL__c.B2C_PTP_Community_URL_Address__c  + &apos;?language=&apos; +  Language__c  + &apos;&amp;locale=&apos; +  Locale__c  + &apos;&amp;page=tests&apos;, $Setup.B2C_PTP_Community_URL__c.B2C_PTP_Community_URL_Address__c  + &apos;?language=&apos; +  &apos;cy&apos;  + &apos;&amp;locale=&apos; +  Locale__c  + &apos;&amp;page=tests&apos;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Open Test Page URL</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

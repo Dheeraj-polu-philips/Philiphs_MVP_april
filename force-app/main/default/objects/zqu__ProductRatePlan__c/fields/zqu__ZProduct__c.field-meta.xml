@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>zqu__ZProduct__c</fullName>
+    <deprecated>false</deprecated>
+    <description>The ZProduct associated with this Rate Plan.</description>
+    <inlineHelpText>The ZProduct associated with this Rate Plan.</inlineHelpText>
+    <label>ZProduct</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>zqu__ZProduct__c.zqu__Product__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.zqu__Product__c</valueField>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>zqu__ZProduct__c</referenceTo>
+    <relationshipLabel>Product Rate Plan</relationshipLabel>
+    <relationshipName>ProductRatePlan</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

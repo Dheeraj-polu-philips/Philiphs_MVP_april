@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Medical_Alert_Service_Contract</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <encodingKey>UTF-8</encodingKey>
+    <linkType>url</linkType>
+    <masterLabel>New Medical Alert Service Contract</masterLabel>
+    <openType>replace</openType>
+    <protected>false</protected>
+    <requireRowSelection>false</requireRowSelection>
+    <url>https://philipsb2c.my.salesforce.com/810/e?retURL=%2F810%2Fo&amp;RecordType=012w0000000Ux6H&amp;ent=ServiceContract&amp;Name=Medical+Alert+Service&amp;def_account_id={!Account.Id}&amp;00Nw00000089766=New&amp;00Nw0000008974x=Pending+Unit+Assignment%0D%0A&amp;StartDate={!Text(Month(today())) &amp; &quot;/&quot; &amp; Text(Day(today())) &amp; &quot;/&quot; &amp;  Text(Year(today()))}</url>
+</WebLink>

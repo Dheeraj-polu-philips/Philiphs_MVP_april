@@ -1,0 +1,28 @@
+<!--
+*******************************************************************************************************
+*Name: BP_CustomerSureSignUp																	  		      *
+*Copyright © Philips																			      *
+*=====================================================================================================*
+*Purpose: This apexpage is used to display the Survey from Customer Sure               *
+*=====================================================================================================*
+*=====================================================================================================*
+*History															    							  *
+*															    									  *
+*VERSION        AUTHOR                  DATE      		DESCRIPTION         						  *
+*1.1            Hrishikesh Upadhye		02-Apr-2025	    Changes related US3661844 Link related to L&L SignUp  *                                                                                                    *
+*******************************************************************************************************
+-->
+<apex:page standardStylesheets="true" showHeader="false">
+<apex:includeLightning />
+<div id="LwcId" />
+<script>
+        $Lightning.use("c:bp_customerSureApp", function() {
+        $Lightning.createComponent("c:bp_signUpForm",
+                                   { label : "CustomerSure Sign-Up" },
+        "LwcId", // the Id of div tag where your component will be rendered
+        function(cmp) {
+            //console.log('Calling the LWC Component');
+        });
+    });
+</script>
+</apex:page>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Uzbekistan_NewUserRegnApprovers_WC_User_Registration</fullName>
+    <columns>NAME</columns>
+    <columns>WC_Status__c</columns>
+    <columns>WC_Name__c</columns>
+    <columns>WC_Address__City__s</columns>
+    <columns>WC_Address__CountryCode__s</columns>
+    <filterScope>Queue</filterScope>
+    <label>WC_Uzbekistan_NewUserRegnApprovers</label>
+    <queue>WC_Uzbekistan_NewUserRegnApprovers</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

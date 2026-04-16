@@ -1,0 +1,16 @@
+<apex:page controller="B2B2C_ExportMasterTranslationsController" contentType="application/vnd.ms-excel#Translation_{!locale}.xls" cache="true">
+    <meta charset="utf-8"/>
+    <!--  <apex:pageBlock title="{!locale} Master Translations">-->
+    <style>
+     table tr th{background-color:rgb(217,217,217);
+    </style>
+  <apex:pageBlock >    
+     <apex:pageBlockTable value="{!trWrapList}" var="t" border="1">
+            <apex:column headerValue="Label Name" style="vertical-align:top;" value="{!t.Name}"/>
+            <apex:column headerValue="Short Description" style="vertical-align:top;" value="{!t.MasterLabel}"/>
+            <apex:column headerValue="{!IF(locale=='en' || locale=='en_US','Label Value','Local Translation Value')}" style="{!IF(t.Translation=='[TRANSLATION MISSING]',"color:red;vertical-align:top;","color:black;vertical-align:top;")}"  value="{!t.Translation}"/>
+            <apex:column headerValue="Email/Page Type" style="{!IF(t.BusinessCategory1=='[BUSINESS CATEGORY MISSING]',"color:red;vertical-align:top;","color:black;vertical-align:top;")}" value="{!t.BusinessCategory1}"/>
+            <apex:column headerValue="Paragraph" style="{!IF(t.BusinessCategory2=='[BUSINESS CATEGORY MISSING]',"color:red;vertical-align:top;","color:black;vertical-align:top;")}" value="{!t.BusinessCategory2}"/>
+      </apex:pageBlockTable>        
+    </apex:pageBlock>
+</apex:page>

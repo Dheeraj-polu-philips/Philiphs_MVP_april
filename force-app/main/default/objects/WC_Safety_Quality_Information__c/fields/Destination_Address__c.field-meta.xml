@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Destination_Address__c</fullName>
+    <label>Destination Address</label>
+    <required>false</required>
+    <trackFeedHistory>true</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Type__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Philips Electronics Hong Kong Ltd.Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn:Fanny Kwok,Tel:+852 92506328,DHL #: 954281584</fullName>
+                <default>false</default>
+                <label>Philips Electronics Hong Kong Ltd.Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn:Fanny Kwok,Tel:+852 92506328,DHL #: 954281584</label>
+            </value>
+            <value>
+                <fullName>Philips Electronics Hong Kong Ltd.Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn: Rex Wong,Tel: +852 68225875,DHL# 953813917</fullName>
+                <default>false</default>
+                <label>Philips Electronics Hong Kong Ltd.Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn: Rex Wong,Tel: +852 68225875,DHL# 953813917</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Sander Knoben,+31 6 41480464,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL#199434114</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Sander Knoben,+31 6 41480464,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL#199434114</label>
+            </value>
+            <value>
+                <fullName>Philips Oral Healthcare,Product Quality Lab: FAR Tech,Attention: (Ray LaMont/Robert Placey),22100 Bothell Everett Hwy. Bothell, WA. 98021,USA,REF: [enter Salesforce #], [PR#]Shipping/Tracking #: ,Phone: +1(425)482-8451,DHL# 950378433</fullName>
+                <default>false</default>
+                <label>Philips Oral Healthcare,Product Quality Lab: FAR Tech,Attention: (Ray LaMont/Robert Placey),22100 Bothell Everett Hwy. Bothell, WA. 98021,USA,REF: [enter Salesforce #], [PR#]Shipping/Tracking #: ,Phone: +1(425)482-8451,DHL# 950378433</label>
+            </value>
+            <value>
+                <fullName>Philips APAC Center,Attention: Zuraidah Binte Saat,622 Lorong 1 Toa Payoh,Singapore 319763,REF: [enter Salesforce #], [PR#],Shipping/Tracking #: Mobile: +65 9125 2648,Email: zuraidah.bintesaat@philips.com,DHL#953232112</fullName>
+                <default>false</default>
+                <label>Philips APAC Center,Attention: Zuraidah Binte Saat,622 Lorong 1 Toa Payoh,Singapore 319763,REF: [enter Salesforce #], [PR#],Shipping/Tracking #: Mobile: +65 9125 2648,Email: zuraidah.bintesaat@philips.com,DHL#953232112</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Irma Kelderman / Sander Knoben,+31 6 34473686,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL#199434114</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Irma Kelderman / Sander Knoben,+31 6 34473686,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL#199434114</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle B.V. Attn., Mrs. Anna-Marie van Steinvoorn [+31 6 423 107 73],Safety, Quality &amp; Regulatory G&amp;B, Building HB, Room 87, Lange West 17, 9201 CD Drachten, The Netherlands,DHL#199434114</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle B.V. Attn., Mrs. Anna-Marie van Steinvoorn [+31 6 423 107 73],Safety, Quality &amp; Regulatory G&amp;B, Building HB, Room 87, Lange West 17, 9201 CD Drachten, The Netherlands,DHL#199434114</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle B.V. ,ISE Ship &amp; Return Space,Attn. Mamidi, Aravind,+31 6 1151 1988,High Tech Campus 37,Room: 1.041, 5656 AE Eindhoven, The Netherlands,DHL#199434114</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle B.V. ,ISE Ship &amp; Return Space,Attn. Mamidi, Aravind,+31 6 1151 1988,High Tech Campus 37,Room: 1.041, 5656 AE Eindhoven, The Netherlands,DHL#199434114</label>
+            </value>
+            <value>
+                <fullName>Philips Electronics Hong Kong Ltd.,Mother &amp; Child Care, Health &amp; Wellness, Philips Personal Health,Level 19, Tower I, Grand Century Place, 193 Prince Edward Road West, Mongkok,Kowloon, Hong Kong.,To: Johnny Ng,Tel: +852 92506328,DHL account - 954281584</fullName>
+                <default>false</default>
+                <label>Philips Electronics Hong Kong Ltd.,Mother &amp; Child Care, Health &amp; Wellness, Philips Personal Health,Level 19, Tower I, Grand Century Place, 193 Prince Edward Road West, Mongkok,Kowloon, Hong Kong.,To: Johnny Ng,Tel: +852 92506328,DHL account - 954281584</label>
+            </value>
+            <value>
+                <fullName>Philips Electronics HK Ltd.,Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok,Kowloon, Hong Kong.,ATTN: Kelvin WU,Tel.: +852-6651 2728,DHL account: 953813917</fullName>
+                <default>false</default>
+                <label>Philips Electronics HK Ltd.,Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok,Kowloon, Hong Kong.,ATTN: Kelvin WU,Tel.: +852-6651 2728,DHL account: 953813917</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle,Reception Building H,attn Corette Hoekstra (Hb 87),+31 6 52876065,De Lange West 17,9201CD Drachten,The Netherlands,DHL number: 199434114</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle,Reception Building H,attn Corette Hoekstra (Hb 87),+31 6 52876065,De Lange West 17,9201CD Drachten,The Netherlands,DHL number: 199434114</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Mamidi, Aravind,+31 6 1151 1988,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL number: 199434114</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Mamidi, Aravind,+31 6 1151 1988,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL number: 199434114</label>
+            </value>
+            <value>
+                <fullName>Philips Electronics Hong Kong Ltd.Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn: Fanny Kwok,Tel: +852 92506328</fullName>
+                <default>false</default>
+                <label>Philips Electronics Hong Kong Ltd.Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn: Fanny Kwok,Tel: +852 92506328</label>
+            </value>
+            <value>
+                <fullName>Philips Electronics Hong Kong Ltd. Level 19, Tower I, Grand Century Place, 193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn: Rex Wong,Tel: +852 68225875</fullName>
+                <default>false</default>
+                <label>Philips Electronics Hong Kong Ltd. Level 19, Tower I, Grand Century Place, 193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn: Rex Wong,Tel: +852 68225875</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attention : Sander Knoben,+31 6 41480464,High Tech Campus 34,Room: 2.031,5656 AE Eindhoven,The Netherlands</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attention : Sander Knoben,+31 6 41480464,High Tech Campus 34,Room: 2.031,5656 AE Eindhoven,The Netherlands</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle B.V.,Attn. Mrs. Anna-Marie van Steinvoorn [+31 6 423 107 73],Safety, Quality &amp; Regulatory G&amp;B, Building HB, Room 87,Lange West 17,9201 CD Drachten,The Netherlands</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle B.V.,Attn. Mrs. Anna-Marie van Steinvoorn [+31 6 423 107 73],Safety, Quality &amp; Regulatory G&amp;B, Building HB, Room 87,Lange West 17,9201 CD Drachten,The Netherlands</label>
+            </value>
+            <value>
+                <fullName>Philips Oral Healthcare, Product Quality Lab: FAR Tech,Attention: (Ray LaMont/Robert Placey),22100 Bothell Everett Hwy., Bothell, WA. 98021,USA,REF: [enter Salesforce #], [PR#],Shipping/Tracking #:, Phone: +1(425)482-8451</fullName>
+                <default>false</default>
+                <label>Philips Oral Healthcare, Product Quality Lab: FAR Tech,Attention: (Ray LaMont/Robert Placey),22100 Bothell Everett Hwy., Bothell, WA. 98021,USA,REF: [enter Salesforce #], [PR#],Shipping/Tracking #:, Phone: +1(425)482-8451</label>
+            </value>
+            <value>
+                <fullName>Philips APAC Center,Attention: Zuraidah Binte Saat,622 Lorong 1 Toa Payoh,Singapore 319763,REF: [enter Salesforce #], [PR#],Shipping/Tracking #:, Mobile: +65 9125 2648,Email: zuraidah.bintesaat@philips.com</fullName>
+                <default>false</default>
+                <label>Philips APAC Center,Attention: Zuraidah Binte Saat,622 Lorong 1 Toa Payoh,Singapore 319763,REF: [enter Salesforce #], [PR#],Shipping/Tracking #:, Mobile: +65 9125 2648,Email: zuraidah.bintesaat@philips.com</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attention : Irma Kelderman / Sander Knoben,+31 6 34473686,High Tech Campus 34,Room: 2.031,5656 AE Eindhoven,The Netherlands</fullName>
+                <default>false</default>
+                <label>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attention : Irma Kelderman / Sander Knoben,+31 6 34473686,High Tech Campus 34,Room: 2.031,5656 AE Eindhoven,The Netherlands</label>
+            </value>
+            <value>
+                <fullName>+31 6 52876065</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>+31 6 52876065</label>
+            </value>
+            <value>
+                <fullName>9201CD Drachten</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>9201CD Drachten</label>
+            </value>
+            <value>
+                <fullName>DHL number: 199434114</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>DHL number: 199434114</label>
+            </value>
+            <value>
+                <fullName>De Lange West 17</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>De Lange West 17</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Philips Consumer Lifestyle</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle B.V.,Attn. Mrs. Lutske de Haan - Oosterman,DQD department, Building HB, Room 71,Tussendiepen 2,9206 AD Drachten,The Netherlands,DHL#199434114</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Philips Consumer Lifestyle B.V.,Attn. Mrs. Lutske de Haan - Oosterman,DQD department, Building HB, Room 71,Tussendiepen 2,9206 AD Drachten,The Netherlands,DHL#199434114</label>
+            </value>
+            <value>
+                <fullName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Manisha Hage,+31 6 41480464,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL#199434114</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Manisha Hage,+31 6 41480464,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL#199434114</label>
+            </value>
+            <value>
+                <fullName>Reception Building H</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Reception Building H</label>
+            </value>
+            <value>
+                <fullName>The Netherlands</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>The Netherlands</label>
+            </value>
+            <value>
+                <fullName>attn Corette Hoekstra (Hb 87)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>attn Corette Hoekstra (Hb 87)</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Electronics Hong Kong Ltd.Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn:Fanny Kwok,Tel:+852 92506328,DHL #: 954281584</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Electronics Hong Kong Ltd.Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok, Kowloon, Hong Kong.Attn: Rex Wong,Tel: +852 68225875,DHL# 953813917</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Sander Knoben,+31 6 41480464,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL#199434114</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Oral Healthcare,Product Quality Lab: FAR Tech,Attention: (Ray LaMont/Robert Placey),22100 Bothell Everett Hwy. Bothell, WA. 98021,USA,REF: [enter Salesforce #], [PR#]Shipping/Tracking #: ,Phone: +1(425)482-8451,DHL# 950378433</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips APAC Center,Attention: Zuraidah Binte Saat,622 Lorong 1 Toa Payoh,Singapore 319763,REF: [enter Salesforce #], [PR#],Shipping/Tracking #: Mobile: +65 9125 2648,Email: zuraidah.bintesaat@philips.com,DHL#953232112</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Irma Kelderman / Sander Knoben,+31 6 34473686,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL#199434114</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Consumer Lifestyle B.V. Attn., Mrs. Anna-Marie van Steinvoorn [+31 6 423 107 73],Safety, Quality &amp; Regulatory G&amp;B, Building HB, Room 87, Lange West 17, 9201 CD Drachten, The Netherlands,DHL#199434114</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Consumer Lifestyle B.V. ,ISE Ship &amp; Return Space,Attn. Mamidi, Aravind,+31 6 1151 1988,High Tech Campus 37,Room: 1.041, 5656 AE Eindhoven, The Netherlands,DHL#199434114</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Electronics Hong Kong Ltd.,Mother &amp; Child Care, Health &amp; Wellness, Philips Personal Health,Level 19, Tower I, Grand Century Place, 193 Prince Edward Road West, Mongkok,Kowloon, Hong Kong.,To: Johnny Ng,Tel: +852 92506328,DHL account - 954281584</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Electronics HK Ltd.,Level 19, Tower I, Grand Century Place,193 Prince Edward Road West, Mongkok,Kowloon, Hong Kong.,ATTN: Kelvin WU,Tel.: +852-6651 2728,DHL account: 953813917</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Consumer Lifestyle,Reception Building H,attn Corette Hoekstra (Hb 87),+31 6 52876065,De Lange West 17,9201CD Drachten,The Netherlands,DHL number: 199434114</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Safety issue</controllingFieldValue>
+            <valueName>Philips Consumer Lifestyle,ISE Ship &amp; Return Space,Attn. Mamidi, Aravind,+31 6 1151 1988,High Tech Campus 37,Room: 1.041,5656 AE Eindhoven,The Netherlands,DHL number: 199434114</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

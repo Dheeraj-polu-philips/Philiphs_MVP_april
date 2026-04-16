@@ -1,0 +1,71 @@
+<apex:page showHeader="false" standardStylesheets="false" controller="B2C_StartChatting_Controller" language="{!country}">
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+  
+    <script type="text/javascript">
+    
+  
+    var param =  new URL(location.href);
+    param1 = param.searchParams.get('country');
+     
+    
+    
+    </script>
+    <div id="myModal" class="modal-content">
+            <p>{!$label.B2C_AlertMessage_OmniChannel_URL}</p>
+      </div>
+    <script type='text/javascript' src='https://c.la1-c1cs-par.salesforceliveagent.com/content/g/js/43.0/deployment.js'></script>
+    
+    <script type='text/javascript'>
+       
+      var OrgID = '{!OrgID}' ;  
+      var DeploymentCode = '{!DeploymentCode}' ;  
+      var chatid = '{!chatId}' ;
+      var buttonimg = '{!buttonimg}';
+    
+    //alert(DeploymentCode);
+    //alert(OrgID);
+              if (!window._laq) { window._laq = []; }
+            window._laq.push(function(){liveagent.showWhenOnline(chatid, document.getElementById(buttonimg));
+                                        liveagent.showWhenOffline(chatid, document.getElementById(buttonimg));
+                                       });
+            var i = 0;
+            liveagent.addButtonEventHandler(chatid,function (e){
+                if(e == liveagent.BUTTON_EVENT.BUTTON_AVAILABLE){ 
+       
+                    liveagent.setChatWindowWidth(430);
+                    liveagent.setChatWindowHeight(650);
+                    i = 1;
+                    console.log('Available'+1);
+                   liveagent.startChatWithWindow(chatid,'mywindow'); 
+                     
+                }
+                else if(i != 1){
+                    console.log('not available');
+                    // alert('Currently we are Offline!!');
+                    document.getElementById('myModal').style.display = "block";
+                                              
+                }  
+            });
+            
+   
+   window.name = 'mywindow';
+    liveagent.init('https://d.la1-c2-par.salesforceliveagent.com/chat', DeploymentCode, OrgID);
+    </script>
+    
+    <style>
+    .modal-content {
+    background-color: skyblue;
+    color: black;
+    font: bold;
+    text-align : center;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 50%;
+    font-size : x-large;
+    display: none;
+}
+
+</style>
+    
+</apex:page>

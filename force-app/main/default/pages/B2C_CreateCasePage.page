@@ -1,0 +1,14 @@
+<apex:page standardcontroller="Case" extensions="B2C_CreateFormPageCtrl" recordSetVar="Cases" tabstyle="Case" action="{!appNameMethod}"> 
+    <apex:includeLightning />
+    <apex:slds />
+    <div class="slds-scope">
+        <apex:form id="form">
+            <div id="spinner" class="slds-spinner_container slds-is-fixed" >
+                <div role="status" class="slds-spinner slds-spinner--large slds-spinner--brand">
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </apex:form>
+    </div>    
+</apex:page>

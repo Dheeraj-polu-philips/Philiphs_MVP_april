@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Pipeline_Distribution_channel_03</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISBLANK( WC_Pipeline_Distribution_channel_03__c )</errorConditionFormula>
+    <errorDisplayField>WC_Pipeline_Distribution_channel_03__c</errorDisplayField>
+    <errorMessage>Pipeline Distribution channel 03 is required</errorMessage>
+</ValidationRule>

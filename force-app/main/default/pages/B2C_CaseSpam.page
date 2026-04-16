@@ -1,0 +1,67 @@
+<apex:page showHeader="false" lightningStylesheets="true">
+<!-- Commented as part of jquery update requirement US3643172-->
+    <!-- <apex:stylesheet value="/sCSS/21.0/sprites/1297816277000/Theme3/default/gc/versioning.css" />   
+    <apex:stylesheet value="/sCSS/21.0/sprites/1297816277000/Theme3/default/gc/extended.css" />
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
+    <apex:form >
+        <script src="/soap/ajax/58.0/connection.js"> </script>
+    <script src="/soap/ajax/58.0/apex.js"> </script>
+    <script>
+        var url = parent.location.href;
+    var records = {!GETRECORDIDS($ObjectType.Case)};
+    var newRecords = [];
+    var isValid = true;
+    var strPrf = "{!$Label.B2C_Spam_Case_Restrict_Profiles}";
+    var resPrf = strPrf.split(",");
+    var count = (strPrf.match(/,/g) || []).length;
+    for (var i = 0; i < count + 1; i++) {
+        resPrf[i] = resPrf[i].trim();
+    }
+    for (var i = 0; i < count + 1; i++) {
+        if ('{!$Profile.Name}' == resPrf[i]) {
+            alert("You don't have enough permissions to perform this action. Please contact System Administrator ");
+            isValid = false;
+        }
+    }
+    
+    if (isValid == true) {
+        if (records[0] == null) {
+            alert("Please select at least one case.");
+        } else {
+            sforce.apex.execute("B2C_spamCases", "updateCasesandActivities", {
+                caseIdList: records
+            });
+        }
+        //parent.location.href = url; 
+        /*sforce.connection.sessionId = '{!$Api.Session_ID}';
+var res = sforce.connection.describeSObjects(['Case']);
+
+var newId = res[0].keyPrefix;
+window.location.href = "/"+newId; */
+    //window.location.reload();
+    var urlParam = getUrlParameters("fcf", "", true);
+    ListViewport.instances[urlParam].refreshList();
+}
+    
+    function getUrlParameters(parameter, staticURL, decode) {
+        var currLocation = (staticURL.length) ? staticURL : window.location.search,
+            parArr = currLocation.split("?")[1].split("&"),
+            returnBool = true;
+        
+        for (var i = 0; i < parArr.length; i++) {
+            parr = parArr[i].split("=");
+            if (parr[0] == parameter) {
+                return (decode) ? decodeURIComponent(parr[1]) : parr[1];
+                returnBool = true;
+            } else {
+                returnBool = false;
+            }
+        }
+        
+        if (!returnBool) return false;
+    }
+    </script>
+    <input type="button" value="Click" onclick="execute();"/>
+</apex:form> -->
+<!-- Commented as part of jquery update requirement ends US3643172-->
+</apex:page>

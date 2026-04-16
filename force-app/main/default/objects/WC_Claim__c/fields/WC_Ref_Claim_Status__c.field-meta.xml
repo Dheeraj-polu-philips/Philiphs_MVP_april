@@ -1,0 +1,1641 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WC_Ref_Claim_Status__c</fullName>
+    <label>Reference Claim Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>111</fullName>
+                <default>false</default>
+                <label>Order created partly</label>
+            </value>
+            <value>
+                <fullName>112</fullName>
+                <default>false</default>
+                <label>Order created completely</label>
+            </value>
+            <value>
+                <fullName>113</fullName>
+                <default>false</default>
+                <label>Order accepted general</label>
+            </value>
+            <value>
+                <fullName>114</fullName>
+                <default>false</default>
+                <label>Order accepted after prequalification</label>
+            </value>
+            <value>
+                <fullName>115</fullName>
+                <default>false</default>
+                <label>Order registered</label>
+            </value>
+            <value>
+                <fullName>116</fullName>
+                <default>false</default>
+                <label>Order saved</label>
+            </value>
+            <value>
+                <fullName>117</fullName>
+                <default>false</default>
+                <label>Order entered</label>
+            </value>
+            <value>
+                <fullName>121</fullName>
+                <default>false</default>
+                <label>Order in process</label>
+            </value>
+            <value>
+                <fullName>122</fullName>
+                <default>false</default>
+                <label>Order check for missing proof of purchase</label>
+            </value>
+            <value>
+                <fullName>123</fullName>
+                <default>false</default>
+                <label>Order submit to ASC / repair shop</label>
+            </value>
+            <value>
+                <fullName>124</fullName>
+                <default>false</default>
+                <label>Order submit to Logistic partner</label>
+            </value>
+            <value>
+                <fullName>125</fullName>
+                <default>false</default>
+                <label>Order submit to Dealer</label>
+            </value>
+            <value>
+                <fullName>126</fullName>
+                <default>false</default>
+                <label>Order submit to Manufacturer</label>
+            </value>
+            <value>
+                <fullName>127</fullName>
+                <default>false</default>
+                <label>Order submit to other 3rd party</label>
+            </value>
+            <value>
+                <fullName>128</fullName>
+                <default>false</default>
+                <label>order in clarification</label>
+            </value>
+            <value>
+                <fullName>129</fullName>
+                <default>false</default>
+                <label>upload documents</label>
+            </value>
+            <value>
+                <fullName>12A</fullName>
+                <default>false</default>
+                <label>submit order again without notes</label>
+            </value>
+            <value>
+                <fullName>12B</fullName>
+                <default>false</default>
+                <label>submit order again with notes</label>
+            </value>
+            <value>
+                <fullName>12C</fullName>
+                <default>false</default>
+                <label>correction of error description</label>
+            </value>
+            <value>
+                <fullName>12E</fullName>
+                <default>false</default>
+                <label>error in address</label>
+            </value>
+            <value>
+                <fullName>12F</fullName>
+                <default>false</default>
+                <label>generated guarantee reporting</label>
+            </value>
+            <value>
+                <fullName>12G</fullName>
+                <default>false</default>
+                <label>ask for billing document</label>
+            </value>
+            <value>
+                <fullName>12H</fullName>
+                <default>false</default>
+                <label>under approval</label>
+            </value>
+            <value>
+                <fullName>12I</fullName>
+                <default>false</default>
+                <label>order not yet processed</label>
+            </value>
+            <value>
+                <fullName>12J</fullName>
+                <default>false</default>
+                <label>order transmitted as bulk shipment to logistician</label>
+            </value>
+            <value>
+                <fullName>131</fullName>
+                <default>false</default>
+                <label>Order refused general</label>
+            </value>
+            <value>
+                <fullName>132</fullName>
+                <default>false</default>
+                <label>Order refused after prequalification</label>
+            </value>
+            <value>
+                <fullName>141</fullName>
+                <default>false</default>
+                <label>close order - general</label>
+            </value>
+            <value>
+                <fullName>142</fullName>
+                <default>false</default>
+                <label>close order - administrative closed</label>
+            </value>
+            <value>
+                <fullName>143</fullName>
+                <default>false</default>
+                <label>close order - automaticaly closed</label>
+            </value>
+            <value>
+                <fullName>151</fullName>
+                <default>false</default>
+                <label>order deleted</label>
+            </value>
+            <value>
+                <fullName>161</fullName>
+                <default>false</default>
+                <label>move order to archive</label>
+            </value>
+            <value>
+                <fullName>162</fullName>
+                <default>false</default>
+                <label>recall order from archive</label>
+            </value>
+            <value>
+                <fullName>171</fullName>
+                <default>false</default>
+                <label>cancel order</label>
+            </value>
+            <value>
+                <fullName>172</fullName>
+                <default>false</default>
+                <label>order undefined</label>
+            </value>
+            <value>
+                <fullName>181</fullName>
+                <default>false</default>
+                <label>order successfully completed</label>
+            </value>
+            <value>
+                <fullName>211</fullName>
+                <default>false</default>
+                <label>new claim entered / going to process / start repair</label>
+            </value>
+            <value>
+                <fullName>212</fullName>
+                <default>false</default>
+                <label>repair in process</label>
+            </value>
+            <value>
+                <fullName>213</fullName>
+                <default>false</default>
+                <label>Repair not economical, exchange intended</label>
+            </value>
+            <value>
+                <fullName>214</fullName>
+                <default>false</default>
+                <label>test run of the set</label>
+            </value>
+            <value>
+                <fullName>215</fullName>
+                <default>false</default>
+                <label>repair execution interrupted</label>
+            </value>
+            <value>
+                <fullName>216</fullName>
+                <default>false</default>
+                <label>continue repair after interruption</label>
+            </value>
+            <value>
+                <fullName>217</fullName>
+                <default>false</default>
+                <label>preparing claim invoice</label>
+            </value>
+            <value>
+                <fullName>218</fullName>
+                <default>false</default>
+                <label>claim invoice send out</label>
+            </value>
+            <value>
+                <fullName>221</fullName>
+                <default>false</default>
+                <label>under dispatching of home service</label>
+            </value>
+            <value>
+                <fullName>222</fullName>
+                <default>false</default>
+                <label>dispatching of home service not started</label>
+            </value>
+            <value>
+                <fullName>223</fullName>
+                <default>false</default>
+                <label>schedule new home service</label>
+            </value>
+            <value>
+                <fullName>224</fullName>
+                <default>false</default>
+                <label>home service material ordered</label>
+            </value>
+            <value>
+                <fullName>225</fullName>
+                <default>false</default>
+                <label>home service execution interrupted</label>
+            </value>
+            <value>
+                <fullName>226</fullName>
+                <default>false</default>
+                <label>continue home service after interruption</label>
+            </value>
+            <value>
+                <fullName>227</fullName>
+                <default>false</default>
+                <label>dispatching of home service finished</label>
+            </value>
+            <value>
+                <fullName>228</fullName>
+                <default>false</default>
+                <label>change home service to pickup</label>
+            </value>
+            <value>
+                <fullName>231</fullName>
+                <default>false</default>
+                <label>repair finished</label>
+            </value>
+            <value>
+                <fullName>232</fullName>
+                <default>false</default>
+                <label>The repair is finished and invoiced.</label>
+            </value>
+            <value>
+                <fullName>233</fullName>
+                <default>false</default>
+                <label>The repair is finished, credit voucher for the customer</label>
+            </value>
+            <value>
+                <fullName>234</fullName>
+                <default>false</default>
+                <label>The repair is finished, customer gets exchange</label>
+            </value>
+            <value>
+                <fullName>241</fullName>
+                <default>false</default>
+                <label>abort of repair, Exchange of product</label>
+            </value>
+            <value>
+                <fullName>242</fullName>
+                <default>false</default>
+                <label>abort of repair, check up by manufacturer</label>
+            </value>
+            <value>
+                <fullName>243</fullName>
+                <default>false</default>
+                <label>repair stopped - return of shipment (credit)</label>
+            </value>
+            <value>
+                <fullName>244</fullName>
+                <default>false</default>
+                <label>repair stopped - return of shipment (exchange)</label>
+            </value>
+            <value>
+                <fullName>251</fullName>
+                <default>false</default>
+                <label>forward to external 3rd party repair</label>
+            </value>
+            <value>
+                <fullName>252</fullName>
+                <default>false</default>
+                <label>forward to internal 3rd party repair</label>
+            </value>
+            <value>
+                <fullName>253</fullName>
+                <default>false</default>
+                <label>returned from 3rd party repair</label>
+            </value>
+            <value>
+                <fullName>311</fullName>
+                <default>false</default>
+                <label>The device is ready for return delivery / pickup</label>
+            </value>
+            <value>
+                <fullName>312</fullName>
+                <default>false</default>
+                <label>Delivery note prepared - single shipment</label>
+            </value>
+            <value>
+                <fullName>313</fullName>
+                <default>false</default>
+                <label>Delivery note prepared - bulk shipment</label>
+            </value>
+            <value>
+                <fullName>314</fullName>
+                <default>false</default>
+                <label>repair supply note issued - pickup defective unit</label>
+            </value>
+            <value>
+                <fullName>315</fullName>
+                <default>false</default>
+                <label>repair supply note issued - exchange unit</label>
+            </value>
+            <value>
+                <fullName>316</fullName>
+                <default>false</default>
+                <label>parcel label printed - pickup defective unit</label>
+            </value>
+            <value>
+                <fullName>317</fullName>
+                <default>false</default>
+                <label>parcel label printed - pickup return</label>
+            </value>
+            <value>
+                <fullName>318</fullName>
+                <default>false</default>
+                <label>parcel label printed - delivery exchange unit</label>
+            </value>
+            <value>
+                <fullName>319</fullName>
+                <default>false</default>
+                <label>parcel label printed - return shipment of repaired set</label>
+            </value>
+            <value>
+                <fullName>31A</fullName>
+                <default>false</default>
+                <label>parcel label printed - bulk shipment</label>
+            </value>
+            <value>
+                <fullName>31B</fullName>
+                <default>false</default>
+                <label>re-sending of shipping documents</label>
+            </value>
+            <value>
+                <fullName>321</fullName>
+                <default>false</default>
+                <label>submit pickup / order pickup for broken unit</label>
+            </value>
+            <value>
+                <fullName>322</fullName>
+                <default>false</default>
+                <label>pickup registered</label>
+            </value>
+            <value>
+                <fullName>323</fullName>
+                <default>false</default>
+                <label>Pickup tried</label>
+            </value>
+            <value>
+                <fullName>324</fullName>
+                <default>false</default>
+                <label>Pickup failed</label>
+            </value>
+            <value>
+                <fullName>325</fullName>
+                <default>false</default>
+                <label>pickup failed - abortion</label>
+            </value>
+            <value>
+                <fullName>326</fullName>
+                <default>false</default>
+                <label>pickup failed - attempt will follow</label>
+            </value>
+            <value>
+                <fullName>327</fullName>
+                <default>false</default>
+                <label>Pickup was successful, exchange device is deinstalled</label>
+            </value>
+            <value>
+                <fullName>328</fullName>
+                <default>false</default>
+                <label>Pickup was successful - set at the logistic partner</label>
+            </value>
+            <value>
+                <fullName>329</fullName>
+                <default>false</default>
+                <label>admin pickup</label>
+            </value>
+            <value>
+                <fullName>32A</fullName>
+                <default>false</default>
+                <label>submit sending - sender brings the set to the next parcel station</label>
+            </value>
+            <value>
+                <fullName>32B</fullName>
+                <default>false</default>
+                <label>waiting for call to pickup</label>
+            </value>
+            <value>
+                <fullName>32C</fullName>
+                <default>false</default>
+                <label>inbound of pickup set at Hub</label>
+            </value>
+            <value>
+                <fullName>32D</fullName>
+                <default>false</default>
+                <label>outbound of pickup set at Hub</label>
+            </value>
+            <value>
+                <fullName>331</fullName>
+                <default>false</default>
+                <label>The receipt of goods at the 3rd party is confirmed.</label>
+            </value>
+            <value>
+                <fullName>332</fullName>
+                <default>false</default>
+                <label>Pickup Delivery was successful - set arrived at destination</label>
+            </value>
+            <value>
+                <fullName>333</fullName>
+                <default>false</default>
+                <label>Return Delivery was successful - set arrived at destination</label>
+            </value>
+            <value>
+                <fullName>334</fullName>
+                <default>false</default>
+                <label>supply failed</label>
+            </value>
+            <value>
+                <fullName>335</fullName>
+                <default>false</default>
+                <label>supply failed - abortion</label>
+            </value>
+            <value>
+                <fullName>336</fullName>
+                <default>false</default>
+                <label>supply failed - attempt will follow</label>
+            </value>
+            <value>
+                <fullName>337</fullName>
+                <default>false</default>
+                <label>supply successful - exchange unit delivered</label>
+            </value>
+            <value>
+                <fullName>338</fullName>
+                <default>false</default>
+                <label>supply of exchange unit at dealer failed</label>
+            </value>
+            <value>
+                <fullName>339</fullName>
+                <default>false</default>
+                <label>exchange device not deliverable</label>
+            </value>
+            <value>
+                <fullName>341</fullName>
+                <default>false</default>
+                <label>Return tried</label>
+            </value>
+            <value>
+                <fullName>342</fullName>
+                <default>false</default>
+                <label>Return failed</label>
+            </value>
+            <value>
+                <fullName>343</fullName>
+                <default>false</default>
+                <label>Return failed - abortion</label>
+            </value>
+            <value>
+                <fullName>344</fullName>
+                <default>false</default>
+                <label>Return failed - attempt will follow</label>
+            </value>
+            <value>
+                <fullName>345</fullName>
+                <default>false</default>
+                <label>Return was successful,   exchange device is installed</label>
+            </value>
+            <value>
+                <fullName>346</fullName>
+                <default>false</default>
+                <label>Return was successful - set at the logistic partner</label>
+            </value>
+            <value>
+                <fullName>347</fullName>
+                <default>false</default>
+                <label>admin return</label>
+            </value>
+            <value>
+                <fullName>348</fullName>
+                <default>false</default>
+                <label>exchange unit picked up at 3rd party</label>
+            </value>
+            <value>
+                <fullName>349</fullName>
+                <default>false</default>
+                <label>submit sendin - sender brings the set to the next parcel station</label>
+            </value>
+            <value>
+                <fullName>34A</fullName>
+                <default>false</default>
+                <label>inbound of return set at Hub</label>
+            </value>
+            <value>
+                <fullName>34B</fullName>
+                <default>false</default>
+                <label>outbound of return set at Hub</label>
+            </value>
+            <value>
+                <fullName>351</fullName>
+                <default>false</default>
+                <label>article will sent as bulk shipment</label>
+            </value>
+            <value>
+                <fullName>352</fullName>
+                <default>false</default>
+                <label>prepared bulk shipment</label>
+            </value>
+            <value>
+                <fullName>361</fullName>
+                <default>false</default>
+                <label>ask for packing material</label>
+            </value>
+            <value>
+                <fullName>362</fullName>
+                <default>false</default>
+                <label>Delivery of packaging successful</label>
+            </value>
+            <value>
+                <fullName>363</fullName>
+                <default>false</default>
+                <label>Delivery of packaging failed</label>
+            </value>
+            <value>
+                <fullName>411</fullName>
+                <default>false</default>
+                <label>Claim received</label>
+            </value>
+            <value>
+                <fullName>421</fullName>
+                <default>false</default>
+                <label>Claim in process</label>
+            </value>
+            <value>
+                <fullName>422</fullName>
+                <default>false</default>
+                <label>invoice prepared</label>
+            </value>
+            <value>
+                <fullName>423</fullName>
+                <default>false</default>
+                <label>Claim on Hold / Info Requested</label>
+            </value>
+            <value>
+                <fullName>424</fullName>
+                <default>false</default>
+                <label>Claim pending pre-approval</label>
+            </value>
+            <value>
+                <fullName>425</fullName>
+                <default>false</default>
+                <label>Claim pre-approved</label>
+            </value>
+            <value>
+                <fullName>431</fullName>
+                <default>false</default>
+                <label>Claim accepted / OK</label>
+            </value>
+            <value>
+                <fullName>432</fullName>
+                <default>false</default>
+                <label>Claim PAID</label>
+            </value>
+            <value>
+                <fullName>441</fullName>
+                <default>false</default>
+                <label>Already settled / claim invalid</label>
+            </value>
+            <value>
+                <fullName>442</fullName>
+                <default>false</default>
+                <label>Workshop not authorised</label>
+            </value>
+            <value>
+                <fullName>443</fullName>
+                <default>false</default>
+                <label>Model Not valid for Warranty or unknown</label>
+            </value>
+            <value>
+                <fullName>444</fullName>
+                <default>false</default>
+                <label>Bought out warranty</label>
+            </value>
+            <value>
+                <fullName>445</fullName>
+                <default>false</default>
+                <label>Job Already Exists for Machine</label>
+            </value>
+            <value>
+                <fullName>446</fullName>
+                <default>false</default>
+                <label>Model/Serial already claimed</label>
+            </value>
+            <value>
+                <fullName>447</fullName>
+                <default>false</default>
+                <label>Outside Warranty</label>
+            </value>
+            <value>
+                <fullName>448</fullName>
+                <default>false</default>
+                <label>Invalid Part no. for Model</label>
+            </value>
+            <value>
+                <fullName>449</fullName>
+                <default>false</default>
+                <label>Parts overclaimed against inv.</label>
+            </value>
+            <value>
+                <fullName>44A</fullName>
+                <default>false</default>
+                <label>Component level repair not allowed</label>
+            </value>
+            <value>
+                <fullName>44B</fullName>
+                <default>false</default>
+                <label>No manufacturing defect</label>
+            </value>
+            <value>
+                <fullName>44C</fullName>
+                <default>false</default>
+                <label>*Non Reportable code invalid</label>
+            </value>
+            <value>
+                <fullName>44D</fullName>
+                <default>false</default>
+                <label>Reference No. Required</label>
+            </value>
+            <value>
+                <fullName>44E</fullName>
+                <default>false</default>
+                <label>Serial Number Required</label>
+            </value>
+            <value>
+                <fullName>44F</fullName>
+                <default>false</default>
+                <label>*Customer address required</label>
+            </value>
+            <value>
+                <fullName>44G</fullName>
+                <default>false</default>
+                <label>Selling dealer details required</label>
+            </value>
+            <value>
+                <fullName>44H</fullName>
+                <default>false</default>
+                <label>World Wide Wty details req&apos;d</label>
+            </value>
+            <value>
+                <fullName>44I</fullName>
+                <default>false</default>
+                <label>Auth ref missing/incomplete</label>
+            </value>
+            <value>
+                <fullName>44J</fullName>
+                <default>false</default>
+                <label>Orig. sales invoice for product req&apos;d</label>
+            </value>
+            <value>
+                <fullName>44K</fullName>
+                <default>false</default>
+                <label>Check job category/Servicematerial</label>
+            </value>
+            <value>
+                <fullName>44L</fullName>
+                <default>false</default>
+                <label>Claim cost corrected</label>
+            </value>
+            <value>
+                <fullName>44M</fullName>
+                <default>false</default>
+                <label>claimed cost too high</label>
+            </value>
+            <value>
+                <fullName>44N</fullName>
+                <default>false</default>
+                <label>ttl. claim cost &gt; unit sales price</label>
+            </value>
+            <value>
+                <fullName>44O</fullName>
+                <default>false</default>
+                <label>Workunits  request</label>
+            </value>
+            <value>
+                <fullName>44P</fullName>
+                <default>false</default>
+                <label>wrong Currency</label>
+            </value>
+            <value>
+                <fullName>44Q</fullName>
+                <default>false</default>
+                <label>Add. techn. inform are request</label>
+            </value>
+            <value>
+                <fullName>44R</fullName>
+                <default>false</default>
+                <label>Duplicate Reference No.</label>
+            </value>
+            <value>
+                <fullName>44S</fullName>
+                <default>false</default>
+                <label>Parts Qty zero</label>
+            </value>
+            <value>
+                <fullName>44T</fullName>
+                <default>false</default>
+                <label>Parts required to be returned</label>
+            </value>
+            <value>
+                <fullName>44U</fullName>
+                <default>false</default>
+                <label>See comment in text (internal)</label>
+            </value>
+            <value>
+                <fullName>44V</fullName>
+                <default>false</default>
+                <label>claimed cost too high - vs virt. Stock</label>
+            </value>
+            <value>
+                <fullName>44W</fullName>
+                <default>false</default>
+                <label>Claimed cost higher than sales price</label>
+            </value>
+            <value>
+                <fullName>44X</fullName>
+                <default>false</default>
+                <label>Overclaimed transport cost</label>
+            </value>
+            <value>
+                <fullName>44Y</fullName>
+                <default>false</default>
+                <label>Claim Cancelled/Aborted</label>
+            </value>
+            <value>
+                <fullName>451</fullName>
+                <default>false</default>
+                <label>Claim Out of Submission Period</label>
+            </value>
+            <value>
+                <fullName>452</fullName>
+                <default>false</default>
+                <label>Claim Type Invalid for Cust.</label>
+            </value>
+            <value>
+                <fullName>453</fullName>
+                <default>false</default>
+                <label>Part not covered by Warranty</label>
+            </value>
+            <value>
+                <fullName>454</fullName>
+                <default>false</default>
+                <label>No part purchase record/ wrong invoice</label>
+            </value>
+            <value>
+                <fullName>455</fullName>
+                <default>false</default>
+                <label>Invoice not for this customer</label>
+            </value>
+            <value>
+                <fullName>456</fullName>
+                <default>false</default>
+                <label>Modified. Warranty invalidated</label>
+            </value>
+            <value>
+                <fullName>457</fullName>
+                <default>false</default>
+                <label>Invalid Purchase Date</label>
+            </value>
+            <value>
+                <fullName>458</fullName>
+                <default>false</default>
+                <label>Stock.DOP or Rec&apos;d date req&apos;d</label>
+            </value>
+            <value>
+                <fullName>459</fullName>
+                <default>false</default>
+                <label>Date Received Invalid</label>
+            </value>
+            <value>
+                <fullName>45A</fullName>
+                <default>false</default>
+                <label>Invalid repair completed date</label>
+            </value>
+            <value>
+                <fullName>45B</fullName>
+                <default>false</default>
+                <label>Invalid Condition/Symptom Code</label>
+            </value>
+            <value>
+                <fullName>45C</fullName>
+                <default>false</default>
+                <label>*Labour Credit Value not found</label>
+            </value>
+            <value>
+                <fullName>45D</fullName>
+                <default>false</default>
+                <label>Part number not known</label>
+            </value>
+            <value>
+                <fullName>45E</fullName>
+                <default>false</default>
+                <label>Invalid or Blank Section Code</label>
+            </value>
+            <value>
+                <fullName>45F</fullName>
+                <default>false</default>
+                <label>Invalid or Blank Defect Code</label>
+            </value>
+            <value>
+                <fullName>45G</fullName>
+                <default>false</default>
+                <label>Invalid or Blank Repair Code</label>
+            </value>
+            <value>
+                <fullName>45H</fullName>
+                <default>false</default>
+                <label>*Claim Type Invalid for Parts</label>
+            </value>
+            <value>
+                <fullName>45I</fullName>
+                <default>false</default>
+                <label>Check all claim data</label>
+            </value>
+            <value>
+                <fullName>45J</fullName>
+                <default>false</default>
+                <label>Worksheet number error</label>
+            </value>
+            <value>
+                <fullName>45K</fullName>
+                <default>false</default>
+                <label>Invoice too old / not found</label>
+            </value>
+            <value>
+                <fullName>45L</fullName>
+                <default>false</default>
+                <label>Claim REJECTED</label>
+            </value>
+            <value>
+                <fullName>461</fullName>
+                <default>false</default>
+                <label>Customer number wrong</label>
+            </value>
+            <value>
+                <fullName>462</fullName>
+                <default>false</default>
+                <label>duplication transfer</label>
+            </value>
+            <value>
+                <fullName>463</fullName>
+                <default>false</default>
+                <label>Less records in batch</label>
+            </value>
+            <value>
+                <fullName>464</fullName>
+                <default>false</default>
+                <label>too many records in batch</label>
+            </value>
+            <value>
+                <fullName>465</fullName>
+                <default>false</default>
+                <label>Batch OK</label>
+            </value>
+            <value>
+                <fullName>466</fullName>
+                <default>false</default>
+                <label>wrong Claim type Activity (Table A)</label>
+            </value>
+            <value>
+                <fullName>467</fullName>
+                <default>false</default>
+                <label>wrong Guarantee code  (Table B)</label>
+            </value>
+            <value>
+                <fullName>468</fullName>
+                <default>false</default>
+                <label>wrong Repair status   (Table C)</label>
+            </value>
+            <value>
+                <fullName>469</fullName>
+                <default>false</default>
+                <label>wrong Stock indicator (Table D)</label>
+            </value>
+            <value>
+                <fullName>46A</fullName>
+                <default>false</default>
+                <label>wrong Exchange reason (Table E)</label>
+            </value>
+            <value>
+                <fullName>46B</fullName>
+                <default>false</default>
+                <label>wrong Cost category digit 1+2 (Table F)</label>
+            </value>
+            <value>
+                <fullName>46C</fullName>
+                <default>false</default>
+                <label>Postal code not valid for country</label>
+            </value>
+            <value>
+                <fullName>46D</fullName>
+                <default>false</default>
+                <label>Illogical date sequence</label>
+            </value>
+            <value>
+                <fullName>511</fullName>
+                <default>false</default>
+                <label>part ordered for spare part purchase</label>
+            </value>
+            <value>
+                <fullName>512</fullName>
+                <default>false</default>
+                <label>all parts arrived</label>
+            </value>
+            <value>
+                <fullName>513</fullName>
+                <default>false</default>
+                <label>part ordered for repair order</label>
+            </value>
+            <value>
+                <fullName>514</fullName>
+                <default>false</default>
+                <label>spare part is missing</label>
+            </value>
+            <value>
+                <fullName>515</fullName>
+                <default>false</default>
+                <label>spare part at the moment not available</label>
+            </value>
+            <value>
+                <fullName>611</fullName>
+                <default>false</default>
+                <label>Cost estimation created</label>
+            </value>
+            <value>
+                <fullName>612</fullName>
+                <default>false</default>
+                <label>Estimation of costs is answered and accepted</label>
+            </value>
+            <value>
+                <fullName>613</fullName>
+                <default>false</default>
+                <label>The estimation of costs is accepted.</label>
+            </value>
+            <value>
+                <fullName>614</fullName>
+                <default>false</default>
+                <label>The Estimation of costs is not accepted. (The device is sent back to the customer.)</label>
+            </value>
+            <value>
+                <fullName>615</fullName>
+                <default>false</default>
+                <label>The Estimation of costs is not accepted. (The device is scraped by the workshop.)</label>
+            </value>
+            <value>
+                <fullName>616</fullName>
+                <default>false</default>
+                <label>Estimation of cost is not answered yet</label>
+            </value>
+            <value>
+                <fullName>617</fullName>
+                <default>false</default>
+                <label>Estimation of cost is answered but not accepted</label>
+            </value>
+            <value>
+                <fullName>621</fullName>
+                <default>false</default>
+                <label>Payment confirmed</label>
+            </value>
+            <value>
+                <fullName>622</fullName>
+                <default>false</default>
+                <label>Invoice requested</label>
+            </value>
+            <value>
+                <fullName>623</fullName>
+                <default>false</default>
+                <label>Invoice sent</label>
+            </value>
+            <value>
+                <fullName>624</fullName>
+                <default>false</default>
+                <label>Invoice paid</label>
+            </value>
+            <value>
+                <fullName>711</fullName>
+                <default>false</default>
+                <label>in warranty</label>
+            </value>
+            <value>
+                <fullName>712</fullName>
+                <default>false</default>
+                <label>out of warranty</label>
+            </value>
+            <value>
+                <fullName>713</fullName>
+                <default>false</default>
+                <label>extended warranty by manufacturer</label>
+            </value>
+            <value>
+                <fullName>714</fullName>
+                <default>false</default>
+                <label>extended warranty by dealer</label>
+            </value>
+            <value>
+                <fullName>715</fullName>
+                <default>false</default>
+                <label>extended warranty by other 3rd party</label>
+            </value>
+            <value>
+                <fullName>716</fullName>
+                <default>false</default>
+                <label>maintenance contract</label>
+            </value>
+            <value>
+                <fullName>717</fullName>
+                <default>false</default>
+                <label>good will</label>
+            </value>
+            <value>
+                <fullName>718</fullName>
+                <default>false</default>
+                <label>under clarification</label>
+            </value>
+            <value>
+                <fullName>A11</fullName>
+                <default>false</default>
+                <label>Appointment proposed</label>
+            </value>
+            <value>
+                <fullName>A12</fullName>
+                <default>false</default>
+                <label>Appointment accepted</label>
+            </value>
+            <value>
+                <fullName>A13</fullName>
+                <default>false</default>
+                <label>prefered Appointment accepted</label>
+            </value>
+            <value>
+                <fullName>A14</fullName>
+                <default>false</default>
+                <label>prefered Appointment not accepted / new Appointment proposed</label>
+            </value>
+            <value>
+                <fullName>A15</fullName>
+                <default>false</default>
+                <label>Appointment Cancelled</label>
+            </value>
+            <value>
+                <fullName>B11</fullName>
+                <default>false</default>
+                <label>Authorisation Requested</label>
+            </value>
+            <value>
+                <fullName>B12</fullName>
+                <default>false</default>
+                <label>Authorisation Approved</label>
+            </value>
+            <value>
+                <fullName>B13</fullName>
+                <default>false</default>
+                <label>Authorisation Rejected</label>
+            </value>
+            <value>
+                <fullName>B21</fullName>
+                <default>false</default>
+                <label>Goodwill Repair Requested</label>
+            </value>
+            <value>
+                <fullName>B22</fullName>
+                <default>false</default>
+                <label>Goodwill Repair Approved</label>
+            </value>
+            <value>
+                <fullName>B23</fullName>
+                <default>false</default>
+                <label>Goodwill Repair Rejected</label>
+            </value>
+            <value>
+                <fullName>B31</fullName>
+                <default>false</default>
+                <label>Credit Requested</label>
+            </value>
+            <value>
+                <fullName>B32</fullName>
+                <default>false</default>
+                <label>Credit Approved</label>
+            </value>
+            <value>
+                <fullName>B33</fullName>
+                <default>false</default>
+                <label>Credit Rejected</label>
+            </value>
+            <value>
+                <fullName>B41</fullName>
+                <default>false</default>
+                <label>Exchange Requested</label>
+            </value>
+            <value>
+                <fullName>B42</fullName>
+                <default>false</default>
+                <label>Exchange Approved</label>
+            </value>
+            <value>
+                <fullName>B43</fullName>
+                <default>false</default>
+                <label>Exchange Rejected</label>
+            </value>
+            <value>
+                <fullName>C11</fullName>
+                <default>false</default>
+                <label>send e-mail to 3rd party</label>
+            </value>
+            <value>
+                <fullName>C12</fullName>
+                <default>false</default>
+                <label>Feedback from Dealer required</label>
+            </value>
+            <value>
+                <fullName>C13</fullName>
+                <default>false</default>
+                <label>Feedback from manufacturer required</label>
+            </value>
+            <value>
+                <fullName>C14</fullName>
+                <default>false</default>
+                <label>Feedback from Customer required</label>
+            </value>
+            <value>
+                <fullName>C15</fullName>
+                <default>false</default>
+                <label>Feedback from Logistician required</label>
+            </value>
+            <value>
+                <fullName>C16</fullName>
+                <default>false</default>
+                <label>Feedback from Dealer awaited</label>
+            </value>
+            <value>
+                <fullName>C17</fullName>
+                <default>false</default>
+                <label>Feedback from manufacturer awaited</label>
+            </value>
+            <value>
+                <fullName>C21</fullName>
+                <default>false</default>
+                <label>Feedback from manufacturer received</label>
+            </value>
+            <value>
+                <fullName>C22</fullName>
+                <default>false</default>
+                <label>Feedback from Dealer received</label>
+            </value>
+            <value>
+                <fullName>C23</fullName>
+                <default>false</default>
+                <label>Feedback from Customer received</label>
+            </value>
+            <value>
+                <fullName>C24</fullName>
+                <default>false</default>
+                <label>Feedback from Logistician received</label>
+            </value>
+            <value>
+                <fullName>C25</fullName>
+                <default>false</default>
+                <label>Feedback received</label>
+            </value>
+            <value>
+                <fullName>C31</fullName>
+                <default>false</default>
+                <label>add comment</label>
+            </value>
+            <value>
+                <fullName>C32</fullName>
+                <default>false</default>
+                <label>communicated with Logistician</label>
+            </value>
+            <value>
+                <fullName>C33</fullName>
+                <default>false</default>
+                <label>communicated with repair shop</label>
+            </value>
+            <value>
+                <fullName>C34</fullName>
+                <default>false</default>
+                <label>communication failed logistician</label>
+            </value>
+            <value>
+                <fullName>C35</fullName>
+                <default>false</default>
+                <label>notification</label>
+            </value>
+            <value>
+                <fullName>C41</fullName>
+                <default>false</default>
+                <label>repair description</label>
+            </value>
+            <value>
+                <fullName>C42</fullName>
+                <default>false</default>
+                <label>reason for return shipment detailed</label>
+            </value>
+            <value>
+                <fullName>C43</fullName>
+                <default>false</default>
+                <label>goodwill explaination / Name / ID / limit value</label>
+            </value>
+            <value>
+                <fullName>C44</fullName>
+                <default>false</default>
+                <label>network operator / project name</label>
+            </value>
+            <value>
+                <fullName>C45</fullName>
+                <default>false</default>
+                <label>cost estimation text for customer</label>
+            </value>
+            <value>
+                <fullName>C46</fullName>
+                <default>false</default>
+                <label>Mileage / Kilometre from Car speedometer</label>
+            </value>
+            <value>
+                <fullName>C47</fullName>
+                <default>false</default>
+                <label>Car manufactoring ID / Vehicle chassis ID</label>
+            </value>
+            <value>
+                <fullName>C48</fullName>
+                <default>false</default>
+                <label>spare part defect info</label>
+            </value>
+            <value>
+                <fullName>C49</fullName>
+                <default>false</default>
+                <label>unit operation time / running time</label>
+            </value>
+            <value>
+                <fullName>C4A</fullName>
+                <default>false</default>
+                <label>unit error code</label>
+            </value>
+            <value>
+                <fullName>C4B</fullName>
+                <default>false</default>
+                <label>mandatory modification type</label>
+            </value>
+            <value>
+                <fullName>C4C</fullName>
+                <default>false</default>
+                <label>reject from supplier</label>
+            </value>
+            <value>
+                <fullName>C4D</fullName>
+                <default>false</default>
+                <label>unique key to this repair in association system (feedback supplier)</label>
+            </value>
+            <value>
+                <fullName>DR1</fullName>
+                <default>false</default>
+                <label>Missing description</label>
+            </value>
+            <value>
+                <fullName>DR2</fullName>
+                <default>false</default>
+                <label>Missing documents</label>
+            </value>
+            <value>
+                <fullName>DR3</fullName>
+                <default>false</default>
+                <label>Missing proof of purchase</label>
+            </value>
+            <value>
+                <fullName>DR4</fullName>
+                <default>false</default>
+                <label>Incomplete Manufacturer-Systems/Data/Documentations</label>
+            </value>
+            <value>
+                <fullName>DR5</fullName>
+                <default>false</default>
+                <label>missing repair order/ cost estimation made</label>
+            </value>
+            <value>
+                <fullName>DR6</fullName>
+                <default>false</default>
+                <label>Timing error</label>
+            </value>
+            <value>
+                <fullName>DR7</fullName>
+                <default>false</default>
+                <label>RMA initiated (return product)</label>
+            </value>
+            <value>
+                <fullName>DR8</fullName>
+                <default>false</default>
+                <label>Missing Sparepart</label>
+            </value>
+            <value>
+                <fullName>DR9</fullName>
+                <default>false</default>
+                <label>Missing customer data / contacting customer not succesful</label>
+            </value>
+            <value>
+                <fullName>DRA</fullName>
+                <default>false</default>
+                <label>Later appointment agreed with customer</label>
+            </value>
+            <value>
+                <fullName>DRB</fullName>
+                <default>false</default>
+                <label>Requesting customer</label>
+            </value>
+            <value>
+                <fullName>DRC</fullName>
+                <default>false</default>
+                <label>Requesting manufacturer</label>
+            </value>
+            <value>
+                <fullName>DRD</fullName>
+                <default>false</default>
+                <label>Customer not at home</label>
+            </value>
+            <value>
+                <fullName>DRE</fullName>
+                <default>false</default>
+                <label>Wrong failure description of customer</label>
+            </value>
+            <value>
+                <fullName>DRF</fullName>
+                <default>false</default>
+                <label>new defective spare part</label>
+            </value>
+            <value>
+                <fullName>DRG</fullName>
+                <default>false</default>
+                <label>spare part wrong delivered</label>
+            </value>
+            <value>
+                <fullName>EC1</fullName>
+                <default>false</default>
+                <label>Escalation internal</label>
+            </value>
+            <value>
+                <fullName>EC2</fullName>
+                <default>false</default>
+                <label>Escalation - Ticket will escalated to 3rd party</label>
+            </value>
+            <value>
+                <fullName>I11</fullName>
+                <default>false</default>
+                <label>Transaction or function is not supported</label>
+            </value>
+            <value>
+                <fullName>I12</fullName>
+                <default>false</default>
+                <label>General system error</label>
+            </value>
+            <value>
+                <fullName>I21</fullName>
+                <default>false</default>
+                <label>XML Format error</label>
+            </value>
+            <value>
+                <fullName>I22</fullName>
+                <default>false</default>
+                <label>XML Tag name unknown</label>
+            </value>
+            <value>
+                <fullName>I23</fullName>
+                <default>false</default>
+                <label>XML Parsing error</label>
+            </value>
+            <value>
+                <fullName>I24</fullName>
+                <default>false</default>
+                <label>XML DSDF Version not supported</label>
+            </value>
+            <value>
+                <fullName>I31</fullName>
+                <default>false</default>
+                <label>Data validation error</label>
+            </value>
+            <value>
+                <fullName>I32</fullName>
+                <default>false</default>
+                <label>Transaction validation error</label>
+            </value>
+            <value>
+                <fullName>I33</fullName>
+                <default>false</default>
+                <label>Claim validation error</label>
+            </value>
+            <value>
+                <fullName>I41</fullName>
+                <default>false</default>
+                <label>General transaction processing error</label>
+            </value>
+            <value>
+                <fullName>I42</fullName>
+                <default>false</default>
+                <label>Authentication error</label>
+            </value>
+            <value>
+                <fullName>I43</fullName>
+                <default>false</default>
+                <label>Authorisation error</label>
+            </value>
+            <value>
+                <fullName>OIR</fullName>
+                <default>false</default>
+                <label>Subticket initiated RMA with taking over DSDF - Data</label>
+            </value>
+            <value>
+                <fullName>OIS</fullName>
+                <default>false</default>
+                <label>Subticket initiated SWAP with taking over DSDF - Data</label>
+            </value>
+            <value>
+                <fullName>OIP</fullName>
+                <default>false</default>
+                <label>Subticket initiated PWB with taking over DSDF - Data</label>
+            </value>
+            <value>
+                <fullName>R11</fullName>
+                <default>false</default>
+                <label>single return requested</label>
+            </value>
+            <value>
+                <fullName>R12</fullName>
+                <default>false</default>
+                <label>order exchange at manufacturer</label>
+            </value>
+            <value>
+                <fullName>R13</fullName>
+                <default>false</default>
+                <label>put in collection returns apply</label>
+            </value>
+            <value>
+                <fullName>R14</fullName>
+                <default>false</default>
+                <label>collection returns requested</label>
+            </value>
+            <value>
+                <fullName>R21</fullName>
+                <default>false</default>
+                <label>Exchange device selected</label>
+            </value>
+            <value>
+                <fullName>R22</fullName>
+                <default>false</default>
+                <label>Exchange device offered</label>
+            </value>
+            <value>
+                <fullName>R23</fullName>
+                <default>false</default>
+                <label>Exchange device in back order</label>
+            </value>
+            <value>
+                <fullName>R24</fullName>
+                <default>false</default>
+                <label>refund of product</label>
+            </value>
+            <value>
+                <fullName>R25</fullName>
+                <default>false</default>
+                <label>return of shipment accepted</label>
+            </value>
+            <value>
+                <fullName>R26</fullName>
+                <default>false</default>
+                <label>return check by field staff</label>
+            </value>
+            <value>
+                <fullName>R27</fullName>
+                <default>false</default>
+                <label>checkup of return</label>
+            </value>
+            <value>
+                <fullName>R31</fullName>
+                <default>false</default>
+                <label>exchange device refused - credit note - return of set to manufacturer</label>
+            </value>
+            <value>
+                <fullName>R32</fullName>
+                <default>false</default>
+                <label>exchange device refused - credit note - scrapping the set</label>
+            </value>
+            <value>
+                <fullName>R33</fullName>
+                <default>false</default>
+                <label>accepted  exchange device - return of set to manufacturer</label>
+            </value>
+            <value>
+                <fullName>R34</fullName>
+                <default>false</default>
+                <label>accepted  exchange device - scrapping the set</label>
+            </value>
+            <value>
+                <fullName>R41</fullName>
+                <default>false</default>
+                <label>return shipment refused - set back to customer</label>
+            </value>
+            <value>
+                <fullName>R42</fullName>
+                <default>false</default>
+                <label>return shipment refused - set scraped</label>
+            </value>
+            <value>
+                <fullName>R43</fullName>
+                <default>false</default>
+                <label>return shipment refused</label>
+            </value>
+            <value>
+                <fullName>R51</fullName>
+                <default>false</default>
+                <label>submit pickup of return shipment</label>
+            </value>
+            <value>
+                <fullName>R52</fullName>
+                <default>false</default>
+                <label>send defective device to return center</label>
+            </value>
+            <value>
+                <fullName>R53</fullName>
+                <default>false</default>
+                <label>repair supply note issued for return shipment</label>
+            </value>
+            <value>
+                <fullName>R54</fullName>
+                <default>false</default>
+                <label>Exchange at customer site</label>
+            </value>
+            <value>
+                <fullName>R55</fullName>
+                <default>false</default>
+                <label>sent exchange device</label>
+            </value>
+            <value>
+                <fullName>R56</fullName>
+                <default>false</default>
+                <label>exchange unit offered to customer</label>
+            </value>
+            <value>
+                <fullName>R57</fullName>
+                <default>false</default>
+                <label>cash back confirmed by manufacturer</label>
+            </value>
+            <value>
+                <fullName>R61</fullName>
+                <default>false</default>
+                <label>cancel of return request</label>
+            </value>
+            <value>
+                <fullName>STR</fullName>
+                <default>false</default>
+                <label>Status requested - Inquiry of current status for a ticket</label>
+            </value>
+            <value>
+                <fullName>TA</fullName>
+                <default>false</default>
+                <label>Ticket  accepted</label>
+            </value>
+            <value>
+                <fullName>TS</fullName>
+                <default>false</default>
+                <label>Ticket submitted</label>
+            </value>
+            <value>
+                <fullName>TC</fullName>
+                <default>false</default>
+                <label>Ticket confirmed</label>
+            </value>
+            <value>
+                <fullName>TNA</fullName>
+                <default>false</default>
+                <label>Ticket not accepted</label>
+            </value>
+            <value>
+                <fullName>TOP</fullName>
+                <default>false</default>
+                <label>Ticket Open</label>
+            </value>
+            <value>
+                <fullName>TCL</fullName>
+                <default>false</default>
+                <label>Ticket closed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

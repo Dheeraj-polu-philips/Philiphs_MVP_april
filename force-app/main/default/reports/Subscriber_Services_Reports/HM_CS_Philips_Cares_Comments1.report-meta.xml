@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Case$LastModifiedBy</field>
+    </columns>
+    <columns>
+        <field>Case$Case_Type__c</field>
+    </columns>
+    <columns>
+        <field>Case$Case_Detail__c</field>
+    </columns>
+    <columns>
+        <field>Case$Case_Action_Resolution__c</field>
+    </columns>
+    <columns>
+        <field>Case.CaseComments$CreatedDate</field>
+    </columns>
+    <columns>
+        <field>Case.CaseComments$CreatedBy</field>
+    </columns>
+    <columns>
+        <field>Case.CaseComments$CommentBody</field>
+    </columns>
+    <currency>USD</currency>
+    <description>A report to pull open Philips Cares cases with associated comments.</description>
+    <filter>
+        <criteriaItems>
+            <column>Case$Case_Reason__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Customer Portal / Caregiver App</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Case_Domain__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Medical Alert Service</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Case$Status</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Closed,Closed-resolved,Closed-max attempts,Closed - Feedback to agent,Closed - Published,Closed - No Action Required</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Case$CaseNumber</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>HM - CS - Philips Cares Comments</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Cases_Home_Monitoring__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Case$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2019-11-15</startDate>
+    </timeFrameFilter>
+</Report>

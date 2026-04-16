@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Review</fullName>
+    <columns>NAME</columns>
+    <columns>Product_Image_Thumbnail_Known__c</columns>
+    <columns>Status__c</columns>
+    <columns>Product_Country__c</columns>
+    <columns>Number_of_Applicants__c</columns>
+    <columns>Number_of_Selected_Testers__c</columns>
+    <columns>Number_of_Reviews_Completed__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Review</value>
+    </filters>
+    <label>Review</label>
+    <language>en_US</language>
+</ListView>

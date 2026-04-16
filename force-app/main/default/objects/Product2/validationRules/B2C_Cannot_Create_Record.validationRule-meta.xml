@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>B2C_Cannot_Create_Record</fullName>
+    <active>true</active>
+    <description>Restrict front line agents from creating or updating Product records</description>
+    <errorConditionFormula>OR( $Profile.Name = &quot;Support Agent&quot; ,
+$Profile.Name = &quot;Russia Support Agent&quot;,
+$Profile.Name = &quot;Russia Operation Manager&quot;,
+$Profile.Name = &quot;Russia Consumer Experience Manager&quot;,
+$Profile.Name = &quot;Philips Reports Manager&quot;,
+$Profile.Name = &quot;Operations Manager&quot;,
+$Profile.Name = &quot;Consumer Experience Manager&quot;,
+$Profile.Name = &quot;BackLiner Agent&quot;
+)</errorConditionFormula>
+    <errorMessage>You are not authorized to create or modify Product records.</errorMessage>
+</ValidationRule>
